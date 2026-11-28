@@ -2,31 +2,31 @@
 import { layers } from "@/data/layers";
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import T from "@/components/T.astro";
-import { L, ariaL } from "@/lib/i18n";
+import { t, ariaL } from "@/lib/i18n";
 
 const presets = [
-    { id: "all", label: L("Show all", "সব দেখান") },
-    { id: "ar", label: L("Arabic only", "শুধু আরবি") },
-    { id: "bn", label: L("Bangla", "বাংলা") },
-    { id: "en", label: L("English", "ইংরেজি") },
+    { id: "all", label: t("Show all") },
+    { id: "ar", label: t("Arabic only") },
+    { id: "bn", label: t("Bangla") },
+    { id: "en", label: t("English") },
 ];
 const extras = [
     {
         id: "labels",
-        label: L("Labels", "লেবেল"),
-        sub: L("“Arabic”, “Bangla pronunciation” …", "“আরবি”, “বাংলা উচ্চারণ” …"),
+        label: t("Labels"),
+        sub: t("“Arabic”, “Bangla pronunciation” …"),
     },
     {
         id: "instructions",
-        label: L("Instructions", "নির্দেশনা"),
-        sub: L("“Say Allahu Akbar and bow down”", "“আল্লাহু আকবার বলে রুকুতে যান”"),
+        label: t("Instructions"),
+        sub: t("“Say Allahu Akbar and bow down”"),
     },
 ];
 const themes = ["system", "light", "dark"];
 const themeLabels: Record<string, ReturnType<typeof L>> = {
-    system: L("System", "সিস্টেম"),
-    light: L("Light", "হালকা"),
-    dark: L("Dark", "গাঢ়"),
+    system: t("System"),
+    light: t("Light"),
+    dark: t("Dark"),
 };
 const group = "m-0 border-0 border-b px-5 py-4";
 const legend = "float-left mb-3 w-full p-0 text-sm font-semibold [&+*]:clear-both";
@@ -51,10 +51,10 @@ const switchTrack =
         <header class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b bg-popover px-5 pt-5 pb-4">
             <div>
                 <h2 id="settings-title" class="text-lg font-semibold tracking-tight">
-                    <T t={L("Display settings", "দেখার সেটিংস")} />
+                    <T t={t("Display settings")} />
                 </h2>
             </div>
-            <button class={iconBtn} value="close" {...ariaL(L("Close settings", "সেটিংস বন্ধ করুন"))}>
+            <button class={iconBtn} value="close" {...ariaL(t("Close settings"))}>
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
                     <path
                         d="M6 6l12 12M18 6L6 18"
@@ -68,13 +68,9 @@ const switchTrack =
 
         <fieldset class={group}>
             <legend class={legend}>
-                <T t={L("Show on each recitation", "প্রতিটি তিলাওয়াতে দেখান")} />
+                <T t={t("Show on each recitation")} />
             </legend>
-            <div
-                class="mb-3 flex flex-wrap gap-1.5"
-                role="group"
-                {...ariaL(L("Quick presets", "দ্রুত বাছাই"))}
-            >
+            <div class="mb-3 flex flex-wrap gap-1.5" role="group" {...ariaL(t("Quick presets"))}>
                 {presets.map((p) => (
                     <button
                         type="button"
@@ -115,7 +111,7 @@ const switchTrack =
 
         <fieldset class={group}>
             <legend class={legend}>
-                <T t={L("Extras", "অতিরিক্ত")} />
+                <T t={t("Extras")} />
             </legend>
             <ul class={toggles}>
                 {extras.map((x) => (
@@ -145,12 +141,12 @@ const switchTrack =
 
         <fieldset class={group}>
             <legend class={legend}>
-                <T t={L("Text size", "লেখার আকার")} />
+                <T t={t("Text size")} />
             </legend>
             <label class="mb-3 block">
                 <span class="mb-1 flex justify-between text-sm font-medium">
                     <span>
-                        <T t={L("Arabic size", "আরবির আকার")} />
+                        <T t={t("Arabic size")} />
                     </span>
                     <output
                         id="ar-size-out"
@@ -173,7 +169,7 @@ const switchTrack =
             <label class="block">
                 <span class="mb-1 flex justify-between text-sm font-medium">
                     <span>
-                        <T t={L("Reading text size", "পড়ার লেখার আকার")} />
+                        <T t={t("Reading text size")} />
                     </span>
                     <output
                         id="tx-size-out"
@@ -197,7 +193,7 @@ const switchTrack =
 
         <fieldset class={group}>
             <legend class={legend}>
-                <T t={L("Theme", "থিম")} />
+                <T t={t("Theme")} />
             </legend>
             <div class="grid grid-cols-3 gap-1 bg-muted p-1">
                 {themes.map((t) => (
@@ -219,7 +215,7 @@ const switchTrack =
 
         <fieldset class={group} data-app-section>
             <legend class={legend}>
-                <T t={L("App & offline", "অ্যাপ ও অফলাইন")} />
+                <T t={t("App & offline")} />
             </legend>
             <p class="flex items-center gap-2 text-sm" aria-live="polite">
                 <span
@@ -228,20 +224,10 @@ const switchTrack =
                     aria-hidden="true"
                 ></span>
                 <span data-offline-pending>
-                    <T
-                        t={L(
-                            "Open the site once online to save it for offline use.",
-                            "অফলাইনে ব্যবহারের জন্য একবার ইন্টারনেটসহ সাইটটি খুলুন।",
-                        )}
-                    />
+                    <T t={t("Open the site once online to save it for offline use.")} />
                 </span>
                 <span data-offline-ready hidden>
-                    <T
-                        t={L(
-                            "Saved on this device — works without internet.",
-                            "এই ডিভাইসে সংরক্ষিত — ইন্টারনেট ছাড়াই চলবে।",
-                        )}
-                    />
+                    <T t={t("Saved on this device — works without internet.")} />
                 </span>
             </p>
             <button type="button" data-install hidden class={`${btnPrimary} mt-3 w-full`}>
@@ -255,14 +241,13 @@ const switchTrack =
                         stroke-linejoin="round"
                     ></path>
                 </svg>
-                <T t={L("Install app", "অ্যাপ ইনস্টল করুন")} />
+                <T t={t("Install app")} />
             </button>
             <p data-install-ios hidden class="mt-3 text-[0.82rem] text-muted-foreground">
                 <T
                     md
-                    t={L(
+                    t={t(
                         "To install on iPhone or iPad: tap **Share**, then **Add to Home Screen**.",
-                        "iPhone বা iPad-এ ইনস্টল করতে: **Share** চাপুন, তারপর **Add to Home Screen**।",
                     )}
                 />
             </p>
@@ -275,18 +260,18 @@ const switchTrack =
                 <kbd class="border bg-muted px-1 font-sans">P</kbd> practice mode
             </span>
             <span data-l="bn" lang="bn">
-                শর্টকাট: <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
-                <kbd class="border bg-muted px-1 font-sans">K</kbd> পরের / আগের ধাপ ·{" "}
-                <kbd class="border bg-muted px-1 font-sans">P</kbd> অনুশীলন মোড
+                {t("Shortcuts:").bn} <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
+                <kbd class="border bg-muted px-1 font-sans">K</kbd> {t("next / previous step ·").bn}{" "}
+                <kbd class="border bg-muted px-1 font-sans">P</kbd> {t("practice mode").bn}
             </span>
         </p>
 
         <footer class="sticky bottom-0 flex justify-between gap-2.5 border-t bg-popover px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <button type="button" class={btnOutline} id="settings-reset">
-                <T t={L("Reset to default", "ডিফল্টে ফিরুন")} />
+                <T t={t("Reset to default")} />
             </button>
             <button class={`${btnPrimary} max-w-48 flex-1`} value="done">
-                <T t={L("Done", "ঠিক আছে")} />
+                <T t={t("Done")} />
             </button>
         </footer>
     </form>
@@ -294,6 +279,7 @@ const switchTrack =
 
 <script>
     import { pick } from "@/lib/lang";
+    import { t } from "@/lib/i18n";
     import type { TLayerKey, TSettings, TTheme } from "@/types/settings";
 
     const KEY = "salah:settings";
@@ -359,13 +345,7 @@ const switchTrack =
             if (lastOne) input.setAttribute("aria-describedby", "layer-hint");
             else input.removeAttribute("aria-describedby");
         }
-        hint.textContent =
-            onCount === 1
-                ? pick({
-                      en: "At least one layer must stay visible.",
-                      bn: "অন্তত একটি স্তর দেখাতে হবে।",
-                  })
-                : "";
+        hint.textContent = onCount === 1 ? pick(t("At least one layer must stay visible.")) : "";
         for (const input of optInputs)
             input.checked = settings[input.dataset.opt as "labels" | "instructions"];
         arRange.value = String(settings.ar);

@@ -4,7 +4,7 @@ import { checkIdFor } from "@/data/checklist";
 import { btn } from "@/lib/ui";
 import HeroSurface from "@/components/HeroSurface.astro";
 import T from "@/components/T.astro";
-import { L, bnNum } from "@/lib/i18n";
+import { t, tf } from "@/lib/i18n";
 
 const items = surahs.map((s) => ({
     id: checkIdFor(`surah-${s.id}`)!,
@@ -19,7 +19,7 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
         <div>
             <p class="inline-flex items-center gap-2 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 ring-1 ring-white/20 backdrop-blur">
                 <span class="size-1.5 bg-gold"></span>
-                <T t={L("Recite after Al-Fatihah", "আল-ফাতিহার পর পড়ুন")} />
+                <T t={t("Recite after Al-Fatihah")} />
             </p>
             <h1
                 id="surahs-hero-title"
@@ -29,14 +29,14 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                     Short <span class="text-gold">Surahs</span>
                 </span>
                 <span data-l="bn" lang="bn">
-                    ছোট <span class="text-gold">সূরা</span>
+                    {t("Short").bn} <span class="text-gold">{t("Surahs").bn}</span>
                 </span>
             </h1>
             <p class="mt-4 max-w-[36rem] text-[1.05rem] text-white/80">
                 <T
-                    t={L(
-                        `${surahs.length} short Surahs from the end of the Quran to recite in Salah — each with the Arabic, pronunciation and meaning.`,
-                        `নামাজে পড়ার জন্য কুরআনের শেষ দিকের ${bnNum(surahs.length)}টি ছোট সূরা — প্রতিটি আরবি, উচ্চারণ ও অর্থসহ।`,
+                    t={tf(
+                        "{n} short Surahs from the end of the Quran to recite in Salah — each with the Arabic, pronunciation and meaning.",
+                        { n: surahs.length },
                     )}
                 />
             </p>
@@ -62,7 +62,7 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                     class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
                     href="/salah"
                 >
-                    <T t={L("Salah steps", "নামাজের ধাপ")} />
+                    <T t={t("Salah steps")} />
                 </a>
                 <button
                     class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
@@ -70,7 +70,7 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                     data-open-settings
                     aria-haspopup="dialog"
                 >
-                    <T t={L("Customize display", "দেখার ধরন বদলান")} />
+                    <T t={t("Customize display")} />
                 </button>
             </div>
         </div>
@@ -88,19 +88,19 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
     <dl class="mt-9 grid grid-cols-3 divide-x divide-white/15 bg-black/15 py-3.5 ring-1 ring-white/10">
         <div class="px-3 text-center">
             <dt class="text-xs text-white/70">
-                <T t={L("Surahs", "সূরা")} />
+                <T t={t("Surahs")} />
             </dt>
             <dd class="m-0 mt-0.5 text-2xl font-bold tabular-nums">{surahs.length}</dd>
         </div>
         <div class="px-3 text-center">
             <dt class="text-xs text-white/70">
-                <T t={L("Verses", "আয়াত")} />
+                <T t={t("Verses")} />
             </dt>
             <dd class="m-0 mt-0.5 text-2xl font-bold tabular-nums">{verses}</dd>
         </div>
         <div class="px-3 text-center">
             <dt class="text-xs text-white/70">
-                <T t={L("Memorized", "মুখস্থ")} />
+                <T t={t("Memorized")} />
             </dt>
             <dd class="m-0 mt-0.5 text-2xl font-bold tabular-nums">
                 <span data-group-done={JSON.stringify(items.map((it) => it.id))}>0</span>

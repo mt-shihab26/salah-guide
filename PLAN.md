@@ -6,7 +6,7 @@ In the order we plan to build them.
 
 The recitation text is bilingual, but the buttons and headings are English only. A বাংলা / English switch would suit most readers.
 
-## 2. Works offline, installable on phones
+## 2. [x] Works offline, installable on phones
 
 Many people would open it right before or during prayer, sometimes without internet.
 

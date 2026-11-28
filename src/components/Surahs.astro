@@ -8,22 +8,21 @@ import Recitation from "@/components/Recitation.astro";
 import CardCheck from "@/components/CardCheck.astro";
 import Peek from "@/components/Peek.astro";
 import T from "@/components/T.astro";
-import { L, bnNum } from "@/lib/i18n";
+import { t, tf } from "@/lib/i18n";
 ---
 
 <section id="surahs" class="mt-11 scroll-mt-20" aria-labelledby="surahs-title" tabindex="-1">
-    <SectionHead id="surahs-title" badge="۞" title={L("Short Surahs", "ছোট সূরা")} />
+    <SectionHead id="surahs-title" badge="۞" title={t("Short Surahs")} />
     <p
         class={`mb-3.5 border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground ${hide.instructions}`}
     >
         <T
-            t={L(
+            t={t(
                 "Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them in the order they appear in the Quran. Recite Bismillah before each one.",
-                "আল-ফাতিহার পর এগুলোর যেকোনোটি পড়ুন। প্রতি রাকাতে ভিন্ন সূরা পড়ুন এবং কুরআনে যে ক্রমে আছে সেই ক্রমে পড়ুন। প্রতিটির আগে বিসমিল্লাহ পড়ুন।",
             )}
         />
     </p>
-    <Peek title={L("Show Bismillah", "বিসমিল্লাহ দেখুন")}>
+    <Peek title={t("Show Bismillah")}>
         <Recitation rec={bismillah} />
     </Peek>
     <div class="mt-3.5">
@@ -49,10 +48,10 @@ import { L, bnNum } from "@/lib/i18n";
                         </h3>
                         <p class="mt-0.5 text-[0.8rem] text-muted-foreground">
                             <T
-                                t={L(
-                                    `Surah ${s.number} · ${s.recitations.length} verses`,
-                                    `সূরা ${bnNum(s.number)} · ${bnNum(s.recitations.length)} আয়াত`,
-                                )}
+                                t={tf("Surah {number} · {verses} verses", {
+                                    number: s.number,
+                                    verses: s.recitations.length,
+                                })}
                             />
                         </p>
                     </div>

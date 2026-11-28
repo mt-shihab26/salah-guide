@@ -1,7 +1,7 @@
 ---
 import type { TRecitation } from "@/types/salah";
 import T from "@/components/T.astro";
-import { L, bnNum } from "@/lib/i18n";
+import { t, tf } from "@/lib/i18n";
 import { hide } from "@/lib/ui";
 
 interface TProps {
@@ -34,7 +34,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                     stroke-linejoin="round"
                 />
             </svg>
-            <T t={L(`Recite ${rec.repeat} times`, `${bnNum(rec.repeat)} বার পড়ুন`)} />
+            <T t={tf("Recite {n} times", { n: rec.repeat })} />
         </p>
     )}
     <div class="relative">
@@ -57,16 +57,16 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                 ></circle>
             </svg>
             <span class="reveal-show">
-                <T t={L("Tap to reveal", "দেখতে ট্যাপ করুন")} />
+                <T t={t("Tap to reveal")} />
             </span>
             <span class="reveal-hide">
-                <T t={L("Hide", "লুকান")} />
+                <T t={t("Hide")} />
             </span>
         </button>
         <dl data-rec-body class="m-0 grid gap-3.5 transition-[filter] duration-200">
             <div class={`grid gap-1 ${hide.ar}`}>
                 <dt class={label}>
-                    <T t={L("Arabic", "আরবি")} />
+                    <T t={t("Arabic")} />
                 </dt>
                 <dd
                     class="m-0 border-r-2 border-primary bg-background/70 px-4 py-2 text-right font-ar text-[calc(1.75rem*var(--ar-scale))] leading-loose"
@@ -78,7 +78,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
             </div>
             <div class={`grid gap-1 ${hide.bnPron}`}>
                 <dt class={label}>
-                    <T t={L("Bangla pronunciation", "বাংলা উচ্চারণ")} />
+                    <T t={t("Bangla pronunciation")} />
                 </dt>
                 <dd
                     class="m-0 text-[1.05rem] font-semibold whitespace-pre-line text-primary"
@@ -89,7 +89,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
             </div>
             <div class={`grid gap-1 ${hide.enPron}`}>
                 <dt class={label}>
-                    <T t={L("English pronunciation", "ইংরেজি উচ্চারণ")} />
+                    <T t={t("English pronunciation")} />
                 </dt>
                 <dd class="m-0 text-[1.05rem] font-medium whitespace-pre-line italic">
                     {rec.enPron}
@@ -97,7 +97,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
             </div>
             <div class={`grid gap-1 ${hide.bnMean}`}>
                 <dt class={label}>
-                    <T t={L("Bangla meaning", "বাংলা অর্থ")} />
+                    <T t={t("Bangla meaning")} />
                 </dt>
                 <dd class="m-0" lang="bn">
                     {rec.bnMean}
@@ -105,7 +105,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
             </div>
             <div class={`grid gap-1 ${hide.enMean}`}>
                 <dt class={label}>
-                    <T t={L("English meaning", "ইংরেজি অর্থ")} />
+                    <T t={t("English meaning")} />
                 </dt>
                 <dd class="m-0 text-muted-foreground">{rec.enMean}</dd>
             </div>

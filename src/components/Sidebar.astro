@@ -5,7 +5,7 @@ import { pages } from "@/data/pages";
 import { checkIdFor } from "@/data/checklist";
 import { checkIcon, iconBtn } from "@/lib/ui";
 import T from "@/components/T.astro";
-import { L, ariaL, tipL, type TL } from "@/lib/i18n";
+import { t, ariaL, tipL, type TL } from "@/lib/i18n";
 
 interface TProps {
     current: string;
@@ -21,7 +21,7 @@ const groups: TGroup[] =
               {
                   id: "surahs",
                   badge: "۞",
-                  title: L("Short Surahs", "ছোট সূরা"),
+                  title: t("Short Surahs"),
                   items: surahs.map((s) => ({
                       id: `surah-${s.id}`,
                       num: String(s.number),
@@ -47,8 +47,8 @@ const groups: TGroup[] =
               {
                   id: "more",
                   badge: "#",
-                  title: L("More", "আরও"),
-                  items: [{ id: "rakats", num: "#", label: L("Rakat chart", "রাকাতের তালিকা") }],
+                  title: t("More"),
+                  items: [{ id: "rakats", num: "#", label: t("Rakat chart") }],
               },
           ];
 
@@ -62,7 +62,7 @@ const rail =
               group: gi,
           }));
 
-const heading = current === "surahs" ? L("Surahs", "সূরা") : L("Steps", "ধাপ");
+const heading = current === "surahs" ? t("Surahs") : t("Steps");
 const total = groups.reduce((n, g) => n + g.items.length, 0);
 
 const summary =
@@ -95,8 +95,8 @@ const railLink =
             <div class="flex items-center">
                 <button
                     type="button"
-                    {...ariaL(L("Collapse all sections", "সব অংশ গুটিয়ে নিন"))}
-                    {...tipL(L("Collapse all sections", "সব অংশ গুটিয়ে নিন"))}
+                    {...ariaL(t("Collapse all sections"))}
+                    {...tipL(t("Collapse all sections"))}
                     data-toc-fold
                     class={`${iconBtn} size-8 text-muted-foreground`}
                     hidden={groups.length === 1}
@@ -115,8 +115,8 @@ const railLink =
                 </button>
                 <button
                     class={`${iconBtn} lg:size-8 lg:text-muted-foreground`}
-                    {...ariaL(L("Collapse sidebar", "সাইডবার ছোট করুন"))}
-                    {...tipL(L("Collapse sidebar", "সাইডবার ছোট করুন"))}
+                    {...ariaL(t("Collapse sidebar"))}
+                    {...tipL(t("Collapse sidebar"))}
                     type="button"
                     data-drawer-close
                 >
@@ -148,7 +148,7 @@ const railLink =
 
         <ul
             class="m-0 flex list-none gap-1 border-b border-sidebar-border p-2 md:hidden"
-            {...ariaL(L("Pages", "পাতা"))}
+            {...ariaL(t("Pages"))}
         >
             {pages.map((p) => (
                 <li class="flex-1">
@@ -182,13 +182,13 @@ const railLink =
                             {checks.length > 0 && (
                                 <span
                                     class="text-[0.7rem] font-medium text-muted-foreground tabular-nums"
-                                    {...tipL(L("Memorized", "মুখস্থ"))}
+                                    {...tipL(t("Memorized"))}
                                     data-tip-align="end"
                                 >
                                     <span data-group-done={JSON.stringify(checks)}>0</span>/
                                     {checks.length}
                                     <span class="sr-only">
-                                        <T t={L("memorized", "মুখস্থ")} />
+                                        <T t={t("memorized")} />
                                     </span>
                                 </span>
                             )}
@@ -244,7 +244,7 @@ const railLink =
                                                     />
                                                 </svg>
                                                 <span class="sr-only">
-                                                    <T t={L("(memorized)", "(মুখস্থ)")} />
+                                                    <T t={t("(memorized)")} />
                                                 </span>
                                             </span>
                                         )}
@@ -263,8 +263,8 @@ const railLink =
             type="button"
             data-drawer-open="toc"
             aria-controls="toc"
-            {...ariaL(L("Expand sidebar", "সাইডবার বড় করুন"))}
-            {...tipL(L("Expand sidebar", "সাইডবার বড় করুন"))}
+            {...ariaL(t("Expand sidebar"))}
+            {...tipL(t("Expand sidebar"))}
             aria-expanded="false"
             class={`${iconBtn} mb-1 text-muted-foreground`}
             data-tip-side="right"
@@ -301,6 +301,7 @@ const railLink =
 
 <script>
     import { pick } from "@/lib/lang";
+    import { t } from "@/lib/i18n";
 
     const GROUPS_KEY = "salah:toc-groups";
     const toc = document.getElementById("toc")!;
@@ -321,9 +322,7 @@ const railLink =
 
     const syncFold = () => {
         const allClosed = groups.every((g) => !g.open);
-        const label = allClosed
-            ? { en: "Expand all sections", bn: "সব অংশ খুলুন" }
-            : { en: "Collapse all sections", bn: "সব অংশ গুটিয়ে নিন" };
+        const label = allClosed ? t("Expand all sections") : t("Collapse all sections");
         foldBtn.dataset.ariaEn = foldBtn.dataset.tipEn = label.en;
         foldBtn.dataset.ariaBn = foldBtn.dataset.tipBn = label.bn;
         foldBtn.setAttribute("aria-label", pick(label));

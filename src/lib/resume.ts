@@ -1,10 +1,11 @@
 import { pick } from "@/lib/lang";
+import { t } from "@/lib/i18n";
 
 type TResume = { id: string; step: string; label: { en: string; bn: string } };
 
-const CONTINUE = { en: "Continue", bn: "চালিয়ে যান" };
-const REVIEW = { en: "Review from the start", bn: "শুরু থেকে আবার দেখুন" };
-const START = { en: "Start learning", bn: "শেখা শুরু করুন" };
+const CONTINUE = t("Continue");
+const REVIEW = t("Review from the start");
+const START = t("Start learning");
 
 /** Turn the hero's "Start learning" button into "Continue: <next item>". */
 export const initContinue = () => {

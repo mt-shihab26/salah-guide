@@ -4,15 +4,15 @@ import { surahs } from "@/data/surahs";
 import { checklist } from "@/data/checklist";
 import { btn } from "@/lib/ui";
 import T from "@/components/T.astro";
-import { L, ariaL } from "@/lib/i18n";
+import { t, ariaL } from "@/lib/i18n";
 import HeroSurface from "@/components/HeroSurface.astro";
 
 const stats = [
-    { value: steps.length, label: L("Steps", "ধাপ") },
-    { value: surahs.length, label: L("Short Surahs", "ছোট সূরা") },
+    { value: steps.length, label: t("Steps") },
+    { value: surahs.length, label: t("Short Surahs") },
     {
         value: checklist.reduce((n, g) => n + g.items.length, 0),
-        label: L("To memorize", "মুখস্থ করার"),
+        label: t("To memorize"),
     },
 ];
 const resume = checklist
@@ -20,11 +20,11 @@ const resume = checklist
     .filter((it) => !it.step.startsWith("surah-"))
     .map((it) => ({ id: it.id, step: it.step, label: it.label }));
 const tags = [
-    L("Arabic", "আরবি"),
-    L("Bangla pronunciation", "বাংলা উচ্চারণ"),
-    L("English pronunciation", "ইংরেজি উচ্চারণ"),
-    L("Bangla meaning", "বাংলা অর্থ"),
-    L("English meaning", "ইংরেজি অর্থ"),
+    t("Arabic"),
+    t("Bangla pronunciation"),
+    t("English pronunciation"),
+    t("Bangla meaning"),
+    t("English meaning"),
 ];
 ---
 
@@ -33,7 +33,7 @@ const tags = [
         <div>
             <p class="inline-flex items-center gap-2 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 ring-1 ring-white/20 backdrop-blur">
                 <span class="size-1.5 bg-gold"></span>
-                <T t={L("Step-by-step guide", "ধাপে ধাপে গাইড")} />
+                <T t={t("Step-by-step guide")} />
             </p>
             <h1
                 id="hero-title"
@@ -43,20 +43,19 @@ const tags = [
                     Salah <span class="text-gold">Guide</span>
                 </span>
                 <span data-l="bn" lang="bn">
-                    সালাত <span class="text-gold">গাইড</span>
+                    {t("Salah").bn} <span class="text-gold">{t("Guide").bn}</span>
                 </span>
             </h1>
             <p class="mt-4 max-w-[36rem] text-[1.05rem] text-white/80">
                 <T
-                    t={L(
+                    t={t(
                         "Every recitation of Salah — 2, 3 and 4 rakat prayers, Witr, and the adhkar after Salah — with the original Arabic, pronunciation and meaning.",
-                        "নামাজের প্রতিটি তিলাওয়াত — ২, ৩ ও ৪ রাকাতের নামাজ, বিতর এবং নামাজের পরের জিকির — মূল আরবি, উচ্চারণ ও অর্থসহ।",
                     )}
                 />
             </p>
             <ul
                 class="mt-5 flex list-none flex-wrap gap-1.5 p-0"
-                {...ariaL(L("Included on every recitation", "প্রতিটি তিলাওয়াতে যা থাকে"))}
+                {...ariaL(t("Included on every recitation"))}
             >
                 {tags.map((t) => (
                     <li class="bg-white/10 px-2.5 py-1 text-xs font-medium text-white/90 ring-1 ring-white/15">
@@ -86,7 +85,7 @@ const tags = [
                     class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
                     href="/surahs"
                 >
-                    <T t={L("Short Surahs", "ছোট সূরা")} />
+                    <T t={t("Short Surahs")} />
                 </a>
                 <button
                     class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
@@ -94,7 +93,7 @@ const tags = [
                     data-open-settings
                     aria-haspopup="dialog"
                 >
-                    <T t={L("Customize display", "দেখার ধরন বদলান")} />
+                    <T t={t("Customize display")} />
                 </button>
             </div>
         </div>
@@ -141,9 +140,8 @@ const tags = [
         </svg>
         <span>
             <T
-                t={L(
+                t={t(
                     "Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may vary between madhhabs.",
-                    "বাংলাদেশে প্রচলিত সুন্নি হানাফি পদ্ধতি অনুসরণ করা হয়েছে। কিছু বিষয় মাজহাব ভেদে ভিন্ন হতে পারে।",
                 )}
             />
         </span>

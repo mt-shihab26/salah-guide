@@ -1,9 +1,9 @@
-import { L } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 export const layers = [
-    { key: "ar", label: L("Arabic", "আরবি") },
-    { key: "bnPron", label: L("Bangla pronunciation", "বাংলা উচ্চারণ") },
-    { key: "enPron", label: L("English pronunciation", "ইংরেজি উচ্চারণ") },
-    { key: "bnMean", label: L("Bangla meaning", "বাংলা অর্থ") },
-    { key: "enMean", label: L("English meaning", "ইংরেজি অর্থ") },
+    { key: "ar", label: t("Arabic") },
+    { key: "bnPron", label: t("Bangla pronunciation") },
+    { key: "enPron", label: t("English pronunciation") },
+    { key: "bnMean", label: t("Bangla meaning") },
+    { key: "enMean", label: t("English meaning") },
 ] as const;

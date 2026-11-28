@@ -1,3 +1,4 @@
 - Do not use Python (e.g. `python3 - <<EOF` scripts) to edit or generate files. Use Bash (sed, heredocs, etc.) or the Edit/Write tools instead.
 - This project uses Bun (not npm). Do not run `bun run build` (or other builds) to verify changes; the user runs the dev server and checks changes themselves.
 - Run `bun run format` after editing files. Formatting uses Prettier (`.prettierrc.json`), matching the style of ~/projects/strokr.
+- Never write Bangla text in components, pages, layouts or data files (the recitation fields `bnPron` / `bnMean` are the only exception). Add every interface sentence in English to `src/i18n/en.ts`, its Bangla to `src/i18n/bn.ts` (type-checked to cover every key), and use it with `t("English sentence")` or `tf("… {n} …", { n })`.

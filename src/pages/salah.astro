@@ -7,7 +7,7 @@ import RakatChart from "@/components/RakatChart.astro";
 import Disclaimer from "@/components/Disclaimer.astro";
 import { sections, steps } from "@/data/steps";
 import T from "@/components/T.astro";
-import { L } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 import { card, hide } from "@/lib/ui";
 ---
 
@@ -55,19 +55,18 @@ import { card, hide } from "@/lib/ui";
                             </svg>
                         </span>
                         <p class="font-semibold">
-                            <T t={L("Your Salah is now complete.", "আপনার নামাজ সম্পূর্ণ হয়েছে।")} />
+                            <T t={t("Your Salah is now complete.")} />
                         </p>
                     </div>
                     <aside class={`${card} mt-4 px-5 py-4.5`} aria-labelledby="sahw-title">
                         <h2 id="sahw-title" class="mb-1.5 text-base font-semibold">
-                            <T t={L("Made a mistake? Sajdah Sahw", "ভুল হয়েছে? সাহু সিজদা")} />
+                            <T t={t("Made a mistake? Sajdah Sahw")} />
                         </h2>
                         <p class="text-[0.92rem] text-muted-foreground">
                             <T
                                 md
-                                t={L(
+                                t={t(
                                     "If you forget a wajib part of Salah by mistake — for example the First Sitting — perform Sajdah Sahw: in the final sitting, recite Tashahhud, then give one Salam to the right, make two Sujood (with **Subhana rabbiyal a'la** ×3 in each), sit again and recite Tashahhud, Durood Ibrahim and Dua Masura, then finish with Salam on both sides.",
-                                    "ভুলবশত নামাজের কোনো ওয়াজিব বাদ পড়লে — যেমন প্রথম বৈঠক — সাহু সিজদা দিন: শেষ বৈঠকে তাশাহহুদ পড়ে ডান দিকে এক সালাম ফেরান, দুটি সিজদা করুন (প্রতিটিতে **সুবহানা রাব্বিয়াল আ'লা** ৩ বার), আবার বসে তাশাহহুদ, দরুদে ইবরাহিম ও দোয়া মাসুরা পড়ুন, তারপর দুই দিকে সালাম ফিরিয়ে শেষ করুন।",
                                 )}
                             />
                         </p>
@@ -80,9 +79,8 @@ import { card, hide } from "@/lib/ui";
     <RakatChart />
 
     <Disclaimer
-        note={L(
+        note={t(
             "The additional Surahs shown in the steps are examples, not mandatory specific Surahs.",
-            "ধাপগুলোতে দেখানো অতিরিক্ত সূরাগুলো উদাহরণ মাত্র, নির্দিষ্ট কোনো সূরা বাধ্যতামূলক নয়।",
         )}
     />
 </Page>

@@ -1,4 +1,4 @@
-import { L } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 import type { TRecitation } from "@/types/salah";
 
 export const bismillah: TRecitation = {
@@ -60,7 +60,7 @@ export const fatiha: TRecitation[] = [
         enMean: "Not those who have incurred anger, nor those who have gone astray.",
     },
     {
-        lead: L("Then say:", "তারপর বলুন:"),
+        lead: t("Then say:"),
         ar: "آمِين",
         bnPron: "আমীন।",
         enPron: "Āmīn.",
@@ -89,7 +89,7 @@ export const sujoodTasbih: TRecitation = {
 
 export const qawmaRecs: TRecitation[] = [
     {
-        lead: L("While rising, say:", "উঠতে উঠতে বলুন:"),
+        lead: t("While rising, say:"),
         ar: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
         bnPron: "সামিআল্লাহু লিমান হামিদাহ।",
         enPron: "Sami'allāhu liman ḥamidah.",
@@ -97,7 +97,7 @@ export const qawmaRecs: TRecitation[] = [
         enMean: "Allah hears those who praise Him.",
     },
     {
-        lead: L("After standing straight, say:", "সোজা হয়ে দাঁড়িয়ে বলুন:"),
+        lead: t("After standing straight, say:"),
         ar: "رَبَّنَا لَكَ الْحَمْدُ",
         bnPron: "রাব্বানা লাকাল হামদ।",
         enPron: "Rabbanā lakal-ḥamd.",
@@ -107,7 +107,7 @@ export const qawmaRecs: TRecitation[] = [
 ];
 
 export const jalsaDua: TRecitation = {
-    lead: L("You may recite:", "পড়তে পারেন:"),
+    lead: t("You may recite:"),
     ar: "رَبِّ اغْفِرْ لِي",
     bnPron: "রাব্বিগফির লী।",
     enPron: "Rabbighfir lī.",
