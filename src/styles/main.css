@@ -128,8 +128,8 @@
 }
 
 @utility bg-pattern {
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='24' y='24' width='32' height='32'/%3E%3Crect x='24' y='24' width='32' height='32' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3Cpath d='M0 0l17 17M80 0L63 17M0 80l17-17M80 80L63 63M40 0v9M40 80v-9M0 40h9M80 40h-9'/%3E%3C/g%3E%3C/svg%3E")
-        0 0 / 80px 80px repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M0 .5H40M.5 0V40' fill='none' stroke='black'/%3E%3C/svg%3E")
+        0 0 / 40px 40px repeat;
 }
 
 @utility scrollbar-none {
