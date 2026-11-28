@@ -223,11 +223,7 @@ const ids = checklist.flatMap((g) => g.items.map((it) => it.id));
             return;
         }
         if (key !== "j" && key !== "k") return;
-        const cards = [
-            ...document.querySelectorAll<HTMLElement>(
-                "main article[id], main div[id^='surah-'], #rakats",
-            ),
-        ];
+        const cards = [...document.querySelectorAll<HTMLElement>("main article[id], #rakats")];
         if (!cards.length) return;
         // Where a card's top lands after scrollIntoView: scroll-padding (html) + scroll-margin (card).
         const offsetOf = (el: HTMLElement) =>

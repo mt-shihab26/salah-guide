@@ -20,61 +20,39 @@ import Peek from "@/components/Peek.astro";
     <Peek title="Show Bismillah">
         <Recitation rec={bismillah} />
     </Peek>
-    <div class="mt-3.5 grid gap-2.5">
+    <div class="mt-3.5">
         {surahs.map((s) => (
-            <div
-                class={`${card} group/surah relative scroll-mt-20 transition-colors target:border-ring has-[[data-check]:checked]:border-primary/40`}
+            <article
+                class={`${card} group/surah mb-3.5 scroll-mt-20 px-4 pt-4.5 pb-5 transition-colors target:border-ring target:ring-3 target:ring-ring/20 has-[[data-check]:checked]:border-primary/40 sm:px-7 sm:pt-6 sm:pb-6.5 print:break-inside-avoid print:shadow-none`}
                 id={`surah-${s.id}`}
+                aria-labelledby={`surah-${s.id}-title`}
             >
-                <details class="group/acc">
-                    <summary class="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 hover:bg-accent/60 sm:px-6 sm:py-4 [&::-webkit-details-marker]:hidden">
-                        <span class="grid size-9 flex-none place-items-center border bg-secondary text-sm font-semibold text-secondary-foreground tabular-nums group-has-[[data-check]:checked]/surah:border-primary group-has-[[data-check]:checked]/surah:bg-primary group-has-[[data-check]:checked]/surah:text-primary-foreground">
-                            {s.number}
-                        </span>
-                        <span class="min-w-0 flex-1 text-[1.05rem] font-semibold">{s.name}</span>
-                        <span class="text-[0.8rem] whitespace-nowrap text-muted-foreground max-[520px]:hidden">
-                            {s.recitations.length} verses
-                        </span>
-                        <span class="w-28 flex-none sm:w-30" aria-hidden="true"></span>
-                        <svg
-                            class="flex-none text-muted-foreground transition-transform group-open/acc:rotate-90"
-                            aria-hidden="true"
-                            viewBox="0 0 24 24"
-                            width="16"
-                            height="16"
+                <header class="flex items-center gap-3">
+                    <span
+                        class="grid size-9 flex-none place-items-center border bg-secondary text-sm font-semibold text-secondary-foreground tabular-nums group-has-[[data-check]:checked]/surah:border-primary group-has-[[data-check]:checked]/surah:bg-primary group-has-[[data-check]:checked]/surah:text-primary-foreground"
+                        aria-hidden="true"
+                    >
+                        {s.number}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <h3
+                            id={`surah-${s.id}-title`}
+                            class="text-lg font-semibold tracking-tight sm:text-xl"
                         >
-                            <path
-                                d="M9 6l6 6-6 6"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                            />
-                        </svg>
-                    </summary>
-                    <div class="grid gap-3 px-4 pb-4.5 sm:px-6 sm:pb-6">
-                        {s.recitations.map((r) => (
-                            <Recitation rec={r} />
-                        ))}
+                            {s.name}
+                        </h3>
+                        <p class="mt-0.5 text-[0.8rem] text-muted-foreground">
+                            Surah {s.number} · {s.recitations.length} verses
+                        </p>
                     </div>
-                </details>
-                <div class="absolute top-3.5 right-11 sm:top-4 sm:right-13">
                     <CardCheck id={checkIdFor(`surah-${s.id}`)!} label={s.name} />
+                </header>
+                <div class="mt-4 grid gap-3">
+                    {s.recitations.map((r) => (
+                        <Recitation rec={r} />
+                    ))}
                 </div>
-            </div>
+            </article>
         ))}
     </div>
 </section>
-
-<script>
-    const open = () => {
-        const el = location.hash && document.getElementById(location.hash.slice(1));
-        const details = el instanceof HTMLElement ? el.querySelector("details") : null;
-        if (el instanceof HTMLElement && details) {
-            details.open = true;
-            el.scrollIntoView();
-        }
-    };
-    open();
-    addEventListener("hashchange", open);
-</script>
