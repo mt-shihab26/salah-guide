@@ -3,7 +3,7 @@ import Page from "@/layouts/page.astro";
 import SurahsHero from "@/components/screens/surahs/surahs-hero.astro";
 import Surahs from "@/components/screens/surahs/surahs.astro";
 import Disclaimer from "@/components/elements/disclaimer.astro";
-import { langOf, t } from "@/lib/i18n";
+import { langOf, pageTitle, t } from "@/lib/i18n";
 import { breadcrumb, langPaths } from "@/lib/seo";
 
 export const getStaticPaths = langPaths;
@@ -12,7 +12,7 @@ const name = t("Short Surahs");
 ---
 
 <Page
-    title={t("Short Surahs for Salah, with Meaning | Salah Guide")}
+    title={pageTitle(t("Short Surahs for Salah with Meaning"))}
     description={t(
         "Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning.",
     )}

@@ -40,3 +40,8 @@ export const enPath = (path: string) => path.replace(/^\/bn(?=\/|$)/, "") || "/"
 
 export const withLang = (lang: TLang, href: string) =>
     lang === "bn" && href.startsWith("/") ? `/bn${href === "/" ? "" : href}` : href;
+
+export const pageTitle = (x: TL): TL => ({
+    en: `Salah Guide - ${x.en}`,
+    bn: `${bn["Salah Guide"]} - ${x.bn}`,
+});

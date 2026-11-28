@@ -5,7 +5,7 @@ import StepCard from "@/components/elements/step-card.astro";
 import SurahCard from "@/components/elements/surah-card.astro";
 import { steps } from "@/data/steps";
 import { surahs } from "@/data/surahs";
-import { langOf, t } from "@/lib/i18n";
+import { langOf, pageTitle, t } from "@/lib/i18n";
 import { breadcrumb, langPaths } from "@/lib/seo";
 
 export const getStaticPaths = langPaths;
@@ -16,7 +16,7 @@ const extra = surahs.filter((s) => s.id === "falaq" || s.id === "nas");
 ---
 
 <Page
-    title={t("Pray Along: Salah Step by Step for Any Prayer | Salah Guide")}
+    title={pageTitle(t("Pray Along: Salah Step by Step for Any Prayer"))}
     description={t(
         "Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply.",
     )}
