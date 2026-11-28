@@ -1,14 +1,10 @@
 ---
-import { IconCheck, IconChevronLeft, IconChevronRight, IconClose } from "@/components/icons";
-
 import { prayers } from "@/data/prayers";
-
 import { t, ariaL, langOf, withLang } from "@/lib/i18n";
-
 import { btn, btnOutline, btnPrimary } from "@/lib/ui";
 
+import { IconCheck, IconChevronLeft, IconChevronRight, IconClose } from "@/components/icons";
 import { T } from "@/components/elements";
-
 import { PrayTools } from "@/components/screens/pray";
 
 const lang = langOf(Astro.url);
@@ -142,7 +138,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         </button>
         <button
             type="button"
-            class={`${btn} min-h-12 flex-[2] border-transparent bg-primary text-base text-primary-foreground hover:bg-primary/90 sm:ml-auto sm:flex-none sm:px-10`}
+            class={`${btn} min-h-12 flex-2 border-transparent bg-primary text-base text-primary-foreground hover:bg-primary/90 sm:ml-auto sm:flex-none sm:px-10`}
             data-pray-next
         >
             <span data-pray-next-label></span>

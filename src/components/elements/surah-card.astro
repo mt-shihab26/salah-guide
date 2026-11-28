@@ -2,16 +2,15 @@
 import type { TSurah } from "@/types/salah";
 
 import { checkIdFor } from "@/data/checklist";
-
 import { card } from "@/lib/ui";
+import { t, tf, num } from "@/lib/i18n";
 
 import { CardCheck, Recitation, ShareButton, Sources, T, ZenButton } from "@/components/elements";
-
-import { t, tf, num } from "@/lib/i18n";
 
 type TProps = {
     surah: TSurah;
 };
+
 const { surah: s } = Astro.props as TProps;
 ---
 

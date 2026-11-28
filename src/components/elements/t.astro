@@ -2,13 +2,13 @@
 import type { TText } from "@/lib/i18n";
 
 import { langOf } from "@/lib/i18n";
-
 import { mini } from "@/data/format";
 
 type TProps = {
     t: TText;
     md?: boolean;
 };
+
 const { t, md } = Astro.props as TProps;
 const lang = langOf(Astro.url);
 const text = typeof t === "string" ? t : t[lang];

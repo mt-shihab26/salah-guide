@@ -1,17 +1,12 @@
 ---
-import { PageLayout } from "@/layouts";
-
-import { PrayAlong } from "@/components/screens/pray";
-
-import { StepCard, SurahCard } from "@/components/elements";
-
 import { steps } from "@/data/steps";
-
 import { surahs } from "@/data/surahs";
-
 import { langOf, pageTitle, t } from "@/lib/i18n";
-
 import { breadcrumb, langPaths } from "@/lib/seo";
+
+import { PageLayout } from "@/layouts";
+import { PrayAlong } from "@/components/screens/pray";
+import { StepCard, SurahCard } from "@/components/elements";
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);

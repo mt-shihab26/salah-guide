@@ -1,5 +1,4 @@
 import { pick } from "@/lib/lang";
-
 import { t } from "@/lib/i18n";
 
 type TResume = { id: string; step: string; label: { en: string; bn: string } };

@@ -1,13 +1,10 @@
 ---
-import { PageLayout } from "@/layouts";
-
-import { Surahs, SurahsHero } from "@/components/screens/surahs";
-
-import { Disclaimer } from "@/components/elements";
-
 import { langOf, pageTitle, t } from "@/lib/i18n";
-
 import { breadcrumb, langPaths } from "@/lib/seo";
+
+import { PageLayout } from "@/layouts";
+import { Surahs, SurahsHero } from "@/components/screens/surahs";
+import { Disclaimer } from "@/components/elements";
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);

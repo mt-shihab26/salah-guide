@@ -1,7 +1,3 @@
-import { t } from "@/lib/i18n";
-
-import type { TSection, TStep } from "@/types/salah";
-
 import {
     bismillah,
     fatiha,
@@ -13,6 +9,10 @@ import {
     sujoodTasbih,
     tashahhud,
 } from "@/data/recitations";
+
+import type { TSection, TStep } from "@/types/salah";
+
+import { t } from "@/lib/i18n";
 
 export const sections: TSection[] = [
     { id: "r1", badge: "1", title: t("First Rakat") },

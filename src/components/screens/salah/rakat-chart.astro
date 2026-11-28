@@ -1,15 +1,14 @@
 ---
-import { IconPlay } from "@/components/icons";
-
 import { rakatChart } from "@/data/tables";
+import { t, tf, ariaL, langOf, withLang } from "@/lib/i18n";
+import { btnPrimary } from "@/lib/ui";
 
+import { IconPlay } from "@/components/icons";
 import { SectionHead, T } from "@/components/elements";
 
 const cell = "border-b px-3.5 py-3 text-left align-top";
-import { t, tf, ariaL, langOf, withLang } from "@/lib/i18n";
 
 const lang = langOf(Astro.url);
-import { btnPrimary } from "@/lib/ui";
 ---
 
 <section id="rakats" class="mt-11 scroll-mt-20" aria-labelledby="rakats-title" tabindex="-1">

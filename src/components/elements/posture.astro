@@ -1,15 +1,14 @@
 ---
+import type { TPosture } from "@/types/salah";
 import type { TL } from "@/lib/i18n";
 
 import { t, ariaL } from "@/lib/i18n";
-
 import { hide } from "@/lib/ui";
-
-import type { TPosture } from "@/types/salah";
 
 type TProps = {
     posture: TPosture;
 };
+
 const { posture } = Astro.props as TProps;
 
 const figures: Record<TPosture, { label: TL; head: [number, number]; lines: string[] }> = {

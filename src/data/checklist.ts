@@ -1,5 +1,4 @@
 import { t } from "@/lib/i18n";
-
 import { surahs } from "@/data/surahs";
 
 export const checklist = [

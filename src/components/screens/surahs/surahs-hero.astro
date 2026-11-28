@@ -1,15 +1,11 @@
 ---
-import { IconArrowRight } from "@/components/icons";
-
 import { surahs } from "@/data/surahs";
-
 import { checkIdFor } from "@/data/checklist";
-
 import { btn } from "@/lib/ui";
+import { t, tf, num, langOf, withLang } from "@/lib/i18n";
 
 import { HeroSurface, T } from "@/components/elements";
-
-import { t, tf, num, langOf, withLang } from "@/lib/i18n";
+import { IconArrowRight } from "@/components/icons";
 
 const items = surahs.map((s) => ({
     id: checkIdFor(`surah-${s.id}`)!,
@@ -36,7 +32,7 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                     <T t={t("Surahs")} />
                 </span>
             </h1>
-            <p class="mt-4 max-w-[36rem] text-[1.05rem] text-white/80">
+            <p class="mt-4 max-w-xl text-[1.05rem] text-white/80">
                 <T
                     t={tf(
                         "{n} short Surahs from the end of the Quran to recite in Salah — each with the Arabic, pronunciation and meaning.",

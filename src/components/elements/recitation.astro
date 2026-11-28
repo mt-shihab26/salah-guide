@@ -1,18 +1,18 @@
 ---
-import { IconCheck, IconCopy, IconRepeat } from "@/components/icons";
-
 import type { TRecitation } from "@/types/salah";
 
-import { RevealButton, T } from "@/components/elements";
-
 import { t, tf, ariaL, tipL } from "@/lib/i18n";
-
 import { hide } from "@/lib/ui";
+
+import { RevealButton, T } from "@/components/elements";
+import { IconCheck, IconCopy, IconRepeat } from "@/components/icons";
 
 type TProps = {
     rec: TRecitation;
 };
+
 const { rec } = Astro.props as TProps;
+
 const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase ${hide.labels}`;
 ---
 
@@ -50,13 +50,13 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                         type="button"
                         data-copy-ar={rec.ar}
                         data-tip-align="start"
-                        class="absolute top-1.5 left-1.5 grid size-8 place-items-center font-sans text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-[copied]:text-primary print:hidden"
+                        class="absolute top-1.5 left-1.5 grid size-8 place-items-center font-sans text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-copied:text-primary print:hidden"
                         dir="ltr"
                         {...ariaL(t("Copy Arabic"))}
                         {...tipL(t("Copy Arabic"))}
                     >
-                        <IconCopy class="[[data-copied]_&]:hidden" />
-                        <IconCheck class="hidden [[data-copied]_&]:block" strokeWidth={2.5} />
+                        <IconCopy class="in-data-copied:hidden" />
+                        <IconCheck class="hidden in-data-copied:block" strokeWidth={2.5} />
                     </button>
                 </dd>
             </div>

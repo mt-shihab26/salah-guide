@@ -1,18 +1,17 @@
 ---
+import type { TRef, TRefNote, TRefSource } from "@/types/salah";
+import type { TKey } from "@/lib/i18n";
+
 import { T } from "@/components/elements";
 
 import { refUrl } from "@/data/refs";
-
-import type { TKey } from "@/lib/i18n";
-
 import { t, tf } from "@/lib/i18n";
-
-import type { TRef, TRefNote, TRefSource } from "@/types/salah";
 
 type TProps = {
     refs?: TRef[];
     notes?: TRefNote[];
 };
+
 const { refs = [], notes = [] } = Astro.props as TProps;
 
 const visible = <X extends { verified: boolean }>(x: X) => x.verified || import.meta.env.DEV;

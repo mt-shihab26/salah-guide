@@ -1,8 +1,9 @@
-import { bn, bnDigits } from "@/i18n/bn";
-
 import type { TKey } from "@/i18n/en";
 
+import { bn, bnDigits } from "@/i18n/bn";
+
 export type { TKey };
+
 export type TL = { en: string; bn: string };
 export type TText = string | TL;
 

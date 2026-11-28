@@ -2,6 +2,7 @@
 import type { TIconProps } from "@/types/icon";
 
 type TProps = TIconProps & { fill?: boolean };
+
 const { size = 16, class: cls, strokeWidth = 2, fill = false } = Astro.props as TProps;
 ---
 

@@ -1,14 +1,4 @@
 ---
-import { IconChevronRight } from "@/components/icons";
-
-import type { TStep } from "@/types/salah";
-
-import { steps } from "@/data/steps";
-
-import { bismillah } from "@/data/recitations";
-
-import { checkIdFor } from "@/data/checklist";
-
 import {
     CardCheck,
     Peek,
@@ -21,16 +11,23 @@ import {
     ZenButton,
 } from "@/components/elements";
 
+import type { TStep } from "@/types/salah";
+
+import { steps } from "@/data/steps";
+import { bismillah } from "@/data/recitations";
+import { checkIdFor } from "@/data/checklist";
 import { t, tf, num, langOf, withLang } from "@/lib/i18n";
-
 import { card, hide } from "@/lib/ui";
-
 import { stepRefs } from "@/data/refs";
+
+import { IconChevronRight } from "@/components/icons";
 
 type TProps = {
     step: TStep;
 };
+
 const { step } = Astro.props as TProps;
+
 const repeatRecs = (step.repeatFrom ?? []).flatMap(
     (id) => steps.find((s) => s.id === id)?.recitations ?? [],
 );

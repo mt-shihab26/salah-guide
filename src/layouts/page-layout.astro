@@ -1,11 +1,10 @@
 ---
-import { BaseLayout } from "@/layouts";
-
-import { Checklist, Header, Review, Settings, Sidebar, T, Zen } from "@/components/elements";
-
 import type { TL } from "@/lib/i18n";
 
 import { t, langOf, withLang } from "@/lib/i18n";
+
+import { BaseLayout } from "@/layouts";
+import { Checklist, Header, Review, Settings, Sidebar, T, Zen } from "@/components/elements";
 
 type TProps = {
     title: TL;
@@ -16,6 +15,7 @@ type TProps = {
     sidebar?: boolean;
     chrome?: boolean;
 };
+
 const {
     title,
     description,
@@ -32,9 +32,9 @@ const {
 
     <div
         class:list={[
-            "mx-auto max-w-[1280px] px-4 lg:px-6",
+            "mx-auto max-w-7xl px-4 lg:px-6",
             sidebar &&
-                "lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8 lg:px-6 lg:transition-[grid-template-columns] lg:duration-300 motion-reduce:transition-none lg:[[data-toc-collapsed]_&]:grid-cols-[3.25rem_minmax(0,1fr)]",
+                "lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8 lg:px-6 lg:transition-[grid-template-columns] lg:duration-300 motion-reduce:transition-none lg:in-data-toc-collapsed:grid-cols-[3.25rem_minmax(0,1fr)]",
         ]}
         id="top"
     >
@@ -64,7 +64,7 @@ const {
         data-drawer-backdrop
         data-lock-keep
         hidden
-        class="fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity data-[open]:opacity-100"
+        class="fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity data-open:opacity-100"
     ></div>
 
     <Settings cardKeys={current === "salah" || current === "surahs"} />
@@ -75,7 +75,7 @@ const {
 
     <p
         role="status"
-        class="pointer-events-none fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-2 border bg-foreground px-3.5 py-2 text-sm font-medium whitespace-nowrap text-background shadow-lg [[data-offline]_&]:flex print:hidden"
+        class="pointer-events-none fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-2 border bg-foreground px-3.5 py-2 text-sm font-medium whitespace-nowrap text-background shadow-lg in-data-offline:flex print:hidden"
     >
         <span class="size-2 bg-gold" aria-hidden="true"></span>
         <T t={t("Offline — showing the saved copy")} />

@@ -1,20 +1,19 @@
 ---
-import { IconClose, IconDownload } from "@/components/icons";
-
-import { layers } from "@/data/layers";
-
-import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
-
-import { T } from "@/components/elements";
-
 import type { TL } from "@/lib/i18n";
 
+import { layers } from "@/data/layers";
+import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import { t, ariaL, langOf } from "@/lib/i18n";
+
+import { IconClose, IconDownload } from "@/components/icons";
+import { T } from "@/components/elements";
 
 type TProps = {
     cardKeys?: boolean;
 };
+
 const { cardKeys = false } = Astro.props as TProps;
+
 const kbd = "border bg-muted px-1 font-sans";
 
 const presets = [
@@ -291,7 +290,7 @@ const switchTrack =
             <p class="flex items-center gap-2 text-sm" aria-live="polite">
                 <span
                     data-offline-dot
-                    class="size-2 flex-none bg-muted-foreground/40 data-[ready]:bg-primary"
+                    class="size-2 flex-none bg-muted-foreground/40 data-ready:bg-primary"
                     aria-hidden="true"
                 ></span>
                 <span data-offline-pending>

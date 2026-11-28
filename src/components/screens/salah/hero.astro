@@ -1,17 +1,12 @@
 ---
-import { IconArrowRight, IconInfo, IconPlay } from "@/components/icons";
-
 import { steps } from "@/data/steps";
-
 import { surahs } from "@/data/surahs";
-
 import { checklist } from "@/data/checklist";
-
 import { btn } from "@/lib/ui";
-
-import { HeroSurface, T } from "@/components/elements";
-
 import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
+
+import { IconArrowRight, IconInfo, IconPlay } from "@/components/icons";
+import { HeroSurface, T } from "@/components/elements";
 
 const lang = langOf(Astro.url);
 const stats = [
@@ -51,7 +46,7 @@ const tags = [
                     <T t={t("Guide")} />
                 </span>
             </h1>
-            <p class="mt-4 max-w-[36rem] text-[1.05rem] text-white/80">
+            <p class="mt-4 max-w-xl text-[1.05rem] text-white/80">
                 <T
                     t={t(
                         "Every recitation of Salah — 2, 3 and 4 rakat prayers, Witr, and the adhkar after Salah — with the original Arabic, pronunciation and meaning.",

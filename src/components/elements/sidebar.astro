@@ -8,26 +8,23 @@ import {
     IconSidebarExpand,
 } from "@/components/icons";
 
-import { steps, sections } from "@/data/steps";
-
-import { surahs } from "@/data/surahs";
-
-import { pages } from "@/data/pages";
-
-import { checkIdFor } from "@/data/checklist";
-
-import { iconBtn } from "@/lib/ui";
-
-import { T } from "@/components/elements";
-
 import type { TL } from "@/lib/i18n";
 
+import { steps, sections } from "@/data/steps";
+import { surahs } from "@/data/surahs";
+import { pages } from "@/data/pages";
+import { checkIdFor } from "@/data/checklist";
+import { iconBtn } from "@/lib/ui";
 import { t, ariaL, tipL, num as n, langOf, withLang } from "@/lib/i18n";
+
+import { T } from "@/components/elements";
 
 type TProps = {
     current: string;
 };
+
 const { current } = Astro.props as TProps;
+
 const lang = langOf(Astro.url);
 
 type TItem = { id: string; num: string; label: TL; check?: string };
@@ -116,9 +113,9 @@ const railLink =
     {...ariaL(heading)}
     data-drawer
     data-drawer-media="(min-width: 1024px)"
-    class="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-20 lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border lg:bg-sidebar/80 lg:shadow-xs lg:backdrop-blur lg:transition-[top,max-height] lg:duration-300 lg:[[data-header-hidden]_&]:top-6 lg:[[data-header-hidden]_&]:max-h-[calc(100dvh-3rem)] print:hidden"
+    class="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-open:visible data-open:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-20 lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border lg:bg-sidebar/80 lg:shadow-xs lg:backdrop-blur lg:transition-[top,max-height] lg:duration-300 lg:in-data-header-hidden:top-6 lg:in-data-header-hidden:max-h-[calc(100dvh-3rem)] print:hidden"
 >
-    <div class="contents lg:[[data-toc-collapsed]_&]:hidden">
+    <div class="contents lg:in-data-toc-collapsed:hidden">
         <div class="flex min-h-15 flex-none items-center justify-between gap-2 border-b border-sidebar-border pr-2 pl-4 lg:min-h-12 lg:pl-3">
             <p class="flex items-baseline gap-2" id="toc-title">
                 <span class="text-sm font-semibold">
@@ -222,7 +219,7 @@ const railLink =
                                         {it.check && (
                                             <span
                                                 data-mark={it.check}
-                                                class="hidden size-4 flex-none place-items-center bg-primary text-primary-foreground data-[done]:grid"
+                                                class="hidden size-4 flex-none place-items-center bg-primary text-primary-foreground data-done:grid"
                                             >
                                                 <IconCheck size={11} strokeWidth={3.5} />
                                                 <span class="sr-only">
@@ -240,7 +237,7 @@ const railLink =
         </div>
     </div>
 
-    <div class="hidden flex-col items-center gap-1 p-1.5 lg:[[data-toc-collapsed]_&]:flex">
+    <div class="hidden flex-col items-center gap-1 p-1.5 lg:in-data-toc-collapsed:flex">
         <button
             type="button"
             data-drawer-open="toc"

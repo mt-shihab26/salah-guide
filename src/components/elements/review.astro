@@ -1,11 +1,9 @@
 ---
-import { IconCheck, IconClose } from "@/components/icons";
-
 import { t, ariaL, langOf, withLang } from "@/lib/i18n";
-
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 
 import { T } from "@/components/elements";
+import { IconCheck, IconClose } from "@/components/icons";
 
 const lang = langOf(Astro.url);
 ---
@@ -16,7 +14,7 @@ const lang = langOf(Astro.url);
     aria-modal="true"
     aria-labelledby="review-title"
     hidden
-    class="fixed inset-0 z-[60] flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-foreground print:hidden"
+    class="fixed inset-0 z-60 flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-foreground print:hidden"
 >
     <header class="flex min-h-14 flex-none items-center gap-2 px-3 sm:px-5">
         <button type="button" class={iconBtn} data-review-close {...ariaL(t("Close review"))}>

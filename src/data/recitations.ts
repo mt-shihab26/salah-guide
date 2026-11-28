@@ -1,6 +1,6 @@
-import { t } from "@/lib/i18n";
-
 import type { TRecitation } from "@/types/salah";
+
+import { t } from "@/lib/i18n";
 
 export const bismillah: TRecitation = {
     ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",

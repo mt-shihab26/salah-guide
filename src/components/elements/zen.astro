@@ -1,11 +1,9 @@
 ---
-import { IconCheck, IconChevronLeft, IconChevronRight, IconClose } from "@/components/icons";
-
 import { t, ariaL } from "@/lib/i18n";
-
 import { btnOutline, iconBtn } from "@/lib/ui";
 
 import { T } from "@/components/elements";
+import { IconCheck, IconChevronLeft, IconChevronRight, IconClose } from "@/components/icons";
 ---
 
 <div
@@ -14,7 +12,7 @@ import { T } from "@/components/elements";
     aria-modal="true"
     aria-labelledby="zen-title"
     hidden
-    class="fixed inset-0 z-[60] flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-foreground print:hidden"
+    class="fixed inset-0 z-60 flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-foreground print:hidden"
 >
     <h2 id="zen-title" class="sr-only">
         <T t={t("Zen mode")} />
@@ -35,7 +33,7 @@ import { T } from "@/components/elements";
             <input type="checkbox" class="peer sr-only" data-zen-check-input />
             <span
                 aria-hidden="true"
-                class="grid size-[1.125rem] flex-none place-items-center border border-input bg-background text-transparent peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground"
+                class="grid size-4.5 flex-none place-items-center border border-input bg-background text-transparent peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground"
             >
                 <IconCheck size={13} strokeWidth={3} />
             </span>

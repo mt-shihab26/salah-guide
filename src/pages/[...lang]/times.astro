@@ -1,11 +1,9 @@
 ---
-import { PageLayout } from "@/layouts";
-
-import { PrayerTimes } from "@/components/screens/times";
-
 import { langOf, pageTitle, t } from "@/lib/i18n";
-
 import { breadcrumb, langPaths } from "@/lib/seo";
+
+import { PageLayout } from "@/layouts";
+import { PrayerTimes } from "@/components/screens/times";
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
