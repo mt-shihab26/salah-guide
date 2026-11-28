@@ -2,40 +2,77 @@
 import { steps, sections } from "@/data/steps";
 import { surahs } from "@/data/surahs";
 import { pages } from "@/data/pages";
-import { iconBtn } from "@/lib/ui";
+import { checkIdFor } from "@/data/checklist";
+import { checkIcon, iconBtn } from "@/lib/ui";
 
 interface TProps {
     current: string;
 }
 const { current } = Astro.props as TProps;
 
-const groups =
+type TItem = { id: string; num: string; label: string; check?: string };
+type TGroup = { id: string; badge: string; title: string; items: TItem[] };
+
+const groups: TGroup[] =
     current === "surahs"
         ? [
               {
+                  id: "surahs",
+                  badge: "۞",
                   title: "Short Surahs",
                   items: surahs.map((s) => ({
                       id: `surah-${s.id}`,
                       num: String(s.number),
                       label: s.name,
+                      check: checkIdFor(`surah-${s.id}`),
                   })),
               },
           ]
         : [
               ...sections.map((sec) => ({
+                  id: sec.id,
+                  badge: sec.badge,
                   title: sec.title,
                   items: steps
                       .filter((s) => s.section === sec.id)
-                      .map((s) => ({ id: s.id, num: String(s.num), label: s.tocTitle ?? s.title })),
+                      .map((s) => ({
+                          id: s.id,
+                          num: String(s.num),
+                          label: s.tocTitle ?? s.title,
+                          check: s.check ?? checkIdFor(s.id),
+                      })),
               })),
-              { title: "More", items: [{ id: "rakats", num: "#", label: "Rakat chart" }] },
+              {
+                  id: "more",
+                  badge: "#",
+                  title: "More",
+                  items: [{ id: "rakats", num: "#", label: "Rakat chart" }],
+              },
           ];
+
+const rail =
+    groups.length === 1
+        ? groups[0].items.map((it) => ({ href: it.id, badge: it.num, label: it.label, group: 0 }))
+        : groups.map((g, gi) => ({
+              href: g.items[0].id,
+              badge: g.badge,
+              label: g.title,
+              group: gi,
+          }));
+
 const heading = current === "surahs" ? "Surahs" : "Steps";
-const group = "px-2 pt-4 pb-1.5 text-xs font-medium text-muted-foreground";
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+
+const summary =
+    "flex min-h-10 cursor-pointer list-none items-center gap-2.5 px-2 text-sm font-semibold transition-colors select-none hover:bg-sidebar-accent [&::-webkit-details-marker]:hidden";
+const badge =
+    "grid h-6 min-w-6 flex-none place-items-center bg-primary/10 px-1 text-[0.7rem] font-bold text-primary tabular-nums ring-1 ring-primary/20 group-has-[a[aria-current]]/grp:bg-primary group-has-[a[aria-current]]/grp:text-primary-foreground";
 const link =
-    "group/link flex min-h-9 items-center gap-2 px-2 py-1 text-sm text-sidebar-foreground no-underline transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current]:bg-sidebar-accent aria-[current]:font-medium aria-[current]:text-sidebar-accent-foreground";
+    "group/link relative -ml-px flex min-h-9 items-center gap-2.5 border-l-2 border-transparent py-1 pr-2 pl-3 text-sm text-muted-foreground no-underline transition-colors hover:border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground aria-[current]:border-primary aria-[current]:bg-primary/10 aria-[current]:font-medium aria-[current]:text-foreground";
 const num =
-    "grid h-6 min-w-6 place-items-center border border-sidebar-border bg-background px-1 text-[0.7rem] font-semibold text-muted-foreground tabular-nums group-aria-[current]/link:border-sidebar-primary group-aria-[current]/link:bg-sidebar-primary group-aria-[current]/link:text-sidebar-primary-foreground";
+    "w-5 flex-none text-right text-[0.7rem] font-semibold text-muted-foreground/70 tabular-nums group-aria-[current]/link:text-primary";
+const railLink =
+    "grid size-10 place-items-center text-xs font-bold text-muted-foreground no-underline tabular-nums ring-1 ring-transparent transition-colors hover:bg-sidebar-accent hover:text-foreground aria-[current]:bg-primary aria-[current]:text-primary-foreground";
 ---
 
 <nav
@@ -43,88 +80,259 @@ const num =
     aria-label={heading}
     data-drawer
     data-drawer-media="(min-width: 1024px)"
-    class="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-auto lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:transition-[top,max-height] lg:duration-300 lg:[[data-header-hidden]_&]:top-6 lg:[[data-header-hidden]_&]:max-h-[calc(100dvh-3rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:[[data-toc-collapsed]_&]:hidden print:hidden"
+    class="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-auto lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border lg:bg-sidebar/80 lg:shadow-xs lg:backdrop-blur lg:transition-[top,max-height] lg:duration-300 lg:[[data-header-hidden]_&]:top-6 lg:[[data-header-hidden]_&]:max-h-[calc(100dvh-3rem)] print:hidden"
 >
-    <div class="flex min-h-15 items-center justify-between border-b border-sidebar-border pr-2 pl-4 lg:min-h-0 lg:border-0 lg:px-2 lg:pb-2">
-        <p class="text-xs font-medium text-muted-foreground" id="toc-title">
-            {heading}
-        </p>
-        <button
-            class={`${iconBtn} lg:size-8`}
-            type="button"
-            data-drawer-close
-            aria-label="Hide sidebar"
-        >
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-                <path
-                    class="lg:hidden"
-                    d="M6 6l12 12M18 6L6 18"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                ></path>
-                <path
-                    class="hidden lg:block"
-                    d="M15 6l-6 6 6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                ></path>
-            </svg>
-        </button>
-    </div>
-    <ul
-        class="m-0 flex list-none gap-1 border-b border-sidebar-border p-2 md:hidden"
-        aria-label="Pages"
-    >
-        {pages.map((p) => (
-            <li class="flex-1">
-                <a
-                    href={p.href}
-                    aria-current={current === p.id ? "page" : undefined}
-                    class="block px-3 py-2 text-center text-sm font-medium text-muted-foreground no-underline hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
+    <div class="contents lg:[[data-toc-collapsed]_&]:hidden">
+        <div class="flex min-h-15 flex-none items-center justify-between gap-2 border-b border-sidebar-border pr-2 pl-4 lg:min-h-12 lg:pl-3">
+            <p class="flex items-baseline gap-2" id="toc-title">
+                <span class="text-sm font-semibold">{heading}</span>
+                <span class="text-xs text-muted-foreground tabular-nums">{total}</span>
+            </p>
+            <div class="flex items-center">
+                <button
+                    type="button"
+                    data-toc-fold
+                    class={`${iconBtn} size-8 text-muted-foreground`}
+                    aria-label="Collapse all sections"
+                    title="Collapse all sections"
+                    hidden={groups.length === 1}
                 >
-                    {p.label}
-                </a>
-            </li>
-        ))}
-    </ul>
-    <ol
-        class="scrollbar-slim m-0 flex flex-1 list-none flex-col gap-px overflow-y-auto overscroll-contain p-2 pb-6 lg:p-0 lg:pr-1"
-        aria-labelledby="toc-title"
-    >
-        {groups.map((g, gi) =>
-            g.items.map((it, i) => (
-                <li class="flex flex-col">
-                    {i === 0 && (
-                        <span
-                            class={`${group} ${gi === 0 ? "pt-1 lg:pt-0" : ""}`}
-                            aria-hidden="true"
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                        <path
+                            data-fold-icon
+                            d="M7 20l5-5 5 5M7 4l5 5 5-5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        ></path>
+                    </svg>
+                </button>
+                <button
+                    class={`${iconBtn} lg:size-8 lg:text-muted-foreground`}
+                    type="button"
+                    data-drawer-close
+                    aria-label="Collapse sidebar"
+                    title="Collapse sidebar"
+                >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                        <path
+                            class="lg:hidden"
+                            d="M6 6l12 12M18 6L6 18"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                        ></path>
+                        <g
+                            class="hidden lg:block"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
                         >
-                            {g.title}
-                        </span>
-                    )}
-                    <a href={`#${it.id}`} data-toc={it.id} class={link}>
-                        <span class={num} aria-hidden={it.num === "#" ? "true" : undefined}>
-                            {it.num}
-                        </span>
-                        <span>{it.label}</span>
+                            <rect x="3" y="4" width="18" height="16"></rect>
+                            <path
+                                d="M9 4v16M16 10l-2 2 2 2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            ></path>
+                        </g>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <ul
+            class="m-0 flex list-none gap-1 border-b border-sidebar-border p-2 md:hidden"
+            aria-label="Pages"
+        >
+            {pages.map((p) => (
+                <li class="flex-1">
+                    <a
+                        href={p.href}
+                        aria-current={current === p.id ? "page" : undefined}
+                        class="block px-3 py-2 text-center text-sm font-medium text-muted-foreground no-underline hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
+                    >
+                        {p.label}
                     </a>
                 </li>
-            )),
-        )}
-    </ol>
+            ))}
+        </ul>
+
+        <div
+            data-toc-scroll
+            class="scrollbar-slim flex-1 overflow-y-auto overscroll-contain p-2 pb-6 lg:pb-3"
+            aria-labelledby="toc-title"
+        >
+            {groups.map((g, gi) => {
+                const checks = g.items.map((it) => it.check).filter(Boolean) as string[];
+                return (
+                    <details class="group/grp [&+&]:mt-1" data-toc-group={g.id} open>
+                        <summary class={summary}>
+                            <span class={badge} aria-hidden="true">
+                                {g.badge}
+                            </span>
+                            <span class="min-w-0 flex-1 truncate group-has-[a[aria-current]]/grp:text-primary">
+                                {g.title}
+                            </span>
+                            {checks.length > 0 && (
+                                <span
+                                    class="text-[0.7rem] font-medium text-muted-foreground tabular-nums"
+                                    title="Memorized"
+                                >
+                                    <span data-group-done={JSON.stringify(checks)}>0</span>/
+                                    {checks.length}
+                                    <span class="sr-only">memorized</span>
+                                </span>
+                            )}
+                            <svg
+                                class="flex-none text-muted-foreground transition-transform group-open/grp:rotate-90 motion-reduce:transition-none"
+                                aria-hidden="true"
+                                viewBox="0 0 24 24"
+                                width="14"
+                                height="14"
+                            >
+                                <path
+                                    d="M9 6l6 6-6 6"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                ></path>
+                            </svg>
+                        </summary>
+                        <ol class="m-0 mt-0.5 mb-2 ml-[1.15rem] list-none border-l border-sidebar-border p-0">
+                            {g.items.map((it) => (
+                                <li>
+                                    <a
+                                        href={`#${it.id}`}
+                                        data-toc={it.id}
+                                        data-group={gi}
+                                        class={link}
+                                    >
+                                        <span class={num} aria-hidden="true">
+                                            {it.num}
+                                        </span>
+                                        <span class="min-w-0 flex-1">{it.label}</span>
+                                        {it.check && (
+                                            <span
+                                                data-mark={it.check}
+                                                class="hidden size-4 flex-none place-items-center bg-primary text-primary-foreground data-[done]:grid"
+                                            >
+                                                <svg
+                                                    aria-hidden="true"
+                                                    viewBox="0 0 24 24"
+                                                    width="11"
+                                                    height="11"
+                                                >
+                                                    <path
+                                                        d={checkIcon}
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="3.5"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                    />
+                                                </svg>
+                                                <span class="sr-only">(memorized)</span>
+                                            </span>
+                                        )}
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                    </details>
+                );
+            })}
+        </div>
+    </div>
+
+    <div class="hidden flex-col items-center gap-1 overflow-y-auto p-1.5 scrollbar-none lg:[[data-toc-collapsed]_&]:flex">
+        <button
+            type="button"
+            data-drawer-open="toc"
+            aria-controls="toc"
+            aria-expanded="false"
+            class={`${iconBtn} mb-1 text-muted-foreground`}
+            aria-label="Expand sidebar"
+            title="Expand sidebar"
+        >
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="16"></rect>
+                    <path
+                        d="M9 4v16M14 10l2 2-2 2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    ></path>
+                </g>
+            </svg>
+        </button>
+        <span class="mb-1 h-px w-6 bg-sidebar-border" aria-hidden="true"></span>
+        {rail.map((r) => (
+            <a
+                href={`#${r.href}`}
+                data-rail={r.group}
+                data-rail-id={r.href}
+                class={railLink}
+                title={r.label}
+            >
+                <span aria-hidden="true">{r.badge}</span>
+                <span class="sr-only">{r.label}</span>
+            </a>
+        ))}
+    </div>
 </nav>
 
 <script>
+    const GROUPS_KEY = "salah:toc-groups";
     const toc = document.getElementById("toc")!;
-    const list = toc.querySelector<HTMLElement>("ol")!;
+    const scroller = toc.querySelector<HTMLElement>("[data-toc-scroll]")!;
+    const groups = [...toc.querySelectorAll<HTMLDetailsElement>("[data-toc-group]")];
+    const foldBtn = toc.querySelector<HTMLButtonElement>("[data-toc-fold]")!;
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const links = new Map<string, HTMLAnchorElement>();
     toc.querySelectorAll<HTMLAnchorElement>("[data-toc]").forEach((a) =>
         links.set(a.dataset.toc!, a),
     );
+    const railLinks = [...toc.querySelectorAll<HTMLAnchorElement>("[data-rail]")];
+
+    let closed: string[] = [];
+    try {
+        closed = JSON.parse(localStorage.getItem(GROUPS_KEY) || "[]");
+    } catch {}
+
+    const syncFold = () => {
+        const allClosed = groups.every((g) => !g.open);
+        const label = allClosed ? "Expand all sections" : "Collapse all sections";
+        foldBtn.setAttribute("aria-label", label);
+        foldBtn.title = label;
+        foldBtn
+            .querySelector("[data-fold-icon]")!
+            .setAttribute(
+                "d",
+                allClosed ? "M7 15l5 5 5-5M7 9l5-5 5 5" : "M7 20l5-5 5 5M7 4l5 5 5-5",
+            );
+    };
+
+    const saveGroups = () => {
+        try {
+            const ids = groups.filter((g) => !g.open).map((g) => g.dataset.tocGroup!);
+            localStorage.setItem(GROUPS_KEY, JSON.stringify(ids));
+        } catch {}
+        syncFold();
+    };
+
+    groups.forEach((g) => {
+        if (closed.includes(g.dataset.tocGroup!)) g.open = false;
+        g.addEventListener("toggle", saveGroups);
+    });
+    syncFold();
+
+    foldBtn.addEventListener("click", () => {
+        const open = groups.every((g) => !g.open);
+        groups.forEach((g) => (g.open = open));
+    });
 
     const setActive = (id: string) => {
         links.forEach((a, key) => {
@@ -133,8 +341,20 @@ const num =
         });
         const link = links.get(id);
         if (!link) return;
-        const top = link.offsetTop - list.clientHeight / 2 + link.offsetHeight / 2;
-        list.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        const single = groups.length === 1;
+        railLinks.forEach((r) => {
+            const on = single ? r.dataset.railId === id : r.dataset.rail === link.dataset.group;
+            if (on) r.setAttribute("aria-current", "true");
+            else r.removeAttribute("aria-current");
+        });
+        if (!link.offsetParent) return;
+        const top =
+            link.getBoundingClientRect().top -
+            scroller.getBoundingClientRect().top +
+            scroller.scrollTop -
+            scroller.clientHeight / 2 +
+            link.offsetHeight / 2;
+        scroller.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
     };
 
     const targets = [...links.keys()]

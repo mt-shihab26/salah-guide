@@ -52,6 +52,13 @@ const { id } = Astro.props as TProps;
         fill?.style.setProperty("--p", pct);
         ring?.style.setProperty("--p", pct);
         if (doneMsg) doneMsg.hidden = count !== ids.length;
+        document
+            .querySelectorAll<HTMLElement>("[data-mark]")
+            .forEach((el) => el.toggleAttribute("data-done", done.has(el.dataset.mark!)));
+        document.querySelectorAll<HTMLElement>("[data-group-done]").forEach((el) => {
+            const groupIds: string[] = JSON.parse(el.dataset.groupDone!);
+            el.textContent = String(groupIds.filter((id) => done.has(id)).length);
+        });
         try {
             localStorage.setItem(KEY, JSON.stringify({ ids: [...done] }));
         } catch {}
