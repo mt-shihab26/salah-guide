@@ -1,4 +1,4 @@
 export const pages = [
-    { id: "salah", label: "How to Pray", href: "/" },
+    { id: "salah", label: "Salah", href: "/" },
     { id: "surahs", label: "Surahs", href: "/surahs" },
 ];

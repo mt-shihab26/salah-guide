@@ -29,9 +29,9 @@ const groups =
 const heading = current === "surahs" ? "Surahs" : "Steps";
 const group = "px-2 pt-4 pb-1.5 text-xs font-medium text-muted-foreground";
 const link =
-    "group/link flex min-h-9 items-center gap-2 rounded-md px-2 py-1 text-sm text-sidebar-foreground no-underline transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current]:bg-sidebar-accent aria-[current]:font-medium aria-[current]:text-sidebar-accent-foreground";
+    "group/link flex min-h-9 items-center gap-2 px-2 py-1 text-sm text-sidebar-foreground no-underline transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current]:bg-sidebar-accent aria-[current]:font-medium aria-[current]:text-sidebar-accent-foreground";
 const num =
-    "grid h-6 min-w-6 place-items-center rounded-sm border border-sidebar-border bg-background px-1 text-[0.7rem] font-semibold text-muted-foreground tabular-nums group-aria-[current]/link:border-sidebar-primary group-aria-[current]/link:bg-sidebar-primary group-aria-[current]/link:text-sidebar-primary-foreground";
+    "grid h-6 min-w-6 place-items-center border border-sidebar-border bg-background px-1 text-[0.7rem] font-semibold text-muted-foreground tabular-nums group-aria-[current]/link:border-sidebar-primary group-aria-[current]/link:bg-sidebar-primary group-aria-[current]/link:text-sidebar-primary-foreground";
 ---
 
 <nav
@@ -57,7 +57,7 @@ const num =
                     <a
                         href={p.href}
                         aria-current={current === p.id ? "page" : undefined}
-                        class="block rounded-md px-3 py-2 text-center text-sm font-medium text-muted-foreground no-underline hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
+                        class="block px-3 py-2 text-center text-sm font-medium text-muted-foreground no-underline hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
                     >
                         {p.label}
                     </a>
@@ -65,7 +65,7 @@ const num =
             ))
         }
     </ul>
-    <ol class="scrollbar-slim-rounded m-0 flex flex-1 list-none flex-col gap-px overflow-y-auto overscroll-contain p-2 pb-6 lg:p-0 lg:pr-1" aria-labelledby="toc-title">
+    <ol class="scrollbar-slim m-0 flex flex-1 list-none flex-col gap-px overflow-y-auto overscroll-contain p-2 pb-6 lg:p-0 lg:pr-1" aria-labelledby="toc-title">
         {
             groups.map((g, gi) =>
                 g.items.map((it, i) => (

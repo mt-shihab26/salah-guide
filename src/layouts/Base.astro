@@ -13,7 +13,7 @@ const { title, description } = Astro.props as TProps;
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr" class="scrollbar-slim-rounded scroll-pt-20 scroll-smooth motion-reduce:scroll-auto">
+<html lang="en" dir="ltr" class="scrollbar-slim scroll-pt-20 scroll-smooth motion-reduce:scroll-auto">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -50,7 +50,7 @@ const { title, description } = Astro.props as TProps;
     <body class="relative isolate bg-background font-sans text-[calc(1rem*var(--tx-scale))] leading-relaxed text-foreground antialiased">
         <div aria-hidden="true" class="bg-pattern pointer-events-none fixed inset-0 -z-10 bg-foreground/5 print:hidden"></div>
         <a
-            class="fixed -top-16 left-4 z-[100] rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
+            class="fixed -top-16 left-4 z-[100] bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
             href="#main">Skip to content</a
         >
         <slot />

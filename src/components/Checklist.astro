@@ -27,10 +27,10 @@ const total = checklist.reduce((n, g) => n + g.items.length, 0);
         </button>
     </div>
 
-    <div class="scrollbar-slim-rounded flex-1 overflow-y-auto overscroll-contain px-3 pt-3 pb-5">
+    <div class="scrollbar-slim flex-1 overflow-y-auto overscroll-contain px-3 pt-3 pb-5">
         <p class="px-1 text-xs text-muted-foreground">Tick each part once you can recite it from memory. Saved on this device.</p>
 
-        <div class="mt-3 rounded-lg border bg-background px-3.5 py-3">
+        <div class="mt-3 border bg-background px-3.5 py-3">
             <div class="mb-2 flex items-baseline justify-between text-sm">
                 <span class="font-medium" id="progress-label">Progress</span>
                 <span class="font-semibold tabular-nums" aria-live="polite" aria-atomic="true">
@@ -39,7 +39,7 @@ const total = checklist.reduce((n, g) => n + g.items.length, 0);
                 </span>
             </div>
             <div
-                class="h-2 overflow-hidden rounded-full bg-primary/20"
+                class="h-2 overflow-hidden bg-primary/20"
                 role="progressbar"
                 aria-labelledby="progress-label"
                 aria-valuemin="0"
@@ -47,7 +47,7 @@ const total = checklist.reduce((n, g) => n + g.items.length, 0);
                 aria-valuenow="0"
                 data-progress-bar
             >
-                <span class="block h-full w-[calc(var(--p)*100%)] rounded-full bg-primary transition-[width] duration-300 [--p:0]" data-progress-fill
+                <span class="block h-full w-[calc(var(--p)*100%)] bg-primary transition-[width] duration-300 [--p:0]" data-progress-fill
                 ></span>
             </div>
             <p class="mt-2.5 text-sm text-primary" data-done-msg hidden>
@@ -61,13 +61,13 @@ const total = checklist.reduce((n, g) => n + g.items.length, 0);
                     <legend class="mb-1 px-1 text-xs font-medium text-muted-foreground">{g.group}</legend>
                     <ul class="m-0 list-none p-0">
                         {g.items.map(it => (
-                            <li class="group/item flex items-center rounded-md hover:bg-sidebar-accent ">
+                            <li class="group/item flex items-center hover:bg-sidebar-accent ">
                                 <label class="flex min-h-9 flex-1 cursor-pointer items-center gap-2.5 px-1.5 py-1">
                                     <CheckBox id={it.id} />
                                     <span class="text-sm peer-checked:text-muted-foreground peer-checked:line-through">{it.label}</span>
                                 </label>
                                 <a
-                                    class="grid size-8 place-items-center rounded-md text-muted-foreground opacity-60 group-hover/item:opacity-100 hover:text-foreground focus-visible:opacity-100"
+                                    class="grid size-8 place-items-center text-muted-foreground opacity-60 group-hover/item:opacity-100 hover:text-foreground focus-visible:opacity-100"
                                     href={it.step.startsWith("surah-") ? `/surahs#${it.step}` : `${home}#${it.step}`}
                                 >
                                     <span class="sr-only">Go to {it.label}</span>

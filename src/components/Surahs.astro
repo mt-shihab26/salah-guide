@@ -11,7 +11,7 @@ import Peek from "@/components/Peek.astro";
 
 <section id="surahs" class="mt-6 scroll-mt-20" aria-labelledby="surahs-title" tabindex="-1">
     <SectionHead id="surahs-title" badge="۞" title="Short Surahs" />
-    <p class={`mb-3.5 rounded-md border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground ${hide.instructions}`}>
+    <p class={`mb-3.5 border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground ${hide.instructions}`}>
         Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them in the order they appear in the Quran.
         Recite Bismillah before each one.
     </p>
@@ -25,8 +25,8 @@ import Peek from "@/components/Peek.astro";
                     class={`${card} group/surah scroll-mt-20 transition-colors target:border-ring has-[[data-check]:checked]:border-primary/40`}
                     id={`surah-${s.id}`}
                 >
-                    <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3.5 hover:bg-accent/60 sm:px-6 sm:py-4 [&::-webkit-details-marker]:hidden">
-                        <span class="grid size-9 flex-none place-items-center rounded-md border bg-secondary text-sm font-semibold text-secondary-foreground tabular-nums group-has-[[data-check]:checked]/surah:border-primary group-has-[[data-check]:checked]/surah:bg-primary group-has-[[data-check]:checked]/surah:text-primary-foreground">
+                    <summary class="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 hover:bg-accent/60 sm:px-6 sm:py-4 [&::-webkit-details-marker]:hidden">
+                        <span class="grid size-9 flex-none place-items-center border bg-secondary text-sm font-semibold text-secondary-foreground tabular-nums group-has-[[data-check]:checked]/surah:border-primary group-has-[[data-check]:checked]/surah:bg-primary group-has-[[data-check]:checked]/surah:text-primary-foreground">
                             {s.number}
                         </span>
                         <span class="flex flex-1 flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[1.05rem] font-semibold">

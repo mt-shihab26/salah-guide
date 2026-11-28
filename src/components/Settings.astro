@@ -15,19 +15,19 @@ const extras = [
 const themes = ["system", "light", "dark"];
 const group = "m-0 border-0 border-b px-5 py-4";
 const legend = "float-left mb-3 w-full p-0 text-sm font-semibold [&+*]:clear-both";
-const toggles = "m-0 list-none divide-y rounded-lg border p-0";
+const toggles = "m-0 list-none divide-y border p-0";
 const toggle = "relative flex min-h-13 cursor-pointer items-center justify-between gap-4 px-3.5 py-2 hover:bg-accent/60";
 const switchInput = "peer absolute inset-0 m-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed";
 const switchTrack =
-    "relative h-5 w-9 flex-none rounded-full bg-input transition-colors after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-background after:shadow-sm after:transition-transform peer-checked:bg-primary peer-checked:after:translate-x-4 peer-disabled:opacity-50 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring";
+    "relative h-5 w-9 flex-none bg-input transition-colors after:absolute after:top-0.5 after:left-0.5 after:size-4 after:bg-background after:shadow-sm after:transition-transform peer-checked:bg-primary peer-checked:after:translate-x-4 peer-disabled:opacity-50 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring";
 ---
 
 <dialog
     id="settings"
-    class="m-0 mt-auto max-h-[92dvh] w-full max-w-none rounded-t-xl border border-b-0 bg-popover p-0 text-popover-foreground shadow-lg backdrop:bg-black/50 sm:m-auto sm:max-h-[88dvh] sm:max-w-lg sm:rounded-xl sm:border-b print:hidden"
+    class="m-0 mt-auto max-h-[92dvh] w-full max-w-none-xl border border-b-0 bg-popover p-0 text-popover-foreground shadow-lg backdrop:bg-black/50 sm:m-auto sm:max-h-[88dvh] sm:max-w-lg sm:border-b print:hidden"
     aria-labelledby="settings-title"
 >
-    <form method="dialog" class="scrollbar-slim-rounded flex max-h-[92dvh] flex-col overflow-y-auto sm:max-h-[88dvh]">
+    <form method="dialog" class="scrollbar-slim flex max-h-[92dvh] flex-col overflow-y-auto sm:max-h-[88dvh]">
         <header class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b bg-popover px-5 pt-5 pb-4">
             <div>
                 <h2 id="settings-title" class="text-lg font-semibold tracking-tight">Display settings</h2>
@@ -47,7 +47,7 @@ const switchTrack =
                         <button
                             type="button"
                             data-preset={p.id}
-                            class="min-h-8 cursor-pointer rounded-md border border-input bg-background px-3 text-[0.8rem] font-medium shadow-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                            class="min-h-8 cursor-pointer border border-input bg-background px-3 text-[0.8rem] font-medium shadow-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                         >
                             {p.label}
                         </button>
@@ -112,12 +112,12 @@ const switchTrack =
 
         <fieldset class={group}>
             <legend class={legend}>Theme</legend>
-            <div class="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
+            <div class="grid grid-cols-3 gap-1 bg-muted p-1">
                 {
                     themes.map(t => (
                         <label class="relative">
                             <input type="radio" name="theme" value={t} checked={t === "system"} class="peer absolute inset-0 m-0 cursor-pointer opacity-0" />
-                            <span class="pointer-events-none grid min-h-9 place-items-center rounded-md text-sm font-medium text-muted-foreground capitalize peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-ring">
+                            <span class="pointer-events-none grid min-h-9 place-items-center text-sm font-medium text-muted-foreground capitalize peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-ring">
                                 {t}
                             </span>
                         </label>

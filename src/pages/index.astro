@@ -22,7 +22,7 @@ import { card, hide } from "@/lib/ui";
                 <SectionHead id={`sec-${sec.id}`} badge={sec.badge} title={sec.title} />
                 {sec.intro && (
                     <p
-                        class={`mb-3.5 rounded-md border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`}
+                        class={`mb-3.5 border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`}
                         set:html={mini(sec.intro)}
                     />
                 )}
@@ -33,8 +33,8 @@ import { card, hide } from "@/lib/ui";
                     ))}
                 {sec.id === "final" && (
                     <>
-                        <div class="mt-5 flex items-center gap-3.5 rounded-xl border border-primary/30 bg-primary/10 px-4.5 py-4" role="note">
-                            <span class="grid size-11 flex-none place-items-center rounded-full bg-primary text-primary-foreground" aria-hidden="true">
+                        <div class="mt-5 flex items-center gap-3.5 border border-primary/30 bg-primary/10 px-4.5 py-4" role="note">
+                            <span class="grid size-11 flex-none place-items-center bg-primary text-primary-foreground" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" width="24" height="24">
                                     <path
                                         d="M5 12.5l4.5 4.5L19 7.5"
