@@ -374,6 +374,13 @@ export const bn = {
     "No compass reading. This device may not have a compass.":
         "কম্পাসের কোনো তথ্য পাওয়া যাচ্ছে না। এই ডিভাইসে হয়তো কম্পাস নেই।",
     "zen mode": "মনোযোগ মোড",
+    "How to Pray Salah Step by Step — Bangla & English": "নামাজ শিক্ষা: ধাপে ধাপে নামাজ পড়ার নিয়ম",
+    "Short Surahs for Salah, with Meaning | Salah Guide":
+        "নামাজের ছোট সূরা — বাংলা উচ্চারণ ও অর্থসহ | সালাত গাইড",
+    "Prayer Times Today & Qibla Direction | Salah Guide":
+        "আজকের নামাজের সময়সূচি ও কিবলার দিক | সালাত গাইড",
+    "Pray Along: Salah Step by Step for Any Prayer | Salah Guide":
+        "সাথে সাথে নামাজ: যেকোনো নামাজ ধাপে ধাপে | সালাত গাইড",
     "Every recitation of Salah — 2, 3 and 4 rakat, Witr and after-prayer adhkar — with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist.":
         "নামাজের প্রতিটি তিলাওয়াত — ২, ৩ ও ৪ রাকাত, বিতর ও নামাজের পরের জিকির — আরবি, বাংলা ও ইংরেজি উচ্চারণ, বাংলা ও ইংরেজি অর্থ এবং মুখস্থের চেকলিস্টসহ।",
     "Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning.":

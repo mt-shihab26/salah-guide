@@ -1,21 +1,21 @@
 ---
 import Page from "@/layouts/page.astro";
 import PrayerTimes from "@/components/screens/times/prayer-times.astro";
-import { langOf, pageTitle, t } from "@/lib/i18n";
+import { langOf, t } from "@/lib/i18n";
 import { breadcrumb, langPaths } from "@/lib/seo";
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
-const title = t("Prayer times & Qibla");
+const name = t("Prayer times & Qibla");
 ---
 
 <Page
-    title={pageTitle(title)}
+    title={t("Prayer Times Today & Qibla Direction | Salah Guide")}
     description={t(
         "Today's prayer times (Karachi method, Hanafi Asr) and the Qibla direction for where you are, calculated on your device.",
     )}
     image="times"
-    jsonLd={[breadcrumb(Astro.site!, lang, title, "/times")]}
+    jsonLd={[breadcrumb(Astro.site!, lang, name, "/times")]}
     current="times"
 >
     <PrayerTimes />
