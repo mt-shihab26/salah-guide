@@ -1,0 +1,1 @@
+- Do not use Python (e.g. `python3 - <<EOF` scripts) to edit or generate files. Use Bash (sed, heredocs, etc.) or the Edit/Write tools instead.

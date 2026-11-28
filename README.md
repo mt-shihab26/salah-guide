@@ -1,13 +1,5 @@
-# 2 Rakat Salah — দুই রাকাত নামাজ
+# Salah Guide
 
-A single-page Astro guide to praying 2 rakat Salah. Each recitation shows the Arabic, Bangla and English pronunciation, and Bangla and English meaning. You can turn each of these on or off.
+Learn every recitation of Salah step by step — in Arabic, with Bangla and English pronunciation and meaning.
 
-```sh
-bun install
-bun run dev      # http://localhost:4321
-bun run build    # static output in dist/
-```
-
-- Content: `src/data/salah.ts`
-- Settings, checklist and step navigation: `src/scripts/app.ts`
-- Styles: `src/styles/global.css`
+A single-page Astro guide to every recitation in Salah — 2, 3 and 4 rakat prayers, Witr (Dua Qunut), the first and final sittings, short Surahs to choose from, and the adhkar after Salah — plus a rakat chart for the daily prayers. Each recitation shows the Arabic, Bangla and English pronunciation, and Bangla and English meaning, and you can turn each of these on or off. Every card has a "Memorized" checkmark that syncs with the memorization checklist.

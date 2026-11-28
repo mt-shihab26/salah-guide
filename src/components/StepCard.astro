@@ -1,16 +1,17 @@
 ---
-import type { Step } from '../data/salah';
-import { mini, toBn, steps, bismillah, rukuSujoodTable } from '../data/salah';
+import type { TStep } from '../data/salah';
+import { mini, toBn, steps, bismillah, rukuSujoodTable, checkIdFor } from '../data/salah';
 import Recitation from './Recitation.astro';
+import CardCheck from './CardCheck.astro';
 
 interface Props {
-  step: Step;
+  step: TStep;
 }
 const { step } = Astro.props;
 const repeatRecs = (step.repeatFrom ?? []).flatMap(
   (id) => steps.find((s) => s.id === id)?.recitations ?? [],
 );
-const needsBismillah = step.id === 'kawthar' || step.id === 'ikhlas';
+const checkId = step.check ?? checkIdFor(step.id);
 ---
 
 <article class="step" id={step.id} aria-labelledby={`${step.id}-title`}>
@@ -18,18 +19,26 @@ const needsBismillah = step.id === 'kawthar' || step.id === 'ikhlas';
     <span class="step-num" aria-hidden="true">
       <span>{step.num}</span>
     </span>
-    <div>
+    <div class="step-head-text">
       <h3 id={`${step.id}-title`} class="step-title">
         <span class="visually-hidden">Step {step.num}: </span>
         {step.title}
         <span class="step-title-bn" lang="bn">{step.titleBn}</span>
       </h3>
+      {
+        step.applies && (
+          <p class="applies">
+            {step.applies.en} <span lang="bn">· {step.applies.bn}</span>
+          </p>
+        )
+      }
     </div>
+    {checkId && <CardCheck id={checkId} label={step.title} />}
   </header>
 
   {
     step.intro && (
-      <div class:list={["step-intro", { essential: !step.recitations }]}>
+      <div class:list={['step-intro', { essential: !step.recitations }]}>
         {step.intro.map((t) => (
           <p set:html={mini(t)} />
         ))}
@@ -38,7 +47,7 @@ const needsBismillah = step.id === 'kawthar' || step.id === 'ikhlas';
   }
 
   {
-    needsBismillah && (
+    step.bismillahPeek && (
       <details class="peek">
         <summary>
           Show Bismillah <span lang="bn">· বিসমিল্লাহ দেখুন</span>
@@ -91,11 +100,17 @@ const needsBismillah = step.id === 'kawthar' || step.id === 'ikhlas';
               <tr>
                 <th scope="row">
                   {row.pos}
-                  <span class="cell-bn" lang="bn">{row.posBn}</span>
+                  <span class="cell-bn" lang="bn">
+                    {row.posBn}
+                  </span>
                 </th>
                 <td>
-                  <span class="cell-ar layer-ar" lang="ar" dir="rtl">{row.rec.ar}</span>
-                  <span class="cell-pron layer-bnPron" lang="bn">{row.rec.bnPron}</span>
+                  <span class="cell-ar layer-ar" lang="ar" dir="rtl">
+                    {row.rec.ar}
+                  </span>
+                  <span class="cell-pron layer-bnPron" lang="bn">
+                    {row.rec.bnPron}
+                  </span>
                   <span class="cell-pron layer-enPron">{row.rec.enPron}</span>
                 </td>
                 <td class="cell-times">
@@ -122,6 +137,28 @@ const needsBismillah = step.id === 'kawthar' || step.id === 'ikhlas';
           <p set:html={mini(t)} />
         ))}
       </div>
+    )
+  }
+
+  {
+    step.branches && (
+      <ul class="branches">
+        {step.branches.map((b) => (
+          <li>
+            <a class="branch" href={b.href}>
+              <span>
+                {b.en}
+                <span class="branch-bn" lang="bn">
+                  {b.bn}
+                </span>
+              </span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
     )
   }
 </article>

@@ -3,7 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-bengali';
 import '@fontsource/amiri/400.css';
 import '@fontsource/amiri/700.css';
-import '../styles/global.css';
+import '../styles/main.css';
 
 interface Props {
   title: string;
@@ -19,8 +19,8 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c1412" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
