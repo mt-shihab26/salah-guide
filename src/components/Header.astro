@@ -53,6 +53,18 @@ const ids = checklist.flatMap(g => g.items.map(it => it.id));
         <div class="flex items-center gap-2">
             <button
                 type="button"
+                data-practice-toggle
+                aria-pressed="false"
+                title="Practice mode: hide recitations until you tap them (P)"
+                class="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-input bg-background px-3 text-sm font-medium text-foreground shadow-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary max-[560px]:w-10 max-[560px]:justify-center max-[560px]:px-0"
+            >
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                    <path d="M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.9 3.8M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="max-[560px]:sr-only">Practice</span>
+            </button>
+            <button
+                type="button"
                 data-drawer-open="checklist"
                 aria-controls="checklist"
                 aria-expanded="false"
@@ -78,6 +90,7 @@ const ids = checklist.flatMap(g => g.items.map(it => it.id));
             </button>
         </div>
     </div>
+    <span aria-hidden="true" class="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-[var(--read,0)] bg-primary" data-read-progress></span>
 </header>
 
 <script>
@@ -85,8 +98,12 @@ const ids = checklist.flatMap(g => g.items.map(it => it.id));
     let lastY = scrollY;
     let ticking = false;
 
+    const readBar = document.querySelector<HTMLElement>("[data-read-progress]");
+
     const update = () => {
         const y = scrollY;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        readBar?.style.setProperty("--read", String(max > 0 ? Math.min(1, y / max) : 0));
         const delta = y - lastY;
         if (y < 80 || delta < -4) root.removeAttribute("data-header-hidden");
         else if (delta > 4 && !root.querySelector("[data-drawer][data-open]")) root.setAttribute("data-header-hidden", "");
@@ -105,5 +122,59 @@ const ids = checklist.flatMap(g => g.items.map(it => it.id));
     );
     document.addEventListener("focusin", e => {
         if ((e.target as HTMLElement).closest("header")) root.removeAttribute("data-header-hidden");
+    });
+    update();
+
+    // Practice mode: blur every recitation until the reader taps it.
+    const PRACTICE_KEY = "salah:practice";
+    const practiceBtn = document.querySelector<HTMLButtonElement>("[data-practice-toggle]")!;
+
+    const setRevealed = (rec: HTMLElement, revealed: boolean) => {
+        rec.toggleAttribute("data-revealed", revealed);
+        const btn = rec.querySelector<HTMLButtonElement>("[data-reveal]")!;
+        btn.setAttribute("aria-pressed", String(revealed));
+        btn.querySelector("[data-reveal-label]")!.textContent = revealed ? "Hide" : "Tap to reveal";
+    };
+
+    const setPractice = (on: boolean) => {
+        root.toggleAttribute("data-practice", on);
+        practiceBtn.setAttribute("aria-pressed", String(on));
+        document.querySelectorAll<HTMLElement>("[data-rec][data-revealed]").forEach(r => setRevealed(r, false));
+        try {
+            localStorage.setItem(PRACTICE_KEY, on ? "1" : "0");
+        } catch {}
+    };
+
+    practiceBtn.addEventListener("click", () => setPractice(!root.hasAttribute("data-practice")));
+    practiceBtn.setAttribute("aria-pressed", String(root.hasAttribute("data-practice")));
+
+    document.addEventListener("click", e => {
+        const btn = (e.target as HTMLElement).closest("[data-reveal]");
+        const rec = btn?.closest<HTMLElement>("[data-rec]");
+        if (rec) setRevealed(rec, !rec.hasAttribute("data-revealed"));
+    });
+
+    // Keyboard: J / K jump to next / previous card, P toggles practice mode.
+    document.addEventListener("keydown", e => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target as HTMLElement;
+        if (t.closest("input, textarea, select, dialog[open], [contenteditable]")) return;
+        const key = e.key.toLowerCase();
+        if (key === "p") {
+            setPractice(!root.hasAttribute("data-practice"));
+            return;
+        }
+        if (key !== "j" && key !== "k") return;
+        const cards = [...document.querySelectorAll<HTMLElement>("main article[id], main details[id^='surah-'], #rakats")];
+        if (!cards.length) return;
+        const line = 100;
+        const idx = cards.findIndex(c => c.getBoundingClientRect().top > line + 2);
+        const cur = idx === -1 ? cards.length : idx;
+        const target = key === "j" ? cards[cur] : cards[Math.max(0, cur - 2)];
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ block: "start" });
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
     });
 </script>

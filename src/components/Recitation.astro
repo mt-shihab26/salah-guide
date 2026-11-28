@@ -10,11 +10,11 @@ const { rec } = Astro.props as TProps;
 const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase ${hide.labels}`;
 ---
 
-<div class="border border-l-2 border-l-primary/50 bg-muted/60 px-3.5 py-4 sm:px-5 sm:py-5">
+<div data-rec class="relative border border-l-2 border-l-primary/50 bg-muted/60 px-3.5 py-4 sm:px-5 sm:py-5">
     {rec.lead && <p class={`mb-2.5 text-sm font-medium text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`} set:html={mini(rec.lead)} />}
     {
         rec.repeat && (
-            <p class="mb-2.5 inline-flex items-center gap-1.5 bg-chart-4 px-2.5 py-0.5 text-xs font-semibold text-black/80">
+            <p class="mb-2.5 inline-flex items-center gap-1.5 bg-gold px-2.5 py-0.5 text-xs font-semibold text-black/80">
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14">
                     <path
                         d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"
@@ -29,7 +29,12 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
             </p>
         )
     }
-    <dl class="m-0 grid gap-3.5">
+    <div class="relative">
+    <button type="button" data-reveal aria-pressed="false" class="reveal-btn print:hidden">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle></svg>
+        <span data-reveal-label>Tap to reveal</span>
+    </button>
+    <dl data-rec-body class="m-0 grid gap-3.5 transition-[filter] duration-200">
         <div class={`grid gap-1 ${hide.ar}`}>
             <dt class={label}>Arabic</dt>
             <dd class="m-0 border-r-2 border-primary bg-background/70 px-4 py-2 text-right font-ar text-[calc(1.75rem*var(--ar-scale))] leading-loose" lang="ar" dir="rtl">{rec.ar}</dd>
@@ -51,4 +56,5 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
             <dd class="m-0 text-muted-foreground">{rec.enMean}</dd>
         </div>
     </dl>
+    </div>
 </div>

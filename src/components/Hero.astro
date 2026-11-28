@@ -9,6 +9,7 @@ const stats = [
     { value: surahs.length, label: "Short Surahs" },
     { value: checklist.reduce((n, g) => n + g.items.length, 0), label: "To memorize" },
 ];
+const resume = checklist.flatMap(g => g.items).filter(it => !it.step.startsWith("surah-")).map(it => ({ id: it.id, step: it.step, label: it.label }));
 const tags = ["Arabic", "Bangla pronunciation", "English pronunciation", "Bangla meaning", "English meaning"];
 ---
 
@@ -26,11 +27,11 @@ const tags = ["Arabic", "Bangla pronunciation", "English pronunciation", "Bangla
     <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
         <div>
             <p class="inline-flex items-center gap-2 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 ring-1 ring-white/20 backdrop-blur">
-                <span class="size-1.5 bg-chart-4"></span>
+                <span class="size-1.5 bg-gold"></span>
                 Step-by-step guide
             </p>
             <h1 id="hero-title" class="mt-5 text-[clamp(2.5rem,8vw,4rem)] leading-[1.05] font-bold tracking-tight">
-                Salah <span class="text-chart-4">Guide</span>
+                Salah <span class="text-gold">Guide</span>
             </h1>
             <p class="mt-4 max-w-[36rem] text-[1.05rem] text-white/80">
                 Every recitation of Salah — 2, 3 and 4 rakat prayers, Witr, and the adhkar after Salah — with the original Arabic, pronunciation and
@@ -40,8 +41,8 @@ const tags = ["Arabic", "Bangla pronunciation", "English pronunciation", "Bangla
                 {tags.map(t => <li class=" bg-white/10 px-2.5 py-1 text-xs font-medium text-white/90 ring-1 ring-white/15">{t}</li>)}
             </ul>
             <div class="mt-7 grid gap-2.5 sm:flex sm:flex-wrap print:hidden">
-                <a class={`${btn} min-h-11 border-transparent bg-white px-6 text-[0.95rem] text-emerald-900 hover:bg-white/90`} href="#niyyah">
-                    Start learning
+                <a class={`${btn} min-h-11 border-transparent bg-white px-6 text-[0.95rem] text-emerald-900 hover:bg-white/90`} href="#niyyah" data-continue>
+                    <span data-continue-label>Start learning</span>
                     <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
                         <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg>
@@ -61,7 +62,7 @@ const tags = ["Arabic", "Bangla pronunciation", "English pronunciation", "Bangla
         </div>
 
         <p
-            class="hidden text-center font-ar text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.6] text-chart-4 drop-shadow-sm lg:block"
+            class="hidden text-center font-ar text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.6] text-gold drop-shadow-sm lg:block"
             lang="ar"
             dir="rtl"
             aria-hidden="true"
@@ -89,3 +90,18 @@ const tags = ["Arabic", "Bangla pronunciation", "English pronunciation", "Bangla
         <span>Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may vary between madhhabs.</span>
     </p>
 </section>
+
+<script define:vars={{ resume }}>
+    try {
+        const done = new Set(JSON.parse(localStorage.getItem("salah:checklist") || "{}").ids ?? []);
+        if (done.size) {
+            const next = resume.find(it => !done.has(it.id));
+            const link = document.querySelector("[data-continue]");
+            const label = link?.querySelector("[data-continue-label]");
+            if (link && label) {
+                link.setAttribute("href", `#${next ? next.step : "niyyah"}`);
+                label.textContent = next ? `Continue: ${next.label}` : "Review from the start";
+            }
+        }
+    } catch {}
+</script>

@@ -24,7 +24,7 @@ const switchTrack =
 
 <dialog
     id="settings"
-    class="m-0 mt-auto max-h-[92dvh] w-full max-w-none-xl border border-b-0 bg-popover p-0 text-popover-foreground shadow-lg backdrop:bg-black/50 sm:m-auto sm:max-h-[88dvh] sm:max-w-lg sm:border-b print:hidden"
+    class="m-0 mt-auto max-h-[92dvh] w-full max-w-none border border-b-0 bg-popover p-0 text-popover-foreground shadow-lg backdrop:bg-black/50 sm:m-auto sm:max-h-[88dvh] sm:max-w-lg sm:border-b print:hidden"
     aria-labelledby="settings-title"
 >
     <form method="dialog" class="scrollbar-slim flex max-h-[92dvh] flex-col overflow-y-auto sm:max-h-[88dvh]">
@@ -126,6 +126,11 @@ const switchTrack =
             </div>
         </fieldset>
 
+        <p class="hidden px-5 py-3 text-xs text-muted-foreground sm:block">
+            Shortcuts: <kbd class="border bg-muted px-1 font-sans">J</kbd> / <kbd class="border bg-muted px-1 font-sans">K</kbd> next / previous
+            step · <kbd class="border bg-muted px-1 font-sans">P</kbd> practice mode
+        </p>
+
         <footer class="sticky bottom-0 flex justify-between gap-2.5 border-t bg-popover px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <button type="button" class={btnOutline} id="settings-reset">Reset to default</button>
             <button class={`${btnPrimary} max-w-48 flex-1`} value="done">Done</button>
@@ -182,7 +187,9 @@ const switchTrack =
     const presetBtns = [...dialog.querySelectorAll<HTMLButtonElement>("[data-preset]")];
 
     const applyTheme = () => {
-        root.classList.toggle("dark", settings.theme === "dark" || (settings.theme === "system" && systemDark.matches));
+        const dark = settings.theme === "dark" || (settings.theme === "system" && systemDark.matches);
+        root.classList.toggle("dark", dark);
+        document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", dark ? "#09090b" : "#ffffff"));
     };
 
     const syncControls = () => {
