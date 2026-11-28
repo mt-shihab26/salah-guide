@@ -49,6 +49,7 @@ const { title, description } = Astro.props as TProps;
                     for (var k in l) if (l[k] === false) hide.push(k);
                     if (s.labels === false) hide.push("labels");
                     if (s.instructions === false) hide.push("instructions");
+                    if (s.illustrations === false) hide.push("illustrations");
                     d.setAttribute("data-hide", hide.join(" "));
                     var t = s.theme || "system";
                     d.classList.toggle(
@@ -58,6 +59,7 @@ const { title, description } = Astro.props as TProps;
                     );
                     if (s.ar) d.style.setProperty("--ar-scale", s.ar / 100);
                     if (s.tx) d.style.setProperty("--tx-scale", s.tx / 100);
+                    if (s.pr) d.style.setProperty("--pr-scale", s.pr / 100);
                     var lang = localStorage.getItem("salah:lang");
                     if (lang !== "bn" && lang !== "en")
                         lang = /^bn\b/i.test(navigator.language || "") ? "bn" : "en";

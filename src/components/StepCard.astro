@@ -9,6 +9,7 @@ import { card, hide } from "@/lib/ui";
 import Recitation from "@/components/Recitation.astro";
 import CardCheck from "@/components/CardCheck.astro";
 import ZenButton from "@/components/ZenButton.astro";
+import Posture from "@/components/Posture.astro";
 import Peek from "@/components/Peek.astro";
 import RukuTable from "@/components/RukuTable.astro";
 
@@ -56,13 +57,20 @@ const textBlock =
         <ZenButton id={step.id} />
     </header>
 
-    {step.intro && (
-        <div class={`mt-3 ${textBlock} ${step.recitations ? hide.instructions : ""}`}>
-            {step.intro.map((t) => (
-                <p>
-                    <T t={t} md />
-                </p>
-            ))}
+    {(step.intro || step.posture) && (
+        <div class="mt-3 flex items-start gap-4">
+            {step.posture && <Posture posture={step.posture} />}
+            {step.intro && (
+                <div
+                    class={`min-w-0 flex-1 ${textBlock} ${step.recitations ? hide.instructions : ""}`}
+                >
+                    {step.intro.map((t) => (
+                        <p>
+                            <T t={t} md />
+                        </p>
+                    ))}
+                </div>
+            )}
         </div>
     )}
 

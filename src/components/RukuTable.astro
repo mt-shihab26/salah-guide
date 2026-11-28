@@ -22,10 +22,15 @@ import { t, ariaL } from "@/lib/i18n";
                 >
                     {row.rec.ar}
                 </p>
-                <p class={`font-semibold text-primary ${hide.bnPron}`} lang="bn">
+                <p
+                    class={`text-[calc(1em*var(--pr-scale))] font-semibold text-primary ${hide.bnPron}`}
+                    lang="bn"
+                >
                     {row.rec.bnPron}
                 </p>
-                <p class={`italic ${hide.enPron}`}>{row.rec.enPron}</p>
+                <p class={`text-[calc(1em*var(--pr-scale))] italic ${hide.enPron}`}>
+                    {row.rec.enPron}
+                </p>
             </div>
             <p class="text-right font-semibold whitespace-nowrap tabular-nums sm:col-start-3 sm:row-start-1">
                 {row.rec.repeat ?? 1}×

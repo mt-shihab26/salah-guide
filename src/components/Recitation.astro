@@ -81,7 +81,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                     <T t={t("Bangla pronunciation")} />
                 </dt>
                 <dd
-                    class="m-0 text-[1.05rem] font-semibold whitespace-pre-line text-primary"
+                    class="m-0 text-[calc(1.05rem*var(--pr-scale))] font-semibold whitespace-pre-line text-primary"
                     lang="bn"
                 >
                     {rec.bnPron}
@@ -91,7 +91,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                 <dt class={label}>
                     <T t={t("English pronunciation")} />
                 </dt>
-                <dd class="m-0 text-[1.05rem] font-medium whitespace-pre-line italic">
+                <dd class="m-0 text-[calc(1.05rem*var(--pr-scale))] font-medium whitespace-pre-line italic">
                     {rec.enPron}
                 </dd>
             </div>

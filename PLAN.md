@@ -18,7 +18,7 @@ Pick Fajr, Maghrib, Isha and so on, and get a full-screen, one-step-at-a-time gu
 
 Something like "3 items to review today", which resurfaces memorized items after 1, 3 and 7 days in practice mode.
 
-## 5. Illustrated positions
+## 5. [x] Illustrated positions
 
 A simple line drawing of each posture (standing, ruku, sujood, sitting) on its step card.
 

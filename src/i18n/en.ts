@@ -256,6 +256,16 @@ export const en = [
     "{n} more to review on the Short Surahs page",
     "{n} more to review on the Salah Steps page",
     "Items due for review",
+    "Illustrations",
+    "A drawing of the posture on each step",
+    "Standing with hands folded",
+    "Standing with hands at the sides",
+    "Raising the hands for Takbir",
+    "Bowing in Ruku",
+    "Prostrating in Sujood",
+    "Sitting on the knees",
+    "Turning the head for Salam",
+    "Pronunciation size",
 ] as const;
 
 export type TKey = (typeof en)[number];

@@ -49,6 +49,7 @@ export const sections: TSection[] = [
 export const steps: TStep[] = [
     {
         id: "niyyah",
+        posture: "standing",
         num: 1,
         section: "r1",
         title: t("Niyyah"),
@@ -60,6 +61,7 @@ export const steps: TStep[] = [
     },
     {
         id: "takbir",
+        posture: "takbir",
         num: 2,
         section: "r1",
         title: t("Takbir"),
@@ -76,6 +78,7 @@ export const steps: TStep[] = [
     },
     {
         id: "sana",
+        posture: "standing",
         num: 3,
         section: "r1",
         title: t("Sana"),
@@ -91,6 +94,7 @@ export const steps: TStep[] = [
     },
     {
         id: "taawwudh",
+        posture: "standing",
         num: 4,
         section: "r1",
         title: t("Ta'awwudh"),
@@ -106,6 +110,7 @@ export const steps: TStep[] = [
     },
     {
         id: "tasmiyah",
+        posture: "standing",
         num: 5,
         section: "r1",
         title: t("Tasmiyah"),
@@ -113,6 +118,7 @@ export const steps: TStep[] = [
     },
     {
         id: "fatiha",
+        posture: "standing",
         num: 6,
         section: "r1",
         title: t("Surah Al-Fatihah"),
@@ -120,6 +126,7 @@ export const steps: TStep[] = [
     },
     {
         id: "kawthar",
+        posture: "standing",
         num: 7,
         section: "r1",
         title: t("Additional Surah — Al-Kawthar"),
@@ -137,6 +144,7 @@ export const steps: TStep[] = [
     },
     {
         id: "ruku",
+        posture: "ruku",
         num: 8,
         section: "r1",
         title: t("Ruku"),
@@ -145,6 +153,7 @@ export const steps: TStep[] = [
     },
     {
         id: "qawma",
+        posture: "standing-sides",
         num: 9,
         section: "r1",
         title: t("Standing up from Ruku"),
@@ -153,6 +162,7 @@ export const steps: TStep[] = [
     },
     {
         id: "sujood-1",
+        posture: "sujood",
         num: 10,
         section: "r1",
         title: t("First Sujood"),
@@ -161,6 +171,7 @@ export const steps: TStep[] = [
     },
     {
         id: "jalsa",
+        posture: "sitting",
         num: 11,
         section: "r1",
         title: t("Sitting between two Sujood"),
@@ -170,6 +181,7 @@ export const steps: TStep[] = [
     },
     {
         id: "sujood-2",
+        posture: "sujood",
         num: 12,
         section: "r1",
         title: t("Second Sujood"),
@@ -178,6 +190,7 @@ export const steps: TStep[] = [
     },
     {
         id: "fatiha-2",
+        posture: "standing",
         num: 13,
         section: "r2",
         title: t("Bismillah and Surah Al-Fatihah"),
@@ -192,6 +205,7 @@ export const steps: TStep[] = [
     },
     {
         id: "ikhlas",
+        posture: "standing",
         num: 14,
         section: "r2",
         title: t("Additional Surah — Al-Ikhlas"),
@@ -230,6 +244,7 @@ export const steps: TStep[] = [
     },
     {
         id: "qaida-ula",
+        posture: "sitting",
         num: 16,
         section: "r2",
         title: t("First Sitting — Tashahhud only"),
@@ -245,6 +260,7 @@ export const steps: TStep[] = [
     },
     {
         id: "fatiha-34",
+        posture: "standing",
         num: 17,
         section: "r34",
         title: t("Bismillah and Surah Al-Fatihah"),
@@ -261,6 +277,7 @@ export const steps: TStep[] = [
     },
     {
         id: "qunut",
+        posture: "takbir",
         num: 18,
         section: "r34",
         title: t("Dua Qunut"),
@@ -316,6 +333,7 @@ export const steps: TStep[] = [
     },
     {
         id: "tashahhud",
+        posture: "sitting",
         num: 20,
         section: "final",
         title: t("Tashahhud / Attahiyyatu"),
@@ -324,6 +342,7 @@ export const steps: TStep[] = [
     },
     {
         id: "durood",
+        posture: "sitting",
         num: 21,
         section: "final",
         title: t("Durood Ibrahim"),
@@ -346,6 +365,7 @@ export const steps: TStep[] = [
     },
     {
         id: "dua-masura",
+        posture: "sitting",
         num: 22,
         section: "final",
         title: t("Dua Masura"),
@@ -361,6 +381,7 @@ export const steps: TStep[] = [
     },
     {
         id: "taslim",
+        posture: "salam",
         num: 23,
         section: "final",
         title: t("Taslim"),
@@ -378,6 +399,7 @@ export const steps: TStep[] = [
     },
     {
         id: "istighfar",
+        posture: "sitting",
         num: 24,
         section: "after",
         title: t("Istighfar and Dua"),
@@ -404,6 +426,7 @@ export const steps: TStep[] = [
     },
     {
         id: "tasbih",
+        posture: "sitting",
         num: 25,
         section: "after",
         title: t("Tasbih (Tasbih-e-Fatimi)"),
@@ -438,6 +461,7 @@ export const steps: TStep[] = [
     },
     {
         id: "ayatul-kursi",
+        posture: "sitting",
         num: 26,
         section: "after",
         title: t("Ayatul Kursi"),

@@ -1,0 +1,84 @@
+---
+import { t, ariaL, type TL } from "@/lib/i18n";
+import { hide } from "@/lib/ui";
+import type { TPosture } from "@/types/salah";
+
+interface TProps {
+    posture: TPosture;
+}
+const { posture } = Astro.props as TProps;
+
+// Simple faceless line figures, side view facing right, on a 100×100 grid with the mat at y=94.
+const figures: Record<TPosture, { label: TL; head: [number, number]; lines: string[] }> = {
+    standing: {
+        label: t("Standing with hands folded"),
+        head: [50, 16],
+        lines: ["M50 24V58", "M50 58V92h9", "M50 30l7 12-6 5"],
+    },
+    "standing-sides": {
+        label: t("Standing with hands at the sides"),
+        head: [50, 16],
+        lines: ["M50 24V58", "M50 58V92h9", "M50 30l2 26"],
+    },
+    takbir: {
+        label: t("Raising the hands for Takbir"),
+        head: [50, 16],
+        lines: ["M50 24V58", "M50 58V92h9", "M50 30l8-4-1-14"],
+    },
+    ruku: {
+        label: t("Bowing in Ruku"),
+        head: [79, 52],
+        lines: ["M36 52H72", "M36 52V92h9", "M68 53L39 72"],
+    },
+    sujood: {
+        label: t("Prostrating in Sujood"),
+        head: [77, 86],
+        lines: ["M18 84l2 8h26", "M46 92L36 68", "M36 68l34 12", "M68 80l-4 12"],
+    },
+    sitting: {
+        label: t("Sitting on the knees"),
+        head: [30, 40],
+        lines: ["M30 48V82", "M30 82l26 6", "M56 88L26 92", "M30 54l6 16 14 14"],
+    },
+    salam: {
+        label: t("Turning the head for Salam"),
+        head: [30, 40],
+        lines: [
+            "M30 48V82",
+            "M30 82l26 6",
+            "M56 88L26 92",
+            "M30 54l6 16 14 14",
+            "M42 30a12 12 0 0 1 0 20",
+            "M38 47l4 3 3-4",
+        ],
+    },
+};
+const fig = figures[posture];
+---
+
+<svg
+    viewBox="0 0 100 100"
+    role="img"
+    {...ariaL(fig.label)}
+    class={`size-20 flex-none text-primary sm:size-24 ${hide.illustrations}`}
+>
+    <path
+        d="M8 94H92"
+        stroke="currentColor"
+        stroke-opacity="0.3"
+        stroke-width="2"
+        stroke-linecap="round"
+    ></path>
+    <g
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx={fig.head[0]} cy={fig.head[1]} r="7"></circle>
+        {fig.lines.map((d) => (
+            <path d={d} />
+        ))}
+    </g>
+</svg>

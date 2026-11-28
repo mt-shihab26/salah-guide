@@ -24,6 +24,9 @@ export interface TBranch {
     href: string;
 }
 
+export type TPosture =
+    "standing" | "standing-sides" | "takbir" | "ruku" | "sujood" | "sitting" | "salam";
+
 export interface TStep {
     id: string;
     num: number;
@@ -39,6 +42,7 @@ export interface TStep {
     bismillahPeek?: boolean;
     check?: string;
     table?: boolean;
+    posture?: TPosture;
 }
 
 export interface TSurah {

@@ -21,6 +21,11 @@ const extras = [
         label: t("Instructions"),
         sub: t("“Say Allahu Akbar and bow down”"),
     },
+    {
+        id: "illustrations",
+        label: t("Illustrations"),
+        sub: t("A drawing of the posture on each step"),
+    },
 ];
 const uiLangs = [
     { id: "en", label: "English" },
@@ -45,14 +50,11 @@ const switchTrack =
 
 <dialog
     id="settings"
-    class="m-0 mt-auto max-h-[92dvh] w-full max-w-none border border-b-0 bg-popover p-0 text-popover-foreground shadow-lg backdrop:bg-black/50 sm:m-auto sm:max-h-[88dvh] sm:max-w-lg sm:border-b print:hidden"
+    class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(24rem,92vw)] max-w-none border-0 border-l border-sidebar-border bg-sidebar p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg backdrop:bg-black/50 print:hidden"
     aria-labelledby="settings-title"
 >
-    <form
-        method="dialog"
-        class="scrollbar-slim flex max-h-[92dvh] flex-col overflow-y-auto sm:max-h-[88dvh]"
-    >
-        <header class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b bg-popover px-5 pt-5 pb-4">
+    <form method="dialog" class="scrollbar-slim flex h-full flex-col overflow-y-auto">
+        <header class="sticky top-0 z-10 flex min-h-15 items-center justify-between gap-4 border-b border-sidebar-border bg-sidebar pr-2 pl-5">
             <div>
                 <h2 id="settings-title" class="text-lg font-semibold tracking-tight">
                     <T t={t("Display settings")} />
@@ -195,6 +197,29 @@ const switchTrack =
                     class="h-9 w-full cursor-pointer accent-primary"
                 />
             </label>
+            <label class="mb-3 block">
+                <span class="mb-1 flex justify-between text-sm font-medium">
+                    <span>
+                        <T t={t("Pronunciation size")} />
+                    </span>
+                    <output
+                        id="pr-size-out"
+                        for="pr-size"
+                        class="text-muted-foreground tabular-nums"
+                    >
+                        100%
+                    </output>
+                </span>
+                <input
+                    id="pr-size"
+                    type="range"
+                    min="80"
+                    max="160"
+                    step="10"
+                    value="100"
+                    class="h-9 w-full cursor-pointer accent-primary"
+                />
+            </label>
             <label class="block">
                 <span class="mb-1 flex justify-between text-sm font-medium">
                     <span>
@@ -295,7 +320,7 @@ const switchTrack =
             </span>
         </p>
 
-        <footer class="sticky bottom-0 flex justify-between gap-2.5 border-t bg-popover px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <footer class="sticky bottom-0 flex justify-between gap-2.5 border-t border-sidebar-border bg-sidebar px-5 py-4">
             <button type="button" class={btnOutline} id="settings-reset">
                 <T t={t("Reset to default")} />
             </button>
@@ -323,8 +348,10 @@ const switchTrack =
         layers: { ...PRESETS.all },
         labels: true,
         instructions: true,
+        illustrations: true,
         ar: 100,
         tx: 100,
+        pr: 100,
         theme: "system",
     });
 
@@ -350,8 +377,10 @@ const switchTrack =
     const optInputs = [...dialog.querySelectorAll<HTMLInputElement>("[data-opt]")];
     const arRange = dialog.querySelector<HTMLInputElement>("#ar-size")!;
     const txRange = dialog.querySelector<HTMLInputElement>("#tx-size")!;
+    const prRange = dialog.querySelector<HTMLInputElement>("#pr-size")!;
     const arOut = dialog.querySelector<HTMLOutputElement>("#ar-size-out")!;
     const txOut = dialog.querySelector<HTMLOutputElement>("#tx-size-out")!;
+    const prOut = dialog.querySelector<HTMLOutputElement>("#pr-size-out")!;
     const themeInputs = [...dialog.querySelectorAll<HTMLInputElement>('input[name="theme"]')];
     const hint = dialog.querySelector<HTMLElement>("#layer-hint")!;
     const presetBtns = [...dialog.querySelectorAll<HTMLButtonElement>("[data-preset]")];
@@ -376,11 +405,14 @@ const switchTrack =
         }
         hint.textContent = onCount === 1 ? pick(t("At least one layer must stay visible.")) : "";
         for (const input of optInputs)
-            input.checked = settings[input.dataset.opt as "labels" | "instructions"];
+            input.checked =
+                settings[input.dataset.opt as "labels" | "instructions" | "illustrations"];
         arRange.value = String(settings.ar);
         txRange.value = String(settings.tx);
+        prRange.value = String(settings.pr);
         arOut.value = `${settings.ar}%`;
         txOut.value = `${settings.tx}%`;
+        prOut.value = `${settings.pr}%`;
         for (const t of themeInputs) t.checked = t.value === settings.theme;
         for (const btn of presetBtns) {
             const preset = PRESETS[btn.dataset.preset!];
@@ -395,9 +427,11 @@ const switchTrack =
         const hidden: string[] = LAYER_KEYS.filter((k) => !settings.layers[k]);
         if (!settings.labels) hidden.push("labels");
         if (!settings.instructions) hidden.push("instructions");
+        if (!settings.illustrations) hidden.push("illustrations");
         root.setAttribute("data-hide", hidden.join(" "));
         root.style.setProperty("--ar-scale", String(settings.ar / 100));
         root.style.setProperty("--tx-scale", String(settings.tx / 100));
+        root.style.setProperty("--pr-scale", String(settings.pr / 100));
         applyTheme();
         save(settings);
         syncControls();
@@ -411,12 +445,17 @@ const switchTrack =
     );
     optInputs.forEach((input) =>
         input.addEventListener("change", () => {
-            settings[input.dataset.opt as "labels" | "instructions"] = input.checked;
+            settings[input.dataset.opt as "labels" | "instructions" | "illustrations"] =
+                input.checked;
             apply();
         }),
     );
     arRange.addEventListener("input", () => {
         settings.ar = Number(arRange.value);
+        apply();
+    });
+    prRange.addEventListener("input", () => {
+        settings.pr = Number(prRange.value);
         apply();
     });
     txRange.addEventListener("input", () => {

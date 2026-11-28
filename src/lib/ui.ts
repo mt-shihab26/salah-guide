@@ -13,5 +13,6 @@ export const hide = {
     enMean: "[[data-hide~=enMean]_&]:hidden",
     labels: "[[data-hide~=labels]_&]:hidden",
     instructions: "[[data-hide~=instructions]_&]:hidden",
+    illustrations: "[[data-hide~=illustrations]_&]:hidden",
 };
 export const checkIcon = "M5 12.5l4.5 4.5L19 7.5";

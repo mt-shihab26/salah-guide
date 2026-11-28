@@ -6,7 +6,9 @@ export interface TSettings {
     layers: Record<TLayerKey, boolean>;
     labels: boolean;
     instructions: boolean;
+    illustrations: boolean;
     ar: number;
     tx: number;
+    pr: number;
     theme: TTheme;
 }
