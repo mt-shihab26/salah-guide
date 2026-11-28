@@ -5,9 +5,9 @@ import CheckBox from "@/components/CheckBox.astro";
 import T from "@/components/T.astro";
 import { t, ariaL } from "@/lib/i18n";
 
-interface TProps {
+type TProps = {
     home: string;
-}
+};
 const { home } = Astro.props as TProps;
 const total = checklist.reduce((n, g) => n + g.items.length, 0);
 ---

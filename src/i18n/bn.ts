@@ -336,4 +336,26 @@ export const bn = {
         "জায়গার নাম আপনার স্থানাঙ্ক থেকে অনলাইনে (BigDataCloud) খোঁজা হয়; সময় ও কিবলা এই ডিভাইসেই হিসাব করা হয়।",
     "in {h} h {m} min": "{h} ঘণ্টা {m} মিনিট পর",
     "in {m} min": "{m} মিনিট পর",
+    Sources: "সূত্র",
+    "Quran {ref}": "কুরআন {ref}",
+    "Sahih al-Bukhari {n}": "সহিহ বুখারি {n}",
+    "Sahih Muslim {n}": "সহিহ মুসলিম {n}",
+    "Sunan Abi Dawud {n}": "সুনানে আবু দাউদ {n}",
+    "Jami' at-Tirmidhi {n}": "জামে তিরমিজি {n}",
+    "Sunan an-Nasa'i {n}": "সুনানে নাসাঈ {n}",
+    "Sunan Ibn Majah {n}": "সুনানে ইবনে মাজাহ {n}",
+    Sahih: "সহিহ",
+    Hasan: "হাসান",
+    "Da'if": "দুর্বল",
+    "Needs review": "যাচাই বাকি",
+    "Scholars differ": "আলেমদের মধ্যে মতভেদ",
+    "Opens in a new tab": "নতুন ট্যাবে খোলে",
+    "Hanafis raise the hands only at the opening Takbir (and in Witr and the Eid prayers); some other schools also raise them before and after Ruku.":
+        "হানাফি মাজহাবে শুধু শুরুর তাকবিরে (এবং বিতর ও ঈদের নামাজে) হাত তোলা হয়; অন্য কিছু মাজহাবে রুকুর আগে ও পরেও হাত তোলা হয়।",
+    "Hanafi men fold the hands below the navel; some other schools place them on the chest.":
+        "হানাফি মাজহাবে পুরুষেরা নাভির নিচে হাত বাঁধেন; অন্য কিছু মাজহাবে বুকের উপর হাত রাখা হয়।",
+    "Hanafis say Ameen quietly after Al-Fatihah; some other schools say it aloud in the prayers recited aloud.":
+        "হানাফি মাজহাবে আল-ফাতিহার পর আমীন নিঃশব্দে বলা হয়; অন্য কিছু মাজহাবে জোরে পড়া নামাজে তা জোরে বলা হয়।",
+    "Hanafis recite Dua Qunut in the 3rd rakat of Witr, before Ruku; some other schools recite it after Ruku, or also in Fajr.":
+        "হানাফি মাজহাবে বিতরের ৩য় রাকাতে রুকুর আগে দোয়া কুনুত পড়া হয়; অন্য কিছু মাজহাবে রুকুর পরে, বা ফজরেও পড়া হয়।",
 } satisfies Record<TKey, string>;

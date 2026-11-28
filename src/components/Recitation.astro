@@ -4,9 +4,9 @@ import T from "@/components/T.astro";
 import { t, tf, ariaL, tipL } from "@/lib/i18n";
 import { hide } from "@/lib/ui";
 
-interface TProps {
+type TProps = {
     rec: TRecitation;
-}
+};
 const { rec } = Astro.props as TProps;
 const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase ${hide.labels}`;
 ---

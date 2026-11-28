@@ -3,10 +3,10 @@ import CheckBox from "@/components/CheckBox.astro";
 import T from "@/components/T.astro";
 import { t, type TText } from "@/lib/i18n";
 
-interface TProps {
+type TProps = {
     id: string;
     label: TText;
-}
+};
 
 const { id, label } = Astro.props as TProps;
 ---

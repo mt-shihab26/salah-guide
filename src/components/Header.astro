@@ -6,9 +6,9 @@ import { pages } from "@/data/pages";
 import T from "@/components/T.astro";
 import { t, ariaL } from "@/lib/i18n";
 
-interface TProps {
+type TProps = {
     current: string;
-}
+};
 const { current } = Astro.props as TProps;
 
 const ids = checklist.flatMap((g) => g.items.map((it) => it.id));

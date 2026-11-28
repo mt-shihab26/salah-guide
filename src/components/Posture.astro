@@ -3,9 +3,9 @@ import { t, ariaL, type TL } from "@/lib/i18n";
 import { hide } from "@/lib/ui";
 import type { TPosture } from "@/types/salah";
 
-interface TProps {
+type TProps = {
     posture: TPosture;
-}
+};
 const { posture } = Astro.props as TProps;
 
 // Simple faceless line figures, side view facing right, on a 100×100 grid with the mat at y=94.

@@ -7,9 +7,9 @@ import { checkIcon, iconBtn } from "@/lib/ui";
 import T from "@/components/T.astro";
 import { t, ariaL, tipL, type TL } from "@/lib/i18n";
 
-interface TProps {
+type TProps = {
     current: string;
-}
+};
 const { current } = Astro.props as TProps;
 
 type TItem = { id: string; num: string; label: TL; check?: string };

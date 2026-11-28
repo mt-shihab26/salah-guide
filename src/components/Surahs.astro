@@ -8,6 +8,7 @@ import Recitation from "@/components/Recitation.astro";
 import CardCheck from "@/components/CardCheck.astro";
 import ZenButton from "@/components/ZenButton.astro";
 import ShareButton from "@/components/ShareButton.astro";
+import Sources from "@/components/Sources.astro";
 import Peek from "@/components/Peek.astro";
 import T from "@/components/T.astro";
 import { t, tf } from "@/lib/i18n";
@@ -66,6 +67,15 @@ import { t, tf } from "@/lib/i18n";
                         <Recitation rec={r} />
                     ))}
                 </div>
+                <Sources
+                    refs={[
+                        {
+                            source: "quran",
+                            ref: `${s.number}:1-${s.recitations.length}`,
+                            verified: true,
+                        },
+                    ]}
+                />
             </article>
         ))}
     </div>

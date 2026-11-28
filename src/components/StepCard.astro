@@ -11,12 +11,14 @@ import CardCheck from "@/components/CardCheck.astro";
 import ZenButton from "@/components/ZenButton.astro";
 import ShareButton from "@/components/ShareButton.astro";
 import Posture from "@/components/Posture.astro";
+import Sources from "@/components/Sources.astro";
+import { stepRefs } from "@/data/refs";
 import Peek from "@/components/Peek.astro";
 import RukuTable from "@/components/RukuTable.astro";
 
-interface TProps {
+type TProps = {
     step: TStep;
-}
+};
 const { step } = Astro.props as TProps;
 const repeatRecs = (step.repeatFrom ?? []).flatMap(
     (id) => steps.find((s) => s.id === id)?.recitations ?? [],
@@ -141,4 +143,6 @@ const textBlock =
             ))}
         </ul>
     )}
+
+    <Sources refs={stepRefs[step.id]?.refs} notes={stepRefs[step.id]?.notes} />
 </article>

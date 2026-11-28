@@ -9,11 +9,11 @@ import Review from "@/components/Review.astro";
 import T from "@/components/T.astro";
 import { t } from "@/lib/i18n";
 
-interface TProps {
+type TProps = {
     title: string;
     description: string;
     current: string;
-}
+};
 const { title, description, current } = Astro.props as TProps;
 ---
 

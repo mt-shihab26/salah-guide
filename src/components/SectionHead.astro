@@ -2,11 +2,11 @@
 import type { TText } from "@/lib/i18n";
 import T from "@/components/T.astro";
 
-interface TProps {
+type TProps = {
     id: string;
     badge: string;
     title: TText;
-}
+};
 const { id, badge, title } = Astro.props as TProps;
 ---
 

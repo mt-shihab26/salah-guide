@@ -8,10 +8,10 @@ import T from "@/components/T.astro";
 import { t } from "@/lib/i18n";
 import { pwaInfo } from "virtual:pwa-info";
 
-interface TProps {
+type TProps = {
     title: string;
     description: string;
-}
+};
 const { title, description } = Astro.props as TProps;
 ---
 

@@ -2,7 +2,7 @@ export type TLayerKey = "ar" | "bnPron" | "enPron" | "bnMean" | "enMean";
 
 export type TTheme = "system" | "light" | "dark";
 
-export interface TSettings {
+export type TSettings = {
     layers: Record<TLayerKey, boolean>;
     labels: boolean;
     instructions: boolean;
@@ -11,4 +11,4 @@ export interface TSettings {
     tx: number;
     pr: number;
     theme: TTheme;
-}
+};

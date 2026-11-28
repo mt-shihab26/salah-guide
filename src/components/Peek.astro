@@ -2,9 +2,9 @@
 import type { TText } from "@/lib/i18n";
 import T from "@/components/T.astro";
 
-interface TProps {
+type TProps = {
     title: TText;
-}
+};
 const { title } = Astro.props as TProps;
 ---
 
