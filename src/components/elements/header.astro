@@ -5,16 +5,16 @@ import {
     IconEyeOff,
     IconList,
     IconPlay,
-    IconSidebar,
+    IconMenu,
     IconSliders,
 } from "@/components/icons";
 
 import { checklist } from "@/data/checklist";
-import { btnOutline, iconBtn } from "@/lib/ui";
+import { iconBtn, tip } from "@/lib/ui";
 import { pages } from "@/data/pages";
-import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
+import { t, ariaL, tipL, num, langOf, withLang } from "@/lib/i18n";
 
-import { LangMenu, Logo, T } from "@/components/elements";
+import { LangMenu, Logo, T, ThemeMenu } from "@/components/elements";
 
 type TProps = {
     current: string;
@@ -27,7 +27,8 @@ const lang = langOf(Astro.url);
 const ids = checklist.flatMap((g) => g.items.map((it) => it.id));
 const navIcon = "flex-none group-aria-[current=page]/nav:text-primary";
 const prayBtn =
-    "inline-flex min-h-10 cursor-pointer items-center gap-2 border border-transparent bg-primary px-3.5 text-sm font-semibold text-primary-foreground no-underline shadow-xs transition-[background-color,scale] duration-150 hover:bg-primary/90 active:scale-[0.97] max-[640px]:w-10 max-[640px]:justify-center max-[640px]:px-0";
+    "inline-flex min-h-10 cursor-pointer items-center gap-2 border border-transparent bg-primary px-3.5 text-sm font-semibold text-primary-foreground no-underline shadow-xs transition-[background-color,scale] duration-150 hover:bg-primary/90 active:scale-[0.97] max-lg:w-10 max-lg:justify-center max-lg:px-0";
+const toolBtn = `relative ${tip} inline-grid size-10 cursor-pointer place-items-center border border-input bg-background text-foreground shadow-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary max-sm:hidden`;
 ---
 
 <header class="sticky top-0 z-30 h-15 border-b bg-background/85 backdrop-blur-md transition-transform duration-300 motion-reduce:transition-none in-data-header-hidden:-translate-y-full print:hidden">
@@ -42,7 +43,7 @@ const prayBtn =
                     aria-expanded="false"
                     {...ariaL(t("Toggle sidebar"))}
                 >
-                    <IconSidebar size={20} />
+                    <IconMenu size={22} />
                 </button>
             )}
             <a
@@ -58,7 +59,7 @@ const prayBtn =
                 </span>
             </a>
         </div>
-        <nav {...ariaL(t("Pages"))} class="mr-auto ml-4 hidden items-center gap-1 lg:flex">
+        <nav {...ariaL(t("Pages"))} class="mr-auto ml-4 hidden items-center gap-1 xl:flex">
             {pages.map((p) => (
                 <a
                     href={withLang(lang, p.href)}
@@ -80,17 +81,17 @@ const prayBtn =
             ))}
         </nav>
         <div class="flex items-center gap-1.5 sm:gap-2">
-            <LangMenu />
+            <LangMenu class="max-sm:hidden" />
+            <ThemeMenu class="max-sm:hidden" />
             <button
                 type="button"
                 data-practice-toggle
                 aria-pressed="false"
-                class="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-input bg-background px-3 text-sm font-medium text-foreground shadow-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary max-[560px]:w-10 max-[560px]:justify-center max-[560px]:px-0"
+                class={toolBtn}
+                {...ariaL(t("Practice"))}
+                {...tipL(t("Practice"))}
             >
                 <IconEyeOff size={18} />
-                <span class="max-[560px]:sr-only">
-                    <T t={t("Practice")} />
-                </span>
             </button>
             <button
                 type="button"
@@ -130,15 +131,14 @@ const prayBtn =
                 </span>
             </button>
             <button
-                class={`${btnOutline} max-[440px]:w-10 max-[440px]:px-0`}
+                class={toolBtn}
                 type="button"
                 data-open-settings
                 aria-haspopup="dialog"
+                {...ariaL(t("Settings"))}
+                {...tipL(t("Settings"))}
             >
                 <IconSliders size={18} />
-                <span class="max-[440px]:sr-only">
-                    <T t={t("Settings")} />
-                </span>
             </button>
             <a
                 href={withLang(lang, "/pray")}
@@ -146,7 +146,7 @@ const prayBtn =
                 aria-current={current === "pray" ? "page" : undefined}
             >
                 <IconPlay />
-                <span class="max-sm:sr-only">
+                <span class="max-lg:sr-only">
                     <T t={t("Pray along")} />
                 </span>
             </a>

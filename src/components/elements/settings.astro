@@ -331,6 +331,7 @@ const switchTrack =
     import { lang, pick, setLang } from "@/lib/lang";
 
     import { bnNum, t } from "@/lib/i18n";
+    import { applyTheme, setTheme } from "@/lib/theme";
 
     import type { TLayerKey, TSettings, TTheme } from "@/types/settings";
 
@@ -369,7 +370,6 @@ const switchTrack =
 
     let settings = load();
     const root = document.documentElement;
-    const systemDark = matchMedia("(prefers-color-scheme: dark)");
     const dialog = document.getElementById("settings") as HTMLDialogElement;
     const layerInputs = [...dialog.querySelectorAll<HTMLInputElement>("[data-layer]")];
     const optInputs = [...dialog.querySelectorAll<HTMLInputElement>("[data-opt]")];
@@ -382,15 +382,6 @@ const switchTrack =
     const themeInputs = [...dialog.querySelectorAll<HTMLInputElement>('input[name="theme"]')];
     const hint = dialog.querySelector<HTMLElement>("#layer-hint")!;
     const presetBtns = [...dialog.querySelectorAll<HTMLButtonElement>("[data-preset]")];
-
-    const applyTheme = () => {
-        const dark =
-            settings.theme === "dark" || (settings.theme === "system" && systemDark.matches);
-        root.classList.toggle("dark", dark);
-        document
-            .querySelectorAll('meta[name="theme-color"]')
-            .forEach((m) => m.setAttribute("content", dark ? "#09090b" : "#ffffff"));
-    };
 
     const syncControls = () => {
         const onCount = LAYER_KEYS.filter((k) => settings.layers[k]).length;
@@ -431,7 +422,7 @@ const switchTrack =
         root.style.setProperty("--ar-scale", String(settings.ar / 100));
         root.style.setProperty("--tx-scale", String(settings.tx / 100));
         root.style.setProperty("--pr-scale", String(settings.pr / 100));
-        applyTheme();
+        applyTheme(settings.theme);
         save(settings);
         syncControls();
     };
@@ -463,8 +454,7 @@ const switchTrack =
     });
     themeInputs.forEach((t) =>
         t.addEventListener("change", () => {
-            settings.theme = t.value as TTheme;
-            apply();
+            setTheme(t.value as TTheme);
         }),
     );
     presetBtns.forEach((btn) =>
@@ -476,8 +466,12 @@ const switchTrack =
     dialog.querySelector("#settings-reset")!.addEventListener("click", () => {
         settings = defaults();
         apply();
+        setTheme(settings.theme);
     });
-    systemDark.addEventListener("change", applyTheme);
+    document.addEventListener("themechange", (e) => {
+        settings.theme = (e as CustomEvent<TTheme>).detail;
+        syncControls();
+    });
 
     let opener: HTMLElement | null = null;
     document.querySelectorAll<HTMLElement>("[data-open-settings]").forEach((btn) =>

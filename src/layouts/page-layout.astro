@@ -75,9 +75,9 @@ const {
 
     <p
         role="status"
-        class="pointer-events-none fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-2 border bg-foreground px-3.5 py-2 text-sm font-medium whitespace-nowrap text-background shadow-lg in-data-offline:flex print:hidden"
+        class="pointer-events-none fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 w-max max-w-[calc(100vw-2rem)] items-center gap-2 border bg-foreground px-3.5 py-2 text-sm font-medium text-background shadow-lg in-data-offline:flex print:hidden"
     >
-        <span class="size-2 bg-gold" aria-hidden="true"></span>
+        <span class="size-2 flex-none bg-gold" aria-hidden="true"></span>
         <T t={t("Offline — showing the saved copy")} />
     </p>
 </BaseLayout>
@@ -163,9 +163,13 @@ const {
             if (isDesktop(panel)) setCollapsed(panel, true);
             else close();
         });
-        panel.addEventListener("click", (e) => {
-            if ((e.target as HTMLElement).closest("a")) close(false);
-        });
+        panel.addEventListener(
+            "click",
+            (e) => {
+                if ((e.target as HTMLElement).closest("a, [data-open-settings]")) close(false);
+            },
+            true,
+        );
     }
     backdrop.addEventListener("click", () => close());
     document.addEventListener("keydown", (e) => {

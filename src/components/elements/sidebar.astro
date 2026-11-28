@@ -3,9 +3,11 @@ import {
     IconCheck,
     IconChevronRight,
     IconClose,
+    IconEyeOff,
     IconFold,
     IconSidebarCollapse,
     IconSidebarExpand,
+    IconSliders,
 } from "@/components/icons";
 
 import type { TL } from "@/lib/i18n";
@@ -17,7 +19,7 @@ import { checkIdFor } from "@/data/checklist";
 import { iconBtn, tip, tipRight } from "@/lib/ui";
 import { t, ariaL, tipL, num as n, langOf, withLang } from "@/lib/i18n";
 
-import { T } from "@/components/elements";
+import { LangMenu, T, ThemeMenu } from "@/components/elements";
 
 type TProps = {
     current: string;
@@ -104,6 +106,8 @@ const link =
     "group/link relative -ml-px flex min-h-9 items-center gap-2.5 border-l-2 border-transparent py-1 pr-2 pl-3 text-sm text-muted-foreground no-underline transition-colors hover:border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground aria-[current]:border-primary aria-[current]:bg-primary/10 aria-[current]:font-medium aria-[current]:text-foreground";
 const num =
     "w-5 flex-none text-right text-[0.7rem] font-semibold text-muted-foreground/70 tabular-nums group-aria-[current]/link:text-primary";
+const drawerBtn =
+    "inline-flex min-h-10 w-full cursor-pointer items-center gap-2 border border-input bg-background px-2.5 text-sm font-medium text-foreground shadow-xs hover:bg-accent";
 const railLink =
     "grid size-10 place-items-center text-xs font-bold text-muted-foreground no-underline tabular-nums ring-1 ring-transparent transition-colors hover:bg-sidebar-accent hover:text-foreground aria-[current]:bg-primary aria-[current]:text-primary-foreground";
 ---
@@ -150,7 +154,7 @@ const railLink =
         </div>
 
         <ul
-            class="m-0 flex list-none gap-1 border-b border-sidebar-border p-2 lg:hidden"
+            class="m-0 flex list-none gap-1 border-b border-sidebar-border p-2 xl:hidden"
             {...ariaL(t("Pages"))}
         >
             {pages.map((p) => (
@@ -165,6 +169,24 @@ const railLink =
                 </li>
             ))}
         </ul>
+
+        <div class="grid grid-cols-2 gap-2 border-b border-sidebar-border p-2 sm:hidden">
+            <LangMenu wide align="start" listId="lang-menu-drawer" />
+            <ThemeMenu wide align="end" listId="theme-menu-drawer" />
+            <button
+                type="button"
+                data-practice-toggle
+                aria-pressed="false"
+                class={`${drawerBtn} aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary`}
+            >
+                <IconEyeOff size={18} />
+                <T t={t("Practice")} />
+            </button>
+            <button type="button" data-open-settings aria-haspopup="dialog" class={drawerBtn}>
+                <IconSliders size={18} />
+                <T t={t("Settings")} />
+            </button>
+        </div>
 
         <div
             data-toc-scroll

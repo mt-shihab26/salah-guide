@@ -3,6 +3,20 @@ import { ariaL, enPath, langOf, t, withLang } from "@/lib/i18n";
 
 import { IconCheck, IconChevronDown, IconFlagBd, IconFlagUs } from "@/components/icons";
 
+type TProps = {
+    class?: string;
+    listId?: string;
+    align?: "start" | "end";
+    wide?: boolean;
+};
+
+const {
+    class: cls,
+    listId = "lang-menu-list",
+    align = "end",
+    wide = false,
+} = Astro.props as TProps;
+
 const langs = [
     { id: "en", label: "English", flag: IconFlagUs },
     { id: "bn", label: t("Bangla").bn, flag: IconFlagBd },
@@ -15,29 +29,38 @@ const current = langs.find((l) => l.id === lang)!;
 const CurrentFlag = current.flag;
 ---
 
-<div class="relative" data-lang-menu>
+<div class:list={["relative", cls]} data-lang-menu>
     <button
         type="button"
-        class="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-input bg-background px-2.5 text-sm font-medium text-foreground shadow-xs hover:bg-accent aria-expanded:bg-accent max-[560px]:gap-1 max-[560px]:px-2"
+        class:list={[
+            "inline-flex min-h-10 cursor-pointer items-center gap-2 border border-input bg-background px-2.5 text-sm font-medium text-foreground shadow-xs hover:bg-accent aria-expanded:bg-accent",
+            wide && "w-full",
+        ]}
         aria-haspopup="true"
         aria-expanded="false"
-        aria-controls="lang-menu-list"
-        data-lang-trigger
+        aria-controls={listId}
+        data-menu-trigger
         {...ariaL(t("Interface language"))}
     >
         <CurrentFlag size={20} />
-        <span class="max-[560px]:hidden" lang={lang}>
-            {current.label}
-        </span>
+        {wide && (
+            <span class="flex-1 text-left" lang={lang}>
+                {current.label}
+            </span>
+        )}
         <IconChevronDown
             size={14}
             class="text-muted-foreground transition-transform [[aria-expanded=true]>&]:rotate-180 motion-reduce:transition-none"
         />
     </button>
     <ul
-        id="lang-menu-list"
+        id={listId}
+        data-menu-list
         hidden
-        class="absolute top-full right-0 z-50 m-0 mt-1.5 min-w-44 list-none border bg-popover p-1 text-popover-foreground shadow-lg"
+        class:list={[
+            "absolute top-full z-50 m-0 mt-1.5 min-w-44 list-none border bg-popover p-1 text-popover-foreground shadow-lg",
+            align === "end" ? "right-0" : "left-0",
+        ]}
     >
         {langs.map((l) => {
             const Flag = l.flag;
@@ -47,7 +70,7 @@ const CurrentFlag = current.flag;
                         href={withLang(l.id, path)}
                         hreflang={l.id}
                         lang={l.id}
-                        data-lang-option={l.id}
+                        data-menu-option={l.id}
                         aria-current={l.id === lang ? "true" : undefined}
                         class="flex min-h-10 items-center gap-2.5 px-2.5 text-sm font-medium text-foreground no-underline hover:bg-accent focus-visible:bg-accent aria-[current]:text-primary"
                     >
@@ -65,54 +88,9 @@ const CurrentFlag = current.flag;
     import type { TLang } from "@/lib/lang";
 
     import { setLang } from "@/lib/lang";
+    import { initMenu } from "@/lib/menu";
 
-    document.querySelectorAll<HTMLElement>("[data-lang-menu]").forEach((menu) => {
-        const trigger = menu.querySelector<HTMLButtonElement>("[data-lang-trigger]")!;
-        const list = menu.querySelector<HTMLElement>("ul")!;
-        const options = [...menu.querySelectorAll<HTMLAnchorElement>("[data-lang-option]")];
-
-        const isOpen = () => trigger.getAttribute("aria-expanded") === "true";
-
-        const setOpen = (open: boolean, focus = false) => {
-            list.hidden = !open;
-            trigger.setAttribute("aria-expanded", String(open));
-            if (open && focus)
-                (options.find((o) => o.hasAttribute("aria-current")) ?? options[0]).focus();
-        };
-
-        trigger.addEventListener("click", () => setOpen(!isOpen(), true));
-        trigger.addEventListener("keydown", (e) => {
-            if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-            e.preventDefault();
-            setOpen(true, true);
-        });
-        list.addEventListener("keydown", (e) => {
-            const i = options.indexOf(document.activeElement as HTMLAnchorElement);
-            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                e.preventDefault();
-                const step = e.key === "ArrowDown" ? 1 : -1;
-                options[(i + step + options.length) % options.length].focus();
-            } else if (e.key === "Escape") {
-                e.stopPropagation();
-                setOpen(false);
-                trigger.focus();
-            } else if (e.key === "Tab") setOpen(false);
-        });
-        options.forEach((o) =>
-            o.addEventListener("click", (e) => {
-                e.preventDefault();
-                setOpen(false);
-                setLang(o.dataset.langOption as TLang);
-            }),
-        );
-        document.addEventListener("click", (e) => {
-            if (isOpen() && !menu.contains(e.target as Node)) setOpen(false);
-        });
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && isOpen()) {
-                setOpen(false);
-                trigger.focus();
-            }
-        });
-    });
+    document
+        .querySelectorAll<HTMLElement>("[data-lang-menu]")
+        .forEach((menu) => initMenu(menu, (o) => setLang(o.dataset.menuOption as TLang)));
 </script>

@@ -19,14 +19,14 @@ const { surah: s } = Astro.props as TProps;
     id={`surah-${s.id}`}
     aria-labelledby={`surah-${s.id}-title`}
 >
-    <header class="flex items-center gap-3">
+    <header class="flex flex-wrap items-center gap-3">
         <span
             class="grid size-9 flex-none place-items-center border bg-secondary text-sm font-semibold text-secondary-foreground tabular-nums group-has-[[data-check]:checked]/surah:border-primary group-has-[[data-check]:checked]/surah:bg-primary group-has-[[data-check]:checked]/surah:text-primary-foreground"
             aria-hidden="true"
         >
             <T t={num(s.number)} />
         </span>
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1 max-sm:basis-[calc(100%-3rem)]">
             <h3 id={`surah-${s.id}-title`} class="text-lg font-semibold tracking-tight sm:text-xl">
                 <T t={s.name} />
             </h3>
@@ -39,9 +39,11 @@ const { surah: s } = Astro.props as TProps;
                 />
             </p>
         </div>
-        <CardCheck id={checkIdFor(`surah-${s.id}`)!} label={s.name} />
-        <ShareButton id={`surah-${s.id}`} label={t("Share this Surah")} />
-        <ZenButton id={`surah-${s.id}`} />
+        <div class="flex flex-none items-center gap-2 max-sm:w-full max-sm:justify-end">
+            <CardCheck id={checkIdFor(`surah-${s.id}`)!} label={s.name} />
+            <ShareButton id={`surah-${s.id}`} label={t("Share this Surah")} />
+            <ZenButton id={`surah-${s.id}`} />
+        </div>
     </header>
     <div class="mt-4 grid gap-3">
         {s.recitations.map((r) => (

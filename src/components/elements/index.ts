@@ -20,5 +20,6 @@ export { default as Sources } from "./sources.astro";
 export { default as StepCard } from "./step-card.astro";
 export { default as SurahCard } from "./surah-card.astro";
 export { default as T } from "./t.astro";
+export { default as ThemeMenu } from "./theme-menu.astro";
 export { default as Zen } from "./zen.astro";
 export { default as ZenButton } from "./zen-button.astro";

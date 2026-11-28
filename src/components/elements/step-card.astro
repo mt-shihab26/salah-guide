@@ -42,14 +42,14 @@ const textBlock =
     id={step.id}
     aria-labelledby={`${step.id}-title`}
 >
-    <header class="flex items-center gap-3">
+    <header class="flex flex-wrap items-center gap-3">
         <span
             class="grid size-9 flex-none place-items-center border bg-secondary text-sm font-semibold text-secondary-foreground tabular-nums group-has-[[data-check]:checked]/step:border-primary group-has-[[data-check]:checked]/step:bg-primary group-has-[[data-check]:checked]/step:text-primary-foreground"
             aria-hidden="true"
         >
             <T t={num(step.num)} />
         </span>
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1 max-sm:basis-[calc(100%-3rem)]">
             <h3
                 id={`${step.id}-title`}
                 class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-lg font-semibold tracking-tight sm:text-xl"
@@ -65,9 +65,11 @@ const textBlock =
                 </p>
             )}
         </div>
-        {checkId && <CardCheck id={checkId} label={step.title} />}
-        <ShareButton id={step.id} />
-        <ZenButton id={step.id} />
+        <div class="flex flex-none items-center gap-2 max-sm:w-full max-sm:justify-end">
+            {checkId && <CardCheck id={checkId} label={step.title} />}
+            <ShareButton id={step.id} />
+            <ZenButton id={step.id} />
+        </div>
     </header>
 
     {(step.intro || step.posture) && (

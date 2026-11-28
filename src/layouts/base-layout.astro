@@ -49,6 +49,7 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
 <html
     lang={lang}
     data-ui-lang={lang}
+    data-theme="system"
     dir="ltr"
     class="scrollbar-slim scroll-pt-20 scroll-smooth motion-reduce:scroll-auto"
 >
@@ -101,7 +102,8 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
                     if (s.instructions === false) hide.push("instructions");
                     if (s.illustrations === false) hide.push("illustrations");
                     d.setAttribute("data-hide", hide.join(" "));
-                    var t = s.theme || "system";
+                    var t = s.theme === "light" || s.theme === "dark" ? s.theme : "system";
+                    d.setAttribute("data-theme", t);
                     d.classList.toggle(
                         "dark",
                         t === "dark" ||
