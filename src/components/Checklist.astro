@@ -20,9 +20,10 @@ const total = checklist.reduce((n, g) => n + g.items.length, 0);
 >
     <div class="flex min-h-15 items-center justify-between gap-2 border-b border-sidebar-border pr-2 pl-4 xl:min-h-13 xl:border-border xl:pr-4">
         <h2 id="checklist-title" class="text-sm font-semibold">Memorization checklist</h2>
-        <button class={`${iconBtn} xl:hidden`} type="button" data-drawer-close aria-label="Close checklist">
+        <button class={`${iconBtn} xl:size-8`} type="button" data-drawer-close aria-label="Hide checklist">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path class="xl:hidden" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path class="hidden xl:block" d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
             </svg>
         </button>
     </div>
