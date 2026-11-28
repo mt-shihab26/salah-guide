@@ -1,5 +1,7 @@
+import type { TL } from "@/lib/i18n";
+
 export interface TRecitation {
-    lead?: string;
+    lead?: TL;
     ar: string;
     bnPron: string;
     enPron: string;
@@ -13,12 +15,12 @@ export type TSectionId = "r1" | "r2" | "r34" | "final" | "after";
 export interface TSection {
     id: TSectionId;
     badge: string;
-    title: string;
-    intro?: string;
+    title: TL;
+    intro?: TL;
 }
 
 export interface TBranch {
-    label: string;
+    label: TL;
     href: string;
 }
 
@@ -26,12 +28,12 @@ export interface TStep {
     id: string;
     num: number;
     section: TSectionId;
-    title: string;
-    tocTitle?: string;
-    applies?: string;
-    intro?: string[];
+    title: TL;
+    tocTitle?: TL;
+    applies?: TL;
+    intro?: TL[];
     recitations?: TRecitation[];
-    outro?: string[];
+    outro?: TL[];
     branches?: TBranch[];
     repeatFrom?: string[];
     bismillahPeek?: boolean;
@@ -42,6 +44,6 @@ export interface TStep {
 export interface TSurah {
     id: string;
     number: number;
-    name: string;
+    name: TL;
     recitations: TRecitation[];
 }

@@ -1,3 +1,4 @@
+import { L } from "@/lib/i18n";
 import type { TSurah } from "@/types/salah";
 import { ikhlas, kawthar } from "@/data/recitations";
 
@@ -5,7 +6,7 @@ export const surahs: TSurah[] = [
     {
         id: "asr",
         number: 103,
-        name: "Al-Asr",
+        name: L("Al-Asr", "আল-আসর"),
         recitations: [
             {
                 ar: "وَالْعَصْرِ",
@@ -33,7 +34,7 @@ export const surahs: TSurah[] = [
     {
         id: "fil",
         number: 105,
-        name: "Al-Fil",
+        name: L("Al-Fil", "আল-ফীল"),
         recitations: [
             {
                 ar: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ",
@@ -75,7 +76,7 @@ export const surahs: TSurah[] = [
     {
         id: "quraysh",
         number: 106,
-        name: "Quraysh",
+        name: L("Quraysh", "কুরাইশ"),
         recitations: [
             {
                 ar: "لِإِيلَافِ قُرَيْشٍ",
@@ -110,7 +111,7 @@ export const surahs: TSurah[] = [
     {
         id: "maun",
         number: 107,
-        name: "Al-Ma'un",
+        name: L("Al-Ma'un", "আল-মাউন"),
         recitations: [
             {
                 ar: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ",
@@ -166,13 +167,13 @@ export const surahs: TSurah[] = [
     {
         id: "kawthar-s",
         number: 108,
-        name: "Al-Kawthar",
+        name: L("Al-Kawthar", "আল-কাওসার"),
         recitations: kawthar,
     },
     {
         id: "kafirun",
         number: 109,
-        name: "Al-Kafirun",
+        name: L("Al-Kafirun", "আল-কাফিরুন"),
         recitations: [
             {
                 ar: "قُلْ يَا أَيُّهَا الْكَافِرُونَ",
@@ -221,7 +222,7 @@ export const surahs: TSurah[] = [
     {
         id: "nasr",
         number: 110,
-        name: "An-Nasr",
+        name: L("An-Nasr", "আন-নাসর"),
         recitations: [
             {
                 ar: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",
@@ -249,7 +250,7 @@ export const surahs: TSurah[] = [
     {
         id: "lahab",
         number: 111,
-        name: "Al-Masad (Lahab)",
+        name: L("Al-Masad (Lahab)", "আল-মাসাদ (লাহাব)"),
         recitations: [
             {
                 ar: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
@@ -291,13 +292,13 @@ export const surahs: TSurah[] = [
     {
         id: "ikhlas-s",
         number: 112,
-        name: "Al-Ikhlas",
+        name: L("Al-Ikhlas", "আল-ইখলাস"),
         recitations: ikhlas,
     },
     {
         id: "falaq",
         number: 113,
-        name: "Al-Falaq",
+        name: L("Al-Falaq", "আল-ফালাক"),
         recitations: [
             {
                 ar: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
@@ -339,7 +340,7 @@ export const surahs: TSurah[] = [
     {
         id: "nas",
         number: 114,
-        name: "An-Nas",
+        name: L("An-Nas", "আন-নাস"),
         recitations: [
             {
                 ar: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",

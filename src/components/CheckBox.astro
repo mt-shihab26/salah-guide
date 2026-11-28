@@ -25,6 +25,8 @@ const { id } = Astro.props as TProps;
 </span>
 
 <script>
+    import { pick } from "@/lib/lang";
+
     const KEY = "salah:checklist";
     const checks = [...document.querySelectorAll<HTMLInputElement>("[data-check]")];
     const ring = document.querySelector<HTMLElement>("[data-progress-ring]");
@@ -87,7 +89,8 @@ const { id } = Astro.props as TProps;
         }),
     );
     document.getElementById("checklist-reset")?.addEventListener("click", () => {
-        if (done.size === 0 || !confirm("Reset your memorization checklist?")) return;
+        const ask = { en: "Reset your memorization checklist?", bn: "মুখস্থের তালিকা রিসেট করবেন?" };
+        if (done.size === 0 || !confirm(pick(ask))) return;
         done = new Set();
         render();
     });

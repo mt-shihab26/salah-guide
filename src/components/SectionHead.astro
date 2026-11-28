@@ -1,8 +1,11 @@
 ---
+import type { TText } from "@/lib/i18n";
+import T from "@/components/T.astro";
+
 interface TProps {
     id: string;
     badge: string;
-    title: string;
+    title: TText;
 }
 const { id, badge, title } = Astro.props as TProps;
 ---
@@ -21,7 +24,7 @@ const { id, badge, title } = Astro.props as TProps;
         id={id}
         class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(1.4rem,5vw,1.875rem)] font-bold tracking-tight"
     >
-        {title}
+        <T t={title} />
     </h2>
     <span
         aria-hidden="true"

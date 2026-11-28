@@ -1,19 +1,24 @@
 ---
 import { card } from "@/lib/ui";
+import T from "@/components/T.astro";
+import { L, type TL } from "@/lib/i18n";
 
 interface TProps {
-    note?: string;
+    note?: TL;
 }
 const { note } = Astro.props as TProps;
+const body = L(
+    "Bengali and English transliteration cannot perfectly represent every Arabic sound. Use it as a memorization aid, but learn the correct Arabic pronunciation from a qualified Quran teacher or reliable recitation.",
+    "বাংলা ও ইংরেজি উচ্চারণ দিয়ে আরবির প্রতিটি ধ্বনি নিখুঁতভাবে প্রকাশ করা যায় না। মুখস্থের সহায়ক হিসেবে এটি ব্যবহার করুন, তবে সঠিক আরবি উচ্চারণ একজন যোগ্য কুরআন শিক্ষক বা নির্ভরযোগ্য তিলাওয়াত থেকে শিখুন।",
+);
+const text = note ? L(`${body.en} ${note.en}`, `${body.bn} ${note.bn}`) : body;
 ---
 
 <aside class={`${card} mt-10 px-5 py-4.5`} aria-labelledby="important-title">
     <h2 id="important-title" class="mb-1.5 text-base font-semibold">
-        Important
+        <T t={L("Important", "গুরুত্বপূর্ণ")} />
     </h2>
     <p class="text-[0.92rem] text-muted-foreground">
-        Bengali and English transliteration cannot perfectly represent every Arabic sound. Use it as
-        a memorization aid, but learn the correct Arabic pronunciation from a qualified Quran
-        teacher or reliable recitation.{note && ` ${note}`}
+        <T t={text} />
     </p>
 </aside>

@@ -1,0 +1,31 @@
+---
+import type { TText } from "@/lib/i18n";
+import { mini } from "@/data/format";
+
+interface TProps {
+    t: TText;
+    md?: boolean;
+}
+const { t, md } = Astro.props as TProps;
+const fmt = (s: string) => (md ? mini(s) : s);
+---
+
+{typeof t === "string" ? (
+    md ? (
+        <Fragment set:html={mini(t)} />
+    ) : (
+        t
+    )
+) : md ? (
+    <>
+        <span data-l="en" set:html={fmt(t.en)} />
+        <span data-l="bn" lang="bn" set:html={fmt(t.bn)} />
+    </>
+) : (
+    <>
+        <span data-l="en">{t.en}</span>
+        <span data-l="bn" lang="bn">
+            {t.bn}
+        </span>
+    </>
+)}

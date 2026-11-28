@@ -7,17 +7,23 @@ import SectionHead from "@/components/SectionHead.astro";
 import Recitation from "@/components/Recitation.astro";
 import CardCheck from "@/components/CardCheck.astro";
 import Peek from "@/components/Peek.astro";
+import T from "@/components/T.astro";
+import { L, bnNum } from "@/lib/i18n";
 ---
 
 <section id="surahs" class="mt-11 scroll-mt-20" aria-labelledby="surahs-title" tabindex="-1">
-    <SectionHead id="surahs-title" badge="۞" title="Short Surahs" />
+    <SectionHead id="surahs-title" badge="۞" title={L("Short Surahs", "ছোট সূরা")} />
     <p
         class={`mb-3.5 border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground ${hide.instructions}`}
     >
-        Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them
-        in the order they appear in the Quran. Recite Bismillah before each one.
+        <T
+            t={L(
+                "Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them in the order they appear in the Quran. Recite Bismillah before each one.",
+                "আল-ফাতিহার পর এগুলোর যেকোনোটি পড়ুন। প্রতি রাকাতে ভিন্ন সূরা পড়ুন এবং কুরআনে যে ক্রমে আছে সেই ক্রমে পড়ুন। প্রতিটির আগে বিসমিল্লাহ পড়ুন।",
+            )}
+        />
     </p>
-    <Peek title="Show Bismillah">
+    <Peek title={L("Show Bismillah", "বিসমিল্লাহ দেখুন")}>
         <Recitation rec={bismillah} />
     </Peek>
     <div class="mt-3.5">
@@ -39,10 +45,15 @@ import Peek from "@/components/Peek.astro";
                             id={`surah-${s.id}-title`}
                             class="text-lg font-semibold tracking-tight sm:text-xl"
                         >
-                            {s.name}
+                            <T t={s.name} />
                         </h3>
                         <p class="mt-0.5 text-[0.8rem] text-muted-foreground">
-                            Surah {s.number} · {s.recitations.length} verses
+                            <T
+                                t={L(
+                                    `Surah ${s.number} · ${s.recitations.length} verses`,
+                                    `সূরা ${bnNum(s.number)} · ${bnNum(s.recitations.length)} আয়াত`,
+                                )}
+                            />
                         </p>
                     </div>
                     <CardCheck id={checkIdFor(`surah-${s.id}`)!} label={s.name} />

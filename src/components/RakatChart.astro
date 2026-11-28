@@ -3,30 +3,36 @@ import { rakatChart } from "@/data/tables";
 import SectionHead from "@/components/SectionHead.astro";
 
 const cell = "border-b px-3.5 py-3 text-left align-top";
+import T from "@/components/T.astro";
+import { L, ariaL, bnNum } from "@/lib/i18n";
 ---
 
 <section id="rakats" class="mt-11 scroll-mt-20" aria-labelledby="rakats-title" tabindex="-1">
-    <SectionHead id="rakats-title" badge="#" title="Rakats of each prayer" />
+    <SectionHead
+        id="rakats-title"
+        badge="#"
+        title={L("Rakats of each prayer", "প্রতি ওয়াক্তের রাকাত")}
+    />
     <div
         class="scrollbar-slim overflow-x-auto border bg-card"
         role="region"
-        aria-label="Rakat chart"
+        {...ariaL(L("Rakat chart", "রাকাতের তালিকা"))}
         tabindex="0"
     >
         <table class="w-full border-collapse text-sm">
             <thead class="bg-muted text-xs text-muted-foreground">
                 <tr>
                     <th scope="col" class={`${cell} font-medium`}>
-                        Prayer
+                        <T t={L("Prayer", "নামাজ")} />
                     </th>
                     <th scope="col" class={`${cell} font-medium`}>
-                        Before
+                        <T t={L("Before", "আগে")} />
                     </th>
                     <th scope="col" class={`${cell} font-medium`}>
-                        Fard
+                        <T t={L("Fard", "ফরজ")} />
                     </th>
                     <th scope="col" class={`${cell} font-medium`}>
-                        After
+                        <T t={L("After", "পরে")} />
                     </th>
                 </tr>
             </thead>
@@ -34,20 +40,28 @@ const cell = "border-b px-3.5 py-3 text-left align-top";
                 {rakatChart.map((r) => (
                     <tr class="hover:bg-muted/60">
                         <th scope="row" class={`${cell} font-semibold whitespace-nowrap`}>
-                            {r.prayer}
+                            <T t={r.prayer} />
                         </th>
-                        <td class={cell}>{r.before}</td>
-                        <td class={`${cell} font-semibold whitespace-nowrap text-primary`}>
-                            {r.fard} Fard
+                        <td class={cell}>
+                            <T t={r.before} />
                         </td>
-                        <td class={cell}>{r.after}</td>
+                        <td class={`${cell} font-semibold whitespace-nowrap text-primary`}>
+                            <T t={L(`${r.fard} Fard`, `${bnNum(r.fard)} ফরজ`)} />
+                        </td>
+                        <td class={cell}>
+                            <T t={r.after} />
+                        </td>
                     </tr>
                 ))}
             </tbody>
         </table>
     </div>
     <p class="mt-2.5 text-[0.82rem] text-muted-foreground">
-        * Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed
-        after Isha. On Friday, Jumu'ah replaces Dhuhr.
+        <T
+            t={L(
+                "* Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed after Isha. On Friday, Jumu'ah replaces Dhuhr.",
+                "* সুন্নাতে গায়রে মুয়াক্কাদা (উত্তম, তবে জোরালো নয়)। বিতর (৩ রাকাত, ওয়াজিব) এশার পর পড়া হয়। শুক্রবারে যোহরের বদলে জুমা পড়া হয়।",
+            )}
+        />
     </p>
 </section>

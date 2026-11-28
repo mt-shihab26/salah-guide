@@ -1,6 +1,7 @@
 ---
 import type { TRecitation } from "@/types/salah";
-import { mini } from "@/data/format";
+import T from "@/components/T.astro";
+import { L, bnNum } from "@/lib/i18n";
 import { hide } from "@/lib/ui";
 
 interface TProps {
@@ -17,8 +18,9 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
     {rec.lead && (
         <p
             class={`mb-2.5 text-sm font-medium text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`}
-            set:html={mini(rec.lead)}
-        />
+        >
+            <T t={rec.lead} md />
+        </p>
     )}
     {rec.repeat && (
         <p class="mb-2.5 inline-flex items-center gap-1.5 bg-gold px-2.5 py-0.5 text-xs font-semibold text-black/80">
@@ -32,7 +34,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                     stroke-linejoin="round"
                 />
             </svg>
-            Recite {rec.repeat} times
+            <T t={L(`Recite ${rec.repeat} times`, `${bnNum(rec.repeat)} বার পড়ুন`)} />
         </p>
     )}
     <div class="relative">
@@ -54,11 +56,18 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                     stroke-width="2"
                 ></circle>
             </svg>
-            <span data-reveal-label>Tap to reveal</span>
+            <span class="reveal-show">
+                <T t={L("Tap to reveal", "দেখতে ট্যাপ করুন")} />
+            </span>
+            <span class="reveal-hide">
+                <T t={L("Hide", "লুকান")} />
+            </span>
         </button>
         <dl data-rec-body class="m-0 grid gap-3.5 transition-[filter] duration-200">
             <div class={`grid gap-1 ${hide.ar}`}>
-                <dt class={label}>Arabic</dt>
+                <dt class={label}>
+                    <T t={L("Arabic", "আরবি")} />
+                </dt>
                 <dd
                     class="m-0 border-r-2 border-primary bg-background/70 px-4 py-2 text-right font-ar text-[calc(1.75rem*var(--ar-scale))] leading-loose"
                     lang="ar"
@@ -68,7 +77,9 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                 </dd>
             </div>
             <div class={`grid gap-1 ${hide.bnPron}`}>
-                <dt class={label}>Bangla pronunciation</dt>
+                <dt class={label}>
+                    <T t={L("Bangla pronunciation", "বাংলা উচ্চারণ")} />
+                </dt>
                 <dd
                     class="m-0 text-[1.05rem] font-semibold whitespace-pre-line text-primary"
                     lang="bn"
@@ -77,19 +88,25 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                 </dd>
             </div>
             <div class={`grid gap-1 ${hide.enPron}`}>
-                <dt class={label}>English pronunciation</dt>
+                <dt class={label}>
+                    <T t={L("English pronunciation", "ইংরেজি উচ্চারণ")} />
+                </dt>
                 <dd class="m-0 text-[1.05rem] font-medium whitespace-pre-line italic">
                     {rec.enPron}
                 </dd>
             </div>
             <div class={`grid gap-1 ${hide.bnMean}`}>
-                <dt class={label}>Bangla meaning</dt>
+                <dt class={label}>
+                    <T t={L("Bangla meaning", "বাংলা অর্থ")} />
+                </dt>
                 <dd class="m-0" lang="bn">
                     {rec.bnMean}
                 </dd>
             </div>
             <div class={`grid gap-1 ${hide.enMean}`}>
-                <dt class={label}>English meaning</dt>
+                <dt class={label}>
+                    <T t={L("English meaning", "ইংরেজি অর্থ")} />
+                </dt>
                 <dd class="m-0 text-muted-foreground">{rec.enMean}</dd>
             </div>
         </dl>

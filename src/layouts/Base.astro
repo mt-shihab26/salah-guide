@@ -4,6 +4,8 @@ import "@fontsource-variable/noto-sans-bengali";
 import "@fontsource/amiri/400.css";
 import "@fontsource/amiri/700.css";
 import "@/styles/main.css";
+import T from "@/components/T.astro";
+import { L } from "@/lib/i18n";
 
 interface TProps {
     title: string;
@@ -51,6 +53,11 @@ const { title, description } = Astro.props as TProps;
                     if (s.tx) d.style.setProperty("--tx-scale", s.tx / 100);
                     if (localStorage.getItem("salah:practice") === "1")
                         d.setAttribute("data-practice", "");
+                    var lang = localStorage.getItem("salah:lang");
+                    if (lang !== "bn" && lang !== "en")
+                        lang = /^bn\b/i.test(navigator.language || "") ? "bn" : "en";
+                    d.setAttribute("data-ui-lang", lang);
+                    d.lang = lang;
                     var c = JSON.parse(localStorage.getItem("salah:layout") || "{}");
                     for (var p in c)
                         if (c[p] === true) d.setAttribute("data-" + p + "-collapsed", "");
@@ -67,8 +74,18 @@ const { title, description } = Astro.props as TProps;
             class="fixed -top-16 left-4 z-[100] bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
             href="#main"
         >
-            Skip to content
+            <T t={L("Skip to content", "মূল অংশে যান")} />
         </a>
         <slot />
+        <script>
+            import { applyLang, setLang } from "@/lib/lang";
+
+            applyLang();
+            document.addEventListener("click", (e) => {
+                const btn = (e.target as HTMLElement).closest("[data-lang-toggle]");
+                if (!btn) return;
+                setLang(document.documentElement.dataset.uiLang === "bn" ? "en" : "bn");
+            });
+        </script>
     </body>
 </html>

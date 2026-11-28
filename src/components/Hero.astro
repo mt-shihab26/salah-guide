@@ -3,23 +3,28 @@ import { steps } from "@/data/steps";
 import { surahs } from "@/data/surahs";
 import { checklist } from "@/data/checklist";
 import { btn } from "@/lib/ui";
+import T from "@/components/T.astro";
+import { L, ariaL } from "@/lib/i18n";
 import HeroSurface from "@/components/HeroSurface.astro";
 
 const stats = [
-    { value: steps.length, label: "Steps" },
-    { value: surahs.length, label: "Short Surahs" },
-    { value: checklist.reduce((n, g) => n + g.items.length, 0), label: "To memorize" },
+    { value: steps.length, label: L("Steps", "ধাপ") },
+    { value: surahs.length, label: L("Short Surahs", "ছোট সূরা") },
+    {
+        value: checklist.reduce((n, g) => n + g.items.length, 0),
+        label: L("To memorize", "মুখস্থ করার"),
+    },
 ];
 const resume = checklist
     .flatMap((g) => g.items)
     .filter((it) => !it.step.startsWith("surah-"))
     .map((it) => ({ id: it.id, step: it.step, label: it.label }));
 const tags = [
-    "Arabic",
-    "Bangla pronunciation",
-    "English pronunciation",
-    "Bangla meaning",
-    "English meaning",
+    L("Arabic", "আরবি"),
+    L("Bangla pronunciation", "বাংলা উচ্চারণ"),
+    L("English pronunciation", "ইংরেজি উচ্চারণ"),
+    L("Bangla meaning", "বাংলা অর্থ"),
+    L("English meaning", "ইংরেজি অর্থ"),
 ];
 ---
 
@@ -28,25 +33,34 @@ const tags = [
         <div>
             <p class="inline-flex items-center gap-2 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 ring-1 ring-white/20 backdrop-blur">
                 <span class="size-1.5 bg-gold"></span>
-                Step-by-step guide
+                <T t={L("Step-by-step guide", "ধাপে ধাপে গাইড")} />
             </p>
             <h1
                 id="hero-title"
                 class="mt-5 text-[clamp(2.5rem,8vw,4rem)] leading-[1.05] font-bold tracking-tight"
             >
-                Salah <span class="text-gold">Guide</span>
+                <span data-l="en">
+                    Salah <span class="text-gold">Guide</span>
+                </span>
+                <span data-l="bn" lang="bn">
+                    সালাত <span class="text-gold">গাইড</span>
+                </span>
             </h1>
             <p class="mt-4 max-w-[36rem] text-[1.05rem] text-white/80">
-                Every recitation of Salah — 2, 3 and 4 rakat prayers, Witr, and the adhkar after
-                Salah — with the original Arabic, pronunciation and meaning.
+                <T
+                    t={L(
+                        "Every recitation of Salah — 2, 3 and 4 rakat prayers, Witr, and the adhkar after Salah — with the original Arabic, pronunciation and meaning.",
+                        "নামাজের প্রতিটি তিলাওয়াত — ২, ৩ ও ৪ রাকাতের নামাজ, বিতর এবং নামাজের পরের জিকির — মূল আরবি, উচ্চারণ ও অর্থসহ।",
+                    )}
+                />
             </p>
             <ul
                 class="mt-5 flex list-none flex-wrap gap-1.5 p-0"
-                aria-label="Included on every recitation"
+                {...ariaL(L("Included on every recitation", "প্রতিটি তিলাওয়াতে যা থাকে"))}
             >
                 {tags.map((t) => (
                     <li class="bg-white/10 px-2.5 py-1 text-xs font-medium text-white/90 ring-1 ring-white/15">
-                        {t}
+                        <T t={t} />
                     </li>
                 ))}
             </ul>
@@ -54,7 +68,7 @@ const tags = [
                 <a
                     class={`${btn} min-h-11 border-transparent bg-white px-6 text-[0.95rem] text-emerald-900 hover:bg-white/90`}
                     href="#niyyah"
-                    data-continue
+                    data-continue={JSON.stringify(resume)}
                 >
                     <span data-continue-label>Start learning</span>
                     <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
@@ -72,7 +86,7 @@ const tags = [
                     class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
                     href="/surahs"
                 >
-                    Short Surahs
+                    <T t={L("Short Surahs", "ছোট সূরা")} />
                 </a>
                 <button
                     class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
@@ -80,7 +94,7 @@ const tags = [
                     data-open-settings
                     aria-haspopup="dialog"
                 >
-                    Customize display
+                    <T t={L("Customize display", "দেখার ধরন বদলান")} />
                 </button>
             </div>
         </div>
@@ -100,7 +114,9 @@ const tags = [
     <dl class="mt-9 grid grid-cols-3 divide-x divide-white/15 bg-black/15 py-3.5 ring-1 ring-white/10">
         {stats.map((s) => (
             <div class="px-3 text-center">
-                <dt class="text-xs text-white/70">{s.label}</dt>
+                <dt class="text-xs text-white/70">
+                    <T t={s.label} />
+                </dt>
                 <dd class="m-0 mt-0.5 text-2xl font-bold tabular-nums">{s.value}</dd>
             </div>
         ))}
@@ -124,23 +140,18 @@ const tags = [
             ></path>
         </svg>
         <span>
-            Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may
-            vary between madhhabs.
+            <T
+                t={L(
+                    "Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may vary between madhhabs.",
+                    "বাংলাদেশে প্রচলিত সুন্নি হানাফি পদ্ধতি অনুসরণ করা হয়েছে। কিছু বিষয় মাজহাব ভেদে ভিন্ন হতে পারে।",
+                )}
+            />
         </span>
     </p>
 </HeroSurface>
 
-<script define:vars={{ resume }}>
-    try {
-        const done = new Set(JSON.parse(localStorage.getItem("salah:checklist") || "{}").ids ?? []);
-        if (done.size) {
-            const next = resume.find((it) => !done.has(it.id));
-            const link = document.querySelector("[data-continue]");
-            const label = link?.querySelector("[data-continue-label]");
-            if (link && label) {
-                link.setAttribute("href", `#${next ? next.step : "niyyah"}`);
-                label.textContent = next ? `Continue: ${next.label}` : "Review from the start";
-            }
-        }
-    } catch {}
+<script>
+    import { initContinue } from "@/lib/resume";
+
+    initContinue();
 </script>

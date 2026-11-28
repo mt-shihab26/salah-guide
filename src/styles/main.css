@@ -121,7 +121,7 @@
     * {
         @apply border-border outline-ring/50;
     }
-    [lang="bn"] {
+    [lang="bn"]:not(html) {
         @apply font-bn;
     }
 }
@@ -349,4 +349,14 @@
     *::after {
         animation: none !important;
     }
+}
+
+/* Interface language: every UI string is rendered in both languages */
+html:not([data-ui-lang="bn"]) [data-l="bn"],
+html[data-ui-lang="bn"] [data-l="en"] {
+    display: none !important;
+}
+[data-rec][data-revealed] .reveal-show,
+[data-rec]:not([data-revealed]) .reveal-hide {
+    display: none !important;
 }

@@ -1,6 +1,9 @@
 ---
+import type { TText } from "@/lib/i18n";
+import T from "@/components/T.astro";
+
 interface TProps {
-    title: string;
+    title: TText;
 }
 const { title } = Astro.props as TProps;
 ---
@@ -22,7 +25,7 @@ const { title } = Astro.props as TProps;
                 stroke-linecap="round"
             ></path>
         </svg>
-        {title}
+        <T t={title} />
     </summary>
     <div class="grid gap-3 px-3 pb-3">
         <slot />

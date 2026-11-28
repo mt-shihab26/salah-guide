@@ -1,14 +1,16 @@
+import { L } from "@/lib/i18n";
+
 export const pages = [
     {
         id: "salah",
-        label: "Salah Steps",
-        desc: "Every recitation of Salah, step by step",
+        label: L("Salah Steps", "নামাজের ধাপ"),
+        desc: L("Every recitation of Salah, step by step", "নামাজের প্রতিটি তিলাওয়াত, ধাপে ধাপে"),
         href: "/salah",
     },
     {
         id: "surahs",
-        label: "Short Surahs",
-        desc: "Surahs to recite after Al-Fatihah",
+        label: L("Short Surahs", "ছোট সূরা"),
+        desc: L("Surahs to recite after Al-Fatihah", "আল-ফাতিহার পর পড়ার সূরা"),
         href: "/surahs",
     },
 ];

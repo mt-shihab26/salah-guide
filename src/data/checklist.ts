@@ -1,52 +1,69 @@
+import { L } from "@/lib/i18n";
 import { surahs } from "@/data/surahs";
 
 export const checklist = [
     {
-        group: "First & Second Rakat",
+        group: L("First & Second Rakat", "প্রথম ও দ্বিতীয় রাকাত"),
 
         items: [
-            { id: "c-takbir", label: "Takbir", step: "takbir" },
-            { id: "c-sana", label: "Sana", step: "sana" },
-            { id: "c-taawwudh", label: "Ta'awwudh", step: "taawwudh" },
-            { id: "c-tasmiyah", label: "Tasmiyah", step: "tasmiyah" },
-            { id: "c-fatiha", label: "Surah Al-Fatihah", step: "fatiha" },
-            { id: "c-ruku", label: "Ruku Tasbih", step: "ruku" },
-            { id: "c-qawma", label: "Rising from Ruku", step: "qawma" },
-            { id: "c-sujood", label: "Sujood Tasbih", step: "sujood-1" },
-            { id: "c-jalsa", label: "Dua between Sujood", step: "jalsa" },
+            { id: "c-takbir", label: L("Takbir", "তাকবির"), step: "takbir" },
+            { id: "c-sana", label: L("Sana", "ছানা"), step: "sana" },
+            { id: "c-taawwudh", label: L("Ta'awwudh", "তাআউউজ"), step: "taawwudh" },
+            { id: "c-tasmiyah", label: L("Tasmiyah", "তাসমিয়া"), step: "tasmiyah" },
+            { id: "c-fatiha", label: L("Surah Al-Fatihah", "সূরা আল-ফাতিহা"), step: "fatiha" },
+            { id: "c-ruku", label: L("Ruku Tasbih", "রুকুর তাসবিহ"), step: "ruku" },
+            { id: "c-qawma", label: L("Rising from Ruku", "রুকু থেকে ওঠা"), step: "qawma" },
+            { id: "c-sujood", label: L("Sujood Tasbih", "সিজদার তাসবিহ"), step: "sujood-1" },
+            {
+                id: "c-jalsa",
+                label: L("Dua between Sujood", "দুই সিজদার মাঝের দোয়া"),
+                step: "jalsa",
+            },
         ],
     },
     {
-        group: "3 & 4 Rakat · Witr",
+        group: L("3 & 4 Rakat · Witr", "৩ ও ৪ রাকাত · বিতর"),
 
         items: [
-            { id: "c-qaida", label: "First Sitting (Tashahhud only)", step: "qaida-ula" },
-            { id: "c-fatiha-34", label: "Al-Fatihah in 3rd & 4th rakat", step: "fatiha-34" },
-            { id: "c-qunut", label: "Dua Qunut", step: "qunut" },
+            {
+                id: "c-qaida",
+                label: L("First Sitting (Tashahhud only)", "প্রথম বৈঠক (শুধু তাশাহহুদ)"),
+                step: "qaida-ula",
+            },
+            {
+                id: "c-fatiha-34",
+                label: L("Al-Fatihah in 3rd & 4th rakat", "৩য় ও ৪র্থ রাকাতে আল-ফাতিহা"),
+                step: "fatiha-34",
+            },
+            { id: "c-qunut", label: L("Dua Qunut", "দোয়া কুনুত"), step: "qunut" },
         ],
     },
     {
-        group: "Final Sitting",
+        group: L("Final Sitting", "শেষ বৈঠক"),
 
         items: [
-            { id: "c-tashahhud", label: "Tashahhud", step: "tashahhud" },
-            { id: "c-durood", label: "Durood Ibrahim", step: "durood" },
-            { id: "c-dua", label: "Dua Masura", step: "dua-masura" },
-            { id: "c-taslim", label: "Taslim", step: "taslim" },
+            { id: "c-tashahhud", label: L("Tashahhud", "তাশাহহুদ"), step: "tashahhud" },
+            { id: "c-durood", label: L("Durood Ibrahim", "দরুদে ইবরাহিম"), step: "durood" },
+            { id: "c-dua", label: L("Dua Masura", "দোয়া মাসুরা"), step: "dua-masura" },
+            { id: "c-taslim", label: L("Taslim", "সালাম"), step: "taslim" },
         ],
     },
     {
-        group: "Short Surahs",
+        group: L("Short Surahs", "ছোট সূরা"),
 
         items: surahs.map((s) => ({ id: `c-s-${s.id}`, label: s.name, step: `surah-${s.id}` })),
     },
     {
-        group: "After Salah",
+        group: L("After Salah", "নামাজের পর"),
 
         items: [
-            { id: "c-istighfar", label: "Istighfar and Dua", step: "istighfar" },
-            { id: "c-tasbih", label: "Tasbih", step: "tasbih" },
-            { id: "c-kursi", label: "Ayatul Kursi", step: "ayatul-kursi" },
+            {
+                id: "c-istighfar",
+                label: L("Istighfar and Dua", "ইস্তিগফার ও দোয়া"),
+                step: "istighfar",
+            },
+            { id: "c-tasbih", label: L("Tasbih", "তাসবিহ"), step: "tasbih" },
+            { id: "c-kursi", label: L("Ayatul Kursi", "আয়াতুল কুরসি"), step: "ayatul-kursi" },
         ],
     },
 ];
