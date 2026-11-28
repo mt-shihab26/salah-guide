@@ -44,7 +44,7 @@ const { title, description, current } = Astro.props as TProps;
         {current === "surahs" ? "Surahs" : "Steps"}
     </button>
 
-    <Checklist home={current === "salah" ? "" : "/"} />
+    <Checklist home={current === "salah" ? "" : "/salah"} />
 
     <div data-drawer-backdrop hidden class="fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity data-[open]:opacity-100"></div>
 

@@ -6,6 +6,9 @@ export default defineConfig({
     build: {
         inlineStylesheets: "always",
     },
+    redirects: {
+        "/": "/salah",
+    },
     vite: {
         plugins: [tailwindcss()],
     },
