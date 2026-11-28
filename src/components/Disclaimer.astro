@@ -1,0 +1,19 @@
+---
+import { card } from "@/lib/ui";
+
+interface TProps {
+    note?: string;
+}
+const { note } = Astro.props as TProps;
+---
+
+<aside class={`${card} mt-10 px-5 py-4.5`} aria-labelledby="important-title">
+    <h2 id="important-title" class="mb-1.5 text-base font-semibold">
+        Important
+    </h2>
+    <p class="text-[0.92rem] text-muted-foreground">
+        Bengali and English transliteration cannot perfectly represent every Arabic sound. Use it as
+        a memorization aid, but learn the correct Arabic pronunciation from a qualified Quran
+        teacher or reliable recitation.{note && ` ${note}`}
+    </p>
+</aside>

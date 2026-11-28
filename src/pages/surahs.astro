@@ -1,6 +1,8 @@
 ---
 import Page from "@/layouts/Page.astro";
+import SurahsHero from "@/components/SurahsHero.astro";
 import Surahs from "@/components/Surahs.astro";
+import Disclaimer from "@/components/Disclaimer.astro";
 ---
 
 <Page
@@ -8,5 +10,7 @@ import Surahs from "@/components/Surahs.astro";
     description="Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning."
     current="surahs"
 >
+    <SurahsHero />
     <Surahs />
+    <Disclaimer />
 </Page>
