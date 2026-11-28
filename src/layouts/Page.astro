@@ -82,9 +82,12 @@ const { title, description, current } = Astro.props as TProps;
         }
     };
 
-    // Collapsed desktop sidebar is page state: ?sidebar=collapsed
+    // Collapsed desktop sidebar is remembered on this device.
     const saveLayout = () => {
-        setParams({ sidebar: root.hasAttribute("data-toc-collapsed") ? "collapsed" : null });
+        try {
+            const toc = root.hasAttribute("data-toc-collapsed");
+            localStorage.setItem("salah:layout", JSON.stringify({ toc }));
+        } catch {}
     };
 
     const setCollapsed = (panel: HTMLElement, collapsed: boolean) => {

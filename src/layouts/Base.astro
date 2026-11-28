@@ -63,13 +63,11 @@ const { title, description } = Astro.props as TProps;
                         lang = /^bn\b/i.test(navigator.language || "") ? "bn" : "en";
                     d.setAttribute("data-ui-lang", lang);
                     d.lang = lang;
-                    // Page state lives in the URL (settings stay in localStorage above).
-                    var q = new URLSearchParams(location.search);
-                    if (q.has("practice")) d.setAttribute("data-practice", "");
-                    if (q.get("sidebar") === "collapsed") d.setAttribute("data-toc-collapsed", "");
-                    ["salah:practice", "salah:layout", "salah:toc-groups"].forEach(function (k) {
-                        localStorage.removeItem(k);
-                    });
+                    // Preferences remembered on this device: practice mode and sidebar layout.
+                    if (localStorage.getItem("salah:practice") === "1")
+                        d.setAttribute("data-practice", "");
+                    var c = JSON.parse(localStorage.getItem("salah:layout") || "{}");
+                    if (c.toc === true) d.setAttribute("data-toc-collapsed", "");
                 } catch (e) {}
             })();
         </script>

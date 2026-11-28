@@ -302,7 +302,6 @@ const railLink =
 <script>
     import { pick } from "@/lib/lang";
     import { t } from "@/lib/i18n";
-    import { getParam, setParams } from "@/lib/url";
 
     const toc = document.getElementById("toc")!;
     const scroller = toc.querySelector<HTMLElement>("[data-toc-scroll]")!;
@@ -315,8 +314,12 @@ const railLink =
     );
     const railLinks = [...toc.querySelectorAll<HTMLAnchorElement>("[data-rail]")];
 
-    // Folded sections are page state: ?fold=r1,final
-    const closed = (getParam("fold") ?? "").split(",").filter(Boolean);
+    // Folded sections are remembered on this device.
+    const GROUPS_KEY = "salah:toc-groups";
+    let closed: string[] = [];
+    try {
+        closed = JSON.parse(localStorage.getItem(GROUPS_KEY) || "[]");
+    } catch {}
 
     const syncFold = () => {
         const allClosed = groups.every((g) => !g.open);
@@ -334,8 +337,10 @@ const railLink =
     };
 
     const saveGroups = () => {
-        const ids = groups.filter((g) => !g.open).map((g) => g.dataset.tocGroup!);
-        setParams({ fold: ids.length ? ids.join(",") : null });
+        try {
+            const ids = groups.filter((g) => !g.open).map((g) => g.dataset.tocGroup!);
+            localStorage.setItem(GROUPS_KEY, JSON.stringify(ids));
+        } catch {}
         syncFold();
     };
 

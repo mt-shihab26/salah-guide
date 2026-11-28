@@ -206,8 +206,6 @@ const prayBtn =
 </header>
 
 <script>
-    import { setParams } from "@/lib/url";
-
     const root = document.documentElement;
     let lastY = scrollY;
     let ticking = false;
@@ -255,7 +253,9 @@ const prayBtn =
         document
             .querySelectorAll<HTMLElement>("[data-rec][data-revealed]")
             .forEach((r) => setRevealed(r, false));
-        setParams({ practice: on ? "" : null });
+        try {
+            localStorage.setItem("salah:practice", on ? "1" : "0");
+        } catch {}
     };
 
     practiceBtn.addEventListener("click", () => setPractice(!root.hasAttribute("data-practice")));
