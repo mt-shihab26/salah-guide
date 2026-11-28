@@ -6,5 +6,6 @@
 - Use the `type` keyword for TypeScript types, never `interface` (e.g. `type TProps = { … };`).
 - Don't add comments to code. Only write one when the user asks for it.
 - Name every file in kebab-case (e.g. `step-card.astro`, `prayer-times.ts`).
-- Components used by one page go in `src/components/screens/<page>/`; shared ones go in `src/components/elements/`, are exported from `src/components/elements/index.ts` and imported from the barrel, e.g. `import { T, StepCard } from "@/components/elements";` (files inside `elements/` import their siblings directly).
-- Never write inline SVG icons. Each icon is its own component in `src/components/icons/` (built on `icon.astro`) and is exported from `src/components/icons/index.ts`; import it from the barrel, e.g. `import { IconName } from "@/components/icons";` (icon files themselves import `icon.astro` directly).
+- Components used by one page go in `src/components/screens/<page>/`; shared ones go in `src/components/elements/`, are exported from `src/components/elements/index.ts` and imported from the barrel, e.g. `import { T, StepCard } from "@/components/elements";`.
+- Never write inline SVG icons. Each icon is its own component in `src/components/icons/` (built on `icon.astro`) and is exported from `src/components/icons/index.ts`; import it from the barrel, e.g. `import { IconName } from "@/components/icons";`.
+- Import style: put type imports in their own `import type { … }` line (never inline `type X` inside a value import), import components only from their folder's `index.ts` barrel (`@/components/elements`, `@/components/icons`, `@/components/screens/<page>`, `@/layouts`), even from inside the same folder, and leave one blank line between import statements.

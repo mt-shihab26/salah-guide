@@ -1,4 +1,7 @@
-import { t, withLang, type TL, type TLang } from "@/lib/i18n";
+import type { TL, TLang } from "@/lib/i18n";
+
+import { t, withLang } from "@/lib/i18n";
+
 import type { TStep } from "@/types/salah";
 
 export const langPaths = () => [{ params: { lang: undefined } }, { params: { lang: "bn" } }];

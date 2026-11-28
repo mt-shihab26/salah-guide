@@ -1,9 +1,15 @@
 ---
 import { IconClose, IconDownload } from "@/components/icons";
+
 import { layers } from "@/data/layers";
+
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
-import T from "@/components/elements/t.astro";
-import { t, ariaL, langOf, type TL } from "@/lib/i18n";
+
+import { T } from "@/components/elements";
+
+import type { TL } from "@/lib/i18n";
+
+import { t, ariaL, langOf } from "@/lib/i18n";
 
 type TProps = {
     cardKeys?: boolean;
@@ -321,8 +327,12 @@ const switchTrack =
 </dialog>
 
 <script>
-    import { lang, pick, setLang, type TLang } from "@/lib/lang";
+    import type { TLang } from "@/lib/lang";
+
+    import { lang, pick, setLang } from "@/lib/lang";
+
     import { bnNum, t } from "@/lib/i18n";
+
     import type { TLayerKey, TSettings, TTheme } from "@/types/settings";
 
     const KEY = "salah:settings";

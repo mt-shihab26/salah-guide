@@ -1,10 +1,15 @@
 ---
 import { IconCheck, IconChevronLeft, IconChevronRight, IconClose } from "@/components/icons";
+
 import { prayers } from "@/data/prayers";
+
 import { t, ariaL, langOf, withLang } from "@/lib/i18n";
+
 import { btn, btnOutline, btnPrimary } from "@/lib/ui";
+
 import { T } from "@/components/elements";
-import PrayTools from "@/components/screens/pray/pray-tools.astro";
+
+import { PrayTools } from "@/components/screens/pray";
 
 const lang = langOf(Astro.url);
 const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0.95rem]`;
@@ -147,10 +152,16 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
 </div>
 
 <script>
-    import { afterSalah, sequenceFor, type TPrayKind, type TPraySlot } from "@/data/prayers";
+    import type { TPrayKind, TPraySlot } from "@/data/prayers";
+
+    import { afterSalah, sequenceFor } from "@/data/prayers";
+
     import { t, tf } from "@/lib/i18n";
+
     import { pick } from "@/lib/lang";
+
     import { cloneCard, inScrollX, keepAwake } from "@/lib/overlay";
+
     import { getParam, setParams } from "@/lib/url";
 
     const root = document.getElementById("pray")!;

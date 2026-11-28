@@ -1,8 +1,11 @@
 import type { TKey } from "@/i18n/en";
 
 import { mkdirSync, writeFileSync } from "fs";
+
 import { tmpdir } from "os";
+
 import { join } from "path";
+
 import { bn } from "@/i18n/bn";
 
 const pages: { id: string; title: TKey; sub: TKey }[] = [

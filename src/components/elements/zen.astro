@@ -1,8 +1,11 @@
 ---
 import { IconCheck, IconChevronLeft, IconChevronRight, IconClose } from "@/components/icons";
+
 import { t, ariaL } from "@/lib/i18n";
+
 import { btnOutline, iconBtn } from "@/lib/ui";
-import T from "@/components/elements/t.astro";
+
+import { T } from "@/components/elements";
 ---
 
 <div
@@ -71,8 +74,11 @@ import T from "@/components/elements/t.astro";
 
 <script>
     import { tf } from "@/lib/i18n";
+
     import { pick } from "@/lib/lang";
+
     import { cloneCard, inScrollX, keepAwake, lockPage } from "@/lib/overlay";
+
     import { getParam, setParams } from "@/lib/url";
 
     const root = document.getElementById("zen")!;

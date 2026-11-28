@@ -1,7 +1,12 @@
 ---
-import T from "@/components/elements/t.astro";
+import { T } from "@/components/elements";
+
 import { refUrl } from "@/data/refs";
-import { t, tf, type TKey } from "@/lib/i18n";
+
+import type { TKey } from "@/lib/i18n";
+
+import { t, tf } from "@/lib/i18n";
+
 import type { TRef, TRefNote, TRefSource } from "@/types/salah";
 
 type TProps = {

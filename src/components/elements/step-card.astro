@@ -1,21 +1,31 @@
 ---
 import { IconChevronRight } from "@/components/icons";
+
 import type { TStep } from "@/types/salah";
+
 import { steps } from "@/data/steps";
+
 import { bismillah } from "@/data/recitations";
+
 import { checkIdFor } from "@/data/checklist";
-import T from "@/components/elements/t.astro";
+
+import {
+    CardCheck,
+    Peek,
+    Posture,
+    Recitation,
+    RukuTable,
+    ShareButton,
+    Sources,
+    T,
+    ZenButton,
+} from "@/components/elements";
+
 import { t, tf, num, langOf, withLang } from "@/lib/i18n";
+
 import { card, hide } from "@/lib/ui";
-import Recitation from "@/components/elements/recitation.astro";
-import CardCheck from "@/components/elements/card-check.astro";
-import ZenButton from "@/components/elements/zen-button.astro";
-import ShareButton from "@/components/elements/share-button.astro";
-import Posture from "@/components/elements/posture.astro";
-import Sources from "@/components/elements/sources.astro";
+
 import { stepRefs } from "@/data/refs";
-import Peek from "@/components/elements/peek.astro";
-import RukuTable from "@/components/elements/ruku-table.astro";
 
 type TProps = {
     step: TStep;

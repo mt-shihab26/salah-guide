@@ -1,7 +1,11 @@
 ---
 import { BaseLayout } from "@/layouts";
+
 import { Checklist, Header, Review, Settings, Sidebar, T, Zen } from "@/components/elements";
-import { t, langOf, withLang, type TL } from "@/lib/i18n";
+
+import type { TL } from "@/lib/i18n";
+
+import { t, langOf, withLang } from "@/lib/i18n";
 
 type TProps = {
     title: TL;
@@ -80,6 +84,7 @@ const {
 
 <script>
     import { lockPage } from "@/lib/overlay";
+
     import { getParam, setParams } from "@/lib/url";
 
     const root = document.documentElement;

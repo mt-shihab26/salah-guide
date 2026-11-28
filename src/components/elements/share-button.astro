@@ -1,6 +1,9 @@
 ---
 import { IconShare } from "@/components/icons";
-import { t, ariaL, tipL, type TL } from "@/lib/i18n";
+
+import type { TL } from "@/lib/i18n";
+
+import { t, ariaL, tipL } from "@/lib/i18n";
 
 type TProps = {
     id: string;
@@ -22,7 +25,9 @@ const { id, label = t("Share this step") } = Astro.props as TProps;
 
 <script>
     import { t } from "@/lib/i18n";
+
     import { lang, pick } from "@/lib/lang";
+
     import { flashTip } from "@/lib/tip";
 
     document.addEventListener("click", async (e) => {

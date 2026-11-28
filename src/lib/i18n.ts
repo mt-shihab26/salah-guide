@@ -1,4 +1,5 @@
 import { bn, bnDigits } from "@/i18n/bn";
+
 import type { TKey } from "@/i18n/en";
 
 export type { TKey };

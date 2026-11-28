@@ -1,11 +1,20 @@
 ---
 import "@fontsource-variable/inter";
+
 import "@fontsource-variable/noto-sans-bengali";
+
 import "@fontsource/amiri/400.css";
+
 import "@fontsource/amiri/700.css";
+
 import "@/styles/main.css";
+
 import { T } from "@/components/elements";
-import { enPath, langOf, t, withLang, type TL } from "@/lib/i18n";
+
+import type { TL } from "@/lib/i18n";
+
+import { enPath, langOf, t, withLang } from "@/lib/i18n";
+
 import { pwaInfo } from "virtual:pwa-info";
 
 type TProps = {
@@ -137,7 +146,9 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
         <slot />
         <script>
             import { applyLang } from "@/lib/lang";
+
             import { initPractice } from "@/lib/practice";
+
             import { registerSW } from "virtual:pwa-register";
 
             applyLang();

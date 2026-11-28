@@ -1,5 +1,6 @@
 ---
 import { IconCheck, IconChevronDown, IconFlagBd, IconFlagGb } from "@/components/icons";
+
 import { ariaL, enPath, langOf, t, withLang } from "@/lib/i18n";
 
 const lang = langOf(Astro.url);
@@ -59,7 +60,9 @@ const CurrentFlag = current.flag;
 </div>
 
 <script>
-    import { setLang, type TLang } from "@/lib/lang";
+    import type { TLang } from "@/lib/lang";
+
+    import { setLang } from "@/lib/lang";
 
     document.querySelectorAll<HTMLElement>("[data-lang-menu]").forEach((menu) => {
         const trigger = menu.querySelector<HTMLButtonElement>("[data-lang-trigger]")!;

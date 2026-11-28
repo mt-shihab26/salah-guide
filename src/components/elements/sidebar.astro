@@ -7,13 +7,22 @@ import {
     IconSidebarCollapse,
     IconSidebarExpand,
 } from "@/components/icons";
+
 import { steps, sections } from "@/data/steps";
+
 import { surahs } from "@/data/surahs";
+
 import { pages } from "@/data/pages";
+
 import { checkIdFor } from "@/data/checklist";
+
 import { iconBtn } from "@/lib/ui";
-import T from "@/components/elements/t.astro";
-import { t, ariaL, tipL, num as n, langOf, withLang, type TL } from "@/lib/i18n";
+
+import { T } from "@/components/elements";
+
+import type { TL } from "@/lib/i18n";
+
+import { t, ariaL, tipL, num as n, langOf, withLang } from "@/lib/i18n";
 
 type TProps = {
     current: string;
@@ -267,6 +276,7 @@ const railLink =
 
 <script>
     import { pick } from "@/lib/lang";
+
     import { t } from "@/lib/i18n";
 
     const toc = document.getElementById("toc")!;

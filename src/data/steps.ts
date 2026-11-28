@@ -1,5 +1,7 @@
 import { t } from "@/lib/i18n";
+
 import type { TSection, TStep } from "@/types/salah";
+
 import {
     bismillah,
     fatiha,

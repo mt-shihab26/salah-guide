@@ -1,4 +1,5 @@
 import { t } from "@/lib/i18n";
+
 import type { TRef, TRefSource, TStepRefs } from "@/types/salah";
 
 const q = (ref: string): TRef => ({ source: "quran", ref, verified: false });

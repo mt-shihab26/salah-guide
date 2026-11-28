@@ -1,8 +1,11 @@
 ---
 import { IconCheck, IconClose } from "@/components/icons";
+
 import { t, ariaL, langOf, withLang } from "@/lib/i18n";
+
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
-import T from "@/components/elements/t.astro";
+
+import { T } from "@/components/elements";
 
 const lang = langOf(Astro.url);
 ---
@@ -97,9 +100,13 @@ const lang = langOf(Astro.url);
 
 <script>
     import { t, tf } from "@/lib/i18n";
+
     import { pick } from "@/lib/lang";
+
     import { cloneCard, keepAwake, lockPage } from "@/lib/overlay";
+
     import { dueIds, grade } from "@/lib/review";
+
     import { getParam, setParams } from "@/lib/url";
 
     const root = document.getElementById("review")!;

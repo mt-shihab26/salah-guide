@@ -1,13 +1,12 @@
 ---
 import type { TSurah } from "@/types/salah";
+
 import { checkIdFor } from "@/data/checklist";
+
 import { card } from "@/lib/ui";
-import Recitation from "@/components/elements/recitation.astro";
-import CardCheck from "@/components/elements/card-check.astro";
-import ZenButton from "@/components/elements/zen-button.astro";
-import ShareButton from "@/components/elements/share-button.astro";
-import Sources from "@/components/elements/sources.astro";
-import T from "@/components/elements/t.astro";
+
+import { CardCheck, Recitation, ShareButton, Sources, T, ZenButton } from "@/components/elements";
+
 import { t, tf, num } from "@/lib/i18n";
 
 type TProps = {

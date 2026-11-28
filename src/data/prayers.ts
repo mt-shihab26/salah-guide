@@ -1,4 +1,6 @@
-import { t, tf, type TL } from "@/lib/i18n";
+import type { TL } from "@/lib/i18n";
+
+import { t, tf } from "@/lib/i18n";
 
 export type TPrayKind = "fard" | "sunnah" | "witr";
 export type TPrayPart = { id: string; rakats: 2 | 3 | 4; kind: TPrayKind; label: TL };
