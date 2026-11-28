@@ -200,3 +200,47 @@
         filter: none !important;
     }
 }
+
+/* Instant tooltips: data-tip="…" (below by default), data-tip-side="right" */
+[data-tip] {
+    position: relative;
+}
+[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    z-index: 2147483647;
+    translate: -50% 0;
+    padding: 0.3rem 0.55rem;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
+[data-tip-side="right"]::after {
+    top: 50%;
+    left: calc(100% + 8px);
+    translate: 0 -50%;
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+}
+@media (hover: none) {
+    [data-tip]:hover::after {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+[data-tip-align="end"]::after {
+    left: auto;
+    right: 0;
+    translate: none;
+}

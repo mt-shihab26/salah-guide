@@ -80,7 +80,7 @@ const railLink =
     aria-label={heading}
     data-drawer
     data-drawer-media="(min-width: 1024px)"
-    class="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-auto lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border lg:bg-sidebar/80 lg:shadow-xs lg:backdrop-blur lg:transition-[top,max-height] lg:duration-300 lg:[[data-header-hidden]_&]:top-6 lg:[[data-header-hidden]_&]:max-h-[calc(100dvh-3rem)] print:hidden"
+    class="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-20 lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border lg:bg-sidebar/80 lg:shadow-xs lg:backdrop-blur lg:transition-[top,max-height] lg:duration-300 lg:[[data-header-hidden]_&]:top-6 lg:[[data-header-hidden]_&]:max-h-[calc(100dvh-3rem)] print:hidden"
 >
     <div class="contents lg:[[data-toc-collapsed]_&]:hidden">
         <div class="flex min-h-15 flex-none items-center justify-between gap-2 border-b border-sidebar-border pr-2 pl-4 lg:min-h-12 lg:pl-3">
@@ -94,7 +94,7 @@ const railLink =
                     data-toc-fold
                     class={`${iconBtn} size-8 text-muted-foreground`}
                     aria-label="Collapse all sections"
-                    title="Collapse all sections"
+                    data-tip="Collapse all sections"
                     hidden={groups.length === 1}
                 >
                     <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
@@ -114,7 +114,7 @@ const railLink =
                     type="button"
                     data-drawer-close
                     aria-label="Collapse sidebar"
-                    title="Collapse sidebar"
+                    data-tip="Collapse sidebar"
                 >
                     <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
                         <path
@@ -178,7 +178,8 @@ const railLink =
                             {checks.length > 0 && (
                                 <span
                                     class="text-[0.7rem] font-medium text-muted-foreground tabular-nums"
-                                    title="Memorized"
+                                    data-tip="Memorized"
+                                    data-tip-align="end"
                                 >
                                     <span data-group-done={JSON.stringify(checks)}>0</span>/
                                     {checks.length}
@@ -247,7 +248,7 @@ const railLink =
         </div>
     </div>
 
-    <div class="hidden flex-col items-center gap-1 overflow-y-auto p-1.5 scrollbar-none lg:[[data-toc-collapsed]_&]:flex">
+    <div class="hidden flex-col items-center gap-1 p-1.5 lg:[[data-toc-collapsed]_&]:flex">
         <button
             type="button"
             data-drawer-open="toc"
@@ -255,7 +256,8 @@ const railLink =
             aria-expanded="false"
             class={`${iconBtn} mb-1 text-muted-foreground`}
             aria-label="Expand sidebar"
-            title="Expand sidebar"
+            data-tip="Expand sidebar"
+            data-tip-side="right"
         >
             <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
                 <g fill="none" stroke="currentColor" stroke-width="2">
@@ -275,7 +277,8 @@ const railLink =
                 data-rail={r.group}
                 data-rail-id={r.href}
                 class={railLink}
-                title={r.label}
+                data-tip={r.label}
+                data-tip-side="right"
             >
                 <span aria-hidden="true">{r.badge}</span>
                 <span class="sr-only">{r.label}</span>
@@ -306,7 +309,7 @@ const railLink =
         const allClosed = groups.every((g) => !g.open);
         const label = allClosed ? "Expand all sections" : "Collapse all sections";
         foldBtn.setAttribute("aria-label", label);
-        foldBtn.title = label;
+        foldBtn.dataset.tip = label;
         foldBtn
             .querySelector("[data-fold-icon]")!
             .setAttribute(
