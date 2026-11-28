@@ -1,7 +1,7 @@
 ---
 import type { TRecitation } from "@/types/salah";
 import T from "@/components/T.astro";
-import { t, tf } from "@/lib/i18n";
+import { t, tf, ariaL, tipL } from "@/lib/i18n";
 import { hide } from "@/lib/ui";
 
 interface TProps {
@@ -69,11 +69,40 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                     <T t={t("Arabic")} />
                 </dt>
                 <dd
-                    class="m-0 border-r-2 border-primary bg-background/70 px-4 py-2 text-right font-ar text-[calc(1.75rem*var(--ar-scale))] leading-loose"
+                    class="relative m-0 border-r-2 border-primary bg-background/70 py-2 pr-4 pl-11 text-right font-ar text-[calc(1.75rem*var(--ar-scale))] leading-loose"
                     lang="ar"
                     dir="rtl"
                 >
                     {rec.ar}
+                    <button
+                        type="button"
+                        data-copy-ar={rec.ar}
+                        data-tip-align="end"
+                        class="absolute top-1.5 left-1.5 grid size-8 place-items-center font-sans text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-[copied]:text-primary print:hidden"
+                        dir="ltr"
+                        {...ariaL(t("Copy Arabic"))}
+                        {...tipL(t("Copy Arabic"))}
+                    >
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                            <path
+                                class="[[data-copied]_&]:hidden"
+                                d="M9 9h10v11H9zM5 15V4h10"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linejoin="round"
+                            />
+                            <path
+                                class="hidden [[data-copied]_&]:block"
+                                d="M5 12.5l4.5 4.5L19 7.5"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </button>
                 </dd>
             </div>
             <div class={`grid gap-1 ${hide.bnPron}`}>
@@ -112,3 +141,28 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
         </dl>
     </div>
 </div>
+
+<script>
+    import { t } from "@/lib/i18n";
+    import { pick } from "@/lib/lang";
+
+    // Copy the Arabic text of a recitation, with a brief "Copied" confirmation.
+    document.addEventListener("click", async (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-copy-ar]");
+        if (!btn) return;
+        try {
+            await navigator.clipboard.writeText(btn.dataset.copyAr!);
+        } catch {
+            return;
+        }
+        const copied = pick(t("Copied"));
+        btn.setAttribute("data-copied", "");
+        btn.dataset.tip = copied;
+        btn.setAttribute("aria-label", copied);
+        setTimeout(() => {
+            btn.removeAttribute("data-copied");
+            btn.dataset.tip = pick(t("Copy Arabic"));
+            btn.setAttribute("aria-label", pick(t("Copy Arabic")));
+        }, 1500);
+    });
+</script>

@@ -305,4 +305,35 @@ export const bn = {
     "Sitting on the knees": "হাঁটু গেড়ে বসা",
     "Turning the head for Salam": "সালামের জন্য মুখ ফেরানো",
     "Pronunciation size": "উচ্চারণের আকার",
+    "Prayer times & Qibla": "নামাজের সময় ও কিবলা",
+    "Prayer times": "নামাজের সময়",
+    "Allow location to see today's prayer times and the Qibla direction. Your location stays on this device.":
+        "আজকের নামাজের সময় ও কিবলার দিক দেখতে লোকেশনের অনুমতি দিন। আপনার লোকেশন এই ডিভাইসেই থাকবে।",
+    "Use my location": "আমার লোকেশন ব্যবহার করুন",
+    "Update location": "লোকেশন আপডেট করুন",
+    "Finding your location…": "আপনার লোকেশন খোঁজা হচ্ছে…",
+    "Couldn't get your location. Check the permission and try again.":
+        "লোকেশন পাওয়া যায়নি। অনুমতি দেখে আবার চেষ্টা করুন।",
+    Sunrise: "সূর্যোদয়",
+    "Times are calculated on this device (Karachi method, Hanafi Asr). Check with your local mosque.":
+        "সময়গুলো এই ডিভাইসেই হিসাব করা (করাচি পদ্ধতি, হানাফি আসর)। স্থানীয় মসজিদের সাথে মিলিয়ে নিন।",
+    Qibla: "কিবলা",
+    "{deg}° from North": "উত্তর থেকে {deg}°",
+    "Use compass": "কম্পাস ব্যবহার করুন",
+    "Hold the phone flat and turn until the arrow points up.":
+        "ফোন সমতলে ধরে তীর উপরের দিকে না আসা পর্যন্ত ঘুরুন।",
+    "Copy Arabic": "আরবি কপি করুন",
+    Copied: "কপি হয়েছে",
+    "Share this step": "এই ধাপটি শেয়ার করুন",
+    "Link copied": "লিংক কপি হয়েছে",
+    "Today's times and the Qibla, for where you are": "আপনার জায়গার আজকের নামাজের সময় ও কিবলা",
+    "Your location": "আপনার লোকেশন",
+    Coordinates: "স্থানাঙ্ক",
+    "Accurate to about {m} m": "প্রায় {m} মিটার নির্ভুল",
+    "Looking up the place name…": "জায়গার নাম খোঁজা হচ্ছে…",
+    "Unknown place": "অজানা জায়গা",
+    "The place name is looked up online (BigDataCloud) from your coordinates; times and Qibla are calculated on this device.":
+        "জায়গার নাম আপনার স্থানাঙ্ক থেকে অনলাইনে (BigDataCloud) খোঁজা হয়; সময় ও কিবলা এই ডিভাইসেই হিসাব করা হয়।",
+    "in {h} h {m} min": "{h} ঘণ্টা {m} মিনিট পর",
+    "in {m} min": "{m} মিনিট পর",
 } satisfies Record<TKey, string>;

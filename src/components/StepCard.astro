@@ -9,6 +9,7 @@ import { card, hide } from "@/lib/ui";
 import Recitation from "@/components/Recitation.astro";
 import CardCheck from "@/components/CardCheck.astro";
 import ZenButton from "@/components/ZenButton.astro";
+import ShareButton from "@/components/ShareButton.astro";
 import Posture from "@/components/Posture.astro";
 import Peek from "@/components/Peek.astro";
 import RukuTable from "@/components/RukuTable.astro";
@@ -54,6 +55,7 @@ const textBlock =
             )}
         </div>
         {checkId && <CardCheck id={checkId} label={step.title} />}
+        <ShareButton id={step.id} />
         <ZenButton id={step.id} />
     </header>
 

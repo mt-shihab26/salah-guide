@@ -13,4 +13,10 @@ export const pages = [
         desc: t("Surahs to recite after Al-Fatihah"),
         href: "/surahs",
     },
+    {
+        id: "times",
+        label: t("Prayer times"),
+        desc: t("Today's times and the Qibla, for where you are"),
+        href: "/times",
+    },
 ];

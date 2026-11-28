@@ -9,7 +9,7 @@ export const cloneCard = (id: string) => {
     card.removeAttribute("aria-labelledby");
     card.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
     card.querySelectorAll("[data-check]").forEach((el) => el.closest("label")?.remove());
-    card.querySelectorAll("[data-branches], [data-zen]").forEach((el) => el.remove());
+    card.querySelectorAll("[data-branches], [data-zen], [data-share]").forEach((el) => el.remove());
     card.classList.remove("mb-3.5");
     return card;
 };

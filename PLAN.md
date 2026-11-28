@@ -24,9 +24,9 @@ A simple line drawing of each posture (standing, ruku, sujood, sitting) on its s
 
 ## 6. Extras
 
-- Prayer times and Qibla direction based on location
-- A "Copy Arabic" button
-- A share link for a single step
+- [x] Prayer times and Qibla direction based on location — its own page (`/times`) with the place name and exact coordinates
+- [x] A "Copy Arabic" button
+- [x] A share link for a single step
 
 ## 7. [x] Zen mode for each card
 
