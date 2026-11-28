@@ -242,6 +242,20 @@ export const en = [
     "Close zen mode",
     "{n} of {total}",
     "Press Esc to close.",
+    "Review",
+    "{n} to review today",
+    "Nothing to review today — come back tomorrow.",
+    "Memorized items come back after 1, 3, 7, 14 and 30 days so you don't forget them.",
+    "Start review",
+    "Recite it from memory, then tap to check.",
+    "I forgot",
+    "I remembered",
+    "Close review",
+    "Review complete",
+    "Each item's next review is scheduled automatically.",
+    "{n} more to review on the Short Surahs page",
+    "{n} more to review on the Salah Steps page",
+    "Items due for review",
 ] as const;
 
 export type TKey = (typeof en)[number];

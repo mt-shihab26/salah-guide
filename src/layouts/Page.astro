@@ -5,6 +5,7 @@ import Sidebar from "@/components/Sidebar.astro";
 import Checklist from "@/components/Checklist.astro";
 import Settings from "@/components/Settings.astro";
 import Zen from "@/components/Zen.astro";
+import Review from "@/components/Review.astro";
 import T from "@/components/T.astro";
 import { t } from "@/lib/i18n";
 
@@ -50,6 +51,8 @@ const { title, description, current } = Astro.props as TProps;
     <Settings />
 
     <Zen />
+
+    <Review />
 
     <p
         role="status"

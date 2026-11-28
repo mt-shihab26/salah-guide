@@ -279,4 +279,20 @@ export const bn = {
     "Close zen mode": "মনোযোগ মোড বন্ধ করুন",
     "{n} of {total}": "{n} / {total}",
     "Press Esc to close.": "বন্ধ করতে Esc চাপুন।",
+    Review: "রিভিশন",
+    "{n} to review today": "আজ {n}টি রিভিশন বাকি",
+    "Nothing to review today — come back tomorrow.": "আজ রিভিশনের কিছু নেই — কাল আবার আসুন।",
+    "Memorized items come back after 1, 3, 7, 14 and 30 days so you don't forget them.":
+        "মুখস্থ করা অংশগুলো ১, ৩, ৭, ১৪ ও ৩০ দিন পর আবার আসে, যাতে ভুলে না যান।",
+    "Start review": "রিভিশন শুরু করুন",
+    "Recite it from memory, then tap to check.": "মুখস্থ থেকে পড়ুন, তারপর ট্যাপ করে মিলিয়ে নিন।",
+    "I forgot": "ভুলে গেছি",
+    "I remembered": "মনে ছিল",
+    "Close review": "রিভিশন বন্ধ করুন",
+    "Review complete": "রিভিশন শেষ",
+    "Each item's next review is scheduled automatically.":
+        "প্রতিটির পরের রিভিশন নিজে থেকেই ঠিক হয়ে যাবে।",
+    "{n} more to review on the Short Surahs page": "ছোট সূরা পাতায় আরও {n}টি রিভিশন বাকি",
+    "{n} more to review on the Salah Steps page": "নামাজের ধাপ পাতায় আরও {n}টি রিভিশন বাকি",
+    "Items due for review": "রিভিশন বাকি",
 } satisfies Record<TKey, string>;

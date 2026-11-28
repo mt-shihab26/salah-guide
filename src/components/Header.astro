@@ -120,7 +120,7 @@ const prayBtn =
                 data-drawer-open="checklist"
                 aria-controls="checklist"
                 aria-expanded="false"
-                class="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-input bg-background pr-3 pl-2 text-sm font-medium text-foreground tabular-nums shadow-xs hover:bg-accent"
+                class="relative inline-flex min-h-10 cursor-pointer items-center gap-2 border border-input bg-background pr-3 pl-2 text-sm font-medium text-foreground tabular-nums shadow-xs hover:bg-accent"
                 {...ariaL(t("Show or hide memorization checklist"))}
             >
                 <span
@@ -133,6 +133,15 @@ const prayBtn =
                 </span>
                 <span>
                     <span data-done>0</span>/{ids.length}
+                </span>
+                <span
+                    data-review-dot
+                    hidden
+                    class="absolute -top-1 -right-1 size-2.5 bg-gold ring-2 ring-background"
+                >
+                    <span class="sr-only">
+                        <T t={t("Items due for review")} />
+                    </span>
                 </span>
             </button>
             <button

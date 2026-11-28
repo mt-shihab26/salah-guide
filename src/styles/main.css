@@ -379,7 +379,10 @@ html[data-ui-lang="bn"] [data-l="en"] {
     font-size: 1.6rem;
 }
 #zen *,
+#review *,
 #zen *::before,
-#zen *::after {
+#review *::before,
+#zen *::after,
+#review *::after {
     animation: none !important;
 }

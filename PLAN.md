@@ -14,7 +14,7 @@ Many people would open it right before or during prayer, sometimes without inter
 
 Pick Fajr, Maghrib, Isha and so on, and get a full-screen, one-step-at-a-time guide that skips steps that don't apply (for example, no 3rd and 4th rakat for Fajr). Built on top of the rakat chart.
 
-## 4. Spaced-repetition review
+## 4. [x] Spaced-repetition review
 
 Something like "3 items to review today", which resurfaces memorized items after 1, 3 and 7 days in practice mode.
 
