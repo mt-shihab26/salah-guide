@@ -11,12 +11,13 @@ import { pages } from "@/data/pages";
 import { checkIdFor } from "@/data/checklist";
 import { iconBtn } from "@/lib/ui";
 import T from "@/components/elements/t.astro";
-import { t, ariaL, tipL, num as n, type TL } from "@/lib/i18n";
+import { t, ariaL, tipL, num as n, langOf, withLang, type TL } from "@/lib/i18n";
 
 type TProps = {
     current: string;
 };
 const { current } = Astro.props as TProps;
+const lang = langOf(Astro.url);
 
 type TItem = { id: string; num: string; label: TL; check?: string };
 type TGroup = { id: string; badge: string; title: TL; items: TItem[] };
@@ -147,7 +148,7 @@ const railLink =
             {pages.map((p) => (
                 <li class="flex-1">
                     <a
-                        href={p.href}
+                        href={withLang(lang, p.href)}
                         aria-current={current === p.id ? "page" : undefined}
                         class="block px-2 py-2 text-center text-xs leading-tight font-medium text-muted-foreground no-underline hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
                     >

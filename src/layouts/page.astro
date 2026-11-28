@@ -7,19 +7,29 @@ import Settings from "@/components/elements/settings.astro";
 import Zen from "@/components/elements/zen.astro";
 import Review from "@/components/elements/review.astro";
 import T from "@/components/elements/t.astro";
-import { t, type TL } from "@/lib/i18n";
+import { t, langOf, withLang, type TL } from "@/lib/i18n";
 
 type TProps = {
     title: TL;
-    description: string;
+    description: TL;
+    image: string;
+    jsonLd?: Record<string, unknown>[];
     current: string;
     sidebar?: boolean;
     chrome?: boolean;
 };
-const { title, description, current, sidebar = true, chrome = true } = Astro.props as TProps;
+const {
+    title,
+    description,
+    image,
+    jsonLd,
+    current,
+    sidebar = true,
+    chrome = true,
+} = Astro.props as TProps;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} image={image} jsonLd={jsonLd}>
     {chrome && <Header current={current} sidebar={sidebar} />}
 
     <div
@@ -48,7 +58,9 @@ const { title, description, current, sidebar = true, chrome = true } = Astro.pro
         </main>
     </div>
 
-    {chrome && <Checklist home={current === "salah" ? "" : "/salah"} />}
+    {chrome && (
+        <Checklist home={current === "salah" ? "" : withLang(langOf(Astro.url), "/salah")} />
+    )}
 
     <div
         data-drawer-backdrop

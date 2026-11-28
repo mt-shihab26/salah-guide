@@ -7,12 +7,13 @@ import { checklist } from "@/data/checklist";
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import CheckBox from "@/components/elements/check-box.astro";
 import T from "@/components/elements/t.astro";
-import { t, ariaL, num } from "@/lib/i18n";
+import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
 
 type TProps = {
     home: string;
 };
 const { home } = Astro.props as TProps;
+const lang = langOf(Astro.url);
 const ids = checklist.flatMap((g) => g.items.map((it) => it.id));
 const total = ids.length;
 ---
@@ -116,7 +117,7 @@ const total = ids.length;
                                 class="grid size-8 place-items-center text-muted-foreground opacity-60 group-hover/item:opacity-100 hover:text-foreground focus-visible:opacity-100"
                                 href={
                                     it.step.startsWith("surah-")
-                                        ? `/surahs#${it.step}`
+                                        ? withLang(lang, `/surahs#${it.step}`)
                                         : `${home}#${it.step}`
                                 }
                             >

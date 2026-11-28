@@ -1,0 +1,26 @@
+---
+import Page from "@/layouts/page.astro";
+import SurahsHero from "@/components/screens/surahs/surahs-hero.astro";
+import Surahs from "@/components/screens/surahs/surahs.astro";
+import Disclaimer from "@/components/elements/disclaimer.astro";
+import { langOf, pageTitle, t } from "@/lib/i18n";
+import { breadcrumb, langPaths } from "@/lib/seo";
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const title = t("Short Surahs");
+---
+
+<Page
+    title={pageTitle(title)}
+    description={t(
+        "Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning.",
+    )}
+    image="surahs"
+    jsonLd={[breadcrumb(Astro.site!, lang, title, "/surahs")]}
+    current="surahs"
+>
+    <SurahsHero />
+    <Surahs />
+    <Disclaimer />
+</Page>

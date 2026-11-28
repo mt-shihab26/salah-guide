@@ -1,9 +1,11 @@
 ---
 import IconCheck from "@/components/icons/check.astro";
 import IconClose from "@/components/icons/close.astro";
-import { t, ariaL } from "@/lib/i18n";
+import { t, ariaL, langOf, withLang } from "@/lib/i18n";
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import T from "@/components/elements/t.astro";
+
+const lang = langOf(Astro.url);
 ---
 
 <div
@@ -59,13 +61,13 @@ import T from "@/components/elements/t.astro";
                     <a
                         hidden
                         data-review-elsewhere="salah"
-                        href="/salah?review"
+                        href={withLang(lang, "/salah?review")}
                         class={`${btnPrimary} min-h-11 px-6`}
                     ></a>
                     <a
                         hidden
                         data-review-elsewhere="surahs"
-                        href="/surahs?review"
+                        href={withLang(lang, "/surahs?review")}
                         class={`${btnPrimary} min-h-11 px-6`}
                     ></a>
                     <button type="button" class={`${btnOutline} min-h-11 px-6`} data-review-close>

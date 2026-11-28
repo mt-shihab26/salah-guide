@@ -7,9 +7,10 @@ import { surahs } from "@/data/surahs";
 import { checklist } from "@/data/checklist";
 import { btn } from "@/lib/ui";
 import T from "@/components/elements/t.astro";
-import { t, ariaL, num } from "@/lib/i18n";
+import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
 import HeroSurface from "@/components/elements/hero-surface.astro";
 
+const lang = langOf(Astro.url);
 const stats = [
     { value: steps.length, label: t("Steps") },
     { value: surahs.length, label: t("Short Surahs") },
@@ -42,11 +43,9 @@ const tags = [
                 id="hero-title"
                 class="mt-5 text-[clamp(2.5rem,8vw,4rem)] leading-[1.05] font-bold tracking-tight"
             >
-                <span data-l="en">
-                    Salah <span class="text-gold">Guide</span>
-                </span>
-                <span data-l="bn" lang="bn">
-                    {t("Salah").bn} <span class="text-gold">{t("Guide").bn}</span>
+                <T t={t("Salah")} />{" "}
+                <span class="text-gold">
+                    <T t={t("Guide")} />
                 </span>
             </h1>
             <p class="mt-4 max-w-[36rem] text-[1.05rem] text-white/80">
@@ -79,14 +78,14 @@ const tags = [
                 </a>
                 <a
                     class={`${btn} min-h-11 border-gold/60 bg-gold/15 px-6 text-[0.95rem] text-white shadow-none hover:bg-gold/25`}
-                    href="/pray"
+                    href={withLang(lang, "/pray")}
                 >
                     <IconPlay />
                     <T t={t("Pray along")} />
                 </a>
                 <a
                     class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
-                    href="/surahs"
+                    href={withLang(lang, "/surahs")}
                 >
                     <T t={t("Short Surahs")} />
                 </a>

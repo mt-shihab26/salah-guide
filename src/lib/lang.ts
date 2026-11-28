@@ -1,4 +1,6 @@
-export type TLang = "en" | "bn";
+import { enPath, withLang, type TLang } from "@/lib/i18n";
+
+export type { TLang };
 
 const KEY = "salah:lang";
 const root = document.documentElement;
@@ -9,9 +11,6 @@ export const pick = (t: { en: string; bn: string }) => t[lang()];
 
 export const applyLang = () => {
     const l = lang();
-    root.lang = l;
-    const title = root.dataset[l === "bn" ? "titleBn" : "titleEn"];
-    if (title) document.title = title;
     root.querySelectorAll<HTMLElement>("[data-aria-bn]").forEach((el) => {
         el.setAttribute("aria-label", el.dataset[l === "bn" ? "ariaBn" : "ariaEn"]!);
     });
@@ -21,10 +20,10 @@ export const applyLang = () => {
 };
 
 export const setLang = (l: TLang) => {
-    root.dataset.uiLang = l;
     try {
         localStorage.setItem(KEY, l);
     } catch {}
-    applyLang();
-    document.dispatchEvent(new CustomEvent("langchange", { detail: l }));
+    if (l === lang()) return;
+    const path = withLang(l, enPath(location.pathname));
+    location.assign(`${path}${location.search}${location.hash}`);
 };

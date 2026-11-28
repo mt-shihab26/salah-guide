@@ -325,6 +325,10 @@ export const en = [
     "Compass permission was denied.",
     "No compass reading. This device may not have a compass.",
     "zen mode",
+    "Every recitation of Salah — 2, 3 and 4 rakat, Witr and after-prayer adhkar — with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist.",
+    "Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning.",
+    "Today's prayer times (Karachi method, Hanafi Asr) and the Qibla direction for where you are, calculated on your device.",
+    "Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply.",
 ] as const;
 
 export type TKey = (typeof en)[number];

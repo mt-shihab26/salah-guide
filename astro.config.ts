@@ -10,6 +10,7 @@ export default defineConfig({
     },
     redirects: {
         "/": "/salah",
+        "/bn": "/bn/salah",
     },
     integrations: [
         AstroPWAIntegration({
@@ -49,7 +50,10 @@ export default defineConfig({
             },
             generateSW: {
                 globPatterns: ["**/*.{html,js,css,svg,png,woff2}"],
-                globIgnores: ["**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2"],
+                globIgnores: [
+                    "**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2",
+                    "og/**",
+                ],
                 navigateFallback: "/salah",
                 ignoreURLParametersMatching: [/./],
             },

@@ -4,7 +4,7 @@ import IconDownload from "@/components/icons/download.astro";
 import { layers } from "@/data/layers";
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import T from "@/components/elements/t.astro";
-import { t, ariaL, type TL } from "@/lib/i18n";
+import { t, ariaL, langOf, type TL } from "@/lib/i18n";
 
 type TProps = {
     cardKeys?: boolean;
@@ -95,7 +95,7 @@ const switchTrack =
                             type="radio"
                             name="ui-lang"
                             value={l.id}
-                            checked={l.id === "en"}
+                            checked={l.id === langOf(Astro.url)}
                             class="peer absolute inset-0 m-0 cursor-pointer opacity-0"
                         />
                         <span

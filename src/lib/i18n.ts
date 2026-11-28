@@ -36,3 +36,12 @@ export const pageTitle = (x: TL): TL => ({
     en: `${x.en} — Salah Guide`,
     bn: `${x.bn} — ${bn["Salah Guide"]}`,
 });
+
+export type TLang = "en" | "bn";
+
+export const langOf = (url: URL): TLang => (/^\/bn(\/|$)/.test(url.pathname) ? "bn" : "en");
+
+export const enPath = (path: string) => path.replace(/^\/bn(?=\/|$)/, "") || "/";
+
+export const withLang = (lang: TLang, href: string) =>
+    lang === "bn" && href.startsWith("/") ? `/bn${href === "/" ? "" : href}` : href;

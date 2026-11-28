@@ -374,4 +374,12 @@ export const bn = {
     "No compass reading. This device may not have a compass.":
         "কম্পাসের কোনো তথ্য পাওয়া যাচ্ছে না। এই ডিভাইসে হয়তো কম্পাস নেই।",
     "zen mode": "মনোযোগ মোড",
+    "Every recitation of Salah — 2, 3 and 4 rakat, Witr and after-prayer adhkar — with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist.":
+        "নামাজের প্রতিটি তিলাওয়াত — ২, ৩ ও ৪ রাকাত, বিতর ও নামাজের পরের জিকির — আরবি, বাংলা ও ইংরেজি উচ্চারণ, বাংলা ও ইংরেজি অর্থ এবং মুখস্থের চেকলিস্টসহ।",
+    "Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning.":
+        "নামাজে আল-ফাতিহার পর পড়ার ছোট সূরা — আরবি, বাংলা ও ইংরেজি উচ্চারণ ও অর্থসহ।",
+    "Today's prayer times (Karachi method, Hanafi Asr) and the Qibla direction for where you are, calculated on your device.":
+        "আপনার জায়গার আজকের নামাজের সময় (করাচি পদ্ধতি, হানাফি আসর) ও কিবলার দিক, আপনার ডিভাইসেই হিসাব করা।",
+    "Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply.":
+        "আপনার নামাজ বেছে নিন এবং নামাজের প্রতিটি ধাপ একটি একটি করে অনুসরণ করুন; যে ধাপগুলো প্রযোজ্য নয় সেগুলো বাদ যাবে।",
 } satisfies Record<TKey, string>;

@@ -4,11 +4,12 @@ import IconChevronLeft from "@/components/icons/chevron-left.astro";
 import IconChevronRight from "@/components/icons/chevron-right.astro";
 import IconClose from "@/components/icons/close.astro";
 import { prayers } from "@/data/prayers";
-import { t, ariaL } from "@/lib/i18n";
+import { t, ariaL, langOf, withLang } from "@/lib/i18n";
 import { btn, btnOutline, btnPrimary } from "@/lib/ui";
 import T from "@/components/elements/t.astro";
 import PrayTools from "@/components/screens/pray/pray-tools.astro";
 
+const lang = langOf(Astro.url);
 const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0.95rem]`;
 ---
 
@@ -16,7 +17,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     <section data-pray-view="pick" class="pt-[max(1.5rem,env(safe-area-inset-top))] sm:pt-8">
         <div class="mb-5 flex items-center justify-between gap-3">
             <a
-                href="/salah"
+                href={withLang(lang, "/salah")}
                 class="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground no-underline hover:text-foreground"
             >
                 <IconChevronLeft />

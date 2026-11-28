@@ -5,7 +5,7 @@ import { steps } from "@/data/steps";
 import { bismillah } from "@/data/recitations";
 import { checkIdFor } from "@/data/checklist";
 import T from "@/components/elements/t.astro";
-import { t, tf, num } from "@/lib/i18n";
+import { t, tf, num, langOf, withLang } from "@/lib/i18n";
 import { card, hide } from "@/lib/ui";
 import Recitation from "@/components/elements/recitation.astro";
 import CardCheck from "@/components/elements/card-check.astro";
@@ -24,6 +24,7 @@ const { step } = Astro.props as TProps;
 const repeatRecs = (step.repeatFrom ?? []).flatMap(
     (id) => steps.find((s) => s.id === id)?.recitations ?? [],
 );
+const lang = langOf(Astro.url);
 const checkId = step.check ?? checkIdFor(step.id);
 const textBlock =
     "grid gap-1.5 text-[0.95rem] text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground";
@@ -135,7 +136,7 @@ const textBlock =
                     <li>
                         <a
                             class="flex min-h-12 items-center justify-between gap-3 border bg-background px-3.5 py-2 text-[0.9rem] font-medium text-foreground no-underline transition-colors hover:border-input hover:bg-accent"
-                            href={b.href}
+                            href={withLang(lang, b.href)}
                         >
                             <span>
                                 <T t={b.label} />

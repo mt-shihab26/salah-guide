@@ -5,35 +5,77 @@ import "@fontsource/amiri/400.css";
 import "@fontsource/amiri/700.css";
 import "@/styles/main.css";
 import T from "@/components/elements/t.astro";
-import { t, type TL } from "@/lib/i18n";
+import { enPath, langOf, t, withLang, type TL } from "@/lib/i18n";
 import { pwaInfo } from "virtual:pwa-info";
 
 type TProps = {
     title: TL;
-    description: string;
+    description: TL;
+    image: string;
+    jsonLd?: Record<string, unknown>[];
 };
-const { title, description } = Astro.props as TProps;
+const { title, description, image, jsonLd = [] } = Astro.props as TProps;
+const lang = langOf(Astro.url);
+const path = enPath(Astro.url.pathname.replace(/(.)\/$/, "$1"));
+const abs = (p: string) => new URL(p, Astro.site).href;
+const canonical = abs(withLang(lang, path));
+const alternates = [
+    { hreflang: "en", href: abs(path) },
+    { hreflang: "bn", href: abs(withLang("bn", path)) },
+    { hreflang: "x-default", href: abs(path) },
+];
+const ogImage = abs(`/og/${image}-${lang}.png`);
+const siteName = t("Salah Guide")[lang];
+const graph = [
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: siteName,
+        url: abs(withLang(lang, "/salah")),
+        inLanguage: lang,
+    },
+    ...jsonLd,
+];
+const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
 <html
-    lang="en"
-    data-title-en={title.en}
-    data-title-bn={title.bn}
+    lang={lang}
+    data-ui-lang={lang}
     dir="ltr"
     class="scrollbar-slim scroll-pt-20 scroll-smooth motion-reduce:scroll-auto"
 >
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <title>{title.en}</title>
-        <meta name="description" content={description} />
+        <title>{title[lang]}</title>
+        <meta name="description" content={description[lang]} />
+        <link rel="canonical" href={canonical} />
+        {alternates.map((a) => (
+            <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+        ))}
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
         <meta name="color-scheme" content="light dark" />
-        <meta property="og:title" content={title.en} />
-        <meta property="og:description" content={description} />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:title" content={title[lang]} />
+        <meta property="og:description" content={description[lang]} />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={lang === "bn" ? "bn_BD" : "en_US"} />
+        <meta property="og:locale:alternate" content={lang === "bn" ? "en_US" : "bn_BD"} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title[lang]} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title[lang]} />
+        <meta name="twitter:description" content={description[lang]} />
+        <meta name="twitter:image" content={ogImage} />
+        {graph.map((x) => (
+            <script type="application/ld+json" set:html={ld(x)} />
+        ))}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -62,11 +104,17 @@ const { title, description } = Astro.props as TProps;
                     if (s.ar) d.style.setProperty("--ar-scale", s.ar / 100);
                     if (s.tx) d.style.setProperty("--tx-scale", s.tx / 100);
                     if (s.pr) d.style.setProperty("--pr-scale", s.pr / 100);
+                    var page = d.getAttribute("data-ui-lang");
                     var lang = localStorage.getItem("salah:lang");
                     if (lang !== "bn" && lang !== "en")
-                        lang = /^bn\b/i.test(navigator.language || "") ? "bn" : "en";
-                    d.setAttribute("data-ui-lang", lang);
-                    d.lang = lang;
+                        lang =
+                            page === "en" && /^bn\b/i.test(navigator.language || "") ? "bn" : page;
+                    if (lang !== page) {
+                        var p = location.pathname.replace(/^\/bn(?=\/|$)/, "") || "/";
+                        if (lang === "bn") p = "/bn" + (p === "/" ? "" : p);
+                        location.replace(p + location.search + location.hash);
+                        return;
+                    }
                     if (localStorage.getItem("salah:practice") === "1")
                         d.setAttribute("data-practice", "");
                     var c = JSON.parse(localStorage.getItem("salah:layout") || "{}");

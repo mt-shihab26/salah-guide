@@ -5,14 +5,23 @@ import StepCard from "@/components/elements/step-card.astro";
 import SurahCard from "@/components/elements/surah-card.astro";
 import { steps } from "@/data/steps";
 import { surahs } from "@/data/surahs";
-import { pageTitle, t } from "@/lib/i18n";
+import { langOf, pageTitle, t } from "@/lib/i18n";
+import { breadcrumb, langPaths } from "@/lib/seo";
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const title = t("Pray along");
 
 const extra = surahs.filter((s) => s.id === "falaq" || s.id === "nas");
 ---
 
 <Page
-    title={pageTitle(t("Pray along"))}
-    description="Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply."
+    title={pageTitle(title)}
+    description={t(
+        "Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply.",
+    )}
+    image="pray"
+    jsonLd={[breadcrumb(Astro.site!, lang, title, "/pray")]}
     current="pray"
     sidebar={false}
     chrome={false}

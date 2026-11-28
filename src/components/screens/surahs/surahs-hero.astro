@@ -5,13 +5,14 @@ import { checkIdFor } from "@/data/checklist";
 import { btn } from "@/lib/ui";
 import HeroSurface from "@/components/elements/hero-surface.astro";
 import T from "@/components/elements/t.astro";
-import { t, tf, num } from "@/lib/i18n";
+import { t, tf, num, langOf, withLang } from "@/lib/i18n";
 
 const items = surahs.map((s) => ({
     id: checkIdFor(`surah-${s.id}`)!,
     step: `surah-${s.id}`,
     label: s.name,
 }));
+const lang = langOf(Astro.url);
 const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
 ---
 
@@ -26,11 +27,9 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                 id="surahs-hero-title"
                 class="mt-5 text-[clamp(2.25rem,7vw,3.5rem)] leading-[1.05] font-bold tracking-tight"
             >
-                <span data-l="en">
-                    Short <span class="text-gold">Surahs</span>
-                </span>
-                <span data-l="bn" lang="bn">
-                    {t("Short").bn} <span class="text-gold">{t("Surahs").bn}</span>
+                <T t={t("Short")} />{" "}
+                <span class="text-gold">
+                    <T t={t("Surahs")} />
                 </span>
             </h1>
             <p class="mt-4 max-w-[36rem] text-[1.05rem] text-white/80">
@@ -54,7 +53,7 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                 </a>
                 <a
                     class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
-                    href="/salah"
+                    href={withLang(lang, "/salah")}
                 >
                     <T t={t("Salah steps")} />
                 </a>

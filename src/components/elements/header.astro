@@ -11,7 +11,7 @@ import { btnOutline, iconBtn } from "@/lib/ui";
 import Logo from "@/components/elements/logo.astro";
 import { pages } from "@/data/pages";
 import T from "@/components/elements/t.astro";
-import { t, ariaL, num } from "@/lib/i18n";
+import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
 
 type TProps = {
     current: string;
@@ -19,6 +19,7 @@ type TProps = {
 };
 const { current, sidebar = true } = Astro.props as TProps;
 
+const lang = langOf(Astro.url);
 const ids = checklist.flatMap((g) => g.items.map((it) => it.id));
 const navIcon = "flex-none group-aria-[current=page]/nav:text-primary";
 const prayBtn =
@@ -42,7 +43,7 @@ const prayBtn =
             )}
             <a
                 class="flex min-w-0 items-center gap-2.5 text-foreground no-underline"
-                href="/salah"
+                href={withLang(lang, "/salah")}
                 {...ariaL(t("Salah Guide, home"))}
             >
                 <Logo size={30} />
@@ -56,7 +57,7 @@ const prayBtn =
         <nav {...ariaL(t("Pages"))} class="mr-auto ml-4 hidden items-center gap-1 lg:flex">
             {pages.map((p) => (
                 <a
-                    href={p.href}
+                    href={withLang(lang, p.href)}
                     aria-current={current === p.id ? "page" : undefined}
                     class="group/nav inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-muted-foreground no-underline transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
                 >
@@ -134,7 +135,11 @@ const prayBtn =
                     <T t={t("Settings")} />
                 </span>
             </button>
-            <a href="/pray" class={prayBtn} aria-current={current === "pray" ? "page" : undefined}>
+            <a
+                href={withLang(lang, "/pray")}
+                class={prayBtn}
+                aria-current={current === "pray" ? "page" : undefined}
+            >
                 <IconPlay />
                 <span class="max-[640px]:sr-only">
                     <T t={t("Pray along")} />

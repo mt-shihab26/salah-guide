@@ -1,5 +1,5 @@
 ---
-import type { TText } from "@/lib/i18n";
+import { langOf, type TText } from "@/lib/i18n";
 import { mini } from "@/data/format";
 
 type TProps = {
@@ -7,25 +7,20 @@ type TProps = {
     md?: boolean;
 };
 const { t, md } = Astro.props as TProps;
-const fmt = (s: string) => (md ? mini(s) : s);
+const lang = langOf(Astro.url);
+const text = typeof t === "string" ? t : t[lang];
 ---
 
 {typeof t === "string" ? (
     md ? (
-        <Fragment set:html={mini(t)} />
+        <Fragment set:html={mini(text)} />
     ) : (
-        t
+        text
     )
 ) : md ? (
-    <>
-        <span data-l="en" set:html={fmt(t.en)} />
-        <span data-l="bn" lang="bn" set:html={fmt(t.bn)} />
-    </>
+    <span data-l={lang} lang={lang === "bn" ? "bn" : undefined} set:html={mini(text)} />
 ) : (
-    <>
-        <span data-l="en">{t.en}</span>
-        <span data-l="bn" lang="bn">
-            {t.bn}
-        </span>
-    </>
+    <span data-l={lang} lang={lang === "bn" ? "bn" : undefined}>
+        {text}
+    </span>
 )}

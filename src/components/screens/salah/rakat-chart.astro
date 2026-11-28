@@ -5,7 +5,9 @@ import SectionHead from "@/components/elements/section-head.astro";
 
 const cell = "border-b px-3.5 py-3 text-left align-top";
 import T from "@/components/elements/t.astro";
-import { t, tf, ariaL } from "@/lib/i18n";
+import { t, tf, ariaL, langOf, withLang } from "@/lib/i18n";
+
+const lang = langOf(Astro.url);
 import { btnPrimary } from "@/lib/ui";
 ---
 
@@ -61,7 +63,7 @@ import { btnPrimary } from "@/lib/ui";
             )}
         />
     </p>
-    <a class={`${btnPrimary} mt-4 min-h-11 px-6 print:hidden`} href="/pray">
+    <a class={`${btnPrimary} mt-4 min-h-11 px-6 print:hidden`} href={withLang(lang, "/pray")}>
         <IconPlay />
         <T t={t("Pray along")} />
     </a>
