@@ -12,7 +12,7 @@ export { default as IconDownload } from "./download.astro";
 export { default as IconEye } from "./eye.astro";
 export { default as IconEyeOff } from "./eye-off.astro";
 export { default as IconFlagBd } from "./flag-bd.astro";
-export { default as IconFlagGb } from "./flag-gb.astro";
+export { default as IconFlagUs } from "./flag-us.astro";
 export { default as IconFold } from "./fold.astro";
 export { default as IconHistory } from "./history.astro";
 export { default as IconInfo } from "./info.astro";
