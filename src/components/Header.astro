@@ -4,7 +4,7 @@ import { btnOutline, iconBtn } from "@/lib/ui";
 import Logo from "@/components/Logo.astro";
 import { pages } from "@/data/pages";
 import T from "@/components/T.astro";
-import { t, ariaL } from "@/lib/i18n";
+import { t, ariaL, num } from "@/lib/i18n";
 
 type TProps = {
     current: string;
@@ -144,7 +144,10 @@ const prayBtn =
                     <span class="block h-full w-[calc(var(--p)*100%)] bg-primary transition-[width] duration-300"></span>
                 </span>
                 <span>
-                    <span data-done>0</span>/{ids.length}
+                    <span data-done>
+                        <T t={num(0)} />
+                    </span>
+                    /<T t={num(ids.length)} />
                 </span>
                 <span
                     data-review-dot
@@ -248,37 +251,11 @@ const prayBtn =
     });
     update();
 
-    const practiceBtn = document.querySelector<HTMLButtonElement>("[data-practice-toggle]")!;
-
-    const setRevealed = (rec: HTMLElement, revealed: boolean) => {
-        rec.toggleAttribute("data-revealed", revealed);
-        const btn = rec.querySelector<HTMLButtonElement>("[data-reveal]")!;
-        btn.setAttribute("aria-pressed", String(revealed));
-    };
-
-    const setPractice = (on: boolean) => {
-        root.toggleAttribute("data-practice", on);
-        practiceBtn.setAttribute("aria-pressed", String(on));
-        document
-            .querySelectorAll<HTMLElement>("[data-rec][data-revealed]")
-            .forEach((r) => setRevealed(r, false));
-        try {
-            localStorage.setItem("salah:practice", on ? "1" : "0");
-        } catch {}
-    };
-
-    practiceBtn.addEventListener("click", () => setPractice(!root.hasAttribute("data-practice")));
-    practiceBtn.setAttribute("aria-pressed", String(root.hasAttribute("data-practice")));
-
     document.addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const t = e.target as HTMLElement;
         if (t.closest("input, textarea, select, dialog[open], [contenteditable]")) return;
         const key = e.key.toLowerCase();
-        if (key === "p") {
-            setPractice(!root.hasAttribute("data-practice"));
-            return;
-        }
         if (key !== "j" && key !== "k") return;
         if (document.querySelector("[role=dialog]:not([hidden])")) return;
         const cards = [

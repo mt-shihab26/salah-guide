@@ -2,7 +2,7 @@
 import { layers } from "@/data/layers";
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import T from "@/components/T.astro";
-import { t, ariaL } from "@/lib/i18n";
+import { t, ariaL, type TL } from "@/lib/i18n";
 
 const presets = [
     { id: "all", label: t("Show all") },
@@ -32,7 +32,7 @@ const uiLangs = [
     { id: "bn", label: t("Bangla").bn },
 ];
 const themes = ["system", "light", "dark"];
-const themeLabels: Record<string, ReturnType<typeof L>> = {
+const themeLabels: Record<string, TL> = {
     system: t("System"),
     light: t("Light"),
     dark: t("Dark"),
@@ -332,7 +332,7 @@ const switchTrack =
 
 <script>
     import { lang, pick, setLang, type TLang } from "@/lib/lang";
-    import { t } from "@/lib/i18n";
+    import { bnNum, t } from "@/lib/i18n";
     import type { TLayerKey, TSettings, TTheme } from "@/types/settings";
 
     const KEY = "salah:settings";
@@ -409,9 +409,10 @@ const switchTrack =
         arRange.value = String(settings.ar);
         txRange.value = String(settings.tx);
         prRange.value = String(settings.pr);
-        arOut.value = `${settings.ar}%`;
-        txOut.value = `${settings.tx}%`;
-        prOut.value = `${settings.pr}%`;
+        const pct = (n: number) => `${lang() === "bn" ? bnNum(n) : n}%`;
+        arOut.value = pct(settings.ar);
+        txOut.value = pct(settings.tx);
+        prOut.value = pct(settings.pr);
         for (const t of themeInputs) t.checked = t.value === settings.theme;
         for (const btn of presetBtns) {
             const preset = PRESETS[btn.dataset.preset!];
@@ -531,5 +532,8 @@ const switchTrack =
         installBtn.hidden = true;
     });
     addEventListener("appinstalled", () => (installBtn.hidden = true));
-    if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) installIos.hidden = false;
+    const ios =
+        /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    if (!standalone && ios) installIos.hidden = false;
 </script>

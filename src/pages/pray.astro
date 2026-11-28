@@ -2,7 +2,11 @@
 import Page from "@/layouts/Page.astro";
 import PrayAlong from "@/components/PrayAlong.astro";
 import StepCard from "@/components/StepCard.astro";
+import SurahCard from "@/components/SurahCard.astro";
 import { steps } from "@/data/steps";
+import { surahs } from "@/data/surahs";
+
+const extra = surahs.filter((s) => s.id === "falaq" || s.id === "nas");
 ---
 
 <Page
@@ -16,6 +20,9 @@ import { steps } from "@/data/steps";
     <div hidden data-pray-source>
         {steps.map((s) => (
             <StepCard step={s} />
+        ))}
+        {extra.map((s) => (
+            <SurahCard surah={s} />
         ))}
     </div>
 </Page>

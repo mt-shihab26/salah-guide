@@ -29,3 +29,5 @@ export const tipL = (x: TText) => ({
     "data-tip-en": en(x),
     "data-tip-bn": typeof x === "string" ? x : x.bn,
 });
+
+export const num = (n: number | string): TL => ({ en: String(n), bn: bnNum(n) });

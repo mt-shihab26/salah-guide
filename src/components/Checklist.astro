@@ -3,17 +3,19 @@ import { checklist } from "@/data/checklist";
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import CheckBox from "@/components/CheckBox.astro";
 import T from "@/components/T.astro";
-import { t, ariaL } from "@/lib/i18n";
+import { t, ariaL, num } from "@/lib/i18n";
 
 type TProps = {
     home: string;
 };
 const { home } = Astro.props as TProps;
-const total = checklist.reduce((n, g) => n + g.items.length, 0);
+const ids = checklist.flatMap((g) => g.items.map((it) => it.id));
+const total = ids.length;
 ---
 
 <aside
     id="checklist"
+    data-check-ids={JSON.stringify(ids)}
     aria-labelledby="checklist-title"
     tabindex="-1"
     data-drawer
@@ -47,7 +49,10 @@ const total = checklist.reduce((n, g) => n + g.items.length, 0);
                     <T t={t("Progress")} />
                 </span>
                 <span class="font-semibold tabular-nums" aria-live="polite" aria-atomic="true">
-                    <span data-done>0</span>/<span>{total}</span>
+                    <span data-done>
+                        <T t={num(0)} />
+                    </span>
+                    /<T t={num(total)} />
                     <span class="sr-only">
                         <T t={t("items memorized")} />
                     </span>

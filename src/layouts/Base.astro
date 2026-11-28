@@ -87,9 +87,11 @@ const { title, description } = Astro.props as TProps;
         <slot />
         <script>
             import { applyLang } from "@/lib/lang";
+            import { initPractice } from "@/lib/practice";
             import { registerSW } from "virtual:pwa-register";
 
             applyLang();
+            initPractice();
 
             registerSW({ immediate: true });
             const syncOnline = () =>

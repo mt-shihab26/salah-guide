@@ -4,7 +4,7 @@ import { steps } from "@/data/steps";
 import { bismillah } from "@/data/recitations";
 import { checkIdFor } from "@/data/checklist";
 import T from "@/components/T.astro";
-import { t, tf } from "@/lib/i18n";
+import { t, tf, num } from "@/lib/i18n";
 import { card, hide } from "@/lib/ui";
 import Recitation from "@/components/Recitation.astro";
 import CardCheck from "@/components/CardCheck.astro";
@@ -38,7 +38,7 @@ const textBlock =
             class="grid size-9 flex-none place-items-center border bg-secondary text-sm font-semibold text-secondary-foreground tabular-nums group-has-[[data-check]:checked]/step:border-primary group-has-[[data-check]:checked]/step:bg-primary group-has-[[data-check]:checked]/step:text-primary-foreground"
             aria-hidden="true"
         >
-            {step.num}
+            <T t={num(step.num)} />
         </span>
         <div class="min-w-0 flex-1">
             <h3
@@ -73,6 +73,16 @@ const textBlock =
                             <T t={t} md />
                         </p>
                     ))}
+                    {step.kindNotes && (
+                        <>
+                            <p data-kind-note="fard">
+                                <T t={step.kindNotes.fard} md />
+                            </p>
+                            <p data-kind-note="other">
+                                <T t={step.kindNotes.other} md />
+                            </p>
+                        </>
+                    )}
                 </div>
             )}
         </div>
@@ -113,35 +123,42 @@ const textBlock =
     )}
 
     {step.branches && (
-        <ul data-branches class="mt-3.5 grid list-none gap-2 p-0">
-            {step.branches.map((b) => (
-                <li>
-                    <a
-                        class="flex min-h-12 items-center justify-between gap-3 border bg-background px-3.5 py-2 text-[0.9rem] font-medium text-foreground no-underline transition-colors hover:border-input hover:bg-accent"
-                        href={b.href}
-                    >
-                        <span>
-                            <T t={b.label} />
-                        </span>
-                        <svg
-                            class="text-primary"
-                            aria-hidden="true"
-                            viewBox="0 0 24 24"
-                            width="18"
-                            height="18"
+        <div data-branches class="mt-3.5 grid gap-2">
+            {step.branchesIntro && (
+                <p class={`${textBlock} ${hide.instructions}`}>
+                    <T t={step.branchesIntro} md />
+                </p>
+            )}
+            <ul class="grid list-none gap-2 p-0">
+                {step.branches.map((b) => (
+                    <li>
+                        <a
+                            class="flex min-h-12 items-center justify-between gap-3 border bg-background px-3.5 py-2 text-[0.9rem] font-medium text-foreground no-underline transition-colors hover:border-input hover:bg-accent"
+                            href={b.href}
                         >
-                            <path
-                                d="M9 6l6 6-6 6"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                            />
-                        </svg>
-                    </a>
-                </li>
-            ))}
-        </ul>
+                            <span>
+                                <T t={b.label} />
+                            </span>
+                            <svg
+                                class="text-primary"
+                                aria-hidden="true"
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                            >
+                                <path
+                                    d="M9 6l6 6-6 6"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
     )}
 
     <Sources refs={stepRefs[step.id]?.refs} notes={stepRefs[step.id]?.notes} />

@@ -42,3 +42,12 @@ export const lockPage = (panel: HTMLElement, on: boolean) => {
         if (el !== panel && el instanceof HTMLElement && el.tagName !== "SCRIPT") el.inert = on;
     }
 };
+
+export const inScrollX = (el: Element | null, stop: Element) => {
+    for (let node = el; node && node !== stop; node = node.parentElement) {
+        const { overflowX } = getComputedStyle(node);
+        if ((overflowX === "auto" || overflowX === "scroll") && node.scrollWidth > node.clientWidth)
+            return true;
+    }
+    return false;
+};

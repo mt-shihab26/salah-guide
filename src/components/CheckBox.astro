@@ -25,14 +25,17 @@ const { id } = Astro.props as TProps;
 </span>
 
 <script>
-    import { pick } from "@/lib/lang";
-    import { t } from "@/lib/i18n";
+    import { lang, pick } from "@/lib/lang";
+    import { bnNum, t } from "@/lib/i18n";
     import { syncSchedule } from "@/lib/review";
 
     const KEY = "salah:checklist";
     const checks = [...document.querySelectorAll<HTMLInputElement>("[data-check]")];
     const ring = document.querySelector<HTMLElement>("[data-progress-ring]");
-    const ids: string[] = JSON.parse(ring?.dataset.checkIds ?? "[]");
+    const ids: string[] = JSON.parse(
+        document.querySelector<HTMLElement>("[data-check-ids]")?.dataset.checkIds ?? "[]",
+    );
+    const local = (n: number) => (lang() === "bn" ? bnNum(n) : String(n));
     const doneEls = document.querySelectorAll<HTMLElement>("[data-done]");
     const bar = document.querySelector<HTMLElement>("[data-progress-bar]");
     const fill = document.querySelector<HTMLElement>("[data-progress-fill]");
@@ -51,17 +54,17 @@ const { id } = Astro.props as TProps;
         const count = ids.filter((id) => done.has(id)).length;
         const pct = String(ids.length ? count / ids.length : 0);
         checks.forEach((c) => (c.checked = done.has(c.dataset.check!)));
-        doneEls.forEach((el) => (el.textContent = String(count)));
+        doneEls.forEach((el) => (el.textContent = local(count)));
         bar?.setAttribute("aria-valuenow", String(count));
         fill?.style.setProperty("--p", pct);
         ring?.style.setProperty("--p", pct);
-        if (doneMsg) doneMsg.hidden = count !== ids.length;
+        if (doneMsg) doneMsg.hidden = !ids.length || count !== ids.length;
         document
             .querySelectorAll<HTMLElement>("[data-mark]")
             .forEach((el) => el.toggleAttribute("data-done", done.has(el.dataset.mark!)));
         document.querySelectorAll<HTMLElement>("[data-group-done]").forEach((el) => {
             const groupIds: string[] = JSON.parse(el.dataset.groupDone!);
-            el.textContent = String(groupIds.filter((id) => done.has(id)).length);
+            el.textContent = local(groupIds.filter((id) => done.has(id)).length);
         });
         try {
             localStorage.setItem(KEY, JSON.stringify({ ids: [...done] }));
@@ -97,5 +100,11 @@ const { id } = Astro.props as TProps;
         done = new Set();
         render();
     });
+    addEventListener("storage", (e) => {
+        if (e.key !== KEY) return;
+        done = load();
+        render();
+    });
+    document.addEventListener("langchange", render);
     render();
 </script>

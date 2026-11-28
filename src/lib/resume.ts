@@ -12,6 +12,7 @@ export const initContinue = () => {
     const label = link?.querySelector<HTMLElement>("[data-continue-label]");
     if (!link || !label) return;
     const items: TResume[] = JSON.parse(link.dataset.continue || "[]");
+    const first = link.getAttribute("href")!.slice(1);
 
     const render = () => {
         let done = new Set<string>();
@@ -19,7 +20,6 @@ export const initContinue = () => {
             done = new Set(JSON.parse(localStorage.getItem("salah:checklist") || "{}").ids ?? []);
         } catch {}
         const next = items.find((it) => !done.has(it.id));
-        const first = items[0]?.step ?? "";
         if (!done.size) {
             link.href = `#${first}`;
             label.textContent = pick(START);

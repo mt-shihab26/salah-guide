@@ -201,7 +201,7 @@
     }
 }
 
-[data-tip] {
+[data-tip]:not(.absolute) {
     position: relative;
 }
 [data-tip]::after {

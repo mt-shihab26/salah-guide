@@ -48,7 +48,7 @@ const { title, description, current, sidebar = true, chrome = true } = Astro.pro
         </main>
     </div>
 
-    <Checklist home={current === "salah" ? "" : "/salah"} />
+    {chrome && <Checklist home={current === "salah" ? "" : "/salah"} />}
 
     <div
         data-drawer-backdrop
@@ -58,9 +58,9 @@ const { title, description, current, sidebar = true, chrome = true } = Astro.pro
 
     <Settings />
 
-    <Zen />
+    {chrome && <Zen />}
 
-    <Review />
+    {chrome && <Review />}
 
     <p
         role="status"

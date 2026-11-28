@@ -226,11 +226,8 @@ export const steps: TStep[] = [
         title: t("Ruku and Sujood"),
         intro: [t("Repeat the same recitations and movements as in the first rakat:")],
         table: true,
-        outro: [
-            t(
-                "After the second Sujood, say **Allahu Akbar** and sit down. Where you go next depends on your prayer:",
-            ),
-        ],
+        outro: [t("After the second Sujood, say **Allahu Akbar** and sit down.")],
+        branchesIntro: t("Where you go next depends on your prayer:"),
         branches: [
             {
                 label: t("2-rakat prayer → Final Sitting"),
@@ -265,13 +262,15 @@ export const steps: TStep[] = [
         section: "r34",
         title: t("Bismillah and Surah Al-Fatihah"),
         tocTitle: t("Al-Fatihah"),
-        intro: [
-            t("Recite Bismillah and Surah Al-Fatihah, followed by Ameen."),
-            t("**Fard prayers:** Al-Fatihah only — no additional Surah in the 3rd and 4th rakat."),
-            t(
+        intro: [t("Recite Bismillah and Surah Al-Fatihah, followed by Ameen.")],
+        kindNotes: {
+            fard: t(
+                "**Fard prayers:** Al-Fatihah only — no additional Surah in the 3rd and 4th rakat.",
+            ),
+            other: t(
                 "**Sunnah, Nafl and Witr:** recite an additional Surah after Al-Fatihah, as in the first two rakats.",
             ),
-        ],
+        },
         repeatFrom: ["tasmiyah", "fatiha"],
         branches: [{ label: t("Choose a Surah"), href: "/surahs" }],
     },
@@ -311,11 +310,8 @@ export const steps: TStep[] = [
         title: t("Ruku and Sujood"),
         intro: [t("Repeat the same recitations and movements as in the first rakat:")],
         table: true,
-        outro: [
-            t(
-                "After the second Sujood, say **Allahu Akbar**. Where you go next depends on your prayer:",
-            ),
-        ],
+        outro: [t("After the second Sujood, say **Allahu Akbar**.")],
+        branchesIntro: t("Where you go next depends on your prayer:"),
         branches: [
             {
                 label: t("End of 3rd rakat (Maghrib, Witr) → Final Sitting"),

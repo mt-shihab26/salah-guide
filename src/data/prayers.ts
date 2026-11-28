@@ -68,10 +68,15 @@ export const sequenceFor = (rakats: number, kind: TPrayKind): TPraySlot[] => {
     if (rakats >= 3) {
         add("first-sitting", "qaida-ula");
         add(3, "fatiha-34");
+        if (kind !== "fard") add(3, "surah-falaq");
         if (kind === "witr") add(3, "qunut");
         add(3, "ruku-sujood-34");
     }
-    if (rakats === 4) add(4, "fatiha-34", "ruku-sujood-34");
+    if (rakats === 4) {
+        add(4, "fatiha-34");
+        if (kind !== "fard") add(4, "surah-nas");
+        add(4, "ruku-sujood-34");
+    }
     add("final", "tashahhud", "durood", "dua-masura", "taslim");
     return seq;
 };

@@ -3,27 +3,31 @@ import { prayers } from "@/data/prayers";
 import { t, ariaL } from "@/lib/i18n";
 import { btn, btnOutline, btnPrimary, checkIcon } from "@/lib/ui";
 import T from "@/components/T.astro";
+import PrayTools from "@/components/PrayTools.astro";
 
 const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0.95rem]`;
 ---
 
 <div id="pray" class="mx-auto w-full max-w-3xl">
     <section data-pray-view="pick" class="pt-[max(1.5rem,env(safe-area-inset-top))] sm:pt-8">
-        <a
-            href="/salah"
-            class="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground no-underline hover:text-foreground"
-        >
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-                <path
-                    d="M15 6l-6 6 6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                ></path>
-            </svg>
-            <T t={t("Salah Guide")} />
-        </a>
+        <div class="mb-5 flex items-center justify-between gap-3">
+            <a
+                href="/salah"
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground no-underline hover:text-foreground"
+            >
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                    <path
+                        d="M15 6l-6 6 6 6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                    ></path>
+                </svg>
+                <T t={t("Salah Guide")} />
+            </a>
+            <PrayTools />
+        </div>
         <h1 class="text-[clamp(1.9rem,6vw,2.6rem)] leading-tight font-bold tracking-tight">
             <T t={t("Pray along")} />
         </h1>
@@ -85,7 +89,12 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
                 </svg>
             </button>
             <p data-pray-name class="min-w-0 flex-1 truncate text-sm font-semibold"></p>
-            <p data-pray-count class="flex-none text-xs text-muted-foreground tabular-nums"></p>
+            <p
+                data-pray-count
+                class="flex-none text-xs text-muted-foreground tabular-nums"
+                aria-live="polite"
+            ></p>
+            <PrayTools />
         </div>
         <div class="mt-2 h-1 bg-primary/15" aria-hidden="true">
             <span
@@ -95,12 +104,12 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         </div>
     </div>
 
-    <section data-pray-view="step" hidden class="pt-5">
+    <section data-pray-view="step" hidden class="pt-5 pb-28">
         <p
             data-pray-phase
             class="mb-3 inline-flex bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary ring-1 ring-primary/20"
         ></p>
-        <div data-pray-card aria-live="polite"></div>
+        <div data-pray-card></div>
     </section>
 
     <section data-pray-view="done" hidden class="py-12 text-center">
@@ -138,7 +147,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     <div
         data-pray-nav
         hidden
-        class="sticky bottom-0 z-20 -mx-4 mt-6 flex gap-2.5 border-t bg-background/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:mx-0 sm:px-0"
+        class="fixed inset-x-0 bottom-0 z-20 flex gap-2.5 border-t bg-background/95 px-[max(1rem,calc((100%-48rem)/2))] py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md"
     >
         <button
             type="button"
@@ -179,7 +188,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     import { afterSalah, sequenceFor, type TPrayKind, type TPraySlot } from "@/data/prayers";
     import { t, tf } from "@/lib/i18n";
     import { pick } from "@/lib/lang";
-    import { cloneCard, keepAwake } from "@/lib/overlay";
+    import { cloneCard, inScrollX, keepAwake } from "@/lib/overlay";
     import { getParam, setParams } from "@/lib/url";
 
     const root = document.getElementById("pray")!;
@@ -200,6 +209,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
 
     let seq: TPraySlot[] = [];
     let rakats = 2;
+    let kind: TPrayKind = "fard";
     let index = 0;
     let view: keyof typeof views = "pick";
     let name: { en: string; bn: string } | null = null;
@@ -222,13 +232,19 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         scrollTo({ top: 0 });
         renderChrome();
         syncUrl();
+        if (v === "done") $("[data-pray-after]").focus({ preventScroll: true });
     };
 
     const toPicker = () => {
+        const left = partId;
         partId = null;
         name = null;
         inAfter = false;
         show("pick");
+        if (left)
+            root.querySelector<HTMLElement>(`[data-pray-start="${CSS.escape(left)}"]`)?.focus({
+                preventScroll: true,
+            });
     };
 
     const phaseText = (slot: TPraySlot) => {
@@ -252,7 +268,12 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     };
 
     const renderStep = () => {
-        cardEl.replaceChildren(cloneCard(seq[index].step));
+        const card = cloneCard(seq[index].step);
+        const note = kind === "fard" ? "fard" : "other";
+        card.querySelectorAll<HTMLElement>("[data-kind-note]").forEach((el) => {
+            if (el.dataset.kindNote !== note) el.remove();
+        });
+        cardEl.replaceChildren(card);
         show("step");
     };
 
@@ -267,7 +288,8 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
 
     const start = (btn: HTMLElement) => {
         rakats = Number(btn.dataset.rakats);
-        seq = sequenceFor(rakats, btn.dataset.kind as TPrayKind);
+        kind = btn.dataset.kind as TPrayKind;
+        seq = sequenceFor(rakats, kind);
         name = { en: btn.dataset.nameEn!, bn: btn.dataset.nameBn! };
         partId = btn.dataset.prayStart!;
         inAfter = false;
@@ -307,15 +329,18 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
 
     let touchX = 0;
     let touchY = 0;
+    let swipe = false;
     views.step.addEventListener(
         "touchstart",
         (e) => {
+            swipe = !inScrollX(e.target as Element, views.step);
             touchX = e.touches[0].clientX;
             touchY = e.touches[0].clientY;
         },
         { passive: true },
     );
     views.step.addEventListener("touchend", (e) => {
+        if (!swipe) return;
         const dx = e.changedTouches[0].clientX - touchX;
         const dy = e.changedTouches[0].clientY - touchY;
         if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;

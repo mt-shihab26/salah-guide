@@ -38,6 +38,8 @@ export type TStep = {
     recitations?: TRecitation[];
     outro?: TL[];
     branches?: TBranch[];
+    branchesIntro?: TL;
+    kindNotes?: { fard: TL; other: TL };
     repeatFrom?: string[];
     bismillahPeek?: boolean;
     check?: string;

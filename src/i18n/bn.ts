@@ -119,8 +119,9 @@ export const bn = {
     "Ruku and Sujood": "রুকু ও সিজদা",
     "Repeat the same recitations and movements as in the first rakat:":
         "প্রথম রাকাতের মতোই একই তিলাওয়াত ও কাজগুলো করুন:",
-    "After the second Sujood, say **Allahu Akbar** and sit down. Where you go next depends on your prayer:":
-        "দ্বিতীয় সিজদার পর **আল্লাহু আকবার** বলে বসুন। এরপর কী করবেন তা আপনার নামাজের ওপর নির্ভর করে:",
+    "After the second Sujood, say **Allahu Akbar** and sit down.":
+        "দ্বিতীয় সিজদার পর **আল্লাহু আকবার** বলে বসুন।",
+    "Where you go next depends on your prayer:": "এরপর কী করবেন তা আপনার নামাজের ওপর নির্ভর করে:",
     "2-rakat prayer → Final Sitting": "২ রাকাতের নামাজ → শেষ বৈঠক",
     "3 or 4 rakat → First Sitting": "৩ বা ৪ রাকাত → প্রথম বৈঠক",
     "First Sitting — Tashahhud only": "প্রথম বৈঠক — শুধু তাশাহহুদ",
@@ -141,8 +142,7 @@ export const bn = {
     "Witr only — 3rd rakat": "শুধু বিতর — ৩য় রাকাত",
     "In the 3rd rakat of Witr, after Al-Fatihah and an additional Surah, say **Allahu Akbar** while raising your hands to your ears, fold them again, and recite Dua Qunut. Then go into Ruku.":
         "বিতরের ৩য় রাকাতে আল-ফাতিহা ও অতিরিক্ত সূরার পর দুই হাত কান পর্যন্ত তুলে **আল্লাহু আকবার** বলুন, আবার হাত বাঁধুন এবং দোয়া কুনুত পড়ুন। তারপর রুকুতে যান।",
-    "After the second Sujood, say **Allahu Akbar**. Where you go next depends on your prayer:":
-        "দ্বিতীয় সিজদার পর **আল্লাহু আকবার** বলুন। এরপর কী করবেন তা আপনার নামাজের ওপর নির্ভর করে:",
+    "After the second Sujood, say **Allahu Akbar**.": "দ্বিতীয় সিজদার পর **আল্লাহু আকবার** বলুন।",
     "End of 3rd rakat (Maghrib, Witr) → Final Sitting": "৩য় রাকাত শেষ (মাগরিব, বিতর) → শেষ বৈঠক",
     "End of 3rd rakat of 4 → stand, repeat steps 17 & 19":
         "৪ রাকাতের ৩য় রাকাত শেষ → দাঁড়িয়ে ১৭ ও ১৯ নম্বর ধাপ আবার করুন",
@@ -277,8 +277,8 @@ export const bn = {
     Review: "রিভিশন",
     "{n} to review today": "আজ {n}টি রিভিশন বাকি",
     "Nothing to review today — come back tomorrow.": "আজ রিভিশনের কিছু নেই — কাল আবার আসুন।",
-    "Memorized items come back after 1, 3, 7, 14 and 30 days so you don't forget them.":
-        "মুখস্থ করা অংশগুলো ১, ৩, ৭, ১৪ ও ৩০ দিন পর আবার আসে, যাতে ভুলে না যান।",
+    "Memorized items come back after 1, 3, 7, 14, 30 and 60 days so you don't forget them.":
+        "মুখস্থ করা অংশগুলো ১, ৩, ৭, ১৪, ৩০ ও ৬০ দিন পর আবার আসে, যাতে ভুলে না যান।",
     "Start review": "রিভিশন শুরু করুন",
     "Recite it from memory, then tap to check.": "মুখস্থ থেকে পড়ুন, তারপর ট্যাপ করে মিলিয়ে নিন।",
     "I forgot": "ভুলে গেছি",
@@ -353,4 +353,11 @@ export const bn = {
         "হানাফি মাজহাবে আল-ফাতিহার পর আমীন নিঃশব্দে বলা হয়; অন্য কিছু মাজহাবে জোরে পড়া নামাজে তা জোরে বলা হয়।",
     "Hanafis recite Dua Qunut in the 3rd rakat of Witr, before Ruku; some other schools recite it after Ruku, or also in Fajr.":
         "হানাফি মাজহাবে বিতরের ৩য় রাকাতে রুকুর আগে দোয়া কুনুত পড়া হয়; অন্য কিছু মাজহাবে রুকুর পরে, বা ফজরেও পড়া হয়।",
+    "Nothing to review on this page": "এই পাতায় রিভিশনের কিছু নেই",
+    "Your device's time zone doesn't seem to match this location. Times are shown in your device's time zone.":
+        "আপনার ডিভাইসের টাইম জোন এই জায়গার সঙ্গে মিলছে না বলে মনে হচ্ছে। সময়গুলো ডিভাইসের টাইম জোন অনুযায়ী দেখানো হয়েছে।",
+    N: "উত্তর",
+    S: "দক্ষিণ",
+    E: "পূর্ব",
+    W: "পশ্চিম",
 } satisfies Record<TKey, string>;
