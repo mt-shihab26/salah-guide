@@ -167,10 +167,20 @@ const ids = checklist.flatMap(g => g.items.map(it => it.id));
         if (key !== "j" && key !== "k") return;
         const cards = [...document.querySelectorAll<HTMLElement>("main article[id], main details[id^='surah-'], #rakats")];
         if (!cards.length) return;
-        const line = 100;
-        const idx = cards.findIndex(c => c.getBoundingClientRect().top > line + 2);
-        const cur = idx === -1 ? cards.length : idx;
-        const target = key === "j" ? cards[cur] : cards[Math.max(0, cur - 2)];
+        // Where a card's top lands after scrollIntoView: scroll-padding (html) + scroll-margin (card).
+        const offsetOf = (el: HTMLElement) =>
+            (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+        const tops = cards.map(c => c.getBoundingClientRect().top - offsetOf(c));
+        // Index of the first card that starts below the reading line.
+        const idx = tops.findIndex(t => t > 4);
+        const next = idx === -1 ? cards.length : idx;
+        let target: HTMLElement | undefined;
+        if (key === "j") target = cards[next];
+        else {
+            const cur = next - 1;
+            // Mid-way through a card: go back to its start; otherwise go to the previous card.
+            target = cur >= 0 && tops[cur] < -4 ? cards[cur] : cards[Math.max(0, cur - 1)];
+        }
         if (!target) return;
         e.preventDefault();
         target.scrollIntoView({ block: "start" });
