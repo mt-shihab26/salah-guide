@@ -1,0 +1,185 @@
+---
+import Base from '../layouts/Base.astro';
+import StepCard from '../components/StepCard.astro';
+import Settings from '../components/Settings.astro';
+import Checklist from '../components/Checklist.astro';
+import { steps, checklist } from '../data/salah';
+
+const rakat1 = steps.filter((s) => s.rakat === 1);
+const rakat2 = steps.filter((s) => s.rakat === 2);
+const total = checklist.reduce((n, g) => n + g.items.length, 0);
+---
+
+<Base
+  title="How to Pray 2 Rakat Salah — দুই রাকাত নামাজ"
+  description="Step-by-step guide to a 2 rakat Salah with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist."
+>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="2 Rakat Salah guide, back to top">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="30" height="30">
+          <rect width="64" height="64" rx="14" fill="var(--brand)"></rect>
+          <g fill="none" stroke="var(--gold)" stroke-width="3">
+            <rect x="18" y="18" width="28" height="28"></rect>
+            <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)"></rect>
+          </g>
+          <circle cx="32" cy="32" r="5" fill="var(--gold)"></circle>
+        </svg>
+        <span class="brand-text">
+          <span>2 Rakat Salah</span>
+          <span class="brand-bn" lang="bn">দুই রাকাত নামাজ</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a class="pill" href="#checklist" aria-label="Memorization progress">
+          <span class="ring" style="--p:0" aria-hidden="true"></span>
+          <span><span data-done>0</span>/{total}</span>
+        </a>
+        <button class="btn btn-primary btn-settings" type="button" data-open-settings aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+            <path
+              d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"></path>
+            <circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          </svg>
+          <span class="btn-settings-text">Settings</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <nav class="toc" aria-label="Steps">
+      <p class="toc-title" id="toc-title">Steps <span lang="bn">· ধাপসমূহ</span></p>
+      <ol class="toc-list" aria-labelledby="toc-title">
+        {
+          steps.map((s) => (
+            <li>
+              {(s.num === 1 || s.num === 13) && (
+                <span class="toc-group" aria-hidden="true">
+                  {s.rakat === 1 ? 'Rakat 1' : 'Rakat 2'}
+                </span>
+              )}
+              <a href={`#${s.id}`} data-toc={s.id}>
+                <span class="toc-num">{s.num}</span>
+                <span class="toc-text">{s.title.replace(/^Additional Surah — /, '')}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="#checklist" data-toc="checklist">
+            <span class="toc-num" aria-hidden="true">✓</span>
+            <span class="toc-text">Checklist</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Step-by-step guide · ধাপে ধাপে</p>
+        <h1 id="hero-title">
+          <span lang="bn" class="hero-bn">দুই রাকাত নামাজ</span>
+          <span class="hero-en">How to pray 2 Rakat Salah</span>
+        </h1>
+        <p class="hero-lede">
+          Every recitation with the original Arabic, Bangla &amp; English pronunciation, and Bangla &amp;
+          English meaning — choose exactly what you want to see.
+        </p>
+        <ul class="hero-tags" aria-label="Included on every recitation">
+          <li lang="bn">মূল আরবি</li>
+          <li lang="bn">বাংলা উচ্চারণ</li>
+          <li>English pronunciation</li>
+          <li lang="bn">বাংলা অর্থ</li>
+          <li>English meaning</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#niyyah">Start learning</a>
+          <button class="btn btn-ghost btn-lg" type="button" data-open-settings aria-haspopup="dialog">
+            Customize display
+          </button>
+        </div>
+        <p class="note">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"
+            ><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path
+              d="M12 11v5M12 8v.01"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"></path></svg
+          >
+          <span
+            >This guide follows the commonly practised Sunni Hanafi method in Bangladesh. Some recitations and
+            practices may vary between madhhabs.</span
+          >
+        </p>
+      </section>
+
+      <section class="rakat" aria-labelledby="rakat-1">
+        <div class="rakat-head">
+          <span class="rakat-badge" aria-hidden="true">১</span>
+          <h2 id="rakat-1">
+            First Rakat <span class="h-bn" lang="bn">প্রথম রাকাত</span>
+          </h2>
+        </div>
+        {rakat1.map((s) => <StepCard step={s} />)}
+      </section>
+
+      <section class="rakat" aria-labelledby="rakat-2">
+        <div class="rakat-head">
+          <span class="rakat-badge" aria-hidden="true">২</span>
+          <h2 id="rakat-2">
+            Second Rakat <span class="h-bn" lang="bn">দ্বিতীয় রাকাত</span>
+          </h2>
+        </div>
+        <p class="rakat-intro">Say <strong>Allahu Akbar</strong> and stand up for the second rakat.</p>
+        {rakat2.map((s) => <StepCard step={s} />)}
+
+        <div class="complete" role="note">
+          <span class="complete-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26"
+              ><path
+                d="M5 12.5l4.5 4.5L19 7.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+            >
+          </span>
+          <div>
+            <p class="complete-title">Your two-rakat Salah is now complete.</p>
+            <p lang="bn">আপনার দুই রাকাত নামাজ সম্পন্ন হলো।</p>
+          </div>
+        </div>
+      </section>
+
+      <Checklist />
+
+      <aside class="important" aria-labelledby="important-title">
+        <h2 id="important-title">Important</h2>
+        <p>
+          Bengali and English transliteration cannot perfectly represent every Arabic sound. Use it as a
+          memorization aid, but learn the correct Arabic pronunciation from a qualified Quran teacher or
+          reliable recitation. The two additional Surahs given above are examples, not mandatory specific
+          Surahs.
+        </p>
+      </aside>
+
+      <footer class="foot">
+        <p>May Allah accept your Salah. <span lang="bn">আল্লাহ আপনার নামাজ কবুল করুন।</span></p>
+        <a href="#top" class="back-top">Back to top ↑</a>
+      </footer>
+    </main>
+  </div>
+
+  <Settings />
+
+  <script>
+    import '../scripts/app';
+  </script>
+</Base>

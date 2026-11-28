@@ -1,0 +1,107 @@
+---
+import { layers } from '../data/salah';
+---
+
+<dialog id="settings" class="sheet" aria-labelledby="settings-title">
+  <form method="dialog" class="sheet-inner">
+    <header class="sheet-head">
+      <div>
+        <h2 id="settings-title">Display settings</h2>
+        <p class="sheet-sub" lang="bn">প্রদর্শন সেটিংস</p>
+      </div>
+      <button class="icon-btn" value="close" aria-label="Close settings">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"
+          ><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          ></path></svg
+        >
+      </button>
+    </header>
+
+    <fieldset class="group">
+      <legend>Show on each recitation</legend>
+      <div class="presets" role="group" aria-label="Quick presets">
+        <button type="button" class="chip" data-preset="all">Show all</button>
+        <button type="button" class="chip" data-preset="ar">Arabic only</button>
+        <button type="button" class="chip" data-preset="bn">Bangla</button>
+        <button type="button" class="chip" data-preset="en">English</button>
+      </div>
+      <ul class="toggles">
+        {
+          layers.map((l) => (
+            <li>
+              <label class="toggle">
+                <span class="toggle-text">
+                  <span class="toggle-label">{l.label}</span>
+                  <span class="toggle-sub" lang="bn">
+                    {l.labelBn}
+                  </span>
+                </span>
+                <input type="checkbox" role="switch" data-layer={l.key} checked />
+                <span class="switch" aria-hidden="true" />
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="hint" id="layer-hint" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Extras</legend>
+      <ul class="toggles">
+        <li>
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-label">Labels</span>
+              <span class="toggle-sub">“Arabic”, “বাংলা উচ্চারণ” …</span>
+            </span>
+            <input type="checkbox" role="switch" data-opt="labels" checked />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </li>
+        <li>
+          <label class="toggle">
+            <span class="toggle-text">
+              <span class="toggle-label">Instructions</span>
+              <span class="toggle-sub">“Say Allahu Akbar and bow down”</span>
+            </span>
+            <input type="checkbox" role="switch" data-opt="instructions" checked />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </li>
+      </ul>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Text size</legend>
+      <label class="range">
+        <span class="range-row">
+          <span>Arabic size</span>
+          <output id="ar-size-out" for="ar-size">100%</output>
+        </span>
+        <input id="ar-size" type="range" min="80" max="180" step="10" value="100" />
+      </label>
+      <label class="range">
+        <span class="range-row">
+          <span>Reading text size</span>
+          <output id="tx-size-out" for="tx-size">100%</output>
+        </span>
+        <input id="tx-size" type="range" min="90" max="140" step="5" value="100" />
+      </label>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Theme</legend>
+      <div class="segmented">
+        <label><input type="radio" name="theme" value="system" checked /><span>System</span></label>
+        <label><input type="radio" name="theme" value="light" /><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+      </div>
+    </fieldset>
+
+    <footer class="sheet-foot">
+      <button type="button" class="btn btn-ghost" id="settings-reset">Reset to default</button>
+      <button class="btn btn-primary" value="done">Done</button>
+    </footer>
+  </form>
+</dialog>

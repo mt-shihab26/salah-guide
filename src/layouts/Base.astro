@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-sans-bengali';
+import '@fontsource/amiri/400.css';
+import '@fontsource/amiri/700.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1412" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Apply saved settings before first paint to avoid layout flash -->
+    <script is:inline>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('salah:settings') || '{}');
+          var d = document.documentElement;
+          var hide = [];
+          var l = s.layers || {};
+          for (var k in l) if (l[k] === false) hide.push(k);
+          if (s.labels === false) hide.push('labels');
+          if (s.instructions === false) hide.push('instructions');
+          d.setAttribute('data-hide', hide.join(' '));
+          if (s.theme && s.theme !== 'system') d.setAttribute('data-theme', s.theme);
+          if (s.ar) d.style.setProperty('--ar-scale', s.ar / 100);
+          if (s.tx) d.style.setProperty('--tx-scale', s.tx / 100);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

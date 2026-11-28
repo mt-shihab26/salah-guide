@@ -1,0 +1,127 @@
+---
+import type { Step } from '../data/salah';
+import { mini, toBn, steps, bismillah, rukuSujoodTable } from '../data/salah';
+import Recitation from './Recitation.astro';
+
+interface Props {
+  step: Step;
+}
+const { step } = Astro.props;
+const repeatRecs = (step.repeatFrom ?? []).flatMap(
+  (id) => steps.find((s) => s.id === id)?.recitations ?? [],
+);
+const needsBismillah = step.id === 'kawthar' || step.id === 'ikhlas';
+---
+
+<article class="step" id={step.id} aria-labelledby={`${step.id}-title`}>
+  <header class="step-head">
+    <span class="step-num" aria-hidden="true">
+      <span>{step.num}</span>
+    </span>
+    <div>
+      <h3 id={`${step.id}-title`} class="step-title">
+        <span class="visually-hidden">Step {step.num}: </span>
+        {step.title}
+        <span class="step-title-bn" lang="bn">{step.titleBn}</span>
+      </h3>
+    </div>
+  </header>
+
+  {
+    step.intro && (
+      <div class:list={["step-intro", { essential: !step.recitations }]}>
+        {step.intro.map((t) => (
+          <p set:html={mini(t)} />
+        ))}
+      </div>
+    )
+  }
+
+  {
+    needsBismillah && (
+      <details class="peek">
+        <summary>
+          Show Bismillah <span lang="bn">· বিসমিল্লাহ দেখুন</span>
+        </summary>
+        <div class="peek-body">
+          <Recitation rec={bismillah} />
+        </div>
+      </details>
+    )
+  }
+
+  {
+    repeatRecs.length > 0 && (
+      <details class="peek">
+        <summary>
+          Show Bismillah &amp; Al-Fatihah again <span lang="bn">· আবার দেখুন</span>
+        </summary>
+        <div class="peek-body recs">
+          {repeatRecs.map((r) => (
+            <Recitation rec={r} />
+          ))}
+        </div>
+      </details>
+    )
+  }
+
+  {
+    step.recitations && (
+      <div class="recs">
+        {step.recitations.map((r) => (
+          <Recitation rec={r} />
+        ))}
+      </div>
+    )
+  }
+
+  {
+    step.table && (
+      <div class="table-wrap" role="region" aria-label="Ruku and Sujood summary" tabindex="0">
+        <table class="summary">
+          <thead>
+            <tr>
+              <th scope="col">Position</th>
+              <th scope="col">Recitation</th>
+              <th scope="col">Times</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rukuSujoodTable.map((row) => (
+              <tr>
+                <th scope="row">
+                  {row.pos}
+                  <span class="cell-bn" lang="bn">{row.posBn}</span>
+                </th>
+                <td>
+                  <span class="cell-ar layer-ar" lang="ar" dir="rtl">{row.rec.ar}</span>
+                  <span class="cell-pron layer-bnPron" lang="bn">{row.rec.bnPron}</span>
+                  <span class="cell-pron layer-enPron">{row.rec.enPron}</span>
+                </td>
+                <td class="cell-times">
+                  {row.rec.repeat ? (
+                    <>
+                      {row.rec.repeat}× <span lang="bn">({toBn(row.rec.repeat)} বার)</span>
+                    </>
+                  ) : (
+                    '1×'
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+
+  {
+    step.outro && (
+      <div class="step-outro">
+        {step.outro.map((t) => (
+          <p set:html={mini(t)} />
+        ))}
+      </div>
+    )
+  }
+</article>
