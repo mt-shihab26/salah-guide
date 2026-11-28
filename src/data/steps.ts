@@ -119,7 +119,7 @@ export const steps: TStep[] = [
     bismillahPeek: true,
     recitations: kawthar,
     check: 'c-s-kawthar-s',
-    branches: [{ label: 'More Surahs to choose from', href: '#surahs' }],
+    branches: [{ label: 'More Surahs to choose from', href: '/surahs' }],
   },
   {
     id: 'ruku',
@@ -184,7 +184,7 @@ export const steps: TStep[] = [
     bismillahPeek: true,
     recitations: ikhlas,
     check: 'c-s-ikhlas-s',
-    branches: [{ label: 'More Surahs to choose from', href: '#surahs' }],
+    branches: [{ label: 'More Surahs to choose from', href: '/surahs' }],
   },
   {
     id: 'ruku-sujood-2',
@@ -224,7 +224,7 @@ export const steps: TStep[] = [
       '**Sunnah, Nafl and Witr:** recite an additional Surah after Al-Fatihah, as in the first two rakats.',
     ],
     repeatFrom: ['tasmiyah', 'fatiha'],
-    branches: [{ label: 'Choose a Surah', href: '#surahs' }],
+    branches: [{ label: 'Choose a Surah', href: '/surahs' }],
   },
   {
     id: 'qunut',

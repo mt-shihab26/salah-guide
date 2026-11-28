@@ -1,66 +1,89 @@
 ---
 import { steps, sections } from "@/data/steps";
+import { surahs } from "@/data/surahs";
+import { pages } from "@/data/pages";
 import { iconBtn } from "@/lib/ui";
 
-const extras = [
-    { id: "surahs", icon: "۞", label: "Short Surahs" },
-    { id: "rakats", icon: "#", label: "Rakat chart" },
-    { id: "checklist", icon: "✓", label: "Checklist" },
-];
+interface TProps {
+    current: string;
+}
+const { current } = Astro.props as TProps;
+
+const groups =
+    current === "surahs"
+        ? [
+              {
+                  title: "Short Surahs",
+                  items: surahs.map(s => ({ id: `surah-${s.id}`, num: String(s.number), label: s.name })),
+              },
+          ]
+        : [
+              ...sections.map(sec => ({
+                  title: sec.title,
+                  items: steps
+                      .filter(s => s.section === sec.id)
+                      .map(s => ({ id: s.id, num: String(s.num), label: s.tocTitle ?? s.title })),
+              })),
+              { title: "More", items: [{ id: "rakats", num: "#", label: "Rakat chart" }] },
+          ];
+const heading = current === "surahs" ? "Surahs" : "Steps";
 const group = "px-2 pt-4 pb-1.5 text-xs font-medium text-muted-foreground";
 const link =
-    "group/link flex min-h-9 items-center gap-2 rounded-md px-2 py-1 text-sm text-sidebar-foreground no-underline transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=step]:bg-sidebar-accent aria-[current=step]:font-medium aria-[current=step]:text-sidebar-accent-foreground";
+    "group/link flex min-h-9 items-center gap-2 rounded-md px-2 py-1 text-sm text-sidebar-foreground no-underline transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current]:bg-sidebar-accent aria-[current]:font-medium aria-[current]:text-sidebar-accent-foreground";
 const num =
-    "grid h-6 min-w-6 place-items-center rounded-sm border border-sidebar-border bg-background text-[0.7rem] font-semibold text-muted-foreground tabular-nums group-aria-[current=step]/link:border-sidebar-primary group-aria-[current=step]/link:bg-sidebar-primary group-aria-[current=step]/link:text-sidebar-primary-foreground";
+    "grid h-6 min-w-6 place-items-center rounded-sm border border-sidebar-border bg-background px-1 text-[0.7rem] font-semibold text-muted-foreground tabular-nums group-aria-[current]/link:border-sidebar-primary group-aria-[current]/link:bg-sidebar-primary group-aria-[current]/link:text-sidebar-primary-foreground";
 ---
-
-<div data-toc-backdrop hidden class="fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity data-[open]:opacity-100 lg:hidden"></div>
 
 <nav
     id="toc"
-    aria-label="Steps"
-    class="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-auto lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:transition-none print:hidden"
+    aria-label={heading}
+    data-drawer
+    data-drawer-media="(min-width: 1024px)"
+    class="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-auto lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:transition-none lg:[[data-toc-collapsed]_&]:hidden print:hidden"
 >
     <div class="flex min-h-15 items-center justify-between border-b border-sidebar-border pr-2 pl-4 lg:min-h-0 lg:border-0 lg:px-2 lg:pb-2">
-        <p class="text-xs font-medium text-muted-foreground" id="toc-title">Steps</p>
-        <button class={`${iconBtn} lg:hidden`} type="button" data-close-toc aria-label="Close steps menu">
+        <p class="text-xs font-medium text-muted-foreground" id="toc-title">{heading}</p>
+        <button class={`${iconBtn} lg:size-8`} type="button" data-drawer-close aria-label="Hide sidebar">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path class="lg:hidden" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path class="hidden lg:block" d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
             </svg>
         </button>
     </div>
-    <ol class="m-0 flex flex-1 list-none flex-col gap-px overflow-y-auto overscroll-contain p-2 pb-6 lg:p-0 lg:pr-1" aria-labelledby="toc-title">
+    <ul class="m-0 flex list-none gap-1 border-b border-sidebar-border p-2 md:hidden" aria-label="Pages">
         {
-            steps.map((s, i) => (
-                <li class="flex flex-col">
-                    {(i === 0 || steps[i - 1].section !== s.section) && (
-                        <span class={`${group} ${i === 0 ? "pt-1 lg:pt-0" : ""}`} aria-hidden="true">
-                            {sections.find(x => x.id === s.section)!.title}
-                        </span>
-                    )}
-                    <a href={`#${s.id}`} data-toc={s.id} class={link}>
-                        <span class={num}>{s.num}</span>
-                        <span>{s.tocTitle ?? s.title}</span>
+            pages.map(p => (
+                <li class="flex-1">
+                    <a
+                        href={p.href}
+                        aria-current={current === p.id ? "page" : undefined}
+                        class="block rounded-md px-3 py-2 text-center text-sm font-medium text-muted-foreground no-underline hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
+                    >
+                        {p.label}
                     </a>
                 </li>
             ))
         }
+    </ul>
+    <ol class="scrollbar-slim-rounded m-0 flex flex-1 list-none flex-col gap-px overflow-y-auto overscroll-contain p-2 pb-6 lg:p-0 lg:pr-1" aria-labelledby="toc-title">
         {
-            extras.map((x, i) => (
-                <li class="flex flex-col">
-                    {i === 0 && (
-                        <span class={group} aria-hidden="true">
-                            More
-                        </span>
-                    )}
-                    <a href={`#${x.id}`} data-toc={x.id} class={link}>
-                        <span class={num} aria-hidden="true">
-                            {x.icon}
-                        </span>
-                        <span>{x.label}</span>
-                    </a>
-                </li>
-            ))
+            groups.map((g, gi) =>
+                g.items.map((it, i) => (
+                    <li class="flex flex-col">
+                        {i === 0 && (
+                            <span class={`${group} ${gi === 0 ? "pt-1 lg:pt-0" : ""}`} aria-hidden="true">
+                                {g.title}
+                            </span>
+                        )}
+                        <a href={`#${it.id}`} data-toc={it.id} class={link}>
+                            <span class={num} aria-hidden={it.num === "#" ? "true" : undefined}>
+                                {it.num}
+                            </span>
+                            <span>{it.label}</span>
+                        </a>
+                    </li>
+                )),
+            )
         }
     </ol>
 </nav>
@@ -68,42 +91,7 @@ const num =
 <script>
     const toc = document.getElementById("toc")!;
     const list = toc.querySelector<HTMLElement>("ol")!;
-    const backdrop = document.querySelector<HTMLElement>("[data-toc-backdrop]")!;
-    const menuBtn = document.querySelector<HTMLButtonElement>("[data-open-toc]")!;
-    const closeBtn = toc.querySelector<HTMLButtonElement>("[data-close-toc]")!;
-    const desktop = matchMedia("(min-width: 1024px)");
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-    const open = () => {
-        toc.setAttribute("data-open", "");
-        backdrop.hidden = false;
-        requestAnimationFrame(() => backdrop.setAttribute("data-open", ""));
-        menuBtn.setAttribute("aria-expanded", "true");
-        document.body.style.overflow = "hidden";
-        toc.querySelector<HTMLElement>("a[aria-current]")?.scrollIntoView({ block: "center" });
-        closeBtn.focus();
-    };
-    const close = (returnFocus = true) => {
-        if (!toc.hasAttribute("data-open")) return;
-        toc.removeAttribute("data-open");
-        backdrop.removeAttribute("data-open");
-        backdrop.hidden = true;
-        menuBtn.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-        if (returnFocus) menuBtn.focus();
-    };
-
-    menuBtn.addEventListener("click", open);
-    closeBtn.addEventListener("click", () => close());
-    backdrop.addEventListener("click", () => close());
-    toc.addEventListener("click", e => {
-        if ((e.target as HTMLElement).closest("a")) close(false);
-    });
-    document.addEventListener("keydown", e => {
-        if (e.key === "Escape") close();
-    });
-    desktop.addEventListener("change", () => close(false));
-
     const links = new Map<string, HTMLAnchorElement>();
     toc.querySelectorAll<HTMLAnchorElement>("[data-toc]").forEach(a => links.set(a.dataset.toc!, a));
 

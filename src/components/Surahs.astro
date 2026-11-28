@@ -9,7 +9,7 @@ import CardCheck from "@/components/CardCheck.astro";
 import Peek from "@/components/Peek.astro";
 ---
 
-<section id="surahs" class="mt-11 scroll-mt-20" aria-labelledby="surahs-title" tabindex="-1">
+<section id="surahs" class="mt-6 scroll-mt-20" aria-labelledby="surahs-title" tabindex="-1">
     <SectionHead id="surahs-title" badge="۞" title="Short Surahs" />
     <p class={`mb-3.5 rounded-md border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground ${hide.instructions}`}>
         Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them in the order they appear in the Quran.
@@ -52,3 +52,15 @@ import Peek from "@/components/Peek.astro";
         }
     </div>
 </section>
+
+<script>
+    const open = () => {
+        const el = location.hash && document.getElementById(location.hash.slice(1));
+        if (el instanceof HTMLDetailsElement) {
+            el.open = true;
+            el.scrollIntoView();
+        }
+    };
+    open();
+    addEventListener("hashchange", open);
+</script>

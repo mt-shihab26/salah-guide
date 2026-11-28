@@ -13,7 +13,7 @@ const { title, description } = Astro.props as TProps;
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr" class="scroll-pt-20 scroll-smooth motion-reduce:scroll-auto">
+<html lang="en" dir="ltr" class="scrollbar-slim-rounded scroll-pt-20 scroll-smooth motion-reduce:scroll-auto">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -41,6 +41,8 @@ const { title, description } = Astro.props as TProps;
                     d.classList.toggle("dark", t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches));
                     if (s.ar) d.style.setProperty("--ar-scale", s.ar / 100);
                     if (s.tx) d.style.setProperty("--tx-scale", s.tx / 100);
+                    var c = JSON.parse(localStorage.getItem("salah:layout") || "{}");
+                    for (var p in c) if (c[p] === true) d.setAttribute("data-" + p + "-collapsed", "");
                 } catch (e) {}
             })();
         </script>

@@ -1,0 +1,155 @@
+---
+import Base from "@/layouts/Base.astro";
+import Header from "@/components/Header.astro";
+import Sidebar from "@/components/Sidebar.astro";
+import Checklist from "@/components/Checklist.astro";
+import Settings from "@/components/Settings.astro";
+
+interface TProps {
+    title: string;
+    description: string;
+    current: string;
+}
+const { title, description, current } = Astro.props as TProps;
+---
+
+<Base title={title} description={description}>
+    <Header current={current} />
+
+    <div
+        class="mx-auto max-w-[1440px] px-4 lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-10 lg:px-6 xl:grid-cols-[15.5rem_minmax(0,1fr)_19rem] xl:gap-8 lg:[[data-toc-collapsed]_&]:grid-cols-[minmax(0,1fr)] xl:[[data-toc-collapsed]_&]:grid-cols-[minmax(0,1fr)_19rem] xl:[[data-checklist-collapsed]_&]:grid-cols-[15.5rem_minmax(0,1fr)] xl:[[data-toc-collapsed][data-checklist-collapsed]_&]:grid-cols-[minmax(0,1fr)]"
+        id="top"
+    >
+        <Sidebar current={current} />
+
+        <main id="main" tabindex="-1" class="min-w-0 pb-12 outline-none lg:pb-16">
+            <slot />
+
+            <footer class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-sm text-muted-foreground">
+                <p>May Allah accept your Salah.</p>
+                <a href="#top" class="font-medium no-underline hover:underline">Back to top ↑</a>
+            </footer>
+        </main>
+
+        <Checklist home={current === "salah" ? "" : "/"} />
+    </div>
+
+    <button
+        type="button"
+        data-drawer-open="toc"
+        aria-controls="toc"
+        aria-expanded="false"
+        class="fixed top-21 left-4 z-20 hidden cursor-pointer items-center gap-1.5 rounded-md border bg-card py-2 pr-3 pl-2 text-sm font-medium shadow-sm hover:bg-accent lg:[[data-toc-collapsed]_&]:inline-flex print:hidden"
+    >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        {current === "surahs" ? "Surahs" : "Steps"}
+    </button>
+    <button
+        type="button"
+        data-drawer-open="checklist"
+        aria-controls="checklist"
+        aria-expanded="false"
+        class="fixed top-21 right-4 z-20 hidden cursor-pointer items-center gap-1.5 rounded-md border bg-card py-2 pr-2 pl-3 text-sm font-medium shadow-sm hover:bg-accent xl:[[data-checklist-collapsed]_&]:inline-flex print:hidden"
+    >
+        Checklist
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+
+    <div data-drawer-backdrop hidden class="fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity data-[open]:opacity-100"></div>
+
+    <Settings />
+</Base>
+
+<script>
+    const LAYOUT_KEY = "salah:layout";
+    const root = document.documentElement;
+    const backdrop = document.querySelector<HTMLElement>("[data-drawer-backdrop]")!;
+    const triggers = [...document.querySelectorAll<HTMLElement>("[data-drawer-open]")];
+    const panels = [...document.querySelectorAll<HTMLElement>("[data-drawer]")];
+    let active: { panel: HTMLElement; trigger: HTMLElement } | null = null;
+
+    const isDesktop = (panel: HTMLElement) => matchMedia(panel.dataset.drawerMedia!).matches;
+    const attrOf = (panel: HTMLElement) => `data-${panel.id}-collapsed`;
+
+    const sync = () => {
+        for (const trigger of triggers) {
+            const panel = document.getElementById(trigger.dataset.drawerOpen!)!;
+            const expanded = isDesktop(panel) ? !root.hasAttribute(attrOf(panel)) : active?.panel === panel;
+            trigger.setAttribute("aria-expanded", String(expanded));
+        }
+    };
+
+    const saveLayout = () => {
+        const state = Object.fromEntries(panels.map(p => [p.id, root.hasAttribute(attrOf(p))]));
+        try {
+            localStorage.setItem(LAYOUT_KEY, JSON.stringify(state));
+        } catch {}
+    };
+
+    const setCollapsed = (panel: HTMLElement, collapsed: boolean) => {
+        root.toggleAttribute(attrOf(panel), collapsed);
+        saveLayout();
+        sync();
+    };
+
+    const close = (returnFocus = true) => {
+        if (!active) return;
+        const { panel, trigger } = active;
+        active = null;
+        panel.removeAttribute("data-open");
+        backdrop.removeAttribute("data-open");
+        backdrop.hidden = true;
+        document.body.style.overflow = "";
+        sync();
+        if (returnFocus) trigger.focus();
+    };
+
+    const open = (panel: HTMLElement, trigger: HTMLElement) => {
+        close(false);
+        active = { panel, trigger };
+        panel.setAttribute("data-open", "");
+        backdrop.hidden = false;
+        requestAnimationFrame(() => backdrop.setAttribute("data-open", ""));
+        document.body.style.overflow = "hidden";
+        sync();
+        panel.querySelector<HTMLElement>("a[aria-current]")?.scrollIntoView({ block: "center" });
+        panel.querySelector<HTMLElement>("[data-drawer-close]")?.focus();
+    };
+
+    for (const trigger of triggers) {
+        const panel = document.getElementById(trigger.dataset.drawerOpen!);
+        if (!panel) continue;
+        trigger.addEventListener("click", () => {
+            if (isDesktop(panel)) setCollapsed(panel, !root.hasAttribute(attrOf(panel)));
+            else if (active?.panel === panel) close();
+            else open(panel, trigger);
+        });
+        matchMedia(panel.dataset.drawerMedia!).addEventListener("change", () => {
+            if (active?.panel === panel) close(false);
+            sync();
+        });
+    }
+    for (const panel of panels) {
+        panel.querySelector("[data-drawer-close]")?.addEventListener("click", () => {
+            if (isDesktop(panel)) setCollapsed(panel, true);
+            else close();
+        });
+        panel.addEventListener("click", e => {
+            if ((e.target as HTMLElement).closest("a")) close(false);
+        });
+    }
+    backdrop.addEventListener("click", () => close());
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") close();
+    });
+    sync();
+
+    document.addEventListener("click", e => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+        const id = a?.getAttribute("href")!.slice(1);
+        const el = id ? document.getElementById(id) : null;
+        if (!el) return;
+        if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+        requestAnimationFrame(() => el.focus({ preventScroll: true }));
+    });
+</script>
