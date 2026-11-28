@@ -1,0 +1,101 @@
+---
+import IconCheck from "@/components/elements/icons/check.astro";
+
+type TProps = {
+    id: string;
+};
+const { id } = Astro.props as TProps;
+---
+
+<input type="checkbox" data-check={id} class="peer sr-only" />
+<span
+    aria-hidden="true"
+    class="grid size-[1.125rem] flex-none place-items-center border border-input bg-background text-transparent shadow-xs transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring"
+>
+    <IconCheck size={13} strokeWidth={3} />
+</span>
+
+<script>
+    import { lang, pick } from "@/lib/lang";
+    import { bnNum, t } from "@/lib/i18n";
+    import { syncSchedule } from "@/lib/review";
+
+    const KEY = "salah:checklist";
+    const checks = [...document.querySelectorAll<HTMLInputElement>("[data-check]")];
+    const ring = document.querySelector<HTMLElement>("[data-progress-ring]");
+    const ids: string[] = JSON.parse(
+        document.querySelector<HTMLElement>("[data-check-ids]")?.dataset.checkIds ?? "[]",
+    );
+    const local = (n: number) => (lang() === "bn" ? bnNum(n) : String(n));
+    const doneEls = document.querySelectorAll<HTMLElement>("[data-done]");
+    const bar = document.querySelector<HTMLElement>("[data-progress-bar]");
+    const fill = document.querySelector<HTMLElement>("[data-progress-fill]");
+    const doneMsg = document.querySelector<HTMLElement>("[data-done-msg]");
+
+    const load = (): Set<string> => {
+        try {
+            return new Set(JSON.parse(localStorage.getItem(KEY) || "{}").ids ?? []);
+        } catch {
+            return new Set();
+        }
+    };
+    let done = load();
+
+    const render = () => {
+        const count = ids.filter((id) => done.has(id)).length;
+        const pct = String(ids.length ? count / ids.length : 0);
+        checks.forEach((c) => (c.checked = done.has(c.dataset.check!)));
+        doneEls.forEach((el) => (el.textContent = local(count)));
+        bar?.setAttribute("aria-valuenow", String(count));
+        fill?.style.setProperty("--p", pct);
+        ring?.style.setProperty("--p", pct);
+        if (doneMsg) doneMsg.hidden = !ids.length || count !== ids.length;
+        document
+            .querySelectorAll<HTMLElement>("[data-mark]")
+            .forEach((el) => el.toggleAttribute("data-done", done.has(el.dataset.mark!)));
+        document.querySelectorAll<HTMLElement>("[data-group-done]").forEach((el) => {
+            const groupIds: string[] = JSON.parse(el.dataset.groupDone!);
+            el.textContent = local(groupIds.filter((id) => done.has(id)).length);
+        });
+        try {
+            localStorage.setItem(KEY, JSON.stringify({ ids: [...done] }));
+        } catch {}
+        syncSchedule();
+    };
+
+    checks.forEach((c) =>
+        c.addEventListener("change", () => {
+            const id = c.dataset.check!;
+            if (c.checked) done.add(id);
+            else done.delete(id);
+            render();
+            if (!c.checked) return;
+            const boxes = [
+                ...checks.filter((x) => x.dataset.check === id).map((x) => x.nextElementSibling),
+                ...document.querySelectorAll(`[data-mark="${id}"]`),
+            ];
+            for (const el of boxes) {
+                if (!(el instanceof HTMLElement)) continue;
+                el.removeAttribute("data-pop");
+                void el.offsetWidth;
+                el.setAttribute("data-pop", "");
+                el.addEventListener("animationend", () => el.removeAttribute("data-pop"), {
+                    once: true,
+                });
+            }
+        }),
+    );
+    document.getElementById("checklist-reset")?.addEventListener("click", () => {
+        const ask = t("Reset your memorization checklist?");
+        if (done.size === 0 || !confirm(pick(ask))) return;
+        done = new Set();
+        render();
+    });
+    addEventListener("storage", (e) => {
+        if (e.key !== KEY) return;
+        done = load();
+        render();
+    });
+    document.addEventListener("langchange", render);
+    render();
+</script>

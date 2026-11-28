@@ -1,0 +1,10 @@
+---
+import Icon from "@/components/elements/icons/icon.astro";
+import type { TIconProps } from "@/types/icon";
+
+const props = Astro.props as TIconProps;
+---
+
+<Icon {...props}>
+    <path d="M9 6l6 6-6 6" />
+</Icon>

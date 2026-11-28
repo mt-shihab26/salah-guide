@@ -1,0 +1,11 @@
+---
+import Icon from "@/components/elements/icons/icon.astro";
+import type { TIconProps } from "@/types/icon";
+
+const props = Astro.props as TIconProps;
+---
+
+<Icon {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5M12 8v.01" />
+</Icon>

@@ -15,4 +15,3 @@ export const hide = {
     instructions: "[[data-hide~=instructions]_&]:hidden",
     illustrations: "[[data-hide~=illustrations]_&]:hidden",
 };
-export const checkIcon = "M5 12.5l4.5 4.5L19 7.5";

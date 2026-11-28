@@ -1,0 +1,179 @@
+---
+import Base from "@/layouts/base.astro";
+import Header from "@/components/elements/header.astro";
+import Sidebar from "@/components/elements/sidebar.astro";
+import Checklist from "@/components/elements/checklist.astro";
+import Settings from "@/components/elements/settings.astro";
+import Zen from "@/components/elements/zen.astro";
+import Review from "@/components/elements/review.astro";
+import T from "@/components/elements/t.astro";
+import { t } from "@/lib/i18n";
+
+type TProps = {
+    title: string;
+    description: string;
+    current: string;
+    sidebar?: boolean;
+    chrome?: boolean;
+};
+const { title, description, current, sidebar = true, chrome = true } = Astro.props as TProps;
+---
+
+<Base title={title} description={description}>
+    {chrome && <Header current={current} sidebar={sidebar} />}
+
+    <div
+        class:list={[
+            "mx-auto max-w-[1280px] px-4 lg:px-6",
+            sidebar &&
+                "lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8 lg:px-6 lg:transition-[grid-template-columns] lg:duration-300 motion-reduce:transition-none lg:[[data-toc-collapsed]_&]:grid-cols-[3.25rem_minmax(0,1fr)]",
+        ]}
+        id="top"
+    >
+        {sidebar && <Sidebar current={current} />}
+
+        <main id="main" tabindex="-1" class="min-w-0 pb-12 outline-none lg:pb-16">
+            <slot />
+
+            {chrome && (
+                <footer class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-sm text-muted-foreground">
+                    <p>
+                        <T t={t("May Allah accept your Salah.")} />
+                    </p>
+                    <a href="#top" class="font-medium no-underline hover:underline">
+                        <T t={t("Back to top ↑")} />
+                    </a>
+                </footer>
+            )}
+        </main>
+    </div>
+
+    {chrome && <Checklist home={current === "salah" ? "" : "/salah"} />}
+
+    <div
+        data-drawer-backdrop
+        hidden
+        class="fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity data-[open]:opacity-100"
+    ></div>
+
+    <Settings />
+
+    {chrome && <Zen />}
+
+    {chrome && <Review />}
+
+    <p
+        role="status"
+        class="pointer-events-none fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-2 border bg-foreground px-3.5 py-2 text-sm font-medium whitespace-nowrap text-background shadow-lg [[data-offline]_&]:flex print:hidden"
+    >
+        <span class="size-2 bg-gold" aria-hidden="true"></span>
+        <T t={t("Offline — showing the saved copy")} />
+    </p>
+</Base>
+
+<script>
+    import { getParam, setParams } from "@/lib/url";
+
+    const root = document.documentElement;
+    const backdrop = document.querySelector<HTMLElement>("[data-drawer-backdrop]")!;
+    const triggers = [...document.querySelectorAll<HTMLElement>("[data-drawer-open]")];
+    const panels = [...document.querySelectorAll<HTMLElement>("[data-drawer]")];
+    let active: { panel: HTMLElement; trigger: HTMLElement } | null = null;
+
+    const isDesktop = (panel: HTMLElement) => matchMedia(panel.dataset.drawerMedia!).matches;
+    const attrOf = (panel: HTMLElement) => `data-${panel.id}-collapsed`;
+
+    const sync = () => {
+        for (const trigger of triggers) {
+            const panel = document.getElementById(trigger.dataset.drawerOpen!)!;
+            const expanded = isDesktop(panel)
+                ? !root.hasAttribute(attrOf(panel))
+                : active?.panel === panel;
+            trigger.setAttribute("aria-expanded", String(expanded));
+        }
+    };
+
+    const saveLayout = () => {
+        try {
+            const toc = root.hasAttribute("data-toc-collapsed");
+            localStorage.setItem("salah:layout", JSON.stringify({ toc }));
+        } catch {}
+    };
+
+    const setCollapsed = (panel: HTMLElement, collapsed: boolean) => {
+        root.toggleAttribute(attrOf(panel), collapsed);
+        saveLayout();
+        sync();
+    };
+
+    const close = (returnFocus = true) => {
+        if (!active) return;
+        const { panel, trigger } = active;
+        active = null;
+        panel.removeAttribute("data-open");
+        backdrop.removeAttribute("data-open");
+        backdrop.hidden = true;
+        document.body.style.overflow = "";
+        sync();
+        setParams({ panel: null });
+        if (returnFocus) trigger.focus();
+    };
+
+    const open = (panel: HTMLElement, trigger: HTMLElement) => {
+        close(false);
+        active = { panel, trigger };
+        panel.setAttribute("data-open", "");
+        backdrop.hidden = false;
+        requestAnimationFrame(() => backdrop.setAttribute("data-open", ""));
+        document.body.style.overflow = "hidden";
+        sync();
+        setParams({ panel: panel.id });
+        panel.querySelector<HTMLElement>("a[aria-current]")?.scrollIntoView({ block: "center" });
+        panel.querySelector<HTMLElement>("[data-drawer-close]")?.focus();
+    };
+
+    for (const trigger of triggers) {
+        const panel = document.getElementById(trigger.dataset.drawerOpen!);
+        if (!panel) continue;
+        trigger.addEventListener("click", () => {
+            if (isDesktop(panel)) setCollapsed(panel, !root.hasAttribute(attrOf(panel)));
+            else if (active?.panel === panel) close();
+            else open(panel, trigger);
+        });
+        matchMedia(panel.dataset.drawerMedia!).addEventListener("change", () => {
+            if (active?.panel === panel) close(false);
+            sync();
+        });
+    }
+    for (const panel of panels) {
+        panel.querySelector("[data-drawer-close]")?.addEventListener("click", () => {
+            if (isDesktop(panel)) setCollapsed(panel, true);
+            else close();
+        });
+        panel.addEventListener("click", (e) => {
+            if ((e.target as HTMLElement).closest("a")) close(false);
+        });
+    }
+    backdrop.addEventListener("click", () => close());
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") close();
+    });
+    sync();
+
+    const openPanel = getParam("panel");
+    const restorePanel = openPanel ? document.getElementById(openPanel) : null;
+    const restoreTrigger = triggers.find((tr) => tr.dataset.drawerOpen === openPanel);
+    if (restorePanel?.hasAttribute("data-drawer") && restoreTrigger) {
+        if (isDesktop(restorePanel)) setParams({ panel: null });
+        else open(restorePanel, restoreTrigger);
+    }
+
+    document.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+        const id = a?.getAttribute("href")!.slice(1);
+        const el = id ? document.getElementById(id) : null;
+        if (!el) return;
+        if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+        requestAnimationFrame(() => el.focus({ preventScroll: true }));
+    });
+</script>

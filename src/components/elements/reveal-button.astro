@@ -1,0 +1,15 @@
+---
+import IconEye from "@/components/elements/icons/eye.astro";
+import T from "@/components/elements/t.astro";
+import { t } from "@/lib/i18n";
+---
+
+<button type="button" data-reveal aria-pressed="false" class="reveal-btn print:hidden">
+    <IconEye />
+    <span class="reveal-show">
+        <T t={t("Tap to reveal")} />
+    </span>
+    <span class="reveal-hide">
+        <T t={t("Hide")} />
+    </span>
+</button>

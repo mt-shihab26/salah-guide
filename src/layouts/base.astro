@@ -1,0 +1,104 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/noto-sans-bengali";
+import "@fontsource/amiri/400.css";
+import "@fontsource/amiri/700.css";
+import "@/styles/main.css";
+import T from "@/components/elements/t.astro";
+import { t } from "@/lib/i18n";
+import { pwaInfo } from "virtual:pwa-info";
+
+type TProps = {
+    title: string;
+    description: string;
+};
+const { title, description } = Astro.props as TProps;
+---
+
+<!doctype html>
+<html
+    lang="en"
+    dir="ltr"
+    class="scrollbar-slim scroll-pt-20 scroll-smooth motion-reduce:scroll-auto"
+>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+        <meta name="color-scheme" content="light dark" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Salah Guide" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <script is:inline>
+            (function () {
+                try {
+                    var s = JSON.parse(localStorage.getItem("salah:settings") || "{}");
+                    var d = document.documentElement;
+                    var hide = [];
+                    var l = s.layers || {};
+                    for (var k in l) if (l[k] === false) hide.push(k);
+                    if (s.labels === false) hide.push("labels");
+                    if (s.instructions === false) hide.push("instructions");
+                    if (s.illustrations === false) hide.push("illustrations");
+                    d.setAttribute("data-hide", hide.join(" "));
+                    var t = s.theme || "system";
+                    d.classList.toggle(
+                        "dark",
+                        t === "dark" ||
+                            (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches),
+                    );
+                    if (s.ar) d.style.setProperty("--ar-scale", s.ar / 100);
+                    if (s.tx) d.style.setProperty("--tx-scale", s.tx / 100);
+                    if (s.pr) d.style.setProperty("--pr-scale", s.pr / 100);
+                    var lang = localStorage.getItem("salah:lang");
+                    if (lang !== "bn" && lang !== "en")
+                        lang = /^bn\b/i.test(navigator.language || "") ? "bn" : "en";
+                    d.setAttribute("data-ui-lang", lang);
+                    d.lang = lang;
+                    if (localStorage.getItem("salah:practice") === "1")
+                        d.setAttribute("data-practice", "");
+                    var c = JSON.parse(localStorage.getItem("salah:layout") || "{}");
+                    if (c.toc === true) d.setAttribute("data-toc-collapsed", "");
+                } catch (e) {}
+            })();
+        </script>
+    </head>
+    <body class="relative isolate bg-background font-sans text-[calc(1rem*var(--tx-scale))] leading-relaxed text-foreground antialiased">
+        <div
+            aria-hidden="true"
+            class="bg-pattern pointer-events-none fixed inset-0 -z-10 bg-foreground/5 print:hidden"
+        ></div>
+        <a
+            class="fixed -top-16 left-4 z-[100] bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
+            href="#main"
+        >
+            <T t={t("Skip to content")} />
+        </a>
+        <slot />
+        <script>
+            import { applyLang } from "@/lib/lang";
+            import { initPractice } from "@/lib/practice";
+            import { registerSW } from "virtual:pwa-register";
+
+            applyLang();
+            initPractice();
+
+            registerSW({ immediate: true });
+            const syncOnline = () =>
+                document.documentElement.toggleAttribute("data-offline", !navigator.onLine);
+            addEventListener("online", syncOnline);
+            addEventListener("offline", syncOnline);
+            syncOnline();
+        </script>
+    </body>
+</html>

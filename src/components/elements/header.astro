@@ -1,0 +1,211 @@
+---
+import IconBook from "@/components/elements/icons/book.astro";
+import IconClock from "@/components/elements/icons/clock.astro";
+import IconList from "@/components/elements/icons/list.astro";
+import IconEyeOff from "@/components/elements/icons/eye-off.astro";
+import IconPlay from "@/components/elements/icons/play.astro";
+import IconSidebar from "@/components/elements/icons/sidebar.astro";
+import IconSliders from "@/components/elements/icons/sliders.astro";
+import { checklist } from "@/data/checklist";
+import { btnOutline, iconBtn } from "@/lib/ui";
+import Logo from "@/components/elements/logo.astro";
+import { pages } from "@/data/pages";
+import T from "@/components/elements/t.astro";
+import { t, ariaL, num } from "@/lib/i18n";
+
+type TProps = {
+    current: string;
+    sidebar?: boolean;
+};
+const { current, sidebar = true } = Astro.props as TProps;
+
+const ids = checklist.flatMap((g) => g.items.map((it) => it.id));
+const navIcon = "flex-none group-aria-[current=page]/nav:text-primary";
+const prayBtn =
+    "inline-flex min-h-10 cursor-pointer items-center gap-2 border border-transparent bg-primary px-3.5 text-sm font-semibold text-primary-foreground no-underline shadow-xs transition-[background-color,scale] duration-150 hover:bg-primary/90 active:scale-[0.97] max-[640px]:w-10 max-[640px]:justify-center max-[640px]:px-0";
+---
+
+<header class="sticky top-0 z-30 h-15 border-b bg-background/85 backdrop-blur-md transition-transform duration-300 motion-reduce:transition-none [[data-header-hidden]_&]:-translate-y-full print:hidden">
+    <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-3 px-4 lg:px-6">
+        <div class="flex min-w-0 items-center gap-1">
+            {sidebar && (
+                <button
+                    class={`${iconBtn} lg:hidden`}
+                    type="button"
+                    data-drawer-open="toc"
+                    aria-controls="toc"
+                    aria-expanded="false"
+                    {...ariaL(t("Toggle sidebar"))}
+                >
+                    <IconSidebar size={20} />
+                </button>
+            )}
+            <a
+                class="flex min-w-0 items-center gap-2.5 text-foreground no-underline"
+                href="/salah"
+                {...ariaL(t("Salah Guide, home"))}
+            >
+                <Logo size={30} />
+                <span class="flex flex-col text-[0.95rem] leading-tight font-semibold tracking-tight whitespace-nowrap max-[520px]:sr-only">
+                    <span>
+                        <T t={t("Salah Guide")} />
+                    </span>
+                </span>
+            </a>
+        </div>
+        <nav {...ariaL(t("Pages"))} class="mr-auto ml-4 hidden items-center gap-1 lg:flex">
+            {pages.map((p) => (
+                <a
+                    href={p.href}
+                    aria-current={current === p.id ? "page" : undefined}
+                    class="group/nav inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-muted-foreground no-underline transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
+                >
+                    {p.id === "salah" ? (
+                        <IconList class={navIcon} strokeWidth={1.8} />
+                    ) : p.id === "times" ? (
+                        <IconClock class={navIcon} strokeWidth={1.8} />
+                    ) : (
+                        <IconBook class={navIcon} strokeWidth={1.8} />
+                    )}
+                    <T t={p.label} />
+                    <span class="sr-only">
+                        : <T t={p.desc} />
+                    </span>
+                </a>
+            ))}
+        </nav>
+        <div class="flex items-center gap-2">
+            <button
+                type="button"
+                data-practice-toggle
+                aria-pressed="false"
+                class="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-input bg-background px-3 text-sm font-medium text-foreground shadow-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary max-[560px]:w-10 max-[560px]:justify-center max-[560px]:px-0"
+            >
+                <IconEyeOff size={18} />
+                <span class="max-[560px]:sr-only">
+                    <T t={t("Practice")} />
+                </span>
+            </button>
+            <button
+                type="button"
+                data-drawer-open="checklist"
+                aria-controls="checklist"
+                aria-expanded="false"
+                class="relative inline-flex min-h-10 cursor-pointer items-center gap-2 border border-input bg-background pr-3 pl-2 text-sm font-medium text-foreground tabular-nums shadow-xs hover:bg-accent"
+                {...ariaL(t("Show or hide memorization checklist"))}
+            >
+                <span
+                    data-progress-ring
+                    data-check-ids={JSON.stringify(ids)}
+                    class="block h-2 w-8 overflow-hidden bg-muted [--p:0] max-[400px]:hidden"
+                    aria-hidden="true"
+                >
+                    <span class="block h-full w-[calc(var(--p)*100%)] bg-primary transition-[width] duration-300"></span>
+                </span>
+                <span>
+                    <span data-done>
+                        <T t={num(0)} />
+                    </span>
+                    /<T t={num(ids.length)} />
+                </span>
+                <span
+                    data-review-dot
+                    hidden
+                    class="absolute -top-1 -right-1 size-2.5 bg-gold ring-2 ring-background"
+                >
+                    <span class="sr-only">
+                        <T t={t("Items due for review")} />
+                    </span>
+                </span>
+            </button>
+            <button
+                class={`${btnOutline} max-[440px]:w-10 max-[440px]:px-0`}
+                type="button"
+                data-open-settings
+                aria-haspopup="dialog"
+            >
+                <IconSliders size={18} />
+                <span class="max-[440px]:sr-only">
+                    <T t={t("Settings")} />
+                </span>
+            </button>
+            <a href="/pray" class={prayBtn} aria-current={current === "pray" ? "page" : undefined}>
+                <IconPlay />
+                <span class="max-[640px]:sr-only">
+                    <T t={t("Pray along")} />
+                </span>
+            </a>
+        </div>
+    </div>
+    <span
+        aria-hidden="true"
+        class="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-[var(--read,0)] bg-primary"
+        data-read-progress
+    ></span>
+</header>
+
+<script>
+    const root = document.documentElement;
+    let lastY = scrollY;
+    let ticking = false;
+
+    const readBar = document.querySelector<HTMLElement>("[data-read-progress]");
+
+    const update = () => {
+        const y = scrollY;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        readBar?.style.setProperty("--read", String(max > 0 ? Math.min(1, y / max) : 0));
+        const delta = y - lastY;
+        if (y < 80 || delta < -4) root.removeAttribute("data-header-hidden");
+        else if (delta > 4 && !root.querySelector("[data-drawer][data-open]"))
+            root.setAttribute("data-header-hidden", "");
+        if (Math.abs(delta) > 4) lastY = y;
+        ticking = false;
+    };
+
+    addEventListener(
+        "scroll",
+        () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(update);
+        },
+        { passive: true },
+    );
+    document.addEventListener("focusin", (e) => {
+        if ((e.target as HTMLElement).closest("header")) root.removeAttribute("data-header-hidden");
+    });
+    update();
+
+    document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target as HTMLElement;
+        if (t.closest("input, textarea, select, dialog[open], [contenteditable]")) return;
+        const key = e.key.toLowerCase();
+        if (key !== "j" && key !== "k") return;
+        if (document.querySelector("[role=dialog]:not([hidden])")) return;
+        const cards = [
+            ...document.querySelectorAll<HTMLElement>(
+                "main article[id]:not([data-pray-source] *), #rakats",
+            ),
+        ];
+        if (!cards.length) return;
+        const offsetOf = (el: HTMLElement) =>
+            (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) +
+            (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+        const tops = cards.map((c) => c.getBoundingClientRect().top - offsetOf(c));
+        const idx = tops.findIndex((t) => t > 4);
+        const next = idx === -1 ? cards.length : idx;
+        let target: HTMLElement | undefined;
+        if (key === "j") target = cards[next];
+        else {
+            const cur = next - 1;
+            target = cur >= 0 && tops[cur] < -4 ? cards[cur] : cards[Math.max(0, cur - 1)];
+        }
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ block: "start" });
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+    });
+</script>

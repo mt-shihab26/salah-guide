@@ -1,0 +1,20 @@
+---
+import IconChevronRight from "@/components/elements/icons/chevron-right.astro";
+import type { TText } from "@/lib/i18n";
+import T from "@/components/elements/t.astro";
+
+type TProps = {
+    title: TText;
+};
+const { title } = Astro.props as TProps;
+---
+
+<details class="group/peek mt-3.5 border bg-background">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3.5 text-[0.9rem] font-medium [&::-webkit-details-marker]:hidden">
+        <IconChevronRight class="text-muted-foreground transition-transform group-open/peek:rotate-90" />
+        <T t={title} />
+    </summary>
+    <div class="grid gap-3 px-3 pb-3">
+        <slot />
+    </div>
+</details>

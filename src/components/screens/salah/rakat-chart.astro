@@ -1,0 +1,68 @@
+---
+import IconPlay from "@/components/elements/icons/play.astro";
+import { rakatChart } from "@/data/tables";
+import SectionHead from "@/components/elements/section-head.astro";
+
+const cell = "border-b px-3.5 py-3 text-left align-top";
+import T from "@/components/elements/t.astro";
+import { t, tf, ariaL } from "@/lib/i18n";
+import { btnPrimary } from "@/lib/ui";
+---
+
+<section id="rakats" class="mt-11 scroll-mt-20" aria-labelledby="rakats-title" tabindex="-1">
+    <SectionHead id="rakats-title" badge="#" title={t("Rakats of each prayer")} />
+    <div
+        class="scrollbar-slim overflow-x-auto border bg-card"
+        role="region"
+        {...ariaL(t("Rakat chart"))}
+        tabindex="0"
+    >
+        <table class="w-full border-collapse text-sm">
+            <thead class="bg-muted text-xs text-muted-foreground">
+                <tr>
+                    <th scope="col" class={`${cell} font-medium`}>
+                        <T t={t("Prayer")} />
+                    </th>
+                    <th scope="col" class={`${cell} font-medium`}>
+                        <T t={t("Before")} />
+                    </th>
+                    <th scope="col" class={`${cell} font-medium`}>
+                        <T t={t("Fard")} />
+                    </th>
+                    <th scope="col" class={`${cell} font-medium`}>
+                        <T t={t("After")} />
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="[&_tr:last-child>*]:border-b-0">
+                {rakatChart.map((r) => (
+                    <tr class="hover:bg-muted/60">
+                        <th scope="row" class={`${cell} font-semibold whitespace-nowrap`}>
+                            <T t={r.prayer} />
+                        </th>
+                        <td class={cell}>
+                            <T t={r.before} />
+                        </td>
+                        <td class={`${cell} font-semibold whitespace-nowrap text-primary`}>
+                            <T t={tf("{n} Fard", { n: r.fard })} />
+                        </td>
+                        <td class={cell}>
+                            <T t={r.after} />
+                        </td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
+    <p class="mt-2.5 text-[0.82rem] text-muted-foreground">
+        <T
+            t={t(
+                "* Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed after Isha. On Friday, Jumu'ah replaces Dhuhr.",
+            )}
+        />
+    </p>
+    <a class={`${btnPrimary} mt-4 min-h-11 px-6 print:hidden`} href="/pray">
+        <IconPlay />
+        <T t={t("Pray along")} />
+    </a>
+</section>

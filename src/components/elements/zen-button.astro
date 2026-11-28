@@ -1,0 +1,20 @@
+---
+import IconZen from "@/components/elements/icons/zen.astro";
+import { t, ariaL, tipL } from "@/lib/i18n";
+
+type TProps = {
+    id: string;
+};
+const { id } = Astro.props as TProps;
+---
+
+<button
+    type="button"
+    data-zen={id}
+    data-tip-align="end"
+    class="inline-grid size-9 flex-none cursor-pointer place-items-center self-start border border-input bg-background text-muted-foreground shadow-xs transition-[color,background-color,scale] duration-150 hover:bg-accent hover:text-primary active:scale-90 motion-reduce:active:scale-100 print:hidden"
+    {...ariaL(t("Open in zen mode (Z)"))}
+    {...tipL(t("Open in zen mode (Z)"))}
+>
+    <IconZen />
+</button>
