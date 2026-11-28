@@ -53,3 +53,15 @@ Show where each step and recitation comes from, so readers can trust it and look
 ## 9. Audio for each recitation
 
 A play button on every card, with a slow, repeating mode for learners. Correct pronunciation is the biggest thing missing, and the site already warns that transliteration isn't enough.
+
+## 10. SEO
+
+Make the site as easy as possible to find in search engines, in both English and Bangla.
+
+- [ ] A unique, descriptive `<title>` and meta description on every page
+- [ ] Canonical URLs, `sitemap.xml` and `robots.txt`
+- [ ] Open Graph and Twitter card tags with a share image for each page
+- [ ] Structured data (JSON-LD): `WebSite`, `HowTo` for the Salah steps, `BreadcrumbList`
+- [ ] Bangla versions crawlable on their own URLs, linked with `hreflang`
+- [ ] One `h1` per page, logical heading order, descriptive link text and image `alt`
+- [ ] Fast Core Web Vitals (fonts, LCP, layout shift) checked with Lighthouse
