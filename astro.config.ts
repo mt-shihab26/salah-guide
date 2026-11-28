@@ -1,8 +1,9 @@
 import { defineConfig } from "astro/config";
+
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-    site: "https://example.com",
+    site: "https://salah-guide.developershihab.com",
     build: {
         inlineStylesheets: "always",
     },
