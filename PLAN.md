@@ -10,7 +10,7 @@ The recitation text is bilingual, but the buttons and headings are English only.
 
 Many people would open it right before or during prayer, sometimes without internet.
 
-## 3. "Pray along" mode
+## 3. [x] "Pray along" mode
 
 Pick Fajr, Maghrib, Isha and so on, and get a full-screen, one-step-at-a-time guide that skips steps that don't apply (for example, no 3rd and 4th rakat for Fajr). Built on top of the rakat chart.
 

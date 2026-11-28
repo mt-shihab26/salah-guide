@@ -255,4 +255,23 @@ export const bn = {
     "Shortcuts:": "শর্টকাট:",
     "next / previous step ·": "পরের / আগের ধাপ ·",
     "practice mode": "অনুশীলন মোড",
+    "Pray along": "সাথে সাথে নামাজ পড়ুন",
+    "Which prayer are you praying?": "কোন নামাজ পড়ছেন?",
+    "Follow each step full screen, one at a time. Steps that don't apply to your prayer are skipped.":
+        "প্রতিটি ধাপ পুরো স্ক্রিনে, একটি একটি করে অনুসরণ করুন। আপনার নামাজে যে ধাপ প্রযোজ্য নয়, তা বাদ যাবে।",
+    "{n} Sunnah": "{n} সুন্নাত",
+    "{n} Witr": "{n} বিতর",
+    "{n} Sunnah or Nafl": "{n} সুন্নাত বা নফল",
+    Other: "অন্যান্য",
+    "Rakat {n} of {total}": "রাকাত {n} / {total}",
+    "Step {n} of {total}": "ধাপ {n} / {total}",
+    Back: "পেছনে",
+    Next: "পরবর্তী",
+    Finish: "শেষ করুন",
+    Close: "বন্ধ করুন",
+    "Close pray along": "নামাজ অনুসরণ বন্ধ করুন",
+    "After-Salah adhkar": "নামাজের পরের জিকির",
+    "Pray another": "আরেকটি নামাজ",
+    "Use ← → or Space to move between steps, Esc to close.":
+        "ধাপ বদলাতে ← → বা Space, বন্ধ করতে Esc চাপুন।",
 } satisfies Record<TKey, string>;

@@ -1,0 +1,362 @@
+---
+import { prayers } from "@/data/prayers";
+import { t, ariaL } from "@/lib/i18n";
+import { btn, btnOutline, btnPrimary, iconBtn, checkIcon } from "@/lib/ui";
+import T from "@/components/T.astro";
+
+const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0.95rem]`;
+---
+
+<div
+    id="pray"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pray-title"
+    hidden
+    class="fixed inset-0 z-[60] flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-foreground print:hidden"
+>
+    <header class="flex min-h-15 flex-none items-center gap-3 border-b px-3 sm:px-5">
+        <button type="button" class={iconBtn} data-pray-close {...ariaL(t("Close pray along"))}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                <path
+                    d="M6 6l12 12M18 6L6 18"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                ></path>
+            </svg>
+        </button>
+        <div class="min-w-0 flex-1">
+            <p id="pray-title" class="truncate text-sm font-semibold">
+                <T t={t("Pray along")} />
+                <span data-pray-name class="text-muted-foreground"></span>
+            </p>
+            <p data-pray-count class="text-xs text-muted-foreground tabular-nums"></p>
+        </div>
+    </header>
+    <div class="h-1 flex-none bg-primary/15" aria-hidden="true">
+        <span
+            data-pray-bar
+            class="block h-full w-[calc(var(--p,0)*100%)] bg-primary transition-[width] duration-300"
+        ></span>
+    </div>
+
+    <div class="scrollbar-slim flex-1 overflow-y-auto overscroll-contain" data-pray-scroll>
+        <div class="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
+            <section data-pray-view="pick">
+                <h2 class="text-[clamp(1.5rem,5vw,2rem)] font-bold tracking-tight">
+                    <T t={t("Which prayer are you praying?")} />
+                </h2>
+                <p class="mt-2 text-muted-foreground">
+                    <T
+                        t={t(
+                            "Follow each step full screen, one at a time. Steps that don't apply to your prayer are skipped.",
+                        )}
+                    />
+                </p>
+                <div class="mt-6 grid gap-3">
+                    {prayers.map((p) => (
+                        <div class="border bg-card p-3.5 sm:p-4">
+                            <p class="mb-2.5 font-semibold">
+                                <T t={p.name} />
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                {p.parts.map((part) => (
+                                    <button
+                                        type="button"
+                                        class={chip}
+                                        data-pray-start={part.id}
+                                        data-rakats={part.rakats}
+                                        data-kind={part.kind}
+                                        data-name-en={`${p.name.en} · ${part.label.en}`}
+                                        data-name-bn={`${p.name.bn} · ${part.label.bn}`}
+                                    >
+                                        <T t={part.label} />
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <p class="mt-5 hidden text-xs text-muted-foreground sm:block">
+                    <T t={t("Use ← → or Space to move between steps, Esc to close.")} />
+                </p>
+            </section>
+
+            <section data-pray-view="step" hidden>
+                <p
+                    data-pray-phase
+                    class="mb-3 inline-flex bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary ring-1 ring-primary/20"
+                ></p>
+                <div data-pray-card aria-live="polite"></div>
+            </section>
+
+            <section data-pray-view="done" hidden class="py-10 text-center">
+                <span
+                    class="mx-auto grid size-16 place-items-center bg-primary text-primary-foreground"
+                    aria-hidden="true"
+                >
+                    <svg viewBox="0 0 24 24" width="34" height="34">
+                        <path
+                            d={checkIcon}
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        ></path>
+                    </svg>
+                </span>
+                <h2 class="mt-5 text-2xl font-bold tracking-tight">
+                    <T t={t("Your Salah is now complete.")} />
+                </h2>
+                <p class="mt-2 text-muted-foreground">
+                    <T t={t("May Allah accept your Salah.")} />
+                </p>
+                <div class="mt-7 grid gap-2.5 sm:flex sm:justify-center">
+                    <button type="button" class={`${btnPrimary} min-h-11 px-6`} data-pray-after>
+                        <T t={t("After-Salah adhkar")} />
+                    </button>
+                    <button type="button" class={`${btnOutline} min-h-11 px-6`} data-pray-again>
+                        <T t={t("Pray another")} />
+                    </button>
+                    <button type="button" class={`${btnOutline} min-h-11 px-6`} data-pray-close>
+                        <T t={t("Close")} />
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer
+        data-pray-nav
+        hidden
+        class="flex flex-none gap-2.5 border-t bg-background px-3 py-3 sm:px-5"
+    >
+        <button
+            type="button"
+            class={`${btnOutline} min-h-12 flex-1 sm:flex-none sm:px-6`}
+            data-pray-prev
+        >
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                <path
+                    d="M15 6l-6 6 6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                ></path>
+            </svg>
+            <T t={t("Back")} />
+        </button>
+        <button
+            type="button"
+            class={`${btn} min-h-12 flex-[2] border-transparent bg-primary text-base text-primary-foreground hover:bg-primary/90 sm:ml-auto sm:flex-none sm:px-10`}
+            data-pray-next
+        >
+            <span data-pray-next-label></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                <path
+                    d="M9 6l6 6-6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                ></path>
+            </svg>
+        </button>
+    </footer>
+</div>
+
+<script>
+    import { afterSalah, sequenceFor, type TPrayKind, type TPraySlot } from "@/data/prayers";
+    import { t, tf } from "@/lib/i18n";
+    import { pick } from "@/lib/lang";
+
+    const root = document.getElementById("pray")!;
+    document.body.append(root);
+    const setInert = (on: boolean) => {
+        for (const el of document.body.children) {
+            if (el !== root && el instanceof HTMLElement && el.tagName !== "SCRIPT") el.inert = on;
+        }
+    };
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const views = {
+        pick: $("[data-pray-view=pick]"),
+        step: $("[data-pray-view=step]"),
+        done: $("[data-pray-view=done]"),
+    };
+    const nav = $("[data-pray-nav]");
+    const nameEl = $("[data-pray-name]");
+    const countEl = $("[data-pray-count]");
+    const bar = $("[data-pray-bar]");
+    const phaseEl = $("[data-pray-phase]");
+    const cardEl = $("[data-pray-card]");
+    const scroller = $("[data-pray-scroll]");
+    const nextLabel = $("[data-pray-next-label]");
+
+    let seq: TPraySlot[] = [];
+    let rakats = 2;
+    let index = 0;
+    let view: keyof typeof views = "pick";
+    let name: { en: string; bn: string } | null = null;
+    let opener: HTMLElement | null = null;
+    let wakeLock: { release: () => Promise<void> } | null = null;
+
+    const show = (v: keyof typeof views) => {
+        view = v;
+        for (const [key, el] of Object.entries(views)) el.hidden = key !== v;
+        nav.hidden = v !== "step";
+        scroller.scrollTop = 0;
+        renderChrome();
+    };
+
+    const phaseText = (slot: TPraySlot) => {
+        if (slot.rakat === "first-sitting") return pick(t("First Sitting"));
+        if (slot.rakat === "final") return pick(t("Final Sitting"));
+        if (slot.rakat === "after") return pick(t("After Salah"));
+        return pick(tf("Rakat {n} of {total}", { n: slot.rakat, total: rakats }));
+    };
+
+    const renderChrome = () => {
+        nameEl.textContent = name ? ` · ${pick(name)}` : "";
+        if (view !== "step") {
+            countEl.textContent = "";
+            bar.style.setProperty("--p", view === "done" ? "1" : "0");
+            return;
+        }
+        countEl.textContent = pick(tf("Step {n} of {total}", { n: index + 1, total: seq.length }));
+        bar.style.setProperty("--p", String((index + 1) / seq.length));
+        phaseEl.textContent = phaseText(seq[index]);
+        nextLabel.textContent = pick(index === seq.length - 1 ? t("Finish") : t("Next"));
+    };
+
+    // Reuse the step card already on the page, without ids, checkboxes or "where next" links.
+    const cardFor = (id: string) => {
+        const source = document.getElementById(id);
+        if (!source) return document.createElement("div");
+        const card = source.cloneNode(true) as HTMLElement;
+        card.removeAttribute("id");
+        card.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        card.querySelectorAll("[data-check]").forEach((el) => el.closest("label")?.remove());
+        card.querySelectorAll("[data-branches]").forEach((el) => el.remove());
+        card.removeAttribute("aria-labelledby");
+        card.classList.remove("mb-3.5");
+        return card;
+    };
+
+    const renderStep = () => {
+        cardEl.replaceChildren(cardFor(seq[index].step));
+        show("step");
+    };
+
+    const go = (delta: number) => {
+        if (view !== "step") return;
+        const next = index + delta;
+        if (next < 0) return show("pick");
+        if (next >= seq.length) {
+            return seq[0]?.rakat === "after" ? close() : show("done");
+        }
+        index = next;
+        renderStep();
+    };
+
+    const keepAwake = async () => {
+        try {
+            const nav = navigator as Navigator & {
+                wakeLock?: { request: (t: "screen") => Promise<{ release: () => Promise<void> }> };
+            };
+            wakeLock = (await nav.wakeLock?.request("screen")) ?? null;
+        } catch {}
+    };
+
+    const open = (trigger: HTMLElement | null) => {
+        opener = trigger;
+        root.hidden = false;
+        setInert(true);
+        document.body.style.overflow = "hidden";
+        name = null;
+        show("pick");
+        keepAwake();
+        root.querySelector<HTMLElement>("[data-pray-start]")?.focus();
+    };
+
+    const close = () => {
+        root.hidden = true;
+        setInert(false);
+        document.body.style.overflow = "";
+        wakeLock?.release().catch(() => {});
+        wakeLock = null;
+        opener?.focus();
+    };
+
+    const start = (btn: HTMLElement) => {
+        rakats = Number(btn.dataset.rakats);
+        seq = sequenceFor(rakats, btn.dataset.kind as TPrayKind);
+        name = { en: btn.dataset.nameEn!, bn: btn.dataset.nameBn! };
+        index = 0;
+        renderStep();
+        root.querySelector<HTMLElement>("[data-pray-next]")?.focus();
+    };
+
+    document.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        const trigger = target.closest<HTMLElement>("[data-pray-open]");
+        if (trigger) return open(trigger);
+        if (root.hidden) return;
+        const startBtn = target.closest<HTMLElement>("[data-pray-start]");
+        if (startBtn) return start(startBtn);
+        if (target.closest("[data-pray-close]")) return close();
+        if (target.closest("[data-pray-next]")) return go(1);
+        if (target.closest("[data-pray-prev]")) return go(-1);
+        if (target.closest("[data-pray-again]")) return show("pick");
+        if (target.closest("[data-pray-after]")) {
+            seq = afterSalah;
+            index = 0;
+            renderStep();
+        }
+    });
+
+    document.addEventListener(
+        "keydown",
+        (e) => {
+            if (root.hidden) return;
+            if (e.key === "Escape") {
+                e.preventDefault();
+                close();
+            } else if (view === "step" && (e.key === "ArrowRight" || e.key === " ")) {
+                if ((e.target as HTMLElement).closest("button, summary, a") && e.key === " ")
+                    return;
+                e.preventDefault();
+                go(1);
+            } else if (view === "step" && e.key === "ArrowLeft") {
+                e.preventDefault();
+                go(-1);
+            }
+            e.stopPropagation();
+        },
+        true,
+    );
+
+    let touchX = 0;
+    let touchY = 0;
+    views.step.addEventListener(
+        "touchstart",
+        (e) => {
+            touchX = e.touches[0].clientX;
+            touchY = e.touches[0].clientY;
+        },
+        { passive: true },
+    );
+    views.step.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        go(dx < 0 ? 1 : -1);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (!root.hidden && document.visibilityState === "visible") keepAwake();
+    });
+    document.addEventListener("langchange", renderChrome);
+</script>

@@ -5,6 +5,7 @@ import SectionHead from "@/components/SectionHead.astro";
 import StepCard from "@/components/StepCard.astro";
 import RakatChart from "@/components/RakatChart.astro";
 import Disclaimer from "@/components/Disclaimer.astro";
+import PrayAlong from "@/components/PrayAlong.astro";
 import { sections, steps } from "@/data/steps";
 import T from "@/components/T.astro";
 import { t } from "@/lib/i18n";
@@ -83,4 +84,6 @@ import { card, hide } from "@/lib/ui";
             "The additional Surahs shown in the steps are examples, not mandatory specific Surahs.",
         )}
     />
+
+    <PrayAlong />
 </Page>

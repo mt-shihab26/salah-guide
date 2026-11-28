@@ -220,6 +220,23 @@ export const en = [
     "Shortcuts:",
     "next / previous step ·",
     "practice mode",
+    "Pray along",
+    "Which prayer are you praying?",
+    "Follow each step full screen, one at a time. Steps that don't apply to your prayer are skipped.",
+    "{n} Sunnah",
+    "{n} Witr",
+    "{n} Sunnah or Nafl",
+    "Other",
+    "Rakat {n} of {total}",
+    "Step {n} of {total}",
+    "Back",
+    "Next",
+    "Finish",
+    "Close",
+    "Close pray along",
+    "After-Salah adhkar",
+    "Pray another",
+    "Use ← → or Space to move between steps, Esc to close.",
 ] as const;
 
 export type TKey = (typeof en)[number];
