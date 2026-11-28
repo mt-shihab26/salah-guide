@@ -1,14 +1,17 @@
 ---
-import IconBook from "@/components/icons/book.astro";
-import IconClock from "@/components/icons/clock.astro";
-import IconList from "@/components/icons/list.astro";
-import IconEyeOff from "@/components/icons/eye-off.astro";
-import IconPlay from "@/components/icons/play.astro";
-import IconSidebar from "@/components/icons/sidebar.astro";
-import IconSliders from "@/components/icons/sliders.astro";
+import {
+    IconBook,
+    IconClock,
+    IconEyeOff,
+    IconList,
+    IconPlay,
+    IconSidebar,
+    IconSliders,
+} from "@/components/icons";
 import { checklist } from "@/data/checklist";
 import { btnOutline, iconBtn } from "@/lib/ui";
 import Logo from "@/components/elements/logo.astro";
+import LangMenu from "@/components/elements/lang-menu.astro";
 import { pages } from "@/data/pages";
 import T from "@/components/elements/t.astro";
 import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
@@ -75,7 +78,8 @@ const prayBtn =
                 </a>
             ))}
         </nav>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <LangMenu />
             <button
                 type="button"
                 data-practice-toggle

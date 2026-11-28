@@ -1,0 +1,11 @@
+---
+import Icon from "@/components/icons/icon.astro";
+import type { TIconProps } from "@/types/icon";
+
+const props = Astro.props as TIconProps;
+---
+
+<Icon {...props} fill>
+    <rect y="3" width="24" height="18" fill="#006a4e" />
+    <circle cx="10.8" cy="12" r="4.8" fill="#f42a41" />
+</Icon>

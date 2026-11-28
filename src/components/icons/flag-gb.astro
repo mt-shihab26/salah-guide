@@ -1,0 +1,14 @@
+---
+import Icon from "@/components/icons/icon.astro";
+import type { TIconProps } from "@/types/icon";
+
+const props = Astro.props as TIconProps;
+---
+
+<Icon {...props} fill>
+    <rect y="3" width="24" height="18" fill="#012169" />
+    <path d="M0 3h2.4L24 19.2V21h-2.4L0 4.8zM24 3v1.8L2.4 21H0v-1.8L21.6 3z" fill="#fff" />
+    <path d="M0 3h.8L24 20.4V21h-.8L0 3.6zM24 3v.6L.8 21H0v-.6L23.2 3z" fill="#c8102e" />
+    <path d="M9 3h6v6h9v6h-9v6H9v-6H0V9h9z" fill="#fff" />
+    <path d="M10.2 3h3.6v7.2H24v3.6H13.8V21h-3.6v-7.2H0v-3.6h10.2z" fill="#c8102e" />
+</Icon>
