@@ -1,0 +1,29 @@
+---
+import { t, ariaL, tipL } from "@/lib/i18n";
+import { iconBtn } from "@/lib/ui";
+
+interface TProps {
+    id: string;
+}
+const { id } = Astro.props as TProps;
+---
+
+<button
+    type="button"
+    data-zen={id}
+    data-tip-align="end"
+    class={`${iconBtn} size-9 flex-none self-start border border-input bg-background text-muted-foreground shadow-xs hover:text-primary print:hidden`}
+    {...ariaL(t("Open in zen mode (Z)"))}
+    {...tipL(t("Open in zen mode (Z)"))}
+>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+        <path
+            d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        ></path>
+    </svg>
+</button>

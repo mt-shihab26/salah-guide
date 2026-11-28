@@ -360,3 +360,26 @@ html[data-ui-lang="bn"] [data-l="en"] {
 [data-rec]:not([data-revealed]) .reveal-hide {
     display: none !important;
 }
+
+/* Zen mode: one card, no card chrome, larger Arabic, nothing moving */
+[data-zen-card] > article {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+[data-zen-card] dd[lang="ar"] {
+    font-size: calc(2.4rem * var(--ar-scale));
+    line-height: 2.1;
+}
+[data-zen-card] p[lang="ar"] {
+    font-size: calc(1.8rem * var(--ar-scale));
+}
+[data-zen-card] h3 {
+    font-size: 1.6rem;
+}
+#zen *,
+#zen *::before,
+#zen *::after {
+    animation: none !important;
+}

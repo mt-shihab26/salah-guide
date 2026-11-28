@@ -6,6 +6,7 @@ import { card, hide } from "@/lib/ui";
 import SectionHead from "@/components/SectionHead.astro";
 import Recitation from "@/components/Recitation.astro";
 import CardCheck from "@/components/CardCheck.astro";
+import ZenButton from "@/components/ZenButton.astro";
 import Peek from "@/components/Peek.astro";
 import T from "@/components/T.astro";
 import { t, tf } from "@/lib/i18n";
@@ -56,6 +57,7 @@ import { t, tf } from "@/lib/i18n";
                         </p>
                     </div>
                     <CardCheck id={checkIdFor(`surah-${s.id}`)!} label={s.name} />
+                    <ZenButton id={`surah-${s.id}`} />
                 </header>
                 <div class="mt-4 grid gap-3">
                     {s.recitations.map((r) => (

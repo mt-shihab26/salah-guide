@@ -85,7 +85,7 @@ const { title, description } = Astro.props as TProps;
         </a>
         <slot />
         <script>
-            import { applyLang, setLang } from "@/lib/lang";
+            import { applyLang } from "@/lib/lang";
             import { registerSW } from "virtual:pwa-register";
 
             applyLang();
@@ -96,12 +96,6 @@ const { title, description } = Astro.props as TProps;
             addEventListener("online", syncOnline);
             addEventListener("offline", syncOnline);
             syncOnline();
-
-            document.addEventListener("click", (e) => {
-                const btn = (e.target as HTMLElement).closest("[data-lang-toggle]");
-                if (!btn) return;
-                setLang(document.documentElement.dataset.uiLang === "bn" ? "en" : "bn");
-            });
         </script>
     </body>
 </html>

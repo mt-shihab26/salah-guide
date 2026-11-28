@@ -56,7 +56,6 @@ export const en = [
     "Salah Guide, home",
     "Salah Guide",
     "Pages",
-    "Switch interface to Bangla",
     "Practice",
     "Show or hide memorization checklist",
     "Settings",
@@ -238,6 +237,11 @@ export const en = [
     "Pray another",
     "Use ← → or Space to move between steps, Esc to close.",
     "Interface language",
+    "Zen mode",
+    "Open in zen mode (Z)",
+    "Close zen mode",
+    "{n} of {total}",
+    "Use J / K or ← → to move between cards, Esc to close.",
 ] as const;
 
 export type TKey = (typeof en)[number];

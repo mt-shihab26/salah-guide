@@ -64,7 +64,6 @@ export const bn = {
     "Salah Guide, home": "সালাত গাইড, হোম",
     "Salah Guide": "সালাত গাইড",
     Pages: "পাতা",
-    "Switch interface to Bangla": "Switch interface to English",
     Practice: "অনুশীলন",
     "Show or hide memorization checklist": "মুখস্থের তালিকা দেখান বা লুকান",
     Settings: "সেটিংস",
@@ -275,4 +274,10 @@ export const bn = {
     "Use ← → or Space to move between steps, Esc to close.":
         "ধাপ বদলাতে ← → বা Space, বন্ধ করতে Esc চাপুন।",
     "Interface language": "ইন্টারফেসের ভাষা",
+    "Zen mode": "মনোযোগ মোড",
+    "Open in zen mode (Z)": "মনোযোগ মোডে খুলুন (Z)",
+    "Close zen mode": "মনোযোগ মোড বন্ধ করুন",
+    "{n} of {total}": "{n} / {total}",
+    "Use J / K or ← → to move between cards, Esc to close.":
+        "কার্ড বদলাতে J / K বা ← →, বন্ধ করতে Esc চাপুন।",
 } satisfies Record<TKey, string>;
