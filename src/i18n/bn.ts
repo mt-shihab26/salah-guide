@@ -278,6 +278,5 @@ export const bn = {
     "Open in zen mode (Z)": "মনোযোগ মোডে খুলুন (Z)",
     "Close zen mode": "মনোযোগ মোড বন্ধ করুন",
     "{n} of {total}": "{n} / {total}",
-    "Use J / K or ← → to move between cards, Esc to close.":
-        "কার্ড বদলাতে J / K বা ← →, বন্ধ করতে Esc চাপুন।",
+    "Press Esc to close.": "বন্ধ করতে Esc চাপুন।",
 } satisfies Record<TKey, string>;

@@ -241,7 +241,7 @@ export const en = [
     "Open in zen mode (Z)",
     "Close zen mode",
     "{n} of {total}",
-    "Use J / K or ← → to move between cards, Esc to close.",
+    "Press Esc to close.",
 ] as const;
 
 export type TKey = (typeof en)[number];
