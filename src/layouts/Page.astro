@@ -17,7 +17,7 @@ const { title, description, current } = Astro.props as TProps;
     <Header current={current} />
 
     <div
-        class="mx-auto max-w-[1280px] px-4 lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-10 lg:px-6"
+        class="mx-auto max-w-[1280px] px-4 lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-10 lg:px-6 lg:[[data-toc-collapsed]_&]:grid-cols-[minmax(0,1fr)]"
         id="top"
     >
         <Sidebar current={current} />
