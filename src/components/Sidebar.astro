@@ -43,10 +43,9 @@ const num =
 >
     <div class="flex min-h-15 items-center justify-between border-b border-sidebar-border pr-2 pl-4 lg:min-h-0 lg:border-0 lg:px-2 lg:pb-2">
         <p class="text-xs font-medium text-muted-foreground" id="toc-title">{heading}</p>
-        <button class={`${iconBtn} lg:size-8`} type="button" data-drawer-close aria-label="Hide sidebar">
+        <button class={`${iconBtn} lg:hidden`} type="button" data-drawer-close aria-label="Close sidebar">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-                <path class="lg:hidden" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-                <path class="hidden lg:block" d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
             </svg>
         </button>
     </div>
