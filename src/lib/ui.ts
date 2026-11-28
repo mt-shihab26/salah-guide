@@ -1,5 +1,5 @@
 export const btn =
-    "inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap border px-4 text-sm font-medium no-underline shadow-xs transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.97] motion-reduce:active:scale-100";
+    "inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap border px-4 text-sm font-medium no-underline shadow-xs transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.97] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50";
 export const btnPrimary = `${btn} border-transparent bg-primary text-primary-foreground hover:bg-primary/90`;
 export const btnOutline = `${btn} border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground`;
 export const iconBtn =

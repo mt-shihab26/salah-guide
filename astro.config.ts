@@ -43,12 +43,15 @@ export default defineConfig({
                 shortcuts: [
                     { name: "Salah Steps", url: "/salah" },
                     { name: "Short Surahs", url: "/surahs" },
+                    { name: "Pray along", url: "/pray" },
+                    { name: "Prayer times", url: "/times" },
                 ],
             },
             generateSW: {
                 globPatterns: ["**/*.{html,js,css,svg,png,woff2}"],
                 globIgnores: ["**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2"],
                 navigateFallback: "/salah",
+                ignoreURLParametersMatching: [/./],
             },
             experimental: {
                 directoryAndTrailingSlashHandler: true,

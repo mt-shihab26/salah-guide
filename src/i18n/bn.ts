@@ -302,8 +302,8 @@ export const bn = {
     "Pronunciation size": "উচ্চারণের আকার",
     "Prayer times & Qibla": "নামাজের সময় ও কিবলা",
     "Prayer times": "নামাজের সময়",
-    "Allow location to see today's prayer times and the Qibla direction. Your location stays on this device.":
-        "আজকের নামাজের সময় ও কিবলার দিক দেখতে লোকেশনের অনুমতি দিন। আপনার লোকেশন এই ডিভাইসেই থাকবে।",
+    "Allow location to see today's prayer times and the Qibla direction.":
+        "আজকের নামাজের সময় ও কিবলার দিক দেখতে লোকেশনের অনুমতি দিন।",
     "Use my location": "আমার লোকেশন ব্যবহার করুন",
     "Update location": "লোকেশন আপডেট করুন",
     "Finding your location…": "আপনার লোকেশন খোঁজা হচ্ছে…",
@@ -327,8 +327,8 @@ export const bn = {
     "Accurate to about {m} m": "প্রায় {m} মিটার নির্ভুল",
     "Looking up the place name…": "জায়গার নাম খোঁজা হচ্ছে…",
     "Unknown place": "অজানা জায়গা",
-    "The place name is looked up online (BigDataCloud) from your coordinates; times and Qibla are calculated on this device.":
-        "জায়গার নাম আপনার স্থানাঙ্ক থেকে অনলাইনে (BigDataCloud) খোঁজা হয়; সময় ও কিবলা এই ডিভাইসেই হিসাব করা হয়।",
+    "The place name is looked up online (BigDataCloud) from your approximate coordinates; your exact location, the times and the Qibla stay on this device.":
+        "জায়গার নাম আপনার আনুমানিক স্থানাঙ্ক থেকে অনলাইনে (BigDataCloud) খোঁজা হয়; আপনার সঠিক লোকেশন, সময় ও কিবলা এই ডিভাইসেই থাকে।",
     "in {h} h {m} min": "{h} ঘণ্টা {m} মিনিট পর",
     "in {m} min": "{m} মিনিট পর",
     Sources: "সূত্র",
@@ -360,4 +360,18 @@ export const bn = {
     S: "দক্ষিণ",
     E: "পূর্ব",
     W: "পশ্চিম",
+    "Share this Surah": "এই সূরাটি শেয়ার করুন",
+    "Couldn't copy": "কপি করা যায়নি",
+    Previous: "আগের",
+    Tomorrow: "আগামীকাল",
+    "Stop this prayer and go back to the list?": "এই নামাজ থামিয়ে তালিকায় ফিরে যাবেন?",
+    "Location permission was denied. Allow it in your browser settings and try again.":
+        "লোকেশনের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংসে অনুমতি দিয়ে আবার চেষ্টা করুন।",
+    "Finding your location took too long. Try again.":
+        "লোকেশন খুঁজতে অনেক সময় লাগছে। আবার চেষ্টা করুন।",
+    "Stop compass": "কম্পাস বন্ধ করুন",
+    "Compass permission was denied.": "কম্পাসের অনুমতি দেওয়া হয়নি।",
+    "No compass reading. This device may not have a compass.":
+        "কম্পাসের কোনো তথ্য পাওয়া যাচ্ছে না। এই ডিভাইসে হয়তো কম্পাস নেই।",
+    "zen mode": "মনোযোগ মোড",
 } satisfies Record<TKey, string>;

@@ -7,10 +7,10 @@ import Settings from "@/components/elements/settings.astro";
 import Zen from "@/components/elements/zen.astro";
 import Review from "@/components/elements/review.astro";
 import T from "@/components/elements/t.astro";
-import { t } from "@/lib/i18n";
+import { t, type TL } from "@/lib/i18n";
 
 type TProps = {
-    title: string;
+    title: TL;
     description: string;
     current: string;
     sidebar?: boolean;
@@ -52,11 +52,12 @@ const { title, description, current, sidebar = true, chrome = true } = Astro.pro
 
     <div
         data-drawer-backdrop
+        data-lock-keep
         hidden
         class="fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity data-[open]:opacity-100"
     ></div>
 
-    <Settings />
+    <Settings cardKeys={current === "salah" || current === "surahs"} />
 
     {chrome && <Zen />}
 
@@ -72,6 +73,7 @@ const { title, description, current, sidebar = true, chrome = true } = Astro.pro
 </Base>
 
 <script>
+    import { lockPage } from "@/lib/overlay";
     import { getParam, setParams } from "@/lib/url";
 
     const root = document.documentElement;
@@ -113,7 +115,7 @@ const { title, description, current, sidebar = true, chrome = true } = Astro.pro
         panel.removeAttribute("data-open");
         backdrop.removeAttribute("data-open");
         backdrop.hidden = true;
-        document.body.style.overflow = "";
+        lockPage(panel, false);
         sync();
         setParams({ panel: null });
         if (returnFocus) trigger.focus();
@@ -125,7 +127,7 @@ const { title, description, current, sidebar = true, chrome = true } = Astro.pro
         panel.setAttribute("data-open", "");
         backdrop.hidden = false;
         requestAnimationFrame(() => backdrop.setAttribute("data-open", ""));
-        document.body.style.overflow = "hidden";
+        lockPage(panel, true);
         sync();
         setParams({ panel: panel.id });
         panel.querySelector<HTMLElement>("a[aria-current]")?.scrollIntoView({ block: "center" });

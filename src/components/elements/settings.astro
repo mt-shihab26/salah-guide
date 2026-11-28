@@ -6,6 +6,12 @@ import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import T from "@/components/elements/t.astro";
 import { t, ariaL, type TL } from "@/lib/i18n";
 
+type TProps = {
+    cardKeys?: boolean;
+};
+const { cardKeys = false } = Astro.props as TProps;
+const kbd = "border bg-muted px-1 font-sans";
+
 const presets = [
     { id: "all", label: t("Show all") },
     { id: "ar", label: t("Arabic only") },
@@ -67,16 +73,15 @@ const switchTrack =
             </button>
         </header>
         <p class="hidden border-b border-sidebar-border px-5 py-3 text-xs text-muted-foreground sm:block">
-            <span data-l="en">
-                Shortcuts: <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
-                <kbd class="border bg-muted px-1 font-sans">K</kbd> next / previous step ·{" "}
-                <kbd class="border bg-muted px-1 font-sans">P</kbd> practice mode
-            </span>
-            <span data-l="bn" lang="bn">
-                {t("Shortcuts:").bn} <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
-                <kbd class="border bg-muted px-1 font-sans">K</kbd> {t("next / previous step ·").bn}{" "}
-                <kbd class="border bg-muted px-1 font-sans">P</kbd> {t("practice mode").bn}
-            </span>
+            <T t={t("Shortcuts:")} />{" "}
+            {cardKeys && (
+                <>
+                    <kbd class={kbd}>J</kbd> / <kbd class={kbd}>K</kbd>{" "}
+                    <T t={t("next / previous step ·")} /> <kbd class={kbd}>Z</kbd>{" "}
+                    <T t={t("zen mode")} /> ·{" "}
+                </>
+            )}
+            <kbd class={kbd}>P</kbd> <T t={t("practice mode")} />
         </p>
 
         <fieldset class={group}>

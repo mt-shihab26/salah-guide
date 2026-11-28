@@ -3,10 +3,11 @@ import Page from "@/layouts/page.astro";
 import SurahsHero from "@/components/screens/surahs/surahs-hero.astro";
 import Surahs from "@/components/screens/surahs/surahs.astro";
 import Disclaimer from "@/components/elements/disclaimer.astro";
+import { pageTitle, t } from "@/lib/i18n";
 ---
 
 <Page
-    title="Short Surahs — Salah Guide"
+    title={pageTitle(t("Short Surahs"))}
     description="Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning."
     current="surahs"
 >

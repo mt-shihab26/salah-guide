@@ -30,11 +30,7 @@ const rows = [
     <div class={`${card} px-5 py-5`}>
         <div data-loc-empty>
             <p class="text-[0.95rem] text-muted-foreground">
-                <T
-                    t={t(
-                        "Allow location to see today's prayer times and the Qibla direction. Your location stays on this device.",
-                    )}
-                />
+                <T t={t("Allow location to see today's prayer times and the Qibla direction.")} />
             </p>
             <button type="button" class={`${btnPrimary} mt-4`} data-times-locate>
                 <IconPin />
@@ -76,7 +72,7 @@ const rows = [
         <p class="mt-4 border-t border-dashed pt-3 text-[0.8rem] text-muted-foreground">
             <T
                 t={t(
-                    "The place name is looked up online (BigDataCloud) from your coordinates; times and Qibla are calculated on this device.",
+                    "The place name is looked up online (BigDataCloud) from your approximate coordinates; your exact location, the times and the Qibla stay on this device.",
                 )}
             />
         </p>
@@ -112,11 +108,7 @@ const rows = [
         </ul>
     </div>
     <p data-times-wait class="text-sm text-muted-foreground">
-        <T
-            t={t(
-                "Allow location to see today's prayer times and the Qibla direction. Your location stays on this device.",
-            )}
-        />
+        <T t={t("Allow location to see today's prayer times and the Qibla direction.")} />
     </p>
     <p class="mt-2.5 text-[0.82rem] text-muted-foreground">
         <T
@@ -142,7 +134,12 @@ const rows = [
     <SectionHead id="qibla-title" badge="3" title={t("Qibla")} />
     <div data-qibla-ready hidden class={`${card} flex flex-col items-center px-5 py-7 text-center`}>
         <div class="relative size-60 max-w-full">
-            <svg viewBox="0 0 100 100" class="size-full text-muted-foreground" aria-hidden="true">
+            <svg
+                viewBox="0 0 100 100"
+                class="size-full text-muted-foreground transition-transform duration-200 motion-reduce:transition-none"
+                data-qibla-dial
+                aria-hidden="true"
+            >
                 <circle
                     cx="50"
                     cy="50"
@@ -184,18 +181,24 @@ const rows = [
         </div>
         <p class="mt-3 text-lg font-semibold tabular-nums" data-qibla-deg aria-live="polite"></p>
         <button type="button" class={`${btnOutline} mt-4`} data-compass-start hidden>
-            <T t={t("Use compass")} />
+            <span data-compass-label="off">
+                <T t={t("Use compass")} />
+            </span>
+            <span data-compass-label="on" hidden>
+                <T t={t("Stop compass")} />
+            </span>
         </button>
         <p data-compass-hint hidden class="mt-2 text-sm text-muted-foreground">
             <T t={t("Hold the phone flat and turn until the arrow points up.")} />
         </p>
+        <p
+            data-compass-status
+            class="mt-2 text-sm text-muted-foreground empty:hidden"
+            aria-live="polite"
+        ></p>
     </div>
     <p data-qibla-wait class="text-sm text-muted-foreground">
-        <T
-            t={t(
-                "Allow location to see today's prayer times and the Qibla direction. Your location stays on this device.",
-            )}
-        />
+        <T t={t("Allow location to see today's prayer times and the Qibla direction.")} />
     </p>
 </section>
 
@@ -211,6 +214,8 @@ const rows = [
     const arrow = $<SVGElement>("[data-qibla-arrow]");
     const compassBtn = $<HTMLButtonElement>("[data-compass-start]");
     const compassHint = $<HTMLElement>("[data-compass-hint]");
+    const compassStatus = $<HTMLElement>("[data-compass-status]");
+    const dial = $<SVGElement>("[data-qibla-dial]");
 
     type TLoc = {
         lat: number;
@@ -250,11 +255,18 @@ const rows = [
 
     let bearing = 0;
     let heading: number | null = null;
-    let shown = 0;
+    let shownArrow = 0;
+    let shownDial = 0;
+    let looking = false;
+    const spin = (from: number, to: number) => from + ((((to - from) % 360) + 540) % 360) - 180;
     const turnArrow = () => {
-        const target = bearing - (heading ?? 0);
-        shown += ((((target - shown) % 360) + 540) % 360) - 180;
-        arrow.style.transform = `rotate(${shown}deg)`;
+        shownArrow = spin(shownArrow, bearing - (heading ?? 0));
+        shownDial = spin(shownDial, -(heading ?? 0));
+        arrow.style.transform = `rotate(${shownArrow}deg)`;
+        dial.style.transform = `rotate(${shownDial}deg)`;
+    };
+    const setText = (el: HTMLElement, text: string) => {
+        if (el.textContent !== text) el.textContent = text;
     };
     const num = (n: number | string) => (lang() === "bn" ? bnNum(n) : String(n));
 
@@ -278,7 +290,9 @@ const rows = [
 
         $<HTMLElement>("[data-loc-name]").textContent = loc.name
             ? pick(loc.name)
-            : pick(t("Unknown place"));
+            : looking
+              ? "…"
+              : pick(t("Unknown place"));
         const ns = pick(loc.lat >= 0 ? t("N") : t("S"));
         const ew = pick(loc.lng >= 0 ? t("E") : t("W"));
         $<HTMLElement>("[data-loc-coords]").textContent =
@@ -293,12 +307,14 @@ const rows = [
         const fmt = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" });
         const order = ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const;
         let next: string | null = order.find((k) => times[k] > now) ?? null;
+        let tomorrowFajr = false;
         if (!next) {
             const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12);
             const fajr = prayerTimes(tomorrow, loc.lat, loc.lng).fajr;
             if (!Number.isNaN(fajr.getTime())) {
                 times.fajr = fajr;
                 next = "fajr";
+                tomorrowFajr = true;
             }
         }
         const zone = -now.getTimezoneOffset() / 60;
@@ -317,25 +333,41 @@ const rows = [
             if (isNext) {
                 const mins = Math.max(0, Math.round((time.getTime() - now.getTime()) / 60000));
                 const h = Math.floor(mins / 60);
-                left.textContent = pick(
+                const until = pick(
                     h ? tf("in {h} h {m} min", { h, m: mins % 60 }) : tf("in {m} min", { m: mins }),
                 );
+                left.textContent =
+                    id === "fajr" && tomorrowFajr ? `${pick(t("Tomorrow"))} · ${until}` : until;
             } else left.textContent = "";
         }
 
         bearing = qiblaBearing(loc.lat, loc.lng);
-        $<HTMLElement>("[data-qibla-deg]").textContent = pick(
-            tf("{deg}° from North", { deg: Math.round(bearing) }),
+        setText(
+            $<HTMLElement>("[data-qibla-deg]"),
+            pick(tf("{deg}° from North", { deg: Math.round(bearing) })),
         );
         turnArrow();
     };
 
+    const locateBtns = $$<HTMLButtonElement>("[data-times-locate]");
+    const busy = (on: boolean) => locateBtns.forEach((b) => (b.disabled = on));
+    const rounded = (n: number) => Math.round(n * 100) / 100;
+
     const locate = () => {
-        const fail = () =>
-            (status.textContent = pick(
-                t("Couldn't get your location. Check the permission and try again."),
-            ));
+        const fail = (err?: GeolocationPositionError) => {
+            busy(false);
+            status.textContent = pick(
+                err?.code === 1
+                    ? t(
+                          "Location permission was denied. Allow it in your browser settings and try again.",
+                      )
+                    : err?.code === 3
+                      ? t("Finding your location took too long. Try again.")
+                      : t("Couldn't get your location. Check the permission and try again."),
+            );
+        };
         if (!navigator.geolocation) return fail();
+        busy(true);
         status.textContent = pick(t("Finding your location…"));
         navigator.geolocation.getCurrentPosition(
             async (pos) => {
@@ -347,11 +379,14 @@ const rows = [
                     Math.abs(previous.lng - lng) < 0.05;
                 const known = near ? (previous?.name ?? null) : null;
                 saveLoc({ lat, lng, acc, name: known });
+                looking = !known;
                 render();
                 status.textContent = pick(t("Looking up the place name…"));
-                const name = await lookupName(lat, lng);
+                const name = await lookupName(rounded(lat), rounded(lng));
                 saveLoc({ lat, lng, acc, name: name ?? known });
+                looking = false;
                 status.textContent = "";
+                busy(false);
                 render();
             },
             fail,
@@ -359,7 +394,7 @@ const rows = [
         );
     };
 
-    $$<HTMLElement>("[data-times-locate]").forEach((b) => b.addEventListener("click", locate));
+    locateBtns.forEach((b) => b.addEventListener("click", locate));
 
     type TOrientation = DeviceOrientationEvent & { webkitCompassHeading?: number };
     const onOrient = (e: Event) => {
@@ -372,18 +407,50 @@ const rows = [
         heading = (raw + angle) % 360;
         turnArrow();
     };
+    const orientEvents = ["deviceorientationabsolute", "deviceorientation"];
+    let compassOn = false;
+    let compassTimer = 0;
+    const setCompass = (on: boolean) => {
+        compassOn = on;
+        compassBtn.querySelector<HTMLElement>('[data-compass-label="off"]')!.hidden = on;
+        compassBtn.querySelector<HTMLElement>('[data-compass-label="on"]')!.hidden = !on;
+        compassHint.hidden = !on;
+        clearTimeout(compassTimer);
+        if (on) {
+            orientEvents.forEach((type) => addEventListener(type, onOrient));
+            compassTimer = window.setTimeout(() => {
+                if (heading !== null) return;
+                setCompass(false);
+                compassStatus.textContent = pick(
+                    t("No compass reading. This device may not have a compass."),
+                );
+            }, 3000);
+            return;
+        }
+        orientEvents.forEach((type) => removeEventListener(type, onOrient));
+        heading = null;
+        turnArrow();
+    };
     compassBtn.hidden = !(
         "DeviceOrientationEvent" in window && matchMedia("(pointer: coarse)").matches
     );
     compassBtn.addEventListener("click", async () => {
+        if (compassOn) return setCompass(false);
+        compassStatus.textContent = "";
         const DOE = DeviceOrientationEvent as unknown as {
             requestPermission?: () => Promise<string>;
         };
-        if (DOE.requestPermission && (await DOE.requestPermission()) !== "granted") return;
-        addEventListener("deviceorientationabsolute", onOrient);
-        addEventListener("deviceorientation", onOrient);
-        compassBtn.hidden = true;
-        compassHint.hidden = false;
+        if (DOE.requestPermission) {
+            let state = "denied";
+            try {
+                state = await DOE.requestPermission();
+            } catch {}
+            if (state !== "granted") {
+                compassStatus.textContent = pick(t("Compass permission was denied."));
+                return;
+            }
+        }
+        setCompass(true);
     });
 
     render();

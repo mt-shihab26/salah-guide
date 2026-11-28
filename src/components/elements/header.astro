@@ -92,8 +92,10 @@ const prayBtn =
                 aria-controls="checklist"
                 aria-expanded="false"
                 class="relative inline-flex min-h-10 cursor-pointer items-center gap-2 border border-input bg-background pr-3 pl-2 text-sm font-medium text-foreground tabular-nums shadow-xs hover:bg-accent"
-                {...ariaL(t("Show or hide memorization checklist"))}
             >
+                <span class="sr-only">
+                    <T t={t("Memorization checklist")} />:
+                </span>
                 <span
                     data-progress-ring
                     data-check-ids={JSON.stringify(ids)}
@@ -106,7 +108,10 @@ const prayBtn =
                     <span data-done>
                         <T t={num(0)} />
                     </span>
-                    /<T t={num(ids.length)} />
+                    /<T t={num(ids.length)} />{" "}
+                    <span class="sr-only">
+                        <T t={t("items memorized")} />
+                    </span>
                 </span>
                 <span
                     data-review-dot
@@ -183,7 +188,7 @@ const prayBtn =
         if (t.closest("input, textarea, select, dialog[open], [contenteditable]")) return;
         const key = e.key.toLowerCase();
         if (key !== "j" && key !== "k") return;
-        if (document.querySelector("[role=dialog]:not([hidden])")) return;
+        if (document.querySelector("[role=dialog]:not([hidden]), [data-drawer][data-open]")) return;
         const cards = [
             ...document.querySelectorAll<HTMLElement>(
                 "main article[id]:not([data-pray-source] *), #rakats",

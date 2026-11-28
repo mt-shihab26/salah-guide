@@ -20,7 +20,7 @@ export const initContinue = () => {
             done = new Set(JSON.parse(localStorage.getItem("salah:checklist") || "{}").ids ?? []);
         } catch {}
         const next = items.find((it) => !done.has(it.id));
-        if (!done.size) {
+        if (!items.some((it) => done.has(it.id))) {
             link.href = `#${first}`;
             label.textContent = pick(START);
         } else if (next) {
@@ -34,4 +34,5 @@ export const initContinue = () => {
 
     render();
     document.addEventListener("langchange", render);
+    document.addEventListener("checklistchange", render);
 };

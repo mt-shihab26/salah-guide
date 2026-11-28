@@ -170,6 +170,10 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     const phaseEl = $("[data-pray-phase]");
     const cardEl = $("[data-pray-card]");
     const nextLabel = $("[data-pray-next-label]");
+    const prevBtn = $<HTMLButtonElement>("[data-pray-prev]");
+    const nextBtn = $("[data-pray-next]");
+    const afterBtn = $("[data-pray-after]");
+    const againBtn = views.done.querySelector<HTMLElement>("[data-pray-again]")!;
 
     let seq: TPraySlot[] = [];
     let rakats = 2;
@@ -179,10 +183,11 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     let name: { en: string; bn: string } | null = null;
     let partId: string | null = null;
     let inAfter = false;
+    let afterDone = false;
 
     const syncUrl = () => {
         let step: string | null = null;
-        if (view === "done") step = "done";
+        if (view === "done") step = afterDone ? "after-done" : "done";
         else if (view === "step") step = inAfter ? `after-${index + 1}` : String(index + 1);
         setParams({ pray: partId, step });
     };
@@ -196,7 +201,8 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         scrollTo({ top: 0 });
         renderChrome();
         syncUrl();
-        if (v === "done") $("[data-pray-after]").focus({ preventScroll: true });
+        afterBtn.hidden = afterDone;
+        if (v === "done") (afterDone ? againBtn : afterBtn).focus({ preventScroll: true });
     };
 
     const toPicker = () => {
@@ -204,6 +210,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         partId = null;
         name = null;
         inAfter = false;
+        afterDone = false;
         show("pick");
         if (left)
             root.querySelector<HTMLElement>(`[data-pray-start="${CSS.escape(left)}"]`)?.focus({
@@ -229,6 +236,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         bar.style.setProperty("--p", String((index + 1) / seq.length));
         phaseEl.textContent = phaseText(seq[index]);
         nextLabel.textContent = pick(index === seq.length - 1 ? t("Finish") : t("Next"));
+        prevBtn.disabled = !inAfter && index === 0;
     };
 
     const renderStep = () => {
@@ -244,10 +252,15 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     const go = (delta: number) => {
         if (view !== "step") return;
         const next = index + delta;
-        if (next < 0) return inAfter ? show("done") : toPicker();
-        if (next >= seq.length) return inAfter ? toPicker() : show("done");
+        if (next < 0) return inAfter ? show("done") : undefined;
+        if (next >= seq.length) {
+            afterDone = inAfter;
+            return show("done");
+        }
+        const focused = document.activeElement;
         index = next;
         renderStep();
+        if (focused === prevBtn && prevBtn.disabled) nextBtn.focus({ preventScroll: true });
     };
 
     const start = (btn: HTMLElement) => {
@@ -257,6 +270,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         name = { en: btn.dataset.nameEn!, bn: btn.dataset.nameBn! };
         partId = btn.dataset.prayStart!;
         inAfter = false;
+        afterDone = false;
         index = 0;
         renderStep();
         root.querySelector<HTMLElement>("[data-pray-next]")?.focus({ preventScroll: true });
@@ -268,10 +282,15 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         if (startBtn) return start(startBtn);
         if (target.closest("[data-pray-next]")) return go(1);
         if (target.closest("[data-pray-prev]")) return go(-1);
-        if (target.closest("[data-pray-again]")) return toPicker();
+        if (target.closest("[data-pray-again]")) {
+            if (view === "step" && !confirm(pick(t("Stop this prayer and go back to the list?"))))
+                return;
+            return toPicker();
+        }
         if (target.closest("[data-pray-after]")) {
             seq = afterSalah;
             inAfter = true;
+            afterDone = false;
             index = 0;
             renderStep();
         }
@@ -282,7 +301,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         const target = e.target as HTMLElement;
         if (target.closest("input, textarea, select, dialog[open], [role=dialog]:not([hidden])"))
             return;
-        if (e.key === "ArrowRight" || (e.key === " " && !target.closest("button, summary, a"))) {
+        if (e.key === "ArrowRight") {
             e.preventDefault();
             go(1);
         } else if (e.key === "ArrowLeft") {
@@ -322,6 +341,12 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         if (!btn) return toPicker();
         start(btn);
         if (step === "done") return show("done");
+        if (step === "after-done") {
+            seq = afterSalah;
+            inAfter = true;
+            afterDone = true;
+            return show("done");
+        }
         if (step.startsWith("after-")) {
             seq = afterSalah;
             inAfter = true;

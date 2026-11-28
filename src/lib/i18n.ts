@@ -31,3 +31,8 @@ export const tipL = (x: TText) => ({
 });
 
 export const num = (n: number | string): TL => ({ en: String(n), bn: bnNum(n) });
+
+export const pageTitle = (x: TL): TL => ({
+    en: `${x.en} — Salah Guide`,
+    bn: `${x.bn} — ${bn["Salah Guide"]}`,
+});

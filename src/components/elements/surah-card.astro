@@ -8,7 +8,7 @@ import ZenButton from "@/components/elements/zen-button.astro";
 import ShareButton from "@/components/elements/share-button.astro";
 import Sources from "@/components/elements/sources.astro";
 import T from "@/components/elements/t.astro";
-import { tf, num } from "@/lib/i18n";
+import { t, tf, num } from "@/lib/i18n";
 
 type TProps = {
     surah: TSurah;
@@ -42,7 +42,7 @@ const { surah: s } = Astro.props as TProps;
             </p>
         </div>
         <CardCheck id={checkIdFor(`surah-${s.id}`)!} label={s.name} />
-        <ShareButton id={`surah-${s.id}`} />
+        <ShareButton id={`surah-${s.id}`} label={t("Share this Surah")} />
         <ZenButton id={`surah-${s.id}`} />
     </header>
     <div class="mt-4 grid gap-3">

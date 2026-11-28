@@ -243,6 +243,11 @@
     right: 0;
     translate: none;
 }
+[data-tip-align="start"]::after {
+    left: 0;
+    right: auto;
+    translate: none;
+}
 
 @media (prefers-reduced-motion: no-preference) {
     @keyframes fade-up {

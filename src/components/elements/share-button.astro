@@ -1,11 +1,12 @@
 ---
 import IconShare from "@/components/icons/share.astro";
-import { t, ariaL, tipL } from "@/lib/i18n";
+import { t, ariaL, tipL, type TL } from "@/lib/i18n";
 
 type TProps = {
     id: string;
+    label?: TL;
 };
-const { id } = Astro.props as TProps;
+const { id, label = t("Share this step") } = Astro.props as TProps;
 ---
 
 <button
@@ -13,8 +14,8 @@ const { id } = Astro.props as TProps;
     data-share={id}
     data-tip-align="end"
     class="inline-grid size-9 flex-none cursor-pointer place-items-center self-start border border-input bg-background text-muted-foreground shadow-xs transition-[color,background-color,scale] duration-150 hover:bg-accent hover:text-primary active:scale-90 data-[copied]:text-primary motion-reduce:active:scale-100 print:hidden"
-    {...ariaL(t("Share this step"))}
-    {...tipL(t("Share this step"))}
+    {...ariaL(label)}
+    {...tipL(label)}
 >
     <IconShare />
 </button>
@@ -22,6 +23,7 @@ const { id } = Astro.props as TProps;
 <script>
     import { t } from "@/lib/i18n";
     import { lang, pick } from "@/lib/lang";
+    import { flashTip } from "@/lib/tip";
 
     document.addEventListener("click", async (e) => {
         const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-share]");
@@ -42,16 +44,9 @@ const { id } = Astro.props as TProps;
         }
         try {
             await navigator.clipboard.writeText(url);
+            flashTip(btn, pick(t("Link copied")), true);
         } catch {
-            return;
+            flashTip(btn, pick(t("Couldn't copy")), false);
         }
-        btn.setAttribute("data-copied", "");
-        btn.dataset.tip = pick(t("Link copied"));
-        btn.setAttribute("aria-label", pick(t("Link copied")));
-        setTimeout(() => {
-            btn.removeAttribute("data-copied");
-            btn.dataset.tip = pick(t("Share this step"));
-            btn.setAttribute("aria-label", pick(t("Share this step")));
-        }, 1500);
     });
 </script>

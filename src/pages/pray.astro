@@ -5,12 +5,13 @@ import StepCard from "@/components/elements/step-card.astro";
 import SurahCard from "@/components/elements/surah-card.astro";
 import { steps } from "@/data/steps";
 import { surahs } from "@/data/surahs";
+import { pageTitle, t } from "@/lib/i18n";
 
 const extra = surahs.filter((s) => s.id === "falaq" || s.id === "nas");
 ---
 
 <Page
-    title="Pray along — Salah Guide"
+    title={pageTitle(t("Pray along"))}
     description="Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply."
     current="pray"
     sidebar={false}

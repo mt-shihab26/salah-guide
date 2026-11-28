@@ -43,7 +43,12 @@ export const prayers: TPrayer[] = [
     {
         id: "jumuah",
         name: t("Jumu'ah"),
-        parts: [sunnah("jumuah-before", 4), fard("jumuah-fard", 2), sunnah("jumuah-after", 4)],
+        parts: [
+            sunnah("jumuah-before", 4),
+            fard("jumuah-fard", 2),
+            sunnah("jumuah-after", 4),
+            sunnah("jumuah-after-2", 2),
+        ],
     },
     {
         id: "other",

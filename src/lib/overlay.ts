@@ -36,11 +36,33 @@ document.addEventListener("visibilitychange", () => {
     if (wakeWanted && document.visibilityState === "visible") requestWake();
 });
 
+type TLock = { panel: HTMLElement; saved: [HTMLElement, boolean][]; overflow: string };
+const locks: TLock[] = [];
+
 export const lockPage = (panel: HTMLElement, on: boolean) => {
-    document.body.style.overflow = on ? "hidden" : "";
-    for (const el of document.body.children) {
-        if (el !== panel && el instanceof HTMLElement && el.tagName !== "SCRIPT") el.inert = on;
+    if (!on) {
+        const i = locks.findIndex((l) => l.panel === panel);
+        if (i < 0) return;
+        const [lock] = locks.splice(i, 1);
+        lock.saved.forEach(([el, inert]) => (el.inert = inert));
+        document.body.style.overflow = lock.overflow;
+        return;
     }
+    if (locks.some((l) => l.panel === panel)) return;
+    const saved: [HTMLElement, boolean][] = [];
+    let node: HTMLElement = panel;
+    while (node !== document.body && node.parentElement) {
+        const parent: HTMLElement = node.parentElement;
+        for (const el of parent.children) {
+            if (el === node || !(el instanceof HTMLElement) || el.tagName === "SCRIPT") continue;
+            if (el.hasAttribute("data-lock-keep")) continue;
+            saved.push([el, el.inert]);
+            el.inert = true;
+        }
+        node = parent;
+    }
+    locks.push({ panel, saved, overflow: document.body.style.overflow });
+    document.body.style.overflow = "hidden";
 };
 
 export const inScrollX = (el: Element | null, stop: Element) => {

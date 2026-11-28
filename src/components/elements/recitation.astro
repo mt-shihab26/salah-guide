@@ -48,7 +48,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                     <button
                         type="button"
                         data-copy-ar={rec.ar}
-                        data-tip-align="end"
+                        data-tip-align="start"
                         class="absolute top-1.5 left-1.5 grid size-8 place-items-center font-sans text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-[copied]:text-primary print:hidden"
                         dir="ltr"
                         {...ariaL(t("Copy Arabic"))}
@@ -99,6 +99,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
 <script>
     import { t } from "@/lib/i18n";
     import { pick } from "@/lib/lang";
+    import { flashTip } from "@/lib/tip";
 
     document.addEventListener("click", (e) => {
         const btn = (e.target as HTMLElement).closest("[data-reveal]");
@@ -114,17 +115,9 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
         if (!btn) return;
         try {
             await navigator.clipboard.writeText(btn.dataset.copyAr!);
+            flashTip(btn, pick(t("Copied")), true);
         } catch {
-            return;
+            flashTip(btn, pick(t("Couldn't copy")), false);
         }
-        const copied = pick(t("Copied"));
-        btn.setAttribute("data-copied", "");
-        btn.dataset.tip = copied;
-        btn.setAttribute("aria-label", copied);
-        setTimeout(() => {
-            btn.removeAttribute("data-copied");
-            btn.dataset.tip = pick(t("Copy Arabic"));
-            btn.setAttribute("aria-label", pick(t("Copy Arabic")));
-        }, 1500);
     });
 </script>

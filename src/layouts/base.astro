@@ -5,11 +5,11 @@ import "@fontsource/amiri/400.css";
 import "@fontsource/amiri/700.css";
 import "@/styles/main.css";
 import T from "@/components/elements/t.astro";
-import { t } from "@/lib/i18n";
+import { t, type TL } from "@/lib/i18n";
 import { pwaInfo } from "virtual:pwa-info";
 
 type TProps = {
-    title: string;
+    title: TL;
     description: string;
 };
 const { title, description } = Astro.props as TProps;
@@ -18,18 +18,20 @@ const { title, description } = Astro.props as TProps;
 <!doctype html>
 <html
     lang="en"
+    data-title-en={title.en}
+    data-title-bn={title.bn}
     dir="ltr"
     class="scrollbar-slim scroll-pt-20 scroll-smooth motion-reduce:scroll-auto"
 >
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <title>{title}</title>
+        <title>{title.en}</title>
         <meta name="description" content={description} />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
         <meta name="color-scheme" content="light dark" />
-        <meta property="og:title" content={title} />
+        <meta property="og:title" content={title.en} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

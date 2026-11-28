@@ -61,6 +61,7 @@ const { id } = Astro.props as TProps;
             localStorage.setItem(KEY, JSON.stringify({ ids: [...done] }));
         } catch {}
         syncSchedule();
+        document.dispatchEvent(new CustomEvent("checklistchange"));
     };
 
     checks.forEach((c) =>
