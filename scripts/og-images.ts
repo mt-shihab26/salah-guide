@@ -50,6 +50,11 @@ const svg = (title: string, sub: string, brand: string, font: string) => `
   <text x="80" y="470" font-family="${font}" font-size="36" fill="#ffffff" fill-opacity="0.8">${esc(sub)}</text>
 </svg>`;
 
+if (!Bun.which("rsvg-convert")) {
+    console.warn("rsvg-convert not found; keeping the committed images in public/og.");
+    process.exit(0);
+}
+
 const dir = join(tmpdir(), "salah-og");
 mkdirSync(dir, { recursive: true });
 const outDir = "public/og";
