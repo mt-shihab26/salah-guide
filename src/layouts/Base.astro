@@ -6,6 +6,7 @@ import "@fontsource/amiri/700.css";
 import "@/styles/main.css";
 import T from "@/components/T.astro";
 import { L } from "@/lib/i18n";
+import { pwaInfo } from "virtual:pwa-info";
 
 interface TProps {
     title: string;
@@ -32,6 +33,12 @@ const { title, description } = Astro.props as TProps;
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Salah Guide" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <script is:inline>
             (function () {
                 try {
@@ -79,8 +86,17 @@ const { title, description } = Astro.props as TProps;
         <slot />
         <script>
             import { applyLang, setLang } from "@/lib/lang";
+            import { registerSW } from "virtual:pwa-register";
 
             applyLang();
+
+            registerSW({ immediate: true });
+            const syncOnline = () =>
+                document.documentElement.toggleAttribute("data-offline", !navigator.onLine);
+            addEventListener("online", syncOnline);
+            addEventListener("offline", syncOnline);
+            syncOnline();
+
             document.addEventListener("click", (e) => {
                 const btn = (e.target as HTMLElement).closest("[data-lang-toggle]");
                 if (!btn) return;

@@ -217,6 +217,57 @@ const switchTrack =
             </div>
         </fieldset>
 
+        <fieldset class={group} data-app-section>
+            <legend class={legend}>
+                <T t={L("App & offline", "অ্যাপ ও অফলাইন")} />
+            </legend>
+            <p class="flex items-center gap-2 text-sm" aria-live="polite">
+                <span
+                    data-offline-dot
+                    class="size-2 flex-none bg-muted-foreground/40 data-[ready]:bg-primary"
+                    aria-hidden="true"
+                ></span>
+                <span data-offline-pending>
+                    <T
+                        t={L(
+                            "Open the site once online to save it for offline use.",
+                            "অফলাইনে ব্যবহারের জন্য একবার ইন্টারনেটসহ সাইটটি খুলুন।",
+                        )}
+                    />
+                </span>
+                <span data-offline-ready hidden>
+                    <T
+                        t={L(
+                            "Saved on this device — works without internet.",
+                            "এই ডিভাইসে সংরক্ষিত — ইন্টারনেট ছাড়াই চলবে।",
+                        )}
+                    />
+                </span>
+            </p>
+            <button type="button" data-install hidden class={`${btnPrimary} mt-3 w-full`}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                    <path
+                        d="M12 4v11M7 10l5 5 5-5M5 20h14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    ></path>
+                </svg>
+                <T t={L("Install app", "অ্যাপ ইনস্টল করুন")} />
+            </button>
+            <p data-install-ios hidden class="mt-3 text-[0.82rem] text-muted-foreground">
+                <T
+                    md
+                    t={L(
+                        "To install on iPhone or iPad: tap **Share**, then **Add to Home Screen**.",
+                        "iPhone বা iPad-এ ইনস্টল করতে: **Share** চাপুন, তারপর **Add to Home Screen**।",
+                    )}
+                />
+            </p>
+        </fieldset>
+
         <p class="hidden px-5 py-3 text-xs text-muted-foreground sm:block">
             <span data-l="en">
                 Shortcuts: <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
@@ -395,4 +446,36 @@ const switchTrack =
 
     apply();
     document.addEventListener("langchange", syncControls);
+
+    // Install & offline status
+    const offlineDot = dialog.querySelector<HTMLElement>("[data-offline-dot]")!;
+    const offlinePending = dialog.querySelector<HTMLElement>("[data-offline-pending]")!;
+    const offlineReady = dialog.querySelector<HTMLElement>("[data-offline-ready]")!;
+    const installBtn = dialog.querySelector<HTMLButtonElement>("[data-install]")!;
+    const installIos = dialog.querySelector<HTMLElement>("[data-install-ios]")!;
+    const standalone =
+        matchMedia("(display-mode: standalone)").matches ||
+        (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+    navigator.serviceWorker?.ready.then(() => {
+        offlineDot.setAttribute("data-ready", "");
+        offlinePending.hidden = true;
+        offlineReady.hidden = false;
+    });
+
+    type TInstallPrompt = Event & { prompt: () => Promise<void> };
+    let installPrompt: TInstallPrompt | null = null;
+    addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        installPrompt = e as TInstallPrompt;
+        installBtn.hidden = false;
+    });
+    installBtn.addEventListener("click", async () => {
+        if (!installPrompt) return;
+        await installPrompt.prompt();
+        installPrompt = null;
+        installBtn.hidden = true;
+    });
+    addEventListener("appinstalled", () => (installBtn.hidden = true));
+    if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) installIos.hidden = false;
 </script>

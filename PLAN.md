@@ -2,7 +2,7 @@
 
 In the order we plan to build them.
 
-## 1. Bangla interface
+## 1. [x] Bangla interface
 
 The recitation text is bilingual, but the buttons and headings are English only. A বাংলা / English switch would suit most readers.
 

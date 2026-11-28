@@ -47,6 +47,14 @@ const { title, description, current } = Astro.props as TProps;
     ></div>
 
     <Settings />
+
+    <p
+        role="status"
+        class="pointer-events-none fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-2 border bg-foreground px-3.5 py-2 text-sm font-medium whitespace-nowrap text-background shadow-lg [[data-offline]_&]:flex print:hidden"
+    >
+        <span class="size-2 bg-gold" aria-hidden="true"></span>
+        <T t={L("Offline — showing the saved copy", "অফলাইন — সংরক্ষিত কপি দেখানো হচ্ছে")} />
+    </p>
 </Base>
 
 <script>
