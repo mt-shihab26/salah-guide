@@ -13,7 +13,14 @@ const { id } = Astro.props as TProps;
     class="grid size-[1.125rem] flex-none place-items-center border border-input bg-background text-transparent shadow-xs transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring"
 >
     <svg viewBox="0 0 24 24" width="13" height="13">
-        <path d={checkIcon} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path
+            d={checkIcon}
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        ></path>
     </svg>
 </span>
 
@@ -37,10 +44,10 @@ const { id } = Astro.props as TProps;
     let done = load();
 
     const render = () => {
-        const count = ids.filter(id => done.has(id)).length;
+        const count = ids.filter((id) => done.has(id)).length;
         const pct = String(ids.length ? count / ids.length : 0);
-        checks.forEach(c => (c.checked = done.has(c.dataset.check!)));
-        doneEls.forEach(el => (el.textContent = String(count)));
+        checks.forEach((c) => (c.checked = done.has(c.dataset.check!)));
+        doneEls.forEach((el) => (el.textContent = String(count)));
         bar?.setAttribute("aria-valuenow", String(count));
         fill?.style.setProperty("--p", pct);
         ring?.style.setProperty("--p", pct);
@@ -50,7 +57,7 @@ const { id } = Astro.props as TProps;
         } catch {}
     };
 
-    checks.forEach(c =>
+    checks.forEach((c) =>
         c.addEventListener("change", () => {
             if (c.checked) done.add(c.dataset.check!);
             else done.delete(c.dataset.check!);

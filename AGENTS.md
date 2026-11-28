@@ -1,2 +1,3 @@
 - Do not use Python (e.g. `python3 - <<EOF` scripts) to edit or generate files. Use Bash (sed, heredocs, etc.) or the Edit/Write tools instead.
 - This project uses Bun (not npm). Do not run `bun run build` (or other builds) to verify changes; the user runs the dev server and checks changes themselves.
+- Run `bun run format` after editing files. Formatting uses Prettier (`.prettierrc.json`), matching the style of ~/projects/strokr.

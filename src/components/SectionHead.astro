@@ -17,8 +17,14 @@ const { id, badge, title } = Astro.props as TProps;
     >
         {badge}
     </span>
-    <h2 id={id} class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(1.4rem,5vw,1.875rem)] font-bold tracking-tight">
+    <h2
+        id={id}
+        class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(1.4rem,5vw,1.875rem)] font-bold tracking-tight"
+    >
         {title}
     </h2>
-    <span aria-hidden="true" class="h-px flex-1 bg-[linear-gradient(90deg,var(--border),transparent)]"></span>
+    <span
+        aria-hidden="true"
+        class="h-px flex-1 bg-[linear-gradient(90deg,var(--border),transparent)]"
+    ></span>
 </div>

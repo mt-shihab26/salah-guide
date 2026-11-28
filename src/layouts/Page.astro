@@ -27,10 +27,11 @@ const { title, description, current } = Astro.props as TProps;
 
             <footer class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-sm text-muted-foreground">
                 <p>May Allah accept your Salah.</p>
-                <a href="#top" class="font-medium no-underline hover:underline">Back to top ↑</a>
+                <a href="#top" class="font-medium no-underline hover:underline">
+                    Back to top ↑
+                </a>
             </footer>
         </main>
-
     </div>
 
     <button
@@ -40,13 +41,25 @@ const { title, description, current } = Astro.props as TProps;
         aria-expanded="false"
         class="fixed top-21 left-4 z-20 hidden transition-[top] duration-300 [[data-header-hidden]_&]:top-6 cursor-pointer items-center gap-1.5 border bg-card py-2 pr-3 pl-2 text-sm font-medium shadow-sm hover:bg-accent lg:[[data-toc-collapsed]_&]:inline-flex print:hidden"
     >
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+            <path
+                d="M9 6l6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+            ></path>
+        </svg>
         {current === "surahs" ? "Surahs" : "Steps"}
     </button>
 
     <Checklist home={current === "salah" ? "" : "/salah"} />
 
-    <div data-drawer-backdrop hidden class="fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity data-[open]:opacity-100"></div>
+    <div
+        data-drawer-backdrop
+        hidden
+        class="fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity data-[open]:opacity-100"
+    ></div>
 
     <Settings />
 </Base>
@@ -65,13 +78,15 @@ const { title, description, current } = Astro.props as TProps;
     const sync = () => {
         for (const trigger of triggers) {
             const panel = document.getElementById(trigger.dataset.drawerOpen!)!;
-            const expanded = isDesktop(panel) ? !root.hasAttribute(attrOf(panel)) : active?.panel === panel;
+            const expanded = isDesktop(panel)
+                ? !root.hasAttribute(attrOf(panel))
+                : active?.panel === panel;
             trigger.setAttribute("aria-expanded", String(expanded));
         }
     };
 
     const saveLayout = () => {
-        const state = Object.fromEntries(panels.map(p => [p.id, root.hasAttribute(attrOf(p))]));
+        const state = Object.fromEntries(panels.map((p) => [p.id, root.hasAttribute(attrOf(p))]));
         try {
             localStorage.setItem(LAYOUT_KEY, JSON.stringify(state));
         } catch {}
@@ -125,17 +140,17 @@ const { title, description, current } = Astro.props as TProps;
             if (isDesktop(panel)) setCollapsed(panel, true);
             else close();
         });
-        panel.addEventListener("click", e => {
+        panel.addEventListener("click", (e) => {
             if ((e.target as HTMLElement).closest("a")) close(false);
         });
     }
     backdrop.addEventListener("click", () => close());
-    document.addEventListener("keydown", e => {
+    document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") close();
     });
     sync();
 
-    document.addEventListener("click", e => {
+    document.addEventListener("click", (e) => {
         const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
         const id = a?.getAttribute("href")!.slice(1);
         const el = id ? document.getElementById(id) : null;

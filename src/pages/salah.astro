@@ -16,62 +16,72 @@ import { card, hide } from "@/lib/ui";
 >
     <Hero />
 
-    {
-        sections.map(sec => (
-            <section class="mt-11" aria-labelledby={`sec-${sec.id}`}>
-                <SectionHead id={`sec-${sec.id}`} badge={sec.badge} title={sec.title} />
-                {sec.intro && (
-                    <p
-                        class={`mb-3.5 border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`}
-                        set:html={mini(sec.intro)}
-                    />
-                )}
-                {steps
-                    .filter(s => s.section === sec.id)
-                    .map(s => (
-                        <StepCard step={s} />
-                    ))}
-                {sec.id === "final" && (
-                    <>
-                        <div class="mt-5 flex items-center gap-3.5 border border-primary/30 bg-primary/10 px-4.5 py-4" role="note">
-                            <span class="grid size-11 flex-none place-items-center bg-primary text-primary-foreground" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="24" height="24">
-                                    <path
-                                        d="M5 12.5l4.5 4.5L19 7.5"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2.5"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                    />
-                                </svg>
-                            </span>
-                            <p class="font-semibold">Your Salah is now complete.</p>
-                        </div>
-                        <aside class={`${card} mt-4 px-5 py-4.5`} aria-labelledby="sahw-title">
-                            <h2 id="sahw-title" class="mb-1.5 text-base font-semibold">
-                                Made a mistake? Sajdah Sahw
-                            </h2>
-                            <p class="text-[0.92rem] text-muted-foreground">
-                                If you forget a wajib part of Salah by mistake — for example the First Sitting — perform Sajdah Sahw: in the final sitting,
-                                recite Tashahhud, then give one Salam to the right, make two Sujood (with <em>Subhana rabbiyal a'la</em> ×3 in each), sit
-                                again and recite Tashahhud, Durood Ibrahim and Dua Masura, then finish with Salam on both sides.
-                            </p>
-                        </aside>
-                    </>
-                )}
-            </section>
-        ))
-    }
+    {sections.map((sec) => (
+        <section class="mt-11" aria-labelledby={`sec-${sec.id}`}>
+            <SectionHead id={`sec-${sec.id}`} badge={sec.badge} title={sec.title} />
+            {sec.intro && (
+                <p
+                    class={`mb-3.5 border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`}
+                    set:html={mini(sec.intro)}
+                />
+            )}
+            {steps
+                .filter((s) => s.section === sec.id)
+                .map((s) => (
+                    <StepCard step={s} />
+                ))}
+            {sec.id === "final" && (
+                <>
+                    <div
+                        class="mt-5 flex items-center gap-3.5 border border-primary/30 bg-primary/10 px-4.5 py-4"
+                        role="note"
+                    >
+                        <span
+                            class="grid size-11 flex-none place-items-center bg-primary text-primary-foreground"
+                            aria-hidden="true"
+                        >
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path
+                                    d="M5 12.5l4.5 4.5L19 7.5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </span>
+                        <p class="font-semibold">Your Salah is now complete.</p>
+                    </div>
+                    <aside class={`${card} mt-4 px-5 py-4.5`} aria-labelledby="sahw-title">
+                        <h2 id="sahw-title" class="mb-1.5 text-base font-semibold">
+                            Made a mistake? Sajdah Sahw
+                        </h2>
+                        <p class="text-[0.92rem] text-muted-foreground">
+                            If you forget a wajib part of Salah by mistake — for example the First
+                            Sitting — perform Sajdah Sahw: in the final sitting, recite Tashahhud,
+                            then give one Salam to the right, make two Sujood (with{" "}
+                            <em>Subhana rabbiyal a'la</em> ×3 in each), sit again and recite
+                            Tashahhud, Durood Ibrahim and Dua Masura, then finish with Salam on both
+                            sides.
+                        </p>
+                    </aside>
+                </>
+            )}
+        </section>
+    ))}
 
     <RakatChart />
 
     <aside class={`${card} mt-10 px-5 py-4.5`} aria-labelledby="important-title">
-        <h2 id="important-title" class="mb-1.5 text-base font-semibold">Important</h2>
+        <h2 id="important-title" class="mb-1.5 text-base font-semibold">
+            Important
+        </h2>
         <p class="text-[0.92rem] text-muted-foreground">
-            Bengali and English transliteration cannot perfectly represent every Arabic sound. Use it as a memorization aid, but learn the correct
-            Arabic pronunciation from a qualified Quran teacher or reliable recitation. The additional Surahs shown in the steps are examples, not
-            mandatory specific Surahs.
+            Bengali and English transliteration cannot perfectly represent every Arabic sound. Use
+            it as a memorization aid, but learn the correct Arabic pronunciation from a qualified
+            Quran teacher or reliable recitation. The additional Surahs shown in the steps are
+            examples, not mandatory specific Surahs.
         </p>
     </aside>
 </Page>

@@ -7,34 +7,47 @@ const cell = "border-b px-3.5 py-3 text-left align-top";
 
 <section id="rakats" class="mt-11 scroll-mt-20" aria-labelledby="rakats-title" tabindex="-1">
     <SectionHead id="rakats-title" badge="#" title="Rakats of each prayer" />
-    <div class="scrollbar-slim overflow-x-auto border bg-card" role="region" aria-label="Rakat chart" tabindex="0">
+    <div
+        class="scrollbar-slim overflow-x-auto border bg-card"
+        role="region"
+        aria-label="Rakat chart"
+        tabindex="0"
+    >
         <table class="w-full border-collapse text-sm">
             <thead class="bg-muted text-xs text-muted-foreground">
                 <tr>
-                    <th scope="col" class={`${cell} font-medium`}>Prayer</th>
-                    <th scope="col" class={`${cell} font-medium`}>Before</th>
-                    <th scope="col" class={`${cell} font-medium`}>Fard</th>
-                    <th scope="col" class={`${cell} font-medium`}>After</th>
+                    <th scope="col" class={`${cell} font-medium`}>
+                        Prayer
+                    </th>
+                    <th scope="col" class={`${cell} font-medium`}>
+                        Before
+                    </th>
+                    <th scope="col" class={`${cell} font-medium`}>
+                        Fard
+                    </th>
+                    <th scope="col" class={`${cell} font-medium`}>
+                        After
+                    </th>
                 </tr>
             </thead>
             <tbody class="[&_tr:last-child>*]:border-b-0">
-                {
-                    rakatChart.map(r => (
-                        <tr class="hover:bg-muted/60">
-                            <th scope="row" class={`${cell} font-semibold whitespace-nowrap`}>
-                                {r.prayer}
-                            </th>
-                            <td class={cell}>{r.before}</td>
-                            <td class={`${cell} font-semibold whitespace-nowrap text-primary`}>{r.fard} Fard</td>
-                            <td class={cell}>{r.after}</td>
-                        </tr>
-                    ))
-                }
+                {rakatChart.map((r) => (
+                    <tr class="hover:bg-muted/60">
+                        <th scope="row" class={`${cell} font-semibold whitespace-nowrap`}>
+                            {r.prayer}
+                        </th>
+                        <td class={cell}>{r.before}</td>
+                        <td class={`${cell} font-semibold whitespace-nowrap text-primary`}>
+                            {r.fard} Fard
+                        </td>
+                        <td class={cell}>{r.after}</td>
+                    </tr>
+                ))}
             </tbody>
         </table>
     </div>
     <p class="mt-2.5 text-[0.82rem] text-muted-foreground">
-        * Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed after Isha. On Friday, Jumu'ah replaces
-        Dhuhr.
+        * Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed
+        after Isha. On Friday, Jumu'ah replaces Dhuhr.
     </p>
 </section>

@@ -23,3 +23,9 @@ cd salah-guide
 bun install
 bun run dev
 ```
+
+### Formatting
+
+```sh
+bun run format
+```

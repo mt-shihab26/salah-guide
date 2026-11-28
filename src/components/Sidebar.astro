@@ -14,15 +14,19 @@ const groups =
         ? [
               {
                   title: "Short Surahs",
-                  items: surahs.map(s => ({ id: `surah-${s.id}`, num: String(s.number), label: s.name })),
+                  items: surahs.map((s) => ({
+                      id: `surah-${s.id}`,
+                      num: String(s.number),
+                      label: s.name,
+                  })),
               },
           ]
         : [
-              ...sections.map(sec => ({
+              ...sections.map((sec) => ({
                   title: sec.title,
                   items: steps
-                      .filter(s => s.section === sec.id)
-                      .map(s => ({ id: s.id, num: String(s.num), label: s.tocTitle ?? s.title })),
+                      .filter((s) => s.section === sec.id)
+                      .map((s) => ({ id: s.id, num: String(s.num), label: s.tocTitle ?? s.title })),
               })),
               { title: "More", items: [{ id: "rakats", num: "#", label: "Rakat chart" }] },
           ];
@@ -42,49 +46,74 @@ const num =
     class="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-auto lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:transition-[top,max-height] lg:duration-300 lg:[[data-header-hidden]_&]:top-6 lg:[[data-header-hidden]_&]:max-h-[calc(100dvh-3rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:[[data-toc-collapsed]_&]:hidden print:hidden"
 >
     <div class="flex min-h-15 items-center justify-between border-b border-sidebar-border pr-2 pl-4 lg:min-h-0 lg:border-0 lg:px-2 lg:pb-2">
-        <p class="text-xs font-medium text-muted-foreground" id="toc-title">{heading}</p>
-        <button class={`${iconBtn} lg:size-8`} type="button" data-drawer-close aria-label="Hide sidebar">
+        <p class="text-xs font-medium text-muted-foreground" id="toc-title">
+            {heading}
+        </p>
+        <button
+            class={`${iconBtn} lg:size-8`}
+            type="button"
+            data-drawer-close
+            aria-label="Hide sidebar"
+        >
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-                <path class="lg:hidden" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-                <path class="hidden lg:block" d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path
+                    class="lg:hidden"
+                    d="M6 6l12 12M18 6L6 18"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                ></path>
+                <path
+                    class="hidden lg:block"
+                    d="M15 6l-6 6 6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                ></path>
             </svg>
         </button>
     </div>
-    <ul class="m-0 flex list-none gap-1 border-b border-sidebar-border p-2 md:hidden" aria-label="Pages">
-        {
-            pages.map(p => (
-                <li class="flex-1">
-                    <a
-                        href={p.href}
-                        aria-current={current === p.id ? "page" : undefined}
-                        class="block px-3 py-2 text-center text-sm font-medium text-muted-foreground no-underline hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
-                    >
-                        {p.label}
+    <ul
+        class="m-0 flex list-none gap-1 border-b border-sidebar-border p-2 md:hidden"
+        aria-label="Pages"
+    >
+        {pages.map((p) => (
+            <li class="flex-1">
+                <a
+                    href={p.href}
+                    aria-current={current === p.id ? "page" : undefined}
+                    class="block px-3 py-2 text-center text-sm font-medium text-muted-foreground no-underline hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
+                >
+                    {p.label}
+                </a>
+            </li>
+        ))}
+    </ul>
+    <ol
+        class="scrollbar-slim m-0 flex flex-1 list-none flex-col gap-px overflow-y-auto overscroll-contain p-2 pb-6 lg:p-0 lg:pr-1"
+        aria-labelledby="toc-title"
+    >
+        {groups.map((g, gi) =>
+            g.items.map((it, i) => (
+                <li class="flex flex-col">
+                    {i === 0 && (
+                        <span
+                            class={`${group} ${gi === 0 ? "pt-1 lg:pt-0" : ""}`}
+                            aria-hidden="true"
+                        >
+                            {g.title}
+                        </span>
+                    )}
+                    <a href={`#${it.id}`} data-toc={it.id} class={link}>
+                        <span class={num} aria-hidden={it.num === "#" ? "true" : undefined}>
+                            {it.num}
+                        </span>
+                        <span>{it.label}</span>
                     </a>
                 </li>
-            ))
-        }
-    </ul>
-    <ol class="scrollbar-slim m-0 flex flex-1 list-none flex-col gap-px overflow-y-auto overscroll-contain p-2 pb-6 lg:p-0 lg:pr-1" aria-labelledby="toc-title">
-        {
-            groups.map((g, gi) =>
-                g.items.map((it, i) => (
-                    <li class="flex flex-col">
-                        {i === 0 && (
-                            <span class={`${group} ${gi === 0 ? "pt-1 lg:pt-0" : ""}`} aria-hidden="true">
-                                {g.title}
-                            </span>
-                        )}
-                        <a href={`#${it.id}`} data-toc={it.id} class={link}>
-                            <span class={num} aria-hidden={it.num === "#" ? "true" : undefined}>
-                                {it.num}
-                            </span>
-                            <span>{it.label}</span>
-                        </a>
-                    </li>
-                )),
-            )
-        }
+            )),
+        )}
     </ol>
 </nav>
 
@@ -93,7 +122,9 @@ const num =
     const list = toc.querySelector<HTMLElement>("ol")!;
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const links = new Map<string, HTMLAnchorElement>();
-    toc.querySelectorAll<HTMLAnchorElement>("[data-toc]").forEach(a => links.set(a.dataset.toc!, a));
+    toc.querySelectorAll<HTMLAnchorElement>("[data-toc]").forEach((a) =>
+        links.set(a.dataset.toc!, a),
+    );
 
     const setActive = (id: string) => {
         links.forEach((a, key) => {
@@ -106,18 +137,20 @@ const num =
         list.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
     };
 
-    const targets = [...links.keys()].map(id => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const targets = [...links.keys()]
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => !!el);
     const visible = new Set<string>();
     const io = new IntersectionObserver(
-        entries => {
+        (entries) => {
             for (const e of entries) {
                 if (e.isIntersecting) visible.add(e.target.id);
                 else visible.delete(e.target.id);
             }
-            const first = targets.find(t => visible.has(t.id));
+            const first = targets.find((t) => visible.has(t.id));
             if (first) setActive(first.id);
         },
         { rootMargin: "-35% 0px -55% 0px" },
     );
-    targets.forEach(t => io.observe(t));
+    targets.forEach((t) => io.observe(t));
 </script>

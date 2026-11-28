@@ -16,8 +16,10 @@ const themes = ["system", "light", "dark"];
 const group = "m-0 border-0 border-b px-5 py-4";
 const legend = "float-left mb-3 w-full p-0 text-sm font-semibold [&+*]:clear-both";
 const toggles = "m-0 list-none divide-y border p-0";
-const toggle = "relative flex min-h-13 cursor-pointer items-center justify-between gap-4 px-3.5 py-2 hover:bg-accent/60";
-const switchInput = "peer absolute inset-0 m-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed";
+const toggle =
+    "relative flex min-h-13 cursor-pointer items-center justify-between gap-4 px-3.5 py-2 hover:bg-accent/60";
+const switchInput =
+    "peer absolute inset-0 m-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed";
 const switchTrack =
     "relative h-5 w-9 flex-none bg-input transition-colors after:absolute after:top-0.5 after:left-0.5 after:size-4 after:bg-background after:shadow-sm after:transition-transform peer-checked:bg-primary peer-checked:after:translate-x-4 peer-disabled:opacity-50 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring";
 ---
@@ -27,14 +29,24 @@ const switchTrack =
     class="m-0 mt-auto max-h-[92dvh] w-full max-w-none border border-b-0 bg-popover p-0 text-popover-foreground shadow-lg backdrop:bg-black/50 sm:m-auto sm:max-h-[88dvh] sm:max-w-lg sm:border-b print:hidden"
     aria-labelledby="settings-title"
 >
-    <form method="dialog" class="scrollbar-slim flex max-h-[92dvh] flex-col overflow-y-auto sm:max-h-[88dvh]">
+    <form
+        method="dialog"
+        class="scrollbar-slim flex max-h-[92dvh] flex-col overflow-y-auto sm:max-h-[88dvh]"
+    >
         <header class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b bg-popover px-5 pt-5 pb-4">
             <div>
-                <h2 id="settings-title" class="text-lg font-semibold tracking-tight">Display settings</h2>
+                <h2 id="settings-title" class="text-lg font-semibold tracking-tight">
+                    Display settings
+                </h2>
             </div>
             <button class={iconBtn} value="close" aria-label="Close settings">
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-                    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                    <path
+                        d="M6 6l12 12M18 6L6 18"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                    ></path>
                 </svg>
             </button>
         </header>
@@ -42,53 +54,63 @@ const switchTrack =
         <fieldset class={group}>
             <legend class={legend}>Show on each recitation</legend>
             <div class="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Quick presets">
-                {
-                    presets.map(p => (
-                        <button
-                            type="button"
-                            data-preset={p.id}
-                            class="min-h-8 cursor-pointer border border-input bg-background px-3 text-[0.8rem] font-medium shadow-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-                        >
-                            {p.label}
-                        </button>
-                    ))
-                }
+                {presets.map((p) => (
+                    <button
+                        type="button"
+                        data-preset={p.id}
+                        class="min-h-8 cursor-pointer border border-input bg-background px-3 text-[0.8rem] font-medium shadow-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                    >
+                        {p.label}
+                    </button>
+                ))}
             </div>
             <ul class={toggles}>
-                {
-                    layers.map(l => (
-                        <li>
-                            <label class={toggle}>
-                                <span class="grid">
-                                    <span class="text-sm font-medium">{l.label}</span>
-                                </span>
-                                <input type="checkbox" role="switch" data-layer={l.key} class={switchInput} checked />
-                                <span class={switchTrack} aria-hidden="true" />
-                            </label>
-                        </li>
-                    ))
-                }
+                {layers.map((l) => (
+                    <li>
+                        <label class={toggle}>
+                            <span class="grid">
+                                <span class="text-sm font-medium">{l.label}</span>
+                            </span>
+                            <input
+                                type="checkbox"
+                                role="switch"
+                                data-layer={l.key}
+                                class={switchInput}
+                                checked
+                            />
+                            <span class={switchTrack} aria-hidden="true" />
+                        </label>
+                    </li>
+                ))}
             </ul>
-            <p class="mt-2 text-[0.82rem] text-primary empty:mt-0" id="layer-hint" aria-live="polite"></p>
+            <p
+                class="mt-2 text-[0.82rem] text-primary empty:mt-0"
+                id="layer-hint"
+                aria-live="polite"
+            ></p>
         </fieldset>
 
         <fieldset class={group}>
             <legend class={legend}>Extras</legend>
             <ul class={toggles}>
-                {
-                    extras.map(x => (
-                        <li>
-                            <label class={toggle}>
-                                <span class="grid">
-                                    <span class="text-sm font-medium">{x.label}</span>
-                                    <span class="text-xs text-muted-foreground">{x.sub}</span>
-                                </span>
-                                <input type="checkbox" role="switch" data-opt={x.id} class={switchInput} checked />
-                                <span class={switchTrack} aria-hidden="true" />
-                            </label>
-                        </li>
-                    ))
-                }
+                {extras.map((x) => (
+                    <li>
+                        <label class={toggle}>
+                            <span class="grid">
+                                <span class="text-sm font-medium">{x.label}</span>
+                                <span class="text-xs text-muted-foreground">{x.sub}</span>
+                            </span>
+                            <input
+                                type="checkbox"
+                                role="switch"
+                                data-opt={x.id}
+                                class={switchInput}
+                                checked
+                            />
+                            <span class={switchTrack} aria-hidden="true" />
+                        </label>
+                    </li>
+                ))}
             </ul>
         </fieldset>
 
@@ -97,43 +119,80 @@ const switchTrack =
             <label class="mb-3 block">
                 <span class="mb-1 flex justify-between text-sm font-medium">
                     <span>Arabic size</span>
-                    <output id="ar-size-out" for="ar-size" class="text-muted-foreground tabular-nums">100%</output>
+                    <output
+                        id="ar-size-out"
+                        for="ar-size"
+                        class="text-muted-foreground tabular-nums"
+                    >
+                        100%
+                    </output>
                 </span>
-                <input id="ar-size" type="range" min="80" max="180" step="10" value="100" class="h-9 w-full cursor-pointer accent-primary" />
+                <input
+                    id="ar-size"
+                    type="range"
+                    min="80"
+                    max="180"
+                    step="10"
+                    value="100"
+                    class="h-9 w-full cursor-pointer accent-primary"
+                />
             </label>
             <label class="block">
                 <span class="mb-1 flex justify-between text-sm font-medium">
                     <span>Reading text size</span>
-                    <output id="tx-size-out" for="tx-size" class="text-muted-foreground tabular-nums">100%</output>
+                    <output
+                        id="tx-size-out"
+                        for="tx-size"
+                        class="text-muted-foreground tabular-nums"
+                    >
+                        100%
+                    </output>
                 </span>
-                <input id="tx-size" type="range" min="90" max="140" step="5" value="100" class="h-9 w-full cursor-pointer accent-primary" />
+                <input
+                    id="tx-size"
+                    type="range"
+                    min="90"
+                    max="140"
+                    step="5"
+                    value="100"
+                    class="h-9 w-full cursor-pointer accent-primary"
+                />
             </label>
         </fieldset>
 
         <fieldset class={group}>
             <legend class={legend}>Theme</legend>
             <div class="grid grid-cols-3 gap-1 bg-muted p-1">
-                {
-                    themes.map(t => (
-                        <label class="relative">
-                            <input type="radio" name="theme" value={t} checked={t === "system"} class="peer absolute inset-0 m-0 cursor-pointer opacity-0" />
-                            <span class="pointer-events-none grid min-h-9 place-items-center text-sm font-medium text-muted-foreground capitalize peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-ring">
-                                {t}
-                            </span>
-                        </label>
-                    ))
-                }
+                {themes.map((t) => (
+                    <label class="relative">
+                        <input
+                            type="radio"
+                            name="theme"
+                            value={t}
+                            checked={t === "system"}
+                            class="peer absolute inset-0 m-0 cursor-pointer opacity-0"
+                        />
+                        <span class="pointer-events-none grid min-h-9 place-items-center text-sm font-medium text-muted-foreground capitalize peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-ring">
+                            {t}
+                        </span>
+                    </label>
+                ))}
             </div>
         </fieldset>
 
         <p class="hidden px-5 py-3 text-xs text-muted-foreground sm:block">
-            Shortcuts: <kbd class="border bg-muted px-1 font-sans">J</kbd> / <kbd class="border bg-muted px-1 font-sans">K</kbd> next / previous
-            step · <kbd class="border bg-muted px-1 font-sans">P</kbd> practice mode
+            Shortcuts: <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
+            <kbd class="border bg-muted px-1 font-sans">K</kbd> next / previous step ·{" "}
+            <kbd class="border bg-muted px-1 font-sans">P</kbd> practice mode
         </p>
 
         <footer class="sticky bottom-0 flex justify-between gap-2.5 border-t bg-popover px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <button type="button" class={btnOutline} id="settings-reset">Reset to default</button>
-            <button class={`${btnPrimary} max-w-48 flex-1`} value="done">Done</button>
+            <button type="button" class={btnOutline} id="settings-reset">
+                Reset to default
+            </button>
+            <button class={`${btnPrimary} max-w-48 flex-1`} value="done">
+                Done
+            </button>
         </footer>
     </form>
 </dialog>
@@ -187,13 +246,16 @@ const switchTrack =
     const presetBtns = [...dialog.querySelectorAll<HTMLButtonElement>("[data-preset]")];
 
     const applyTheme = () => {
-        const dark = settings.theme === "dark" || (settings.theme === "system" && systemDark.matches);
+        const dark =
+            settings.theme === "dark" || (settings.theme === "system" && systemDark.matches);
         root.classList.toggle("dark", dark);
-        document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", dark ? "#09090b" : "#ffffff"));
+        document
+            .querySelectorAll('meta[name="theme-color"]')
+            .forEach((m) => m.setAttribute("content", dark ? "#09090b" : "#ffffff"));
     };
 
     const syncControls = () => {
-        const onCount = LAYER_KEYS.filter(k => settings.layers[k]).length;
+        const onCount = LAYER_KEYS.filter((k) => settings.layers[k]).length;
         for (const input of layerInputs) {
             input.checked = settings.layers[input.dataset.layer as TLayerKey];
             const lastOne = onCount === 1 && input.checked;
@@ -202,7 +264,8 @@ const switchTrack =
             else input.removeAttribute("aria-describedby");
         }
         hint.textContent = onCount === 1 ? "At least one layer must stay visible." : "";
-        for (const input of optInputs) input.checked = settings[input.dataset.opt as "labels" | "instructions"];
+        for (const input of optInputs)
+            input.checked = settings[input.dataset.opt as "labels" | "instructions"];
         arRange.value = String(settings.ar);
         txRange.value = String(settings.tx);
         arOut.value = `${settings.ar}%`;
@@ -210,12 +273,15 @@ const switchTrack =
         for (const t of themeInputs) t.checked = t.value === settings.theme;
         for (const btn of presetBtns) {
             const preset = PRESETS[btn.dataset.preset!];
-            btn.setAttribute("aria-pressed", String(LAYER_KEYS.every(k => preset[k] === settings.layers[k])));
+            btn.setAttribute(
+                "aria-pressed",
+                String(LAYER_KEYS.every((k) => preset[k] === settings.layers[k])),
+            );
         }
     };
 
     const apply = () => {
-        const hidden: string[] = LAYER_KEYS.filter(k => !settings.layers[k]);
+        const hidden: string[] = LAYER_KEYS.filter((k) => !settings.layers[k]);
         if (!settings.labels) hidden.push("labels");
         if (!settings.instructions) hidden.push("instructions");
         root.setAttribute("data-hide", hidden.join(" "));
@@ -226,13 +292,13 @@ const switchTrack =
         syncControls();
     };
 
-    layerInputs.forEach(input =>
+    layerInputs.forEach((input) =>
         input.addEventListener("change", () => {
             settings.layers[input.dataset.layer as TLayerKey] = input.checked;
             apply();
         }),
     );
-    optInputs.forEach(input =>
+    optInputs.forEach((input) =>
         input.addEventListener("change", () => {
             settings[input.dataset.opt as "labels" | "instructions"] = input.checked;
             apply();
@@ -246,13 +312,13 @@ const switchTrack =
         settings.tx = Number(txRange.value);
         apply();
     });
-    themeInputs.forEach(t =>
+    themeInputs.forEach((t) =>
         t.addEventListener("change", () => {
             settings.theme = t.value as TTheme;
             apply();
         }),
     );
-    presetBtns.forEach(btn =>
+    presetBtns.forEach((btn) =>
         btn.addEventListener("click", () => {
             settings.layers = { ...PRESETS[btn.dataset.preset!] };
             apply();
@@ -265,13 +331,13 @@ const switchTrack =
     systemDark.addEventListener("change", applyTheme);
 
     let opener: HTMLElement | null = null;
-    document.querySelectorAll<HTMLElement>("[data-open-settings]").forEach(btn =>
+    document.querySelectorAll<HTMLElement>("[data-open-settings]").forEach((btn) =>
         btn.addEventListener("click", () => {
             opener = btn;
             dialog.showModal();
         }),
     );
-    dialog.addEventListener("click", e => {
+    dialog.addEventListener("click", (e) => {
         if (e.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", () => opener?.focus());

@@ -9,9 +9,7 @@ interface TProps {
 const { id, label } = Astro.props as TProps;
 ---
 
-<label
-    class="relative inline-flex min-h-9 flex-none cursor-pointer items-center gap-2 self-start border border-input bg-background py-1 pr-3 pl-2 text-[0.8rem] font-medium shadow-xs transition-colors hover:bg-accent has-checked:border-primary/50 has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring print:hidden"
->
+<label class="relative inline-flex min-h-9 flex-none cursor-pointer items-center gap-2 self-start border border-input bg-background py-1 pr-3 pl-2 text-[0.8rem] font-medium shadow-xs transition-colors hover:bg-accent has-checked:border-primary/50 has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring print:hidden">
     <CheckBox id={id} />
     <span>Memorized</span>
     <span class="sr-only">: {label}</span>
