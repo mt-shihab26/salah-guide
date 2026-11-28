@@ -28,6 +28,18 @@ A simple line drawing of each posture (standing, ruku, sujood, sitting) on its s
 - A "Copy Arabic" button
 - A share link for a single step
 
-## 7. Audio for each recitation
+## 7. Zen mode for each card
+
+Open any step or surah card on its own, full screen, with no distractions — so you can focus on reciting and memorizing one thing at a time.
+
+- A "Zen" button on every card (and a keyboard shortcut, e.g. `Z`); `Esc` closes it
+- Hides the header, sidebar, banner and other cards; only the card's recitations stay, centred, with larger Arabic text
+- Calm background, nothing moving; respects the current display settings (layers, text size, theme) and practice mode
+- Next / previous buttons (and `J` / `K`, arrow keys or swipe on phones) to move to the neighbouring card without leaving zen mode
+- A "Memorized" tick inside zen mode, synced with the checklist
+- Keeps the screen awake while open, so the phone doesn't dim mid-recitation
+- The URL updates (e.g. `/salah?zen=sana`) so a zen view can be shared or reopened
+
+## 8. Audio for each recitation
 
 A play button on every card, with a slow, repeating mode for learners. Correct pronunciation is the biggest thing missing, and the site already warns that transliteration isn't enough.

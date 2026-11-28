@@ -66,9 +66,24 @@ const { id } = Astro.props as TProps;
 
     checks.forEach((c) =>
         c.addEventListener("change", () => {
-            if (c.checked) done.add(c.dataset.check!);
-            else done.delete(c.dataset.check!);
+            const id = c.dataset.check!;
+            if (c.checked) done.add(id);
+            else done.delete(id);
             render();
+            if (!c.checked) return;
+            const boxes = [
+                ...checks.filter((x) => x.dataset.check === id).map((x) => x.nextElementSibling),
+                ...document.querySelectorAll(`[data-mark="${id}"]`),
+            ];
+            for (const el of boxes) {
+                if (!(el instanceof HTMLElement)) continue;
+                el.removeAttribute("data-pop");
+                void el.offsetWidth;
+                el.setAttribute("data-pop", "");
+                el.addEventListener("animationend", () => el.removeAttribute("data-pop"), {
+                    once: true,
+                });
+            }
         }),
     );
     document.getElementById("checklist-reset")?.addEventListener("click", () => {

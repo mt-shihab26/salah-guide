@@ -7,7 +7,7 @@ interface TProps {
 const { id, badge, title } = Astro.props as TProps;
 ---
 
-<div class="mb-4 flex items-center gap-3.5">
+<div data-section-head class="mb-4 flex items-center gap-3.5">
     <span
         class:list={[
             "grid size-11 flex-none place-items-center bg-[linear-gradient(135deg,var(--primary),oklch(0.43_0.09_166))] font-bold text-primary-foreground shadow-sm ring-1 ring-primary/30",
