@@ -2,7 +2,7 @@
 
 I reviewed every file in `src/`. Nothing was run or built while reviewing.
 
-Suggested order: fix 1–4 and 13 first.
+Status: all 25 items are fixed (see the "Fix review issues" commits).
 
 ## Bugs (wrong behaviour)
 

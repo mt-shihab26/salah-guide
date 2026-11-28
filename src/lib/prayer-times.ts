@@ -32,7 +32,8 @@ export const prayerTimes = (date: Date, lat: number, lng: number): TPrayerTimes 
         const x =
             (-Math.sin(rad(angle)) - Math.sin(rad(decl)) * Math.sin(rad(lat))) /
             (Math.cos(rad(decl)) * Math.cos(rad(lat)));
-        const h = deg(Math.acos(Math.max(-1, Math.min(1, x)))) / 15;
+        if (Math.abs(x) > 1) return NaN;
+        const h = deg(Math.acos(x)) / 15;
         return noon(t) + (before ? -h : h);
     };
     const asr = (t: number) => {

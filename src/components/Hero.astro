@@ -4,7 +4,7 @@ import { surahs } from "@/data/surahs";
 import { checklist } from "@/data/checklist";
 import { btn } from "@/lib/ui";
 import T from "@/components/T.astro";
-import { t, ariaL } from "@/lib/i18n";
+import { t, ariaL, num } from "@/lib/i18n";
 import HeroSurface from "@/components/HeroSurface.astro";
 
 const stats = [
@@ -127,7 +127,9 @@ const tags = [
                 <dt class="text-xs text-white/70">
                     <T t={s.label} />
                 </dt>
-                <dd class="m-0 mt-0.5 text-2xl font-bold tabular-nums">{s.value}</dd>
+                <dd class="m-0 mt-0.5 text-2xl font-bold tabular-nums">
+                    <T t={num(s.value)} />
+                </dd>
             </div>
         ))}
     </dl>

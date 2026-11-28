@@ -26,7 +26,11 @@ import T from "@/components/T.astro";
                 ></path>
             </svg>
         </button>
-        <p data-zen-count class="flex-1 text-xs text-muted-foreground tabular-nums"></p>
+        <p
+            data-zen-count
+            class="flex-1 text-xs text-muted-foreground tabular-nums"
+            aria-live="polite"
+        ></p>
         <label
             data-zen-check
             class="relative inline-flex min-h-9 cursor-pointer items-center gap-2 border border-input bg-background py-1 pr-3 pl-2 text-[0.8rem] font-medium shadow-xs hover:bg-accent has-checked:border-primary/50 has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
@@ -53,7 +57,7 @@ import T from "@/components/T.astro";
 
     <div class="scrollbar-slim flex-1 overflow-y-auto overscroll-contain" data-zen-scroll>
         <div class="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center px-4 py-6 sm:px-8 sm:py-10">
-            <div data-zen-card aria-live="polite"></div>
+            <div data-zen-card></div>
             <p class="mt-8 hidden text-center text-xs text-muted-foreground sm:block">
                 <T t={t("Press Esc to close.")} />
             </p>
@@ -64,7 +68,7 @@ import T from "@/components/T.astro";
 <script>
     import { tf } from "@/lib/i18n";
     import { pick } from "@/lib/lang";
-    import { cloneCard, keepAwake, lockPage } from "@/lib/overlay";
+    import { cloneCard, inScrollX, keepAwake, lockPage } from "@/lib/overlay";
     import { getParam, setParams } from "@/lib/url";
 
     const root = document.getElementById("zen")!;
@@ -178,15 +182,18 @@ import T from "@/components/T.astro";
 
     let touchX = 0;
     let touchY = 0;
+    let swipe = false;
     scroller.addEventListener(
         "touchstart",
         (e) => {
+            swipe = !inScrollX(e.target as Element, scroller);
             touchX = e.touches[0].clientX;
             touchY = e.touches[0].clientY;
         },
         { passive: true },
     );
     scroller.addEventListener("touchend", (e) => {
+        if (!swipe) return;
         const dx = e.changedTouches[0].clientX - touchX;
         const dy = e.changedTouches[0].clientY - touchY;
         if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;

@@ -26,7 +26,11 @@ import T from "@/components/T.astro";
         <h2 id="review-title" class="text-sm font-semibold">
             <T t={t("Review")} />
         </h2>
-        <p data-review-progress class="ml-auto text-xs text-muted-foreground tabular-nums"></p>
+        <p
+            data-review-progress
+            class="ml-auto text-xs text-muted-foreground tabular-nums"
+            aria-live="polite"
+        ></p>
     </header>
 
     <div class="scrollbar-slim flex-1 overflow-y-auto overscroll-contain" data-review-scroll>
@@ -35,7 +39,7 @@ import T from "@/components/T.astro";
                 <p class="mb-5 text-center text-sm text-muted-foreground">
                     <T t={t("Recite it from memory, then tap to check.")} />
                 </p>
-                <div data-practice data-zen-card data-review-card aria-live="polite"></div>
+                <div data-practice data-zen-card data-review-card></div>
             </section>
 
             <section data-review-view="done" hidden class="py-10 text-center">
@@ -54,14 +58,30 @@ import T from "@/components/T.astro";
                         ></path>
                     </svg>
                 </span>
-                <h2 class="mt-5 text-2xl font-bold tracking-tight">
-                    <T t={t("Review complete")} />
+                <div data-review-complete>
+                    <h2 class="mt-5 text-2xl font-bold tracking-tight">
+                        <T t={t("Review complete")} />
+                    </h2>
+                    <p class="mt-2 text-muted-foreground">
+                        <T t={t("Each item's next review is scheduled automatically.")} />
+                    </p>
+                </div>
+                <h2 data-review-empty hidden class="mt-5 text-2xl font-bold tracking-tight">
+                    <T t={t("Nothing to review on this page")} />
                 </h2>
-                <p class="mt-2 text-muted-foreground">
-                    <T t={t("Each item's next review is scheduled automatically.")} />
-                </p>
                 <div class="mt-7 grid gap-2.5 sm:flex sm:justify-center">
-                    <a hidden data-review-elsewhere class={`${btnPrimary} min-h-11 px-6`}></a>
+                    <a
+                        hidden
+                        data-review-elsewhere="salah"
+                        href="/salah?review"
+                        class={`${btnPrimary} min-h-11 px-6`}
+                    ></a>
+                    <a
+                        hidden
+                        data-review-elsewhere="surahs"
+                        href="/surahs?review"
+                        class={`${btnPrimary} min-h-11 px-6`}
+                    ></a>
                     <button type="button" class={`${btnOutline} min-h-11 px-6`} data-review-close>
                         <T t={t("Close")} />
                     </button>
@@ -104,9 +124,9 @@ import T from "@/components/T.astro";
     const cardEl = $("[data-review-card]");
     const progressEl = $("[data-review-progress]");
     const scroller = $("[data-review-scroll]");
-    const elsewhere = $<HTMLAnchorElement>("[data-review-elsewhere]");
-
-    const onSurahs = location.pathname.startsWith("/surahs");
+    const elsewhere = [...root.querySelectorAll<HTMLAnchorElement>("[data-review-elsewhere]")];
+    const completeEl = $("[data-review-complete]");
+    const emptyEl = $("[data-review-empty]");
     const cardFor = (id: string) =>
         document
             .querySelector(`main [data-check="${CSS.escape(id)}"]:not([data-pray-source] *)`)
@@ -115,6 +135,7 @@ import T from "@/components/T.astro";
     let queue: string[] = [];
     let index = 0;
     let opener: HTMLElement | null = null;
+    let reviewed = false;
 
     const countEl = document.querySelector<HTMLElement>("[data-review-count]");
     const openBtn = document.querySelector<HTMLElement>("[data-review-open]");
@@ -128,8 +149,6 @@ import T from "@/components/T.astro";
         if (openBtn) openBtn.hidden = due.length === 0;
         if (dot) dot.hidden = due.length === 0;
     };
-
-    const elsewhereCount = () => dueIds().filter((id) => !cardFor(id)).length;
 
     const renderCard = () => {
         const id = queue[index];
@@ -148,14 +167,23 @@ import T from "@/components/T.astro";
         doneView.hidden = false;
         nav.hidden = true;
         progressEl.textContent = "";
-        const more = elsewhereCount();
-        elsewhere.hidden = more === 0;
-        elsewhere.href = onSurahs ? "/salah?review" : "/surahs?review";
-        elsewhere.textContent = pick(
-            onSurahs
-                ? tf("{n} more to review on the Salah Steps page", { n: more })
-                : tf("{n} more to review on the Short Surahs page", { n: more }),
-        );
+        completeEl.hidden = !reviewed;
+        emptyEl.hidden = reviewed;
+        const missing = dueIds().filter((id) => !cardFor(id));
+        const counts = {
+            surahs: missing.filter((id) => id.startsWith("c-s-")).length,
+            salah: missing.filter((id) => !id.startsWith("c-s-")).length,
+        };
+        for (const link of elsewhere) {
+            const page = link.dataset.reviewElsewhere as keyof typeof counts;
+            const n = counts[page];
+            link.hidden = n === 0;
+            link.textContent = pick(
+                page === "salah"
+                    ? tf("{n} more to review on the Salah Steps page", { n })
+                    : tf("{n} more to review on the Short Surahs page", { n }),
+            );
+        }
         setParams({ review: "done" });
     };
 
@@ -163,6 +191,7 @@ import T from "@/components/T.astro";
         queue = dueIds().filter((id) => cardFor(id));
         index = Math.max(0, startAt ? queue.indexOf(startAt) : 0);
         opener = trigger;
+        reviewed = startAt === "done";
         root.hidden = false;
         lockPage(root, true);
         keepAwake(true);
@@ -182,6 +211,7 @@ import T from "@/components/T.astro";
 
     const answer = (remembered: boolean) => {
         grade(queue[index], remembered);
+        reviewed = true;
         index += 1;
         if (index < queue.length) renderCard();
         else renderDone();
@@ -211,6 +241,12 @@ import T from "@/components/T.astro";
     );
 
     document.addEventListener("reviewchange", renderSummary);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") renderSummary();
+    });
+    addEventListener("storage", (e) => {
+        if (e.key === "salah:review") renderSummary();
+    });
     document.addEventListener("langchange", () => {
         renderSummary();
         if (root.hidden) return;

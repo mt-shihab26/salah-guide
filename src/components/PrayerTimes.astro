@@ -142,6 +142,17 @@ const pin =
             )}
         />
     </p>
+    <p
+        data-times-tz
+        hidden
+        class="mt-2 border-l-2 border-gold pl-2.5 text-[0.82rem] text-foreground"
+    >
+        <T
+            t={t(
+                "Your device's time zone doesn't seem to match this location. Times are shown in your device's time zone.",
+            )}
+        />
+    </p>
 </section>
 
 <section id="qibla" class="mt-11 scroll-mt-20" aria-labelledby="qibla-title" tabindex="-1">
@@ -256,7 +267,12 @@ const pin =
 
     let bearing = 0;
     let heading: number | null = null;
-    const turnArrow = () => (arrow.style.transform = `rotate(${bearing - (heading ?? 0)}deg)`);
+    let shown = 0;
+    const turnArrow = () => {
+        const target = bearing - (heading ?? 0);
+        shown += ((((target - shown) % 360) + 540) % 360) - 180;
+        arrow.style.transform = `rotate(${shown}deg)`;
+    };
     const num = (n: number | string) => (lang() === "bn" ? bnNum(n) : String(n));
 
     const render = () => {
@@ -280,8 +296,8 @@ const pin =
         $<HTMLElement>("[data-loc-name]").textContent = loc.name
             ? pick(loc.name)
             : pick(t("Unknown place"));
-        const ns = loc.lat >= 0 ? "N" : "S";
-        const ew = loc.lng >= 0 ? "E" : "W";
+        const ns = pick(loc.lat >= 0 ? t("N") : t("S"));
+        const ew = pick(loc.lng >= 0 ? t("E") : t("W"));
         $<HTMLElement>("[data-loc-coords]").textContent =
             `${num(Math.abs(loc.lat).toFixed(6))}° ${ns}, ${num(Math.abs(loc.lng).toFixed(6))}° ${ew}`;
         const accEl = $<HTMLElement>("[data-loc-acc]");
@@ -293,7 +309,17 @@ const pin =
         const times = prayerTimes(now, loc.lat, loc.lng);
         const fmt = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" });
         const order = ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const;
-        const next = order.find((k) => times[k] > now) ?? null;
+        let next: string | null = order.find((k) => times[k] > now) ?? null;
+        if (!next) {
+            const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12);
+            const fajr = prayerTimes(tomorrow, loc.lat, loc.lng).fajr;
+            if (!Number.isNaN(fajr.getTime())) {
+                times.fajr = fajr;
+                next = "fajr";
+            }
+        }
+        const zone = -now.getTimezoneOffset() / 60;
+        $<HTMLElement>("[data-times-tz]").hidden = Math.abs(zone - loc.lng / 15) <= 3.5;
         for (const [id, time] of Object.entries(times)) {
             const row = $<HTMLElement>(`[data-time-row="${id}"]`);
             row.querySelector<HTMLElement>(`[data-time="${id}"]`)!.textContent = Number.isNaN(
@@ -332,11 +358,16 @@ const pin =
             async (pos) => {
                 const { latitude: lat, longitude: lng, accuracy: acc } = pos.coords;
                 const previous = loadLoc();
-                saveLoc({ lat, lng, acc, name: previous?.name ?? null });
+                const near =
+                    !!previous &&
+                    Math.abs(previous.lat - lat) < 0.05 &&
+                    Math.abs(previous.lng - lng) < 0.05;
+                const known = near ? (previous?.name ?? null) : null;
+                saveLoc({ lat, lng, acc, name: known });
                 render();
                 status.textContent = pick(t("Looking up the place name…"));
                 const name = await lookupName(lat, lng);
-                saveLoc({ lat, lng, acc, name });
+                saveLoc({ lat, lng, acc, name: name ?? known });
                 status.textContent = "";
                 render();
             },
@@ -350,9 +381,12 @@ const pin =
     type TOrientation = DeviceOrientationEvent & { webkitCompassHeading?: number };
     const onOrient = (e: Event) => {
         const o = e as TOrientation;
-        if (typeof o.webkitCompassHeading === "number") heading = o.webkitCompassHeading;
-        else if (o.absolute && o.alpha !== null) heading = 360 - o.alpha;
+        let raw: number;
+        if (typeof o.webkitCompassHeading === "number") raw = o.webkitCompassHeading;
+        else if (o.absolute && o.alpha !== null) raw = 360 - o.alpha;
         else return;
+        const angle = screen.orientation?.angle ?? 0;
+        heading = (raw + angle) % 360;
         turnArrow();
     };
     compassBtn.hidden = !(

@@ -5,7 +5,7 @@ import { pages } from "@/data/pages";
 import { checkIdFor } from "@/data/checklist";
 import { checkIcon, iconBtn } from "@/lib/ui";
 import T from "@/components/T.astro";
-import { t, ariaL, tipL, type TL } from "@/lib/i18n";
+import { t, ariaL, tipL, num as n, type TL } from "@/lib/i18n";
 
 type TProps = {
     current: string;
@@ -106,7 +106,9 @@ const railLink =
                 <span class="text-sm font-semibold">
                     <T t={heading} />
                 </span>
-                <span class="text-xs text-muted-foreground tabular-nums">{total}</span>
+                <span class="text-xs text-muted-foreground tabular-nums">
+                    <T t={n(total)} />
+                </span>
             </p>
             <div class="flex items-center">
                 <button
@@ -190,19 +192,35 @@ const railLink =
                     <details class="group/grp [&+&]:mt-1" data-toc-group={g.id} open>
                         <summary class={summary}>
                             <span class={badge} aria-hidden="true">
-                                {g.badge}
+                                <T t={n(g.badge)} />
                             </span>
                             <span class="min-w-0 flex-1 truncate group-has-[a[aria-current]]/grp:text-primary">
                                 <T t={g.title} />
                             </span>
                             {checks.length > 0 && (
-                                <span
-                                    class="text-[0.7rem] font-medium text-muted-foreground tabular-nums"
-                                    {...tipL(t("Memorized"))}
-                                    data-tip-align="end"
-                                >
-                                    <span data-group-done={JSON.stringify(checks)}>0</span>/
-                                    {checks.length}
+                                <span class="inline-flex items-center gap-1 text-[0.7rem] font-medium text-muted-foreground tabular-nums">
+                                    <svg
+                                        aria-hidden="true"
+                                        viewBox="0 0 24 24"
+                                        width="11"
+                                        height="11"
+                                        class="text-primary"
+                                    >
+                                        <path
+                                            d={checkIcon}
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="3"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                    <span>
+                                        <span data-group-done={JSON.stringify(checks)}>
+                                            <T t={n(0)} />
+                                        </span>
+                                        /<T t={n(checks.length)} />
+                                    </span>
                                     <span class="sr-only">
                                         <T t={t("memorized")} />
                                     </span>
@@ -234,7 +252,7 @@ const railLink =
                                         class={link}
                                     >
                                         <span class={num} aria-hidden="true">
-                                            {it.num}
+                                            <T t={n(it.num)} />
                                         </span>
                                         <span class="min-w-0 flex-1">
                                             <T t={it.label} />
@@ -306,7 +324,9 @@ const railLink =
                 {...tipL(r.label)}
                 data-tip-side="right"
             >
-                <span aria-hidden="true">{r.badge}</span>
+                <span aria-hidden="true">
+                    <T t={n(r.badge)} />
+                </span>
                 <span class="sr-only">
                     <T t={r.label} />
                 </span>
