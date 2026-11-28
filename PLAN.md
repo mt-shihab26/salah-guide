@@ -40,6 +40,16 @@ Open any step or surah card on its own, full screen, with no distractions — so
 - Keeps the screen awake while open, so the phone doesn't dim mid-recitation
 - The URL updates (e.g. `/salah?zen=sana`) so a zen view can be shared or reopened
 
-## 8. Audio for each recitation
+## 8. Quran and Hadith references on each step
+
+Show where each step and recitation comes from, so readers can trust it and look it up.
+
+- A small "Source" line on every step card: Quran verses (e.g. Al-Baqarah 2:255) and Hadith (collection, book and number, e.g. Sahih al-Bukhari 834), with the grading for Hadith (Sahih, Hasan, …)
+- Each reference links to the original (quran.com, sunnah.com) and opens in a new tab
+- A short Bangla and English note where scholars differ (e.g. raising hands, saying Ameen aloud), naming the Hanafi position the guide follows
+- Stored in the data files next to each step (`refs: [{ type, source, ref, grade, url }]`) so references are easy to add and review
+- Every reference checked by a qualified scholar before it goes live — no unverified citations
+
+## 9. Audio for each recitation
 
 A play button on every card, with a slow, repeating mode for learners. Correct pronunciation is the biggest thing missing, and the site already warns that transliteration isn't enough.
