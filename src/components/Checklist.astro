@@ -16,7 +16,7 @@ const total = checklist.reduce((n, g) => n + g.items.length, 0);
     tabindex="-1"
     data-drawer
     data-drawer-media="(min-width: 1280px)"
-    class="invisible fixed inset-y-0 right-0 z-50 flex w-[min(22rem,90vw)] translate-x-full flex-col border-l border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg outline-none transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 xl:visible xl:sticky xl:top-21 xl:z-auto xl:mt-6 xl:max-h-[calc(100dvh-6.75rem)] xl:w-auto xl:translate-x-0 xl:self-start xl:rounded-xl xl:border xl:bg-card xl:p-0 xl:shadow-xs xl:transition-none xl:[[data-checklist-collapsed]_&]:hidden print:hidden"
+    class="invisible fixed inset-y-0 right-0 z-50 flex w-[min(22rem,90vw)] translate-x-full flex-col border-l border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg outline-none transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 xl:visible xl:sticky xl:top-21 xl:z-auto xl:mt-6 xl:max-h-[calc(100dvh-6.75rem)] xl:transition-[top,max-height] xl:duration-300 xl:[[data-header-hidden]_&]:top-6 xl:[[data-header-hidden]_&]:max-h-[calc(100dvh-3rem)] xl:w-auto xl:translate-x-0 xl:self-start xl:rounded-xl xl:border xl:bg-card xl:p-0 xl:shadow-xs xl:[[data-checklist-collapsed]_&]:hidden print:hidden"
 >
     <div class="flex min-h-15 items-center justify-between gap-2 border-b border-sidebar-border pr-2 pl-4 xl:min-h-13 xl:border-border xl:pr-4">
         <h2 id="checklist-title" class="text-sm font-semibold">Memorization checklist</h2>

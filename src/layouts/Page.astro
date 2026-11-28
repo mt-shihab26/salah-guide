@@ -39,7 +39,7 @@ const { title, description, current } = Astro.props as TProps;
         data-drawer-open="toc"
         aria-controls="toc"
         aria-expanded="false"
-        class="fixed top-21 left-4 z-20 hidden cursor-pointer items-center gap-1.5 rounded-md border bg-card py-2 pr-3 pl-2 text-sm font-medium shadow-sm hover:bg-accent lg:[[data-toc-collapsed]_&]:inline-flex print:hidden"
+        class="fixed top-21 left-4 z-20 hidden transition-[top] duration-300 [[data-header-hidden]_&]:top-6 cursor-pointer items-center gap-1.5 rounded-md border bg-card py-2 pr-3 pl-2 text-sm font-medium shadow-sm hover:bg-accent lg:[[data-toc-collapsed]_&]:inline-flex print:hidden"
     >
         <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
         {current === "surahs" ? "Surahs" : "Steps"}
@@ -49,7 +49,7 @@ const { title, description, current } = Astro.props as TProps;
         data-drawer-open="checklist"
         aria-controls="checklist"
         aria-expanded="false"
-        class="fixed top-21 right-4 z-20 hidden cursor-pointer items-center gap-1.5 rounded-md border bg-card py-2 pr-2 pl-3 text-sm font-medium shadow-sm hover:bg-accent xl:[[data-checklist-collapsed]_&]:inline-flex print:hidden"
+        class="fixed top-21 right-4 z-20 hidden transition-[top] duration-300 [[data-header-hidden]_&]:top-6 cursor-pointer items-center gap-1.5 rounded-md border bg-card py-2 pr-2 pl-3 text-sm font-medium shadow-sm hover:bg-accent xl:[[data-checklist-collapsed]_&]:inline-flex print:hidden"
     >
         Checklist
         <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
