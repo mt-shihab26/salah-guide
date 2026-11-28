@@ -14,7 +14,7 @@ import { steps, sections } from "@/data/steps";
 import { surahs } from "@/data/surahs";
 import { pages } from "@/data/pages";
 import { checkIdFor } from "@/data/checklist";
-import { iconBtn } from "@/lib/ui";
+import { iconBtn, tip, tipRight } from "@/lib/ui";
 import { t, ariaL, tipL, num as n, langOf, withLang } from "@/lib/i18n";
 
 import { T } from "@/components/elements";
@@ -131,13 +131,13 @@ const railLink =
                     {...ariaL(t("Collapse all sections"))}
                     {...tipL(t("Collapse all sections"))}
                     data-toc-fold
-                    class={`${iconBtn} size-8 text-muted-foreground`}
+                    class={`relative ${tip} ${iconBtn} size-8 text-muted-foreground`}
                     hidden={groups.length === 1}
                 >
                     <IconFold />
                 </button>
                 <button
-                    class={`${iconBtn} lg:size-8 lg:text-muted-foreground`}
+                    class={`relative ${tip} ${iconBtn} lg:size-8 lg:text-muted-foreground`}
                     {...ariaL(t("Collapse sidebar"))}
                     {...tipL(t("Collapse sidebar"))}
                     type="button"
@@ -219,7 +219,7 @@ const railLink =
                                         {it.check && (
                                             <span
                                                 data-mark={it.check}
-                                                class="hidden size-4 flex-none place-items-center bg-primary text-primary-foreground data-done:grid"
+                                                class="hidden size-4 flex-none place-items-center bg-primary text-primary-foreground data-done:grid motion-safe:data-pop:animate-pop"
                                             >
                                                 <IconCheck size={11} strokeWidth={3.5} />
                                                 <span class="sr-only">
@@ -245,8 +245,7 @@ const railLink =
             {...ariaL(t("Expand sidebar"))}
             {...tipL(t("Expand sidebar"))}
             aria-expanded="false"
-            class={`${iconBtn} mb-1 text-muted-foreground`}
-            data-tip-side="right"
+            class={`relative ${tipRight} ${iconBtn} mb-1 text-muted-foreground`}
         >
             <IconSidebarExpand size={18} />
         </button>
@@ -256,9 +255,8 @@ const railLink =
                 href={`#${r.href}`}
                 data-rail={r.group}
                 data-rail-id={r.href}
-                class={railLink}
+                class={`relative ${tipRight} ${railLink}`}
                 {...tipL(r.label)}
-                data-tip-side="right"
             >
                 <span aria-hidden="true">
                     <T t={n(r.badge)} />

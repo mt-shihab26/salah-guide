@@ -1,6 +1,6 @@
 ---
 import { t, ariaL } from "@/lib/i18n";
-import { btnOutline, iconBtn } from "@/lib/ui";
+import { btnOutline, iconBtn, zenCard } from "@/lib/ui";
 
 import { T } from "@/components/elements";
 import { IconCheck, IconChevronLeft, IconChevronRight, IconClose } from "@/components/icons";
@@ -43,7 +43,7 @@ import { IconCheck, IconChevronLeft, IconChevronRight, IconClose } from "@/compo
 
     <div class="scrollbar-slim flex-1 overflow-y-auto overscroll-contain" data-zen-scroll>
         <div class="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center px-4 py-6 sm:px-8 sm:py-10">
-            <div data-zen-card></div>
+            <div data-zen-card class={zenCard}></div>
             <p class="mt-8 hidden text-center text-xs text-muted-foreground sm:block">
                 <T t={t("Press Esc to close.")} />
             </p>

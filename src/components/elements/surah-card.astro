@@ -2,7 +2,7 @@
 import type { TSurah } from "@/types/salah";
 
 import { checkIdFor } from "@/data/checklist";
-import { card } from "@/lib/ui";
+import { card, viewIn } from "@/lib/ui";
 import { t, tf, num } from "@/lib/i18n";
 
 import { CardCheck, Recitation, ShareButton, Sources, T, ZenButton } from "@/components/elements";
@@ -15,7 +15,7 @@ const { surah: s } = Astro.props as TProps;
 ---
 
 <article
-    class={`${card} group/surah mb-3.5 scroll-mt-20 px-4 pt-4.5 pb-5 transition-colors target:border-ring target:ring-3 target:ring-ring/20 has-[[data-check]:checked]:border-primary/40 sm:px-7 sm:pt-6 sm:pb-6.5 print:break-inside-avoid print:shadow-none`}
+    class={`${card} ${viewIn} group/surah mb-3.5 scroll-mt-20 px-4 pt-4.5 pb-5 transition-colors target:border-ring target:ring-3 target:ring-ring/20 has-[[data-check]:checked]:border-primary/40 sm:px-7 sm:pt-6 sm:pb-6.5 print:break-inside-avoid print:shadow-none`}
     id={`surah-${s.id}`}
     aria-labelledby={`surah-${s.id}-title`}
 >

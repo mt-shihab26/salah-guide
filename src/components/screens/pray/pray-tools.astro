@@ -3,8 +3,9 @@ import { t, ariaL, tipL } from "@/lib/i18n";
 
 import { IconEyeOff, IconSliders } from "@/components/icons";
 
-const tool =
-    "grid size-9 flex-none cursor-pointer place-items-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary";
+import { tipEnd } from "@/lib/ui";
+
+const tool = `relative ${tipEnd} grid size-9 flex-none cursor-pointer place-items-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary`;
 ---
 
 <div class="flex flex-none items-center gap-1">
@@ -13,7 +14,6 @@ const tool =
         class={tool}
         data-practice-toggle
         aria-pressed="false"
-        data-tip-align="end"
         {...ariaL(t("Practice"))}
         {...tipL(t("Practice"))}
     >
@@ -24,7 +24,6 @@ const tool =
         class={tool}
         data-open-settings
         aria-haspopup="dialog"
-        data-tip-align="end"
         {...ariaL(t("Settings"))}
         {...tipL(t("Settings"))}
     >

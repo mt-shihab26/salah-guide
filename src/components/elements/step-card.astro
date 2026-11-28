@@ -17,7 +17,7 @@ import { steps } from "@/data/steps";
 import { bismillah } from "@/data/recitations";
 import { checkIdFor } from "@/data/checklist";
 import { t, tf, num, langOf, withLang } from "@/lib/i18n";
-import { card, hide } from "@/lib/ui";
+import { card, hide, viewIn } from "@/lib/ui";
 import { stepRefs } from "@/data/refs";
 
 import { IconChevronRight } from "@/components/icons";
@@ -38,7 +38,7 @@ const textBlock =
 ---
 
 <article
-    class={`${card} group/step mb-3.5 scroll-mt-20 px-4 pt-4.5 pb-5 transition-colors target:border-ring target:ring-3 target:ring-ring/20 has-[[data-check]:checked]:border-primary/40 sm:px-7 sm:pt-6 sm:pb-6.5 print:break-inside-avoid print:shadow-none`}
+    class={`${card} ${viewIn} group/step mb-3.5 scroll-mt-20 px-4 pt-4.5 pb-5 transition-colors target:border-ring target:ring-3 target:ring-ring/20 has-[[data-check]:checked]:border-primary/40 sm:px-7 sm:pt-6 sm:pb-6.5 print:break-inside-avoid print:shadow-none`}
     id={step.id}
     aria-labelledby={`${step.id}-title`}
 >

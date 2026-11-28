@@ -1,7 +1,7 @@
 ---
 import type { TL } from "@/lib/i18n";
 
-import { card } from "@/lib/ui";
+import { card, viewIn } from "@/lib/ui";
 import { t } from "@/lib/i18n";
 
 import { T } from "@/components/elements";
@@ -19,7 +19,7 @@ const body = t(
 const text = note ? { en: `${body.en} ${note.en}`, bn: `${body.bn} ${note.bn}` } : body;
 ---
 
-<aside class={`${card} mt-10 px-5 py-4.5`} aria-labelledby="important-title">
+<aside class={`${card} ${viewIn} mt-10 px-5 py-4.5`} aria-labelledby="important-title">
     <h2 id="important-title" class="mb-1.5 text-base font-semibold">
         <T t={t("Important")} />
     </h2>

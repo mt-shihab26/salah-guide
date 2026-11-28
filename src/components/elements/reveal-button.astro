@@ -1,16 +1,17 @@
 ---
 import { t } from "@/lib/i18n";
+import { practice } from "@/lib/ui";
 
 import { IconEye } from "@/components/icons";
 import { T } from "@/components/elements";
 ---
 
-<button type="button" data-reveal aria-pressed="false" class="reveal-btn print:hidden">
-    <IconEye />
-    <span class="reveal-show">
+<button type="button" data-reveal aria-pressed="false" class={practice.btn}>
+    <IconEye class={practice.icon} />
+    <span class={practice.show}>
         <T t={t("Tap to reveal")} />
     </span>
-    <span class="reveal-hide">
+    <span class={practice.hide}>
         <T t={t("Hide")} />
     </span>
 </button>

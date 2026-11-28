@@ -2,7 +2,7 @@
 import type { TRecitation } from "@/types/salah";
 
 import { t, tf, ariaL, tipL } from "@/lib/i18n";
-import { hide } from "@/lib/ui";
+import { hide, practice, tipStart } from "@/lib/ui";
 
 import { RevealButton, T } from "@/components/elements";
 import { IconCheck, IconCopy, IconRepeat } from "@/components/icons";
@@ -35,7 +35,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
     )}
     <div class="relative">
         <RevealButton />
-        <dl data-rec-body class="m-0 grid gap-3.5 transition-[filter] duration-200">
+        <dl data-rec-body class={`m-0 grid gap-3.5 ${practice.body}`}>
             <div class={`grid gap-1 ${hide.ar}`}>
                 <dt class={label}>
                     <T t={t("Arabic")} />
@@ -49,8 +49,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                     <button
                         type="button"
                         data-copy-ar={rec.ar}
-                        data-tip-align="start"
-                        class="absolute top-1.5 left-1.5 grid size-8 place-items-center font-sans text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-copied:text-primary print:hidden"
+                        class={`${tipStart} absolute top-1.5 left-1.5 grid size-8 place-items-center font-sans text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-copied:text-primary print:hidden`}
                         dir="ltr"
                         {...ariaL(t("Copy Arabic"))}
                         {...tipL(t("Copy Arabic"))}

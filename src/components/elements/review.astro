@@ -1,6 +1,6 @@
 ---
 import { t, ariaL, langOf, withLang } from "@/lib/i18n";
-import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
+import { btnOutline, btnPrimary, iconBtn, zenCard } from "@/lib/ui";
 
 import { T } from "@/components/elements";
 import { IconCheck, IconClose } from "@/components/icons";
@@ -36,7 +36,7 @@ const lang = langOf(Astro.url);
                 <p class="mb-5 text-center text-sm text-muted-foreground">
                     <T t={t("Recite it from memory, then tap to check.")} />
                 </p>
-                <div data-practice data-zen-card data-review-card></div>
+                <div data-practice data-zen-card data-review-card class={zenCard}></div>
             </section>
 
             <section data-review-view="done" hidden class="py-10 text-center">

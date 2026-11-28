@@ -2,7 +2,7 @@
 import { sections, steps } from "@/data/steps";
 import { langOf, pageTitle, t } from "@/lib/i18n";
 import { howTo, langPaths } from "@/lib/seo";
-import { card, hide } from "@/lib/ui";
+import { card, hide, viewIn } from "@/lib/ui";
 
 import { IconCheck } from "@/components/icons";
 import { PageLayout } from "@/layouts";
@@ -44,7 +44,7 @@ const description = t(
             {sec.id === "final" && (
                 <>
                     <div
-                        class="mt-5 flex items-center gap-3.5 border border-primary/30 bg-primary/10 px-4.5 py-4"
+                        class={`${viewIn} mt-5 flex items-center gap-3.5 border border-primary/30 bg-primary/10 px-4.5 py-4`}
                         role="note"
                     >
                         <span
@@ -57,7 +57,10 @@ const description = t(
                             <T t={t("Your Salah is now complete.")} />
                         </p>
                     </div>
-                    <aside class={`${card} mt-4 px-5 py-4.5`} aria-labelledby="sahw-title">
+                    <aside
+                        class={`${card} ${viewIn} mt-4 px-5 py-4.5`}
+                        aria-labelledby="sahw-title"
+                    >
                         <h2 id="sahw-title" class="mb-1.5 text-base font-semibold">
                             <T t={t("Made a mistake? Sajdah Sahw")} />
                         </h2>

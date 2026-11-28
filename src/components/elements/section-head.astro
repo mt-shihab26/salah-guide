@@ -14,10 +14,10 @@ type TProps = {
 const { id, badge, title } = Astro.props as TProps;
 ---
 
-<div data-section-head class="mb-4 flex items-center gap-3.5">
+<div class="mb-4 flex items-center gap-3.5">
     <span
         class:list={[
-            "grid size-11 flex-none place-items-center bg-[linear-gradient(135deg,var(--primary),oklch(0.43_0.09_166))] font-bold text-primary-foreground shadow-sm ring-1 ring-primary/30",
+            "grid size-11 flex-none place-items-center bg-[linear-gradient(135deg,var(--primary),oklch(0.43_0.09_166))] font-bold text-primary-foreground shadow-sm ring-1 ring-primary/30 motion-safe:supports-[animation-timeline:view()]:animate-badge-in [animation-timeline:view()]! [animation-range:entry_0%_entry_80px]! print:animate-none!",
             badge.length > 1 ? "text-sm" : "text-xl",
         ]}
         aria-hidden="true"
@@ -32,6 +32,6 @@ const { id, badge, title } = Astro.props as TProps;
     </h2>
     <span
         aria-hidden="true"
-        class="h-px flex-1 bg-[linear-gradient(90deg,var(--border),transparent)]"
+        class="h-px flex-1 origin-left bg-[linear-gradient(90deg,var(--border),transparent)] motion-safe:supports-[animation-timeline:view()]:animate-line-in [animation-timeline:view()]! [animation-range:entry_0%_cover_30%]! print:animate-none!"
     ></span>
 </div>

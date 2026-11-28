@@ -1,6 +1,6 @@
 ---
 import { rukuSujoodTable } from "@/data/tables";
-import { hide } from "@/lib/ui";
+import { hide, practice } from "@/lib/ui";
 import { t, ariaL, num } from "@/lib/i18n";
 
 import { RevealButton, T } from "@/components/elements";
@@ -10,7 +10,7 @@ import { RevealButton, T } from "@/components/elements";
     <RevealButton />
     <ul
         data-rec-body
-        class="list-none divide-y overflow-hidden border bg-card p-0 transition-[filter] duration-200"
+        class={`list-none divide-y overflow-hidden border bg-card p-0 ${practice.body}`}
         {...ariaL(t("Ruku and Sujood summary"))}
     >
         {rukuSujoodTable.map((row) => (
