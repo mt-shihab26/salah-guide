@@ -1,12 +1,6 @@
 ---
 import Base from "@/layouts/base.astro";
-import Header from "@/components/elements/header.astro";
-import Sidebar from "@/components/elements/sidebar.astro";
-import Checklist from "@/components/elements/checklist.astro";
-import Settings from "@/components/elements/settings.astro";
-import Zen from "@/components/elements/zen.astro";
-import Review from "@/components/elements/review.astro";
-import T from "@/components/elements/t.astro";
+import { Checklist, Header, Review, Settings, Sidebar, T, Zen } from "@/components/elements";
 import { t, langOf, withLang, type TL } from "@/lib/i18n";
 
 type TProps = {
