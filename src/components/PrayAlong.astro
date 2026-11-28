@@ -69,9 +69,10 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         class="sticky top-0 z-20 -mx-4 border-b bg-background/90 px-4 py-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] backdrop-blur-md sm:mx-0 sm:px-0"
     >
         <div class="flex items-center justify-between gap-3">
-            <a
-                href="/salah"
-                class="-ml-2 grid size-8 flex-none place-items-center text-muted-foreground hover:bg-accent hover:text-foreground"
+            <button
+                type="button"
+                data-pray-again
+                class="-ml-2 grid size-8 flex-none cursor-pointer place-items-center text-muted-foreground hover:bg-accent hover:text-foreground"
                 {...ariaL(t("Close"))}
             >
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
@@ -82,7 +83,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
                         stroke-linecap="round"
                     ></path>
                 </svg>
-            </a>
+            </button>
             <p data-pray-name class="min-w-0 flex-1 truncate text-sm font-semibold"></p>
             <p data-pray-count class="flex-none text-xs text-muted-foreground tabular-nums"></p>
         </div>
