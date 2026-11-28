@@ -71,6 +71,18 @@ const switchTrack =
                 </svg>
             </button>
         </header>
+        <p class="hidden border-b border-sidebar-border px-5 py-3 text-xs text-muted-foreground sm:block">
+            <span data-l="en">
+                Shortcuts: <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
+                <kbd class="border bg-muted px-1 font-sans">K</kbd> next / previous step ·{" "}
+                <kbd class="border bg-muted px-1 font-sans">P</kbd> practice mode
+            </span>
+            <span data-l="bn" lang="bn">
+                {t("Shortcuts:").bn} <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
+                <kbd class="border bg-muted px-1 font-sans">K</kbd> {t("next / previous step ·").bn}{" "}
+                <kbd class="border bg-muted px-1 font-sans">P</kbd> {t("practice mode").bn}
+            </span>
+        </p>
 
         <fieldset class={group}>
             <legend class={legend}>
@@ -306,19 +318,6 @@ const switchTrack =
                 />
             </p>
         </fieldset>
-
-        <p class="hidden px-5 py-3 text-xs text-muted-foreground sm:block">
-            <span data-l="en">
-                Shortcuts: <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
-                <kbd class="border bg-muted px-1 font-sans">K</kbd> next / previous step ·{" "}
-                <kbd class="border bg-muted px-1 font-sans">P</kbd> practice mode
-            </span>
-            <span data-l="bn" lang="bn">
-                {t("Shortcuts:").bn} <kbd class="border bg-muted px-1 font-sans">J</kbd> /{" "}
-                <kbd class="border bg-muted px-1 font-sans">K</kbd> {t("next / previous step ·").bn}{" "}
-                <kbd class="border bg-muted px-1 font-sans">P</kbd> {t("practice mode").bn}
-            </span>
-        </p>
 
         <footer class="sticky bottom-0 flex justify-between gap-2.5 border-t border-sidebar-border bg-sidebar px-5 py-4">
             <button type="button" class={btnOutline} id="settings-reset">
