@@ -1,0 +1,28 @@
+---
+import { rukuSujoodTable } from "@/data/tables";
+import { hide } from "@/lib/ui";
+---
+
+<ul class="mt-3.5 list-none divide-y overflow-hidden rounded-lg border bg-card p-0" aria-label="Ruku and Sujood summary">
+    {
+        rukuSujoodTable.map(row => (
+            <li class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 px-3.5 py-3 sm:grid-cols-[10rem_1fr_auto] sm:items-start">
+                <p class="font-semibold">
+                    {row.pos}
+                </p>
+                <div class="col-span-full row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+                    <p class={`text-right font-ar text-[calc(1.3rem*var(--ar-scale))] leading-loose ${hide.ar}`} lang="ar" dir="rtl">
+                        {row.rec.ar}
+                    </p>
+                    <p class={`font-semibold text-primary ${hide.bnPron}`} lang="bn">
+                        {row.rec.bnPron}
+                    </p>
+                    <p class={`italic ${hide.enPron}`}>{row.rec.enPron}</p>
+                </div>
+                <p class="text-right font-semibold whitespace-nowrap tabular-nums sm:col-start-3 sm:row-start-1">
+                    {row.rec.repeat ?? 1}×
+                </p>
+            </li>
+        ))
+    }
+</ul>

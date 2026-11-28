@@ -1,24 +1,18 @@
 ---
-interface Props {
-  id: string;
-  label: string;
+import CheckBox from "@/components/CheckBox.astro";
+
+interface TProps {
+    id: string;
+    label: string;
 }
-const { id, label } = Astro.props;
+
+const { id, label } = Astro.props as TProps;
 ---
 
-<label class="card-check">
-  <input type="checkbox" data-check={id} />
-  <span class="box" aria-hidden="true">
-    <svg viewBox="0 0 24 24" width="16" height="16">
-      <path
-        d="M5 12.5l4.5 4.5L19 7.5"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="3"
-        stroke-linecap="round"
-        stroke-linejoin="round"></path>
-    </svg>
-  </span>
-  <span class="card-check-text">Memorized <span lang="bn">· মুখস্থ</span></span>
-  <span class="visually-hidden">: {label}</span>
+<label
+    class="relative inline-flex min-h-9 flex-none cursor-pointer items-center gap-2 self-start rounded-md border border-input bg-background py-1 pr-3 pl-2 text-[0.8rem] font-medium shadow-xs transition-colors hover:bg-accent has-checked:border-primary/50 has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring print:hidden"
+>
+    <CheckBox id={id} />
+    <span>Memorized</span>
+    <span class="sr-only">: {label}</span>
 </label>

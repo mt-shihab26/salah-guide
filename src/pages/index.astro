@@ -1,332 +1,115 @@
 ---
-import Base from '../layouts/Base.astro';
-import StepCard from '../components/StepCard.astro';
-import Settings from '../components/Settings.astro';
-import Checklist from '../components/Checklist.astro';
-import Recitation from '../components/Recitation.astro';
-import CardCheck from '../components/CardCheck.astro';
-import { steps, sections, surahs, rakatChart, checklist, bismillah, mini, toBn, checkIdFor } from '../data/salah';
-
-const total = checklist.reduce((n, g) => n + g.items.length, 0);
-const tocTitle = (s: (typeof steps)[number]) => s.tocTitle ?? s.title;
+import Base from "@/layouts/Base.astro";
+import Header from "@/components/Header.astro";
+import Sidebar from "@/components/Sidebar.astro";
+import Hero from "@/components/Hero.astro";
+import SectionHead from "@/components/SectionHead.astro";
+import StepCard from "@/components/StepCard.astro";
+import Surahs from "@/components/Surahs.astro";
+import RakatChart from "@/components/RakatChart.astro";
+import Checklist from "@/components/Checklist.astro";
+import Settings from "@/components/Settings.astro";
+import { sections, steps } from "@/data/steps";
+import { mini } from "@/data/format";
+import { card, hide } from "@/lib/ui";
 ---
 
 <Base
-  title="Salah Guide — নামাজ শিক্ষা"
-  description="Every recitation of Salah — 2, 3 and 4 rakat, Witr and after-prayer adhkar — with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist."
+    title="Salah Guide"
+    description="Every recitation of Salah — 2, 3 and 4 rakat, Witr and after-prayer adhkar — with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist."
 >
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-start">
-        <button
-          class="icon-btn menu-btn"
-          type="button"
-          data-open-toc
-          aria-controls="toc"
-          aria-expanded="false"
-          aria-label="Open steps menu"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
-            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-          </svg>
-        </button>
-        <a class="brand" href="#top" aria-label="Salah Guide, back to top">
-          <svg aria-hidden="true" viewBox="0 0 64 64" width="30" height="30">
-            <rect width="64" height="64" rx="14" fill="var(--brand)"></rect>
-            <g fill="none" stroke="var(--gold)" stroke-width="3">
-              <rect x="18" y="18" width="28" height="28"></rect>
-              <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)"></rect>
-            </g>
-            <circle cx="32" cy="32" r="5" fill="var(--gold)"></circle>
-          </svg>
-          <span class="brand-text">
-            <span>Salah Guide</span>
-            <span class="brand-bn" lang="bn">নামাজ শিক্ষা</span>
-          </span>
-        </a>
-      </div>
-      <div class="topbar-actions">
-        <a class="pill" href="#checklist" aria-label="Memorization progress">
-          <span class="ring" style="--p:0" aria-hidden="true"></span>
-          <span><span data-done>0</span>/{total}</span>
-        </a>
-        <button class="btn btn-primary btn-settings" type="button" data-open-settings aria-haspopup="dialog">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-            <path
-              d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"></path>
-            <circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle>
-            <circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle>
-            <circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle>
-          </svg>
-          <span class="btn-settings-text">Settings</span>
-        </button>
-      </div>
-    </div>
-  </header>
+    <Header />
 
-  <div class="toc-backdrop" data-toc-backdrop hidden></div>
+    <div class="mx-auto max-w-[1200px] px-4 lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-10 lg:px-6" id="top">
+        <Sidebar />
 
-  <div class="layout" id="top">
-    <nav class="toc" id="toc" aria-label="Steps">
-      <div class="toc-head">
-        <p class="toc-title" id="toc-title">Steps <span lang="bn">· ধাপসমূহ</span></p>
-        <button class="icon-btn toc-close" type="button" data-close-toc aria-label="Close steps menu">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
-            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-          </svg>
-        </button>
-      </div>
-      <ol class="toc-list" aria-labelledby="toc-title">
-        {
-          steps.map((s, i) => (
-            <li>
-              {(i === 0 || steps[i - 1].section !== s.section) && (
-                <span class="toc-group" aria-hidden="true">
-                  {sections.find((x) => x.id === s.section)!.title}
-                </span>
-              )}
-              <a href={`#${s.id}`} data-toc={s.id}>
-                <span class="toc-num">{s.num}</span>
-                <span class="toc-text">{tocTitle(s)}</span>
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <span class="toc-group" aria-hidden="true">More</span>
-          <a href="#surahs" data-toc="surahs">
-            <span class="toc-num" aria-hidden="true">۞</span>
-            <span class="toc-text">Short Surahs</span>
-          </a>
-        </li>
-        <li>
-          <a href="#rakats" data-toc="rakats">
-            <span class="toc-num" aria-hidden="true">#</span>
-            <span class="toc-text">Rakat chart</span>
-          </a>
-        </li>
-        <li>
-          <a href="#checklist" data-toc="checklist">
-            <span class="toc-num" aria-hidden="true">✓</span>
-            <span class="toc-text">Checklist</span>
-          </a>
-        </li>
-      </ol>
-    </nav>
+        <main id="main" tabindex="-1" class="min-w-0 pb-12 outline-none lg:pb-16">
+            <Hero />
 
-    <main id="main" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow">Step-by-step guide · ধাপে ধাপে</p>
-        <h1 id="hero-title">
-          <span lang="bn" class="hero-bn">নামাজ শিক্ষা</span>
-          <span class="hero-en">Salah Guide</span>
-        </h1>
-        <p class="hero-lede">
-          Every recitation of Salah — 2, 3 and 4 rakat prayers, Witr, and the adhkar after Salah — with the
-          original Arabic, Bangla &amp; English pronunciation, and Bangla &amp; English meaning.
-        </p>
-        <ul class="hero-tags" aria-label="Included on every recitation">
-          <li lang="bn">মূল আরবি</li>
-          <li lang="bn">বাংলা উচ্চারণ</li>
-          <li>English pronunciation</li>
-          <li lang="bn">বাংলা অর্থ</li>
-          <li>English meaning</li>
-        </ul>
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="#niyyah">Start learning</a>
-          <a class="btn btn-ghost btn-lg" href="#rakats">Rakat chart</a>
-          <button class="btn btn-ghost btn-lg" type="button" data-open-settings aria-haspopup="dialog">
-            Customize display
-          </button>
-        </div>
-        <p class="note">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"
-            ><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path
-              d="M12 11v5M12 8v.01"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"></path></svg
-          >
-          <span
-            >This guide follows the commonly practised Sunni Hanafi method in Bangladesh. Some recitations and
-            practices may vary between madhhabs.</span
-          >
-        </p>
-      </section>
-
-      {
-        sections.map((sec) => (
-          <section class="rakat" aria-labelledby={`sec-${sec.id}`}>
-            <div class="rakat-head">
-              <span class:list={['rakat-badge', { sm: sec.badge.length > 1 }]} aria-hidden="true">
-                {sec.badge}
-              </span>
-              <h2 id={`sec-${sec.id}`}>
-                {sec.title}{' '}
-                <span class="h-bn" lang="bn">
-                  {sec.titleBn}
-                </span>
-              </h2>
-            </div>
-            {sec.intro && <p class="rakat-intro" set:html={mini(sec.intro)} />}
-            {steps
-              .filter((s) => s.section === sec.id)
-              .map((s) => (
-                <StepCard step={s} />
-              ))}
-            {sec.id === 'final' && (
-              <>
-                <div class="complete" role="note">
-                  <span class="complete-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="26" height="26">
-                      <path
-                        d="M5 12.5l4.5 4.5L19 7.5"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <div>
-                    <p class="complete-title">Your Salah is now complete.</p>
-                    <p lang="bn">আপনার নামাজ সম্পন্ন হলো।</p>
-                  </div>
-                </div>
-                <aside class="important sahw" aria-labelledby="sahw-title">
-                  <h2 id="sahw-title">
-                    Made a mistake? Sajdah Sahw <span lang="bn">· সাহু সিজদা</span>
-                  </h2>
-                  <p>
-                    If you forget a wajib part of Salah by mistake — for example the First Sitting — perform
-                    Sajdah Sahw: in the final sitting, recite Tashahhud, then give one Salam to the right, make two
-                    Sujood (with <em>Subhana rabbiyal a'la</em> ×3 in each), sit again and recite Tashahhud, Durood
-                    Ibrahim and Dua Masura, then finish with Salam on both sides.
-                  </p>
-                </aside>
-              </>
-            )}
-          </section>
-        ))
-      }
-
-      <section id="surahs" class="rakat surahs" aria-labelledby="surahs-title" tabindex="-1">
-        <div class="rakat-head">
-          <span class="rakat-badge" aria-hidden="true">۞</span>
-          <h2 id="surahs-title">
-            Short Surahs <span class="h-bn" lang="bn">ছোট সূরা</span>
-          </h2>
-        </div>
-        <p class="rakat-intro">
-          Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them in the order
-          they appear in the Quran. Recite Bismillah before each one.
-        </p>
-        <details class="peek">
-          <summary>Show Bismillah <span lang="bn">· বিসমিল্লাহ দেখুন</span></summary>
-          <div class="peek-body"><Recitation rec={bismillah} /></div>
-        </details>
-        <div class="surah-list">
-          {
-            surahs.map((s) => (
-              <details class="surah step" id={`surah-${s.id}`}>
-                <summary class="surah-summary">
-                  <span class="step-num" aria-hidden="true">
-                    <span>{s.number}</span>
-                  </span>
-                  <span class="surah-name">
-                    <span>{s.name}</span>
-                    <span class="step-title-bn" lang="bn">
-                      {s.nameBn}
-                    </span>
-                  </span>
-                  <span class="surah-meta">
-                    {s.recitations.length} verses <span lang="bn">· {toBn(s.recitations.length)} আয়াত</span>
-                  </span>
-                </summary>
-                <div class="surah-body">
-                  <CardCheck id={checkIdFor(`surah-${s.id}`)!} label={s.name} />
-                  <div class="recs">
-                    {s.recitations.map((r) => (
-                      <Recitation rec={r} />
-                    ))}
-                  </div>
-                </div>
-              </details>
-            ))
-          }
-        </div>
-      </section>
-
-      <section id="rakats" class="rakat" aria-labelledby="rakats-title" tabindex="-1">
-        <div class="rakat-head">
-          <span class="rakat-badge" aria-hidden="true">#</span>
-          <h2 id="rakats-title">
-            Rakats of each prayer <span class="h-bn" lang="bn">নামাজের রাকাত</span>
-          </h2>
-        </div>
-        <div class="table-wrap" role="region" aria-label="Rakat chart" tabindex="0">
-          <table class="summary chart">
-            <thead>
-              <tr>
-                <th scope="col">Prayer</th>
-                <th scope="col">Before</th>
-                <th scope="col">Fard</th>
-                <th scope="col">After</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                rakatChart.map((r) => (
-                  <tr>
-                    <th scope="row">
-                      {r.prayer}
-                      <span class="cell-bn" lang="bn">
-                        {r.prayerBn}
-                      </span>
-                    </th>
-                    <td data-label="Before">{r.before}</td>
-                    <td data-label="Fard" class="cell-fard">
-                      {r.fard} Fard
-                    </td>
-                    <td data-label="After">{r.after}</td>
-                  </tr>
+            {
+                sections.map(sec => (
+                    <section class="mt-11" aria-labelledby={`sec-${sec.id}`}>
+                        <SectionHead id={`sec-${sec.id}`} badge={sec.badge} title={sec.title} />
+                        {sec.intro && (
+                            <p
+                                class={`mb-3.5 rounded-md border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`}
+                                set:html={mini(sec.intro)}
+                            />
+                        )}
+                        {steps
+                            .filter(s => s.section === sec.id)
+                            .map(s => (
+                                <StepCard step={s} />
+                            ))}
+                        {sec.id === "final" && (
+                            <>
+                                <div class="mt-5 flex items-center gap-3.5 rounded-xl border border-primary/30 bg-primary/10 px-4.5 py-4" role="note">
+                                    <span class="grid size-11 flex-none place-items-center rounded-full bg-primary text-primary-foreground" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="24" height="24">
+                                            <path
+                                                d="M5 12.5l4.5 4.5L19 7.5"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2.5"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                        </svg>
+                                    </span>
+                                    <p class="font-semibold">Your Salah is now complete.</p>
+                                </div>
+                                <aside class={`${card} mt-4 px-5 py-4.5`} aria-labelledby="sahw-title">
+                                    <h2 id="sahw-title" class="mb-1.5 text-base font-semibold">
+                                        Made a mistake? Sajdah Sahw
+                                    </h2>
+                                    <p class="text-[0.92rem] text-muted-foreground">
+                                        If you forget a wajib part of Salah by mistake — for example the First Sitting — perform Sajdah Sahw: in the final
+                                        sitting, recite Tashahhud, then give one Salam to the right, make two Sujood (with <em>Subhana rabbiyal a'la</em> ×3
+                                        in each), sit again and recite Tashahhud, Durood Ibrahim and Dua Masura, then finish with Salam on both sides.
+                                    </p>
+                                </aside>
+                            </>
+                        )}
+                    </section>
                 ))
-              }
-            </tbody>
-          </table>
-        </div>
-        <p class="muted chart-note">
-          * Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed after Isha. On
-          Friday, Jumu'ah replaces Dhuhr.
-        </p>
-      </section>
+            }
 
-      <Checklist />
+            <Surahs />
+            <RakatChart />
+            <Checklist />
 
-      <aside class="important" aria-labelledby="important-title">
-        <h2 id="important-title">Important</h2>
-        <p>
-          Bengali and English transliteration cannot perfectly represent every Arabic sound. Use it as a
-          memorization aid, but learn the correct Arabic pronunciation from a qualified Quran teacher or
-          reliable recitation. The additional Surahs shown in the steps are examples, not mandatory specific
-          Surahs.
-        </p>
-      </aside>
+            <aside class={`${card} mt-10 px-5 py-4.5`} aria-labelledby="important-title">
+                <h2 id="important-title" class="mb-1.5 text-base font-semibold">Important</h2>
+                <p class="text-[0.92rem] text-muted-foreground">
+                    Bengali and English transliteration cannot perfectly represent every Arabic sound. Use it as a memorization aid, but learn the
+                    correct Arabic pronunciation from a qualified Quran teacher or reliable recitation. The additional Surahs shown in the steps are
+                    examples, not mandatory specific Surahs.
+                </p>
+            </aside>
 
-      <footer class="foot">
-        <p>May Allah accept your Salah. <span lang="bn">আল্লাহ আপনার নামাজ কবুল করুন।</span></p>
-        <a href="#top" class="back-top">Back to top ↑</a>
-      </footer>
-    </main>
-  </div>
+            <footer class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-sm text-muted-foreground">
+                <p>May Allah accept your Salah.</p>
+                <a href="#top" class="font-medium no-underline hover:underline">Back to top ↑</a>
+            </footer>
+        </main>
+    </div>
 
-  <Settings />
-
-  <script>
-    import '../scripts/app';
-  </script>
+    <Settings />
 </Base>
+
+<script>
+    const reveal = (el: HTMLElement) => {
+        if (el instanceof HTMLDetailsElement) el.open = true;
+    };
+    document.addEventListener("click", e => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+        const id = a?.getAttribute("href")!.slice(1);
+        const el = id ? document.getElementById(id) : null;
+        if (!el) return;
+        reveal(el);
+        if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+        requestAnimationFrame(() => el.focus({ preventScroll: true }));
+    });
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) reveal(target);
+</script>

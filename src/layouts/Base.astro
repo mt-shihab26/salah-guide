@@ -1,52 +1,56 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/noto-sans-bengali';
-import '@fontsource/amiri/400.css';
-import '@fontsource/amiri/700.css';
-import '../styles/main.css';
+import "@fontsource-variable/inter";
+import "@fontsource-variable/noto-sans-bengali";
+import "@fontsource/amiri/400.css";
+import "@fontsource/amiri/700.css";
+import "@/styles/main.css";
 
-interface Props {
-  title: string;
-  description: string;
+interface TProps {
+    title: string;
+    description: string;
 }
-const { title, description } = Astro.props;
+const { title, description } = Astro.props as TProps;
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Apply saved settings before first paint to avoid layout flash -->
-    <script is:inline>
-      (function () {
-        try {
-          var s = JSON.parse(localStorage.getItem('salah:settings') || '{}');
-          var d = document.documentElement;
-          var hide = [];
-          var l = s.layers || {};
-          for (var k in l) if (l[k] === false) hide.push(k);
-          if (s.labels === false) hide.push('labels');
-          if (s.instructions === false) hide.push('instructions');
-          d.setAttribute('data-hide', hide.join(' '));
-          if (s.theme && s.theme !== 'system') d.setAttribute('data-theme', s.theme);
-          if (s.ar) d.style.setProperty('--ar-scale', s.ar / 100);
-          if (s.tx) d.style.setProperty('--tx-scale', s.tx / 100);
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <slot />
-  </body>
+<html lang="en" dir="ltr" class="scroll-pt-20 scroll-smooth motion-reduce:scroll-auto">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+        <meta name="color-scheme" content="light dark" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <script is:inline>
+            (function () {
+                try {
+                    var s = JSON.parse(localStorage.getItem("salah:settings") || "{}");
+                    var d = document.documentElement;
+                    var hide = [];
+                    var l = s.layers || {};
+                    for (var k in l) if (l[k] === false) hide.push(k);
+                    if (s.labels === false) hide.push("labels");
+                    if (s.instructions === false) hide.push("instructions");
+                    d.setAttribute("data-hide", hide.join(" "));
+                    var t = s.theme || "system";
+                    d.classList.toggle("dark", t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches));
+                    if (s.ar) d.style.setProperty("--ar-scale", s.ar / 100);
+                    if (s.tx) d.style.setProperty("--tx-scale", s.tx / 100);
+                } catch (e) {}
+            })();
+        </script>
+    </head>
+    <body class="relative isolate bg-background font-sans text-[calc(1rem*var(--tx-scale))] leading-relaxed text-foreground antialiased">
+        <div aria-hidden="true" class="bg-pattern pointer-events-none fixed inset-0 -z-10 bg-foreground/5 print:hidden"></div>
+        <a
+            class="fixed -top-16 left-4 z-[100] rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
+            href="#main">Skip to content</a
+        >
+        <slot />
+    </body>
 </html>

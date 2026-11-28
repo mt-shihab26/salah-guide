@@ -1,53 +1,54 @@
 ---
-import type { TRecitation } from '../data/salah';
-import { mini, toBn } from '../data/salah';
+import type { TRecitation } from "@/types/salah";
+import { mini } from "@/data/format";
+import { hide } from "@/lib/ui";
 
-interface Props {
-  rec: TRecitation;
+interface TProps {
+    rec: TRecitation;
 }
-const { rec } = Astro.props;
+const { rec } = Astro.props as TProps;
+const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase ${hide.labels}`;
 ---
 
-<div class="rec">
-  {rec.lead && <p class="rec-lead" set:html={mini(rec.lead)} />}
-  {
-    rec.repeat && (
-      <p class="rec-repeat">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-          <path
-            d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        Recite {rec.repeat} times
-        <span lang="bn">· {toBn(rec.repeat)} বার</span>
-      </p>
-    )
-  }
-  <dl class="layers">
-    <div class="layer layer-ar">
-      <dt class="layer-label">Arabic <span lang="bn">· মূল আরবি</span></dt>
-      <dd class="ar" lang="ar" dir="rtl">{rec.ar}</dd>
-    </div>
-    <div class="layer layer-bnPron">
-      <dt class="layer-label" lang="bn">বাংলা উচ্চারণ</dt>
-      <dd class="pron bn" lang="bn">{rec.bnPron}</dd>
-    </div>
-    <div class="layer layer-enPron">
-      <dt class="layer-label">English pronunciation</dt>
-      <dd class="pron en">{rec.enPron}</dd>
-    </div>
-    <div class="layer layer-bnMean">
-      <dt class="layer-label" lang="bn">বাংলা অর্থ</dt>
-      <dd class="mean bn" lang="bn">{rec.bnMean}</dd>
-    </div>
-    <div class="layer layer-enMean">
-      <dt class="layer-label">English meaning</dt>
-      <dd class="mean en">{rec.enMean}</dd>
-    </div>
-  </dl>
+<div class="rounded-lg border bg-muted px-3.5 py-4 sm:px-5 sm:py-5">
+    {rec.lead && <p class={`mb-2.5 text-sm font-medium text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`} set:html={mini(rec.lead)} />}
+    {
+        rec.repeat && (
+            <p class="mb-2.5 inline-flex items-center gap-1.5 rounded-sm bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14">
+                    <path
+                        d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+                Recite {rec.repeat} times
+            </p>
+        )
+    }
+    <dl class="m-0 grid gap-3.5">
+        <div class={`grid gap-1 ${hide.ar}`}>
+            <dt class={label}>Arabic</dt>
+            <dd class="m-0 text-right font-ar text-[calc(1.75rem*var(--ar-scale))] leading-loose" lang="ar" dir="rtl">{rec.ar}</dd>
+        </div>
+        <div class={`grid gap-1 ${hide.bnPron}`}>
+            <dt class={label}>Bangla pronunciation</dt>
+            <dd class="m-0 text-[1.05rem] font-semibold whitespace-pre-line text-primary" lang="bn">{rec.bnPron}</dd>
+        </div>
+        <div class={`grid gap-1 ${hide.enPron}`}>
+            <dt class={label}>English pronunciation</dt>
+            <dd class="m-0 text-[1.05rem] font-medium whitespace-pre-line italic">{rec.enPron}</dd>
+        </div>
+        <div class={`grid gap-1 ${hide.bnMean}`}>
+            <dt class={label}>Bangla meaning</dt>
+            <dd class="m-0" lang="bn">{rec.bnMean}</dd>
+        </div>
+        <div class={`grid gap-1 ${hide.enMean}`}>
+            <dt class={label}>English meaning</dt>
+            <dd class="m-0 text-muted-foreground">{rec.enMean}</dd>
+        </div>
+    </dl>
 </div>

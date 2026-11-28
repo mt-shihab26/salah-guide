@@ -1,0 +1,183 @@
+import type { TRecitation } from "@/types/salah";
+
+export const bismillah: TRecitation = {
+  ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+  bnPron: 'বিসমিল্লাহির রাহমানির রাহীম।',
+  enPron: 'Bismillāhir-raḥmānir-raḥīm.',
+  bnMean: 'পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে।',
+  enMean: 'In the name of Allah, the Most Compassionate, the Most Merciful.',
+};
+
+export const fatiha: TRecitation[] = [
+  {
+    ar: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+    bnPron: 'আলহামদু লিল্লাহি রাব্বিল আলামীন।',
+    enPron: "Al-ḥamdu lillāhi rabbil-'ālamīn.",
+    bnMean: 'সকল প্রশংসা আল্লাহর, যিনি সকল জগতের প্রতিপালক।',
+    enMean: 'All praise is for Allah, Lord of all worlds.',
+  },
+  {
+    ar: 'الرَّحْمَٰنِ الرَّحِيمِ',
+    bnPron: 'আর রাহমানির রাহীম।',
+    enPron: 'Ar-raḥmānir-raḥīm.',
+    bnMean: 'পরম করুণাময়, অসীম দয়ালু।',
+    enMean: 'The Most Compassionate, the Most Merciful.',
+  },
+  {
+    ar: 'مَالِكِ يَوْمِ الدِّينِ',
+    bnPron: 'মালিকি ইয়াওমিদ্দীন।',
+    enPron: 'Māliki yawmid-dīn.',
+    bnMean: 'বিচার দিবসের মালিক।',
+    enMean: 'Master of the Day of Judgment.',
+  },
+  {
+    ar: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+    bnPron: 'ইয়্যাকা নাবুদু ওয়া ইয়্যাকা নাসতাঈন।',
+    enPron: "Iyyāka na'budu wa iyyāka nasta'īn.",
+    bnMean: 'আমরা শুধু আপনারই ইবাদত করি এবং শুধু আপনারই সাহায্য চাই।',
+    enMean: 'You alone we worship, and You alone we ask for help.',
+  },
+  {
+    ar: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
+    bnPron: 'ইহদিনাস সিরাতাল মুস্তাকীম।',
+    enPron: 'Ihdinaṣ-ṣirāṭal-mustaqīm.',
+    bnMean: 'আমাদের সরল পথ দেখান।',
+    enMean: 'Guide us to the straight path.',
+  },
+  {
+    ar: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ',
+    bnPron: 'সিরাতাল্লাযীনা আনআমতা আলাইহিম।',
+    enPron: "Ṣirāṭal-ladhīna an'amta 'alayhim.",
+    bnMean: 'তাদের পথ, যাদের আপনি অনুগ্রহ করেছেন।',
+    enMean: 'The path of those You have blessed.',
+  },
+  {
+    ar: 'غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
+    bnPron: 'গাইরিল মাগদূবি আলাইহিম ওয়ালাদ্দল্লীন।',
+    enPron: "Ghayril-maghḍūbi 'alayhim wa laḍ-ḍāllīn.",
+    bnMean: 'তাদের পথ নয়, যারা আপনার ক্রোধের পাত্র হয়েছে কিংবা পথভ্রষ্ট হয়েছে।',
+    enMean: 'Not those who have incurred anger, nor those who have gone astray.',
+  },
+  {
+    lead: 'Then say:',
+    ar: 'آمِين',
+    bnPron: 'আমীন।',
+    enPron: 'Āmīn.',
+    bnMean: 'হে আল্লাহ, কবুল করুন।',
+    enMean: 'O Allah, accept our supplication.',
+  },
+];
+
+export const rukuTasbih: TRecitation = {
+  ar: 'سُبْحَانَ رَبِّيَ الْعَظِيمِ',
+  bnPron: 'সুবহানা রাব্বিয়াল আজীম।',
+  enPron: "Subḥāna rabbiyal-'aẓīm.",
+  bnMean: 'আমার মহান প্রতিপালক পবিত্র।',
+  enMean: 'Glory be to my Lord, the Magnificent.',
+  repeat: 3,
+};
+
+export const sujoodTasbih: TRecitation = {
+  ar: 'سُبْحَانَ رَبِّيَ الْأَعْلَىٰ',
+  bnPron: 'সুবহানা রাব্বিয়াল আলা।',
+  enPron: "Subḥāna rabbiyal-a'lā.",
+  bnMean: 'আমার সর্বোচ্চ প্রতিপালক পবিত্র।',
+  enMean: 'Glory be to my Lord, the Most High.',
+  repeat: 3,
+};
+
+export const qawmaRecs: TRecitation[] = [
+  {
+    lead: 'While rising, say:',
+    ar: 'سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ',
+    bnPron: 'সামিআল্লাহু লিমান হামিদাহ।',
+    enPron: "Sami'allāhu liman ḥamidah.",
+    bnMean: 'যে আল্লাহর প্রশংসা করে, আল্লাহ তার প্রশংসা শোনেন।',
+    enMean: 'Allah hears those who praise Him.',
+  },
+  {
+    lead: 'After standing straight, say:',
+    ar: 'رَبَّنَا لَكَ الْحَمْدُ',
+    bnPron: 'রাব্বানা লাকাল হামদ।',
+    enPron: 'Rabbanā lakal-ḥamd.',
+    bnMean: 'হে আমাদের প্রতিপালক, সকল প্রশংসা আপনার।',
+    enMean: 'Our Lord, all praise belongs to You.',
+  },
+];
+
+export const jalsaDua: TRecitation = {
+  lead: 'You may recite:',
+  ar: 'رَبِّ اغْفِرْ لِي',
+  bnPron: 'রাব্বিগফির লী।',
+  enPron: 'Rabbighfir lī.',
+  bnMean: 'হে আমার প্রতিপালক, আমাকে ক্ষমা করুন।',
+  enMean: 'My Lord, forgive me.',
+};
+
+export const tashahhud: TRecitation = {
+  ar: 'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+  bnPron:
+    'আত্তাহিয়্যাতু লিল্লাহি ওয়াস সালাওয়াতু ওয়াত তায়্যিবাতু।\nআসসালামু আলাইকা আইয়্যুহান নাবিয়্যু ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহু।\nআসসালামু আলাইনা ওয়া আলা ইবাদিল্লাহিস সালিহীন।\nআশহাদু আল্লা ইলাহা ইল্লাল্লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহু।',
+  enPron:
+    "At-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt.\nAs-salāmu 'alayka ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh.\nAs-salāmu 'alaynā wa 'alā 'ibādillāhiṣ-ṣāliḥīn.\nAsh-hadu al-lā ilāha illallāhu wa ash-hadu anna Muḥammadan 'abduhū wa rasūluh.",
+  bnMean:
+    'সকল সম্মান, ইবাদত ও পবিত্র বিষয় আল্লাহর জন্য। হে নবী, আপনার ওপর শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক। আমাদের ওপর এবং আল্লাহর নেক বান্দাদের ওপর শান্তি বর্ষিত হোক। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো উপাস্য নেই এবং মুহাম্মদ (সা.) তাঁর বান্দা ও রাসূল।',
+  enMean:
+    'All greetings, prayers and good things belong to Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no deity except Allah, and I bear witness that Muhammad is His servant and Messenger.',
+};
+
+export const kawthar: TRecitation[] = [
+  {
+    ar: 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ',
+    bnPron: 'ইন্না আতাইনাকাল কাউসার।',
+    enPron: "Innā a'ṭaynākal-kawthar.",
+    bnMean: 'নিশ্চয়ই আমি আপনাকে কাউসার দান করেছি।',
+    enMean: 'Indeed, We have granted you abundant goodness.',
+  },
+  {
+    ar: 'فَصَلِّ لِرَبِّكَ وَانْحَرْ',
+    bnPron: 'ফাসাল্লি লিরাব্বিকা ওয়ানহার।',
+    enPron: 'Faṣalli lirabbika wanḥar.',
+    bnMean: 'অতএব আপনার প্রতিপালকের উদ্দেশ্যে নামাজ পড়ুন এবং কুরবানি করুন।',
+    enMean: 'So pray to your Lord and sacrifice.',
+  },
+  {
+    ar: 'إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ',
+    bnPron: 'ইন্না শানিআকা হুয়াল আবতার।',
+    enPron: "Inna shāni'aka huwal-abtar.",
+    bnMean: 'নিশ্চয়ই আপনার বিদ্বেষীই নির্বংশ।',
+    enMean: 'Indeed, your enemy is the one cut off.',
+  },
+];
+
+export const ikhlas: TRecitation[] = [
+  {
+    ar: 'قُلْ هُوَ اللَّهُ أَحَدٌ',
+    bnPron: 'কুল হুওয়াল্লাহু আহাদ।',
+    enPron: 'Qul huwallāhu aḥad.',
+    bnMean: 'বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়।',
+    enMean: 'Say: He is Allah, the One.',
+  },
+  {
+    ar: 'اللَّهُ الصَّمَدُ',
+    bnPron: 'আল্লাহুস সামাদ।',
+    enPron: 'Allāhuṣ-ṣamad.',
+    bnMean: 'আল্লাহ অমুখাপেক্ষী, সকলেই তাঁর মুখাপেক্ষী।',
+    enMean: 'Allah, the Eternal Refuge, upon whom all depend.',
+  },
+  {
+    ar: 'لَمْ يَلِدْ وَلَمْ يُولَدْ',
+    bnPron: 'লাম ইয়ালিদ ওয়া লাম ইউলাদ।',
+    enPron: 'Lam yalid wa lam yūlad.',
+    bnMean: 'তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি।',
+    enMean: 'He neither begets nor is born.',
+  },
+  {
+    ar: 'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ',
+    bnPron: 'ওয়া লাম ইয়াকুল্লাহু কুফুওয়ান আহাদ।',
+    enPron: 'Wa lam yakul-lahū kufuwan aḥad.',
+    bnMean: 'এবং তাঁর সমতুল্য কেউ নেই।',
+    enMean: 'And there is none comparable to Him.',
+  },
+];
+

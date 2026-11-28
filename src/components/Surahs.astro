@@ -1,0 +1,54 @@
+---
+import { surahs } from "@/data/surahs";
+import { bismillah } from "@/data/recitations";
+import { checkIdFor } from "@/data/checklist";
+import { card, hide } from "@/lib/ui";
+import SectionHead from "@/components/SectionHead.astro";
+import Recitation from "@/components/Recitation.astro";
+import CardCheck from "@/components/CardCheck.astro";
+import Peek from "@/components/Peek.astro";
+---
+
+<section id="surahs" class="mt-11 scroll-mt-20" aria-labelledby="surahs-title" tabindex="-1">
+    <SectionHead id="surahs-title" badge="۞" title="Short Surahs" />
+    <p class={`mb-3.5 rounded-md border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground ${hide.instructions}`}>
+        Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them in the order they appear in the Quran.
+        Recite Bismillah before each one.
+    </p>
+    <Peek title="Show Bismillah">
+        <Recitation rec={bismillah} />
+    </Peek>
+    <div class="mt-3.5 grid gap-2.5">
+        {
+            surahs.map(s => (
+                <details
+                    class={`${card} group/surah scroll-mt-20 transition-colors target:border-ring has-[[data-check]:checked]:border-primary/40`}
+                    id={`surah-${s.id}`}
+                >
+                    <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3.5 hover:bg-accent/60 sm:px-6 sm:py-4 [&::-webkit-details-marker]:hidden">
+                        <span class="grid size-9 flex-none place-items-center rounded-md border bg-secondary text-sm font-semibold text-secondary-foreground tabular-nums group-has-[[data-check]:checked]/surah:border-primary group-has-[[data-check]:checked]/surah:bg-primary group-has-[[data-check]:checked]/surah:text-primary-foreground">
+                            {s.number}
+                        </span>
+                        <span class="flex flex-1 flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[1.05rem] font-semibold">
+                            <span>{s.name}</span>
+                        </span>
+                        <span class="text-[0.8rem] whitespace-nowrap text-muted-foreground max-[420px]:hidden">
+                            {s.recitations.length} verses
+                        </span>
+                        <svg class="text-muted-foreground transition-transform group-open/surah:rotate-90" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </summary>
+                    <div class="px-4 pb-4.5 sm:px-6 sm:pb-6">
+                        <CardCheck id={checkIdFor(`surah-${s.id}`)!} label={s.name} />
+                        <div class="mt-3 grid gap-3">
+                            {s.recitations.map(r => (
+                                <Recitation rec={r} />
+                            ))}
+                        </div>
+                    </div>
+                </details>
+            ))
+        }
+    </div>
+</section>
