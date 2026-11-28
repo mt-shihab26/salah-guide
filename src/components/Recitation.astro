@@ -146,7 +146,15 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
     import { t } from "@/lib/i18n";
     import { pick } from "@/lib/lang";
 
-    // Copy the Arabic text of a recitation, with a brief "Copied" confirmation.
+    document.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement).closest("[data-reveal]");
+        const rec = btn?.closest<HTMLElement>("[data-rec]");
+        if (!rec) return;
+        const revealed = !rec.hasAttribute("data-revealed");
+        rec.toggleAttribute("data-revealed", revealed);
+        btn!.setAttribute("aria-pressed", String(revealed));
+    });
+
     document.addEventListener("click", async (e) => {
         const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-copy-ar]");
         if (!btn) return;

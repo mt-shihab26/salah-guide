@@ -65,7 +65,6 @@ const { title, description } = Astro.props as TProps;
                         lang = /^bn\b/i.test(navigator.language || "") ? "bn" : "en";
                     d.setAttribute("data-ui-lang", lang);
                     d.lang = lang;
-                    // Preferences remembered on this device: practice mode and sidebar layout.
                     if (localStorage.getItem("salah:practice") === "1")
                         d.setAttribute("data-practice", "");
                     var c = JSON.parse(localStorage.getItem("salah:layout") || "{}");

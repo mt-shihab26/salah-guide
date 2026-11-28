@@ -17,7 +17,6 @@ const fard = (id: string, rakats: 2 | 3 | 4): TPrayPart => ({
     label: tf("{n} Fard", { n: rakats }),
 });
 
-/** Prayers offered in "Pray along", in the order of the day. */
 export const prayers: TPrayer[] = [
     { id: "fajr", name: t("Fajr"), parts: [sunnah("fajr-sunnah", 2), fard("fajr-fard", 2)] },
     {
@@ -58,7 +57,6 @@ export const prayers: TPrayer[] = [
 
 export type TPraySlot = { step: string; rakat: number | "first-sitting" | "final" | "after" };
 
-/** The ordered steps for a prayer of `rakats` rakats, skipping what does not apply. */
 export const sequenceFor = (rakats: number, kind: TPrayKind): TPraySlot[] => {
     const seq: TPraySlot[] = [];
     const add = (rakat: TPraySlot["rakat"], ...ids: string[]) =>

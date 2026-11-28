@@ -107,17 +107,15 @@ import T from "@/components/T.astro";
     const elsewhere = $<HTMLAnchorElement>("[data-review-elsewhere]");
 
     const onSurahs = location.pathname.startsWith("/surahs");
-    // The card on this page that holds an item's "Memorized" checkbox.
     const cardFor = (id: string) =>
         document
-            .querySelector(`main [data-check="${CSS.escape(id)}"]`)
+            .querySelector(`main [data-check="${CSS.escape(id)}"]:not([data-pray-source] *)`)
             ?.closest<HTMLElement>("article[id]") ?? null;
 
     let queue: string[] = [];
     let index = 0;
     let opener: HTMLElement | null = null;
 
-    // Checklist box and header dot
     const countEl = document.querySelector<HTMLElement>("[data-review-count]");
     const openBtn = document.querySelector<HTMLElement>("[data-review-open]");
     const dot = document.querySelector<HTMLElement>("[data-review-dot]");
@@ -221,7 +219,6 @@ import T from "@/components/T.astro";
     });
     renderSummary();
 
-    // Reopen after reload or from the other page: ?review, ?review=<item>, ?review=done
     const fromUrl = getParam("review");
     if (fromUrl !== null) open(null, fromUrl || null);
 </script>

@@ -76,12 +76,13 @@ import T from "@/components/T.astro";
     const checkLabel = $("[data-zen-check]");
     const checkInput = $<HTMLInputElement>("[data-zen-check-input]");
 
-    const cards = () => [...document.querySelectorAll<HTMLElement>("main article[id]")];
+    const cards = () => [
+        ...document.querySelectorAll<HTMLElement>("main article[id]:not([data-pray-source] *)"),
+    ];
     let ids: string[] = [];
     let index = -1;
     let opener: HTMLElement | null = null;
 
-    // The card's own "Memorized" checkbox on the page; the zen tick drives it so everything stays in sync.
     const pageCheck = () =>
         index < 0
             ? null
@@ -136,7 +137,6 @@ import T from "@/components/T.astro";
         check.click();
     });
 
-    // The card nearest the top of the screen, for the Z shortcut.
     const currentCard = () =>
         cards().find((c) => c.getBoundingClientRect().bottom > innerHeight * 0.25) ?? cards()[0];
 
@@ -193,7 +193,6 @@ import T from "@/components/T.astro";
         go(dx < 0 ? 1 : -1);
     });
 
-    // Keep the zen tick in sync if the checklist changes the same item, and the counter in the current language.
     document.addEventListener("change", (e) => {
         if (root.hidden || e.target === checkInput) return;
         const check = pageCheck();
@@ -201,7 +200,6 @@ import T from "@/components/T.astro";
     });
     document.addEventListener("langchange", () => !root.hidden && render());
 
-    // Reopen from a shared link: /salah?zen=sana
     const fromUrl = getParam("zen");
     if (fromUrl) open(fromUrl, null);
 </script>

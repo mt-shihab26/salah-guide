@@ -1,8 +1,3 @@
-/**
- * Prayer times calculated on the device (no network): University of Islamic Sciences, Karachi
- * (Fajr and Isha at 18°), Hanafi Asr (shadow = 2× height). Based on the PrayTimes.org formulas.
- */
-
 const rad = (d: number) => (d * Math.PI) / 180;
 const deg = (r: number) => (r * 180) / Math.PI;
 const fix = (a: number, b: number) => ((a % b) + b) % b;
@@ -64,7 +59,6 @@ export const prayerTimes = (date: Date, lat: number, lng: number): TPrayerTimes 
     };
 };
 
-/** Direction of the Kaaba from here, in degrees clockwise from true North. */
 export const qiblaBearing = (lat: number, lng: number) => {
     const kLat = rad(21.4225);
     const dLng = rad(39.8262 - lng);

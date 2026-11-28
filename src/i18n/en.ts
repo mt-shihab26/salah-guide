@@ -1,4 +1,3 @@
-/** Every interface sentence, in English. Add new sentences here first; bn.ts must then translate each one. */
 export const en = [
     "Salah Steps",
     "Every recitation of Salah, step by step",
@@ -232,10 +231,8 @@ export const en = [
     "Next",
     "Finish",
     "Close",
-    "Close pray along",
     "After-Salah adhkar",
     "Pray another",
-    "Use ← → or Space to move between steps, Esc to close.",
     "Interface language",
     "Zen mode",
     "Open in zen mode (Z)",

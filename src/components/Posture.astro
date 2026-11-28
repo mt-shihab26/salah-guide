@@ -8,7 +8,6 @@ type TProps = {
 };
 const { posture } = Astro.props as TProps;
 
-// Simple faceless line figures, side view facing right, on a 100×100 grid with the mat at y=94.
 const figures: Record<TPosture, { label: TL; head: [number, number]; lines: string[] }> = {
     standing: {
         label: t("Standing with hands folded"),

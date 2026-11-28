@@ -13,30 +13,38 @@ type TProps = {
     title: string;
     description: string;
     current: string;
+    sidebar?: boolean;
+    chrome?: boolean;
 };
-const { title, description, current } = Astro.props as TProps;
+const { title, description, current, sidebar = true, chrome = true } = Astro.props as TProps;
 ---
 
 <Base title={title} description={description}>
-    <Header current={current} />
+    {chrome && <Header current={current} sidebar={sidebar} />}
 
     <div
-        class="mx-auto max-w-[1280px] px-4 lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8 lg:px-6 lg:transition-[grid-template-columns] lg:duration-300 motion-reduce:transition-none lg:[[data-toc-collapsed]_&]:grid-cols-[3.25rem_minmax(0,1fr)]"
+        class:list={[
+            "mx-auto max-w-[1280px] px-4 lg:px-6",
+            sidebar &&
+                "lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8 lg:px-6 lg:transition-[grid-template-columns] lg:duration-300 motion-reduce:transition-none lg:[[data-toc-collapsed]_&]:grid-cols-[3.25rem_minmax(0,1fr)]",
+        ]}
         id="top"
     >
-        <Sidebar current={current} />
+        {sidebar && <Sidebar current={current} />}
 
         <main id="main" tabindex="-1" class="min-w-0 pb-12 outline-none lg:pb-16">
             <slot />
 
-            <footer class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-sm text-muted-foreground">
-                <p>
-                    <T t={t("May Allah accept your Salah.")} />
-                </p>
-                <a href="#top" class="font-medium no-underline hover:underline">
-                    <T t={t("Back to top ↑")} />
-                </a>
-            </footer>
+            {chrome && (
+                <footer class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-sm text-muted-foreground">
+                    <p>
+                        <T t={t("May Allah accept your Salah.")} />
+                    </p>
+                    <a href="#top" class="font-medium no-underline hover:underline">
+                        <T t={t("Back to top ↑")} />
+                    </a>
+                </footer>
+            )}
         </main>
     </div>
 
@@ -85,7 +93,6 @@ const { title, description, current } = Astro.props as TProps;
         }
     };
 
-    // Collapsed desktop sidebar is remembered on this device.
     const saveLayout = () => {
         try {
             const toc = root.hasAttribute("data-toc-collapsed");
@@ -153,7 +160,6 @@ const { title, description, current } = Astro.props as TProps;
     });
     sync();
 
-    // Reopen a drawer that was open before reload (?panel=checklist or ?panel=toc on phones)
     const openPanel = getParam("panel");
     const restorePanel = openPanel ? document.getElementById(openPanel) : null;
     const restoreTrigger = triggers.find((tr) => tr.dataset.drawerOpen === openPanel);

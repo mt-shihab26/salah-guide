@@ -1,5 +1,3 @@
-/** Page state kept in the URL (open views, current step) so a reload or shared link restores it. Settings never go here. */
-
 export const getParam = (name: string) => new URLSearchParams(location.search).get(name);
 
 export const setParams = (params: Record<string, string | null>) => {

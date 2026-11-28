@@ -4,3 +4,4 @@
 - Never write Bangla text in components, pages, layouts or data files (the recitation fields `bnPron` / `bnMean` are the only exception). Add every interface sentence in English to `src/i18n/en.ts`, its Bangla to `src/i18n/bn.ts` (type-checked to cover every key), and use it with `t("English sentence")` or `tf("… {n} …", { n })`.
 - State: preferences that should be the same on every page and visit (settings, language, theme, practice mode, sidebar collapsed/folded, memorization progress and its review schedule, saved location for prayer times) go in `localStorage`. Where the reader is right now (Pray along prayer and step, zen card, review item, open drawer, reading position `#step`) goes in the URL via `src/lib/url.ts`, so a reload or shared link restores it.
 - Use the `type` keyword for TypeScript types, never `interface` (e.g. `type TProps = { … };`).
+- Don't add comments to code. Only write one when the user asks for it.

@@ -55,16 +55,13 @@ export type TSurah = {
 export type TRefSource =
     "quran" | "bukhari" | "muslim" | "abudawud" | "tirmidhi" | "nasai" | "ibnmajah";
 
-/** A Quran verse (ref "2:255" or "1:1-7") or a Hadith (ref "834"). */
 export type TRef = {
     source: TRefSource;
     ref: string;
     grade?: "sahih" | "hasan" | "daif";
-    /** Shown on the live site only once a qualified scholar has checked it. */
     verified: boolean;
 };
 
-/** Where scholars differ, naming the Hanafi position the guide follows. */
 export type TRefNote = {
     text: TL;
     verified: boolean;

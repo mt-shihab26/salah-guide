@@ -140,7 +140,6 @@
     @apply supports-[not_selector(::-webkit-scrollbar)]:[scrollbar-width:thin] supports-[not_selector(::-webkit-scrollbar)]:[scrollbar-color:transparent_transparent] supports-[not_selector(::-webkit-scrollbar)]:hover:[scrollbar-color:var(--muted-foreground)_transparent] [&::-webkit-scrollbar]:size-2 [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-corner]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-transparent hover:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/60 [&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground [&::-webkit-scrollbar-track]:bg-transparent;
 }
 
-/* Practice mode: recitations are blurred until revealed */
 .reveal-btn {
     display: none;
 }
@@ -202,7 +201,6 @@
     }
 }
 
-/* Instant tooltips: data-tip="…" (below by default), data-tip-side="right" */
 [data-tip] {
     position: relative;
 }
@@ -246,7 +244,6 @@
     translate: none;
 }
 
-/* Motion — only for people who haven't asked for reduced motion. Opacity/transform only. */
 @media (prefers-reduced-motion: no-preference) {
     @keyframes fade-up {
         from {
@@ -282,12 +279,10 @@
         animation: glow-drift 14s ease-in-out infinite;
     }
 
-    /* Check marks pop when ticked */
     [data-pop] {
         animation: pop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1);
     }
 
-    /* Settings drawer: slides in from the right, like the checklist */
     #settings {
         transition:
             opacity 0.2s ease-out,
@@ -318,7 +313,6 @@
         }
     }
 
-    /* Scroll reveals — driven by scroll position on the compositor, no JS */
     @supports (animation-timeline: view()) {
         main article,
         main aside,
@@ -350,7 +344,6 @@
     }
 }
 
-/* Interface language: every UI string is rendered in both languages */
 html:not([data-ui-lang="bn"]) [data-l="bn"],
 html[data-ui-lang="bn"] [data-l="en"] {
     display: none !important;
@@ -360,7 +353,6 @@ html[data-ui-lang="bn"] [data-l="en"] {
     display: none !important;
 }
 
-/* Zen mode: one card, no card chrome, larger Arabic, nothing moving */
 [data-zen-card] > article {
     border: 0;
     background: transparent;

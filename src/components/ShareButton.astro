@@ -31,7 +31,6 @@ const { id } = Astro.props as TProps;
     import { t } from "@/lib/i18n";
     import { pick } from "@/lib/lang";
 
-    // Share a link straight to one card: the phone's share sheet, or copy the link.
     document.addEventListener("click", async (e) => {
         const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-share]");
         if (!btn) return;

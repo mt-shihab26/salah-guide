@@ -5,7 +5,6 @@ const root = document.documentElement;
 
 export const lang = (): TLang => (root.dataset.uiLang === "bn" ? "bn" : "en");
 
-/** Pick the string for the current interface language. */
 export const pick = (t: { en: string; bn: string }) => t[lang()];
 
 export const applyLang = () => {

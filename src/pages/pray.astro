@@ -1,0 +1,21 @@
+---
+import Page from "@/layouts/Page.astro";
+import PrayAlong from "@/components/PrayAlong.astro";
+import StepCard from "@/components/StepCard.astro";
+import { steps } from "@/data/steps";
+---
+
+<Page
+    title="Pray along — Salah Guide"
+    description="Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply."
+    current="pray"
+    sidebar={false}
+    chrome={false}
+>
+    <PrayAlong />
+    <div hidden data-pray-source>
+        {steps.map((s) => (
+            <StepCard step={s} />
+        ))}
+    </div>
+</Page>

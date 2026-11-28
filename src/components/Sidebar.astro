@@ -330,7 +330,6 @@ const railLink =
     );
     const railLinks = [...toc.querySelectorAll<HTMLAnchorElement>("[data-rail]")];
 
-    // Folded sections are remembered on this device.
     const GROUPS_KEY = "salah:toc-groups";
     let closed: string[] = [];
     try {
@@ -399,8 +398,6 @@ const railLink =
         .filter((el): el is HTMLElement => !!el);
     const visible = new Set<string>();
 
-    // The step being read is page state: /salah#sana. Only tracked once the reader scrolls,
-    // so a reload lands on the saved step before we start updating it.
     let userScrolled = false;
     const markScrolled = () => (userScrolled = true);
     ["wheel", "touchmove", "keydown"].forEach((type) =>

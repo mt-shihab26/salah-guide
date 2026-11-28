@@ -1,6 +1,3 @@
-/** Shared helpers for the full-screen views (Pray along, Zen mode). */
-
-/** A clean copy of a card on the page: no ids, checkboxes, zen buttons or "where next" links. */
 export const cloneCard = (id: string) => {
     const source = document.getElementById(id);
     if (!source) return document.createElement("div");
@@ -27,7 +24,6 @@ const requestWake = async () => {
     } catch {}
 };
 
-/** Keep the screen on while a full-screen view is open (re-requested when the tab returns). */
 export const keepAwake = (on: boolean) => {
     wakeWanted = on;
     if (on) requestWake();
@@ -40,7 +36,6 @@ document.addEventListener("visibilitychange", () => {
     if (wakeWanted && document.visibilityState === "visible") requestWake();
 });
 
-/** Show `panel` above the page: lock scroll and make everything else inert. */
 export const lockPage = (panel: HTMLElement, on: boolean) => {
     document.body.style.overflow = on ? "hidden" : "";
     for (const el of document.body.children) {

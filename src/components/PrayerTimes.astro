@@ -237,7 +237,6 @@ const pin =
         } catch {}
     };
 
-    // Place name from coordinates, in both languages (needs the network; falls back to coordinates).
     const lookupName = async (lat: number, lng: number) => {
         const get = async (l: "en" | "bn") => {
             const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=${l}`;
@@ -278,7 +277,6 @@ const pin =
             $<HTMLElement>(sel).hidden = !!loc;
         if (!loc) return;
 
-        // Location
         $<HTMLElement>("[data-loc-name]").textContent = loc.name
             ? pick(loc.name)
             : pick(t("Unknown place"));
@@ -291,7 +289,6 @@ const pin =
             ? pick(tf("Accurate to about {m} m", { m: Math.round(loc.acc) }))
             : "";
 
-        // Times
         const now = new Date();
         const times = prayerTimes(now, loc.lat, loc.lng);
         const fmt = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" });
@@ -317,7 +314,6 @@ const pin =
             } else left.textContent = "";
         }
 
-        // Qibla
         bearing = qiblaBearing(loc.lat, loc.lng);
         $<HTMLElement>("[data-qibla-deg]").textContent = pick(
             tf("{deg}° from North", { deg: Math.round(bearing) }),
@@ -351,7 +347,6 @@ const pin =
 
     $$<HTMLElement>("[data-times-locate]").forEach((b) => b.addEventListener("click", locate));
 
-    // Live compass on phones (iOS asks for permission first).
     type TOrientation = DeviceOrientationEvent & { webkitCompassHeading?: number };
     const onOrient = (e: Event) => {
         const o = e as TOrientation;

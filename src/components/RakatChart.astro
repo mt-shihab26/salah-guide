@@ -60,15 +60,10 @@ import { btnPrimary } from "@/lib/ui";
             )}
         />
     </p>
-    <button
-        type="button"
-        class={`${btnPrimary} mt-4 min-h-11 px-6 print:hidden`}
-        data-pray-open
-        aria-haspopup="dialog"
-    >
+    <a class={`${btnPrimary} mt-4 min-h-11 px-6 print:hidden`} href="/pray">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
             <path d="M8 5v14l11-7z" fill="currentColor"></path>
         </svg>
         <T t={t("Pray along")} />
-    </button>
+    </a>
 </section>

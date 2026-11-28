@@ -1,13 +1,6 @@
 import { t } from "@/lib/i18n";
 import type { TRef, TRefSource, TStepRefs } from "@/types/salah";
 
-/**
- * Sources for each step, keyed by step id.
- *
- * REVIEW RULE: every reference and note starts as `verified: false` and is hidden on the live site.
- * A qualified scholar checks each one against the original and sets `verified: true` before it goes live.
- * Unverified entries are shown in the dev server with a "Needs review" badge.
- */
 const q = (ref: string): TRef => ({ source: "quran", ref, verified: false });
 const h = (source: Exclude<TRefSource, "quran">, ref: string): TRef => ({
     source,
@@ -78,7 +71,6 @@ export const stepRefs: Record<string, TStepRefs> = {
     "ayatul-kursi": { refs: [q("2:255")] },
 };
 
-/** Link to the original text. */
 export const refUrl = (r: TRef) => {
     if (r.source === "quran") {
         const [surah, verses] = r.ref.split(":");

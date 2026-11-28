@@ -494,7 +494,6 @@ const switchTrack =
     apply();
     document.addEventListener("langchange", syncControls);
 
-    // Interface language (also switchable from the header button)
     const langInputs = [...dialog.querySelectorAll<HTMLInputElement>('input[name="ui-lang"]')];
     const syncLang = () => langInputs.forEach((i) => (i.checked = i.value === lang()));
     langInputs.forEach((i) =>
@@ -503,7 +502,6 @@ const switchTrack =
     document.addEventListener("langchange", syncLang);
     syncLang();
 
-    // Install & offline status
     const offlineDot = dialog.querySelector<HTMLElement>("[data-offline-dot]")!;
     const offlinePending = dialog.querySelector<HTMLElement>("[data-offline-pending]")!;
     const offlineReady = dialog.querySelector<HTMLElement>("[data-offline-ready]")!;

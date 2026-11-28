@@ -7,7 +7,6 @@ const CONTINUE = t("Continue");
 const REVIEW = t("Review from the start");
 const START = t("Start learning");
 
-/** Turn the hero's "Start learning" button into "Continue: <next item>". */
 export const initContinue = () => {
     const link = document.querySelector<HTMLAnchorElement>("[data-continue]");
     const label = link?.querySelector<HTMLElement>("[data-continue-label]");

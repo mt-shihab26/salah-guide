@@ -10,7 +10,6 @@ type TProps = {
 };
 const { refs = [], notes = [] } = Astro.props as TProps;
 
-// Only scholar-checked sources go live; the dev server also shows drafts, marked for review.
 const visible = <X extends { verified: boolean }>(x: X) => x.verified || import.meta.env.DEV;
 const shownRefs = refs.filter(visible);
 const shownNotes = notes.filter(visible);

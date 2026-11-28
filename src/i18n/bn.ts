@@ -1,9 +1,7 @@
 import type { TKey } from "@/i18n/en";
 
-/** Bangla digits, used when filling numbers into Bangla sentences. */
 export const bnDigits = "০১২৩৪৫৬৭৮৯";
 
-/** Bangla for every interface sentence. The key is the English sentence. */
 export const bn = {
     "Salah Steps": "নামাজের ধাপ",
     "Every recitation of Salah, step by step": "নামাজের প্রতিটি তিলাওয়াত, ধাপে ধাপে",
@@ -268,11 +266,8 @@ export const bn = {
     Next: "পরবর্তী",
     Finish: "শেষ করুন",
     Close: "বন্ধ করুন",
-    "Close pray along": "নামাজ অনুসরণ বন্ধ করুন",
     "After-Salah adhkar": "নামাজের পরের জিকির",
     "Pray another": "আরেকটি নামাজ",
-    "Use ← → or Space to move between steps, Esc to close.":
-        "ধাপ বদলাতে ← → বা Space, বন্ধ করতে Esc চাপুন।",
     "Interface language": "ইন্টারফেসের ভাষা",
     "Zen mode": "মনোযোগ মোড",
     "Open in zen mode (Z)": "মনোযোগ মোডে খুলুন (Z)",

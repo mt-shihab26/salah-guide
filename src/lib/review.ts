@@ -1,7 +1,4 @@
-/** Spaced repetition for memorized items: each item comes back after growing gaps. Stored on this device. */
-
 const KEY = "salah:review";
-/** Days until the next review, by stage. */
 export const INTERVALS = [1, 3, 7, 14, 30, 60];
 
 type TEntry = { stage: number; due: string };
@@ -28,7 +25,6 @@ const save = (s: TSchedule) => {
     document.dispatchEvent(new CustomEvent("reviewchange"));
 };
 
-/** Items ticked as memorized, from the checklist store. */
 export const memorized = (): Set<string> => {
     try {
         return new Set(JSON.parse(localStorage.getItem("salah:checklist") || "{}").ids ?? []);
@@ -37,7 +33,6 @@ export const memorized = (): Set<string> => {
     }
 };
 
-/** Keep the schedule in line with the checklist: new ticks come back tomorrow, unticked items are dropped. */
 export const syncSchedule = () => {
     const done = memorized();
     const s = load();
@@ -57,7 +52,6 @@ export const syncSchedule = () => {
     if (changed) save(s);
 };
 
-/** Memorized items due today or earlier, oldest first. */
 export const dueIds = (): string[] => {
     const today = day();
     const s = load();
@@ -67,7 +61,6 @@ export const dueIds = (): string[] => {
         .map(([id]) => id);
 };
 
-/** Record a review: remembered moves to a longer gap, forgotten starts again tomorrow. */
 export const grade = (id: string, remembered: boolean) => {
     const s = load();
     const stage = remembered ? Math.min((s[id]?.stage ?? 0) + 1, INTERVALS.length - 1) : 0;

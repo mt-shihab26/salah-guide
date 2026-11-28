@@ -8,8 +8,9 @@ import { t, ariaL } from "@/lib/i18n";
 
 type TProps = {
     current: string;
+    sidebar?: boolean;
 };
-const { current } = Astro.props as TProps;
+const { current, sidebar = true } = Astro.props as TProps;
 
 const ids = checklist.flatMap((g) => g.items.map((it) => it.id));
 const prayBtn =
@@ -19,27 +20,29 @@ const prayBtn =
 <header class="sticky top-0 z-30 h-15 border-b bg-background/85 backdrop-blur-md transition-transform duration-300 motion-reduce:transition-none [[data-header-hidden]_&]:-translate-y-full print:hidden">
     <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-3 px-4 lg:px-6">
         <div class="flex min-w-0 items-center gap-1">
-            <button
-                class={`${iconBtn} lg:hidden`}
-                type="button"
-                data-drawer-open="toc"
-                aria-controls="toc"
-                aria-expanded="false"
-                {...ariaL(t("Toggle sidebar"))}
-            >
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-                    <rect
-                        x="3"
-                        y="3"
-                        width="18"
-                        height="18"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    ></rect>
-                    <path d="M9 3v18" stroke="currentColor" stroke-width="2"></path>
-                </svg>
-            </button>
+            {sidebar && (
+                <button
+                    class={`${iconBtn} lg:hidden`}
+                    type="button"
+                    data-drawer-open="toc"
+                    aria-controls="toc"
+                    aria-expanded="false"
+                    {...ariaL(t("Toggle sidebar"))}
+                >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                        <rect
+                            x="3"
+                            y="3"
+                            width="18"
+                            height="18"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        />
+                        <path d="M9 3v18" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </button>
+            )}
             <a
                 class="flex min-w-0 items-center gap-2.5 text-foreground no-underline"
                 href="/salah"
@@ -195,25 +198,14 @@ const prayBtn =
                     <T t={t("Settings")} />
                 </span>
             </button>
-            {current === "salah" ? (
-                <button type="button" data-pray-open aria-haspopup="dialog" class={prayBtn}>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-                        <path d="M8 5v14l11-7z" fill="currentColor" />
-                    </svg>
-                    <span class="max-[640px]:sr-only">
-                        <T t={t("Pray along")} />
-                    </span>
-                </button>
-            ) : (
-                <a href="/salah?pray" class={prayBtn}>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-                        <path d="M8 5v14l11-7z" fill="currentColor" />
-                    </svg>
-                    <span class="max-[640px]:sr-only">
-                        <T t={t("Pray along")} />
-                    </span>
-                </a>
-            )}
+            <a href="/pray" class={prayBtn} aria-current={current === "pray" ? "page" : undefined}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                    <path d="M8 5v14l11-7z" fill="currentColor" />
+                </svg>
+                <span class="max-[640px]:sr-only">
+                    <T t={t("Pray along")} />
+                </span>
+            </a>
         </div>
     </div>
     <span
@@ -256,7 +248,6 @@ const prayBtn =
     });
     update();
 
-    // Practice mode: blur every recitation until the reader taps it.
     const practiceBtn = document.querySelector<HTMLButtonElement>("[data-practice-toggle]")!;
 
     const setRevealed = (rec: HTMLElement, revealed: boolean) => {
@@ -279,13 +270,6 @@ const prayBtn =
     practiceBtn.addEventListener("click", () => setPractice(!root.hasAttribute("data-practice")));
     practiceBtn.setAttribute("aria-pressed", String(root.hasAttribute("data-practice")));
 
-    document.addEventListener("click", (e) => {
-        const btn = (e.target as HTMLElement).closest("[data-reveal]");
-        const rec = btn?.closest<HTMLElement>("[data-rec]");
-        if (rec) setRevealed(rec, !rec.hasAttribute("data-revealed"));
-    });
-
-    // Keyboard: J / K jump to next / previous card, P toggles practice mode.
     document.addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const t = e.target as HTMLElement;
@@ -297,21 +281,22 @@ const prayBtn =
         }
         if (key !== "j" && key !== "k") return;
         if (document.querySelector("[role=dialog]:not([hidden])")) return;
-        const cards = [...document.querySelectorAll<HTMLElement>("main article[id], #rakats")];
+        const cards = [
+            ...document.querySelectorAll<HTMLElement>(
+                "main article[id]:not([data-pray-source] *), #rakats",
+            ),
+        ];
         if (!cards.length) return;
-        // Where a card's top lands after scrollIntoView: scroll-padding (html) + scroll-margin (card).
         const offsetOf = (el: HTMLElement) =>
             (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) +
             (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
         const tops = cards.map((c) => c.getBoundingClientRect().top - offsetOf(c));
-        // Index of the first card that starts below the reading line.
         const idx = tops.findIndex((t) => t > 4);
         const next = idx === -1 ? cards.length : idx;
         let target: HTMLElement | undefined;
         if (key === "j") target = cards[next];
         else {
             const cur = next - 1;
-            // Mid-way through a card: go back to its start; otherwise go to the previous card.
             target = cur >= 0 && tops[cur] < -4 ? cards[cur] : cards[Math.max(0, cur - 1)];
         }
         if (!target) return;

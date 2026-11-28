@@ -47,7 +47,6 @@ export default defineConfig({
             },
             generateSW: {
                 globPatterns: ["**/*.{html,js,css,svg,png,woff2}"],
-                // Font files for alphabets the site never shows: the browser never loads them.
                 globIgnores: ["**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2"],
                 navigateFallback: "/salah",
             },
