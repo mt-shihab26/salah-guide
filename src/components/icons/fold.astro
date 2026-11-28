@@ -1,10 +1,10 @@
 ---
-import Icon from "@/components/elements/icons/icon.astro";
+import Icon from "@/components/icons/icon.astro";
 import type { TIconProps } from "@/types/icon";
 
 const props = Astro.props as TIconProps;
 ---
 
 <Icon {...props}>
-    <path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" />
+    <path data-fold-icon d="M7 20l5-5 5 5M7 4l5 5 5-5" />
 </Icon>

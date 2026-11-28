@@ -7,4 +7,4 @@
 - Don't add comments to code. Only write one when the user asks for it.
 - Name every file in kebab-case (e.g. `step-card.astro`, `prayer-times.ts`).
 - Components used by one page go in `src/components/screens/<page>/`; shared ones go in `src/components/elements/`.
-- Never write inline SVG icons. Each icon is its own component in `src/components/elements/icons/` (built on `icon.astro`); import it as `IconName`.
+- Never write inline SVG icons. Each icon is its own component in `src/components/icons/` (built on `icon.astro`); import it as `IconName`.
