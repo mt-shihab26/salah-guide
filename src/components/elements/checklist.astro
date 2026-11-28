@@ -1,18 +1,17 @@
 ---
-import { IconChevronRight, IconClose, IconHistory, IconReset } from "@/components/icons";
-
 import { checklist } from "@/data/checklist";
-
 import { btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
+import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
 
 import { CheckBox, T } from "@/components/elements";
-
-import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
+import { IconChevronRight, IconClose, IconHistory, IconReset } from "@/components/icons";
 
 type TProps = {
     home: string;
 };
+
 const { home } = Astro.props as TProps;
+
 const lang = langOf(Astro.url);
 const ids = checklist.flatMap((g) => g.items.map((it) => it.id));
 const total = ids.length;
@@ -25,7 +24,7 @@ const total = ids.length;
     tabindex="-1"
     data-drawer
     data-drawer-media="not all"
-    class="invisible fixed inset-y-0 right-0 z-50 flex w-[min(22rem,90vw)] translate-x-full flex-col border-l border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg outline-none transition-[translate,visibility] duration-250 data-[open]:visible data-[open]:translate-x-0 print:hidden"
+    class="invisible fixed inset-y-0 right-0 z-50 flex w-[min(22rem,90vw)] translate-x-full flex-col border-l border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground shadow-lg outline-none transition-[translate,visibility] duration-250 data-open:visible data-open:translate-x-0 print:hidden"
 >
     <div class="flex min-h-15 items-center justify-between gap-2 border-b border-sidebar-border pr-2 pl-4">
         <h2 id="checklist-title" class="text-sm font-semibold">

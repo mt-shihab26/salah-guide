@@ -10,19 +10,17 @@ import {
 } from "@/components/icons";
 
 import { checklist } from "@/data/checklist";
-
 import { btnOutline, iconBtn } from "@/lib/ui";
+import { pages } from "@/data/pages";
+import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
 
 import { LangMenu, Logo, T } from "@/components/elements";
-
-import { pages } from "@/data/pages";
-
-import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
 
 type TProps = {
     current: string;
     sidebar?: boolean;
 };
+
 const { current, sidebar = true } = Astro.props as TProps;
 
 const lang = langOf(Astro.url);
@@ -32,8 +30,8 @@ const prayBtn =
     "inline-flex min-h-10 cursor-pointer items-center gap-2 border border-transparent bg-primary px-3.5 text-sm font-semibold text-primary-foreground no-underline shadow-xs transition-[background-color,scale] duration-150 hover:bg-primary/90 active:scale-[0.97] max-[640px]:w-10 max-[640px]:justify-center max-[640px]:px-0";
 ---
 
-<header class="sticky top-0 z-30 h-15 border-b bg-background/85 backdrop-blur-md transition-transform duration-300 motion-reduce:transition-none [[data-header-hidden]_&]:-translate-y-full print:hidden">
-    <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-3 px-4 lg:px-6">
+<header class="sticky top-0 z-30 h-15 border-b bg-background/85 backdrop-blur-md transition-transform duration-300 motion-reduce:transition-none in-data-header-hidden:-translate-y-full print:hidden">
+    <div class="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 lg:px-6">
         <div class="flex min-w-0 items-center gap-1">
             {sidebar && (
                 <button
@@ -148,7 +146,7 @@ const prayBtn =
                 aria-current={current === "pray" ? "page" : undefined}
             >
                 <IconPlay />
-                <span class="max-[640px]:sr-only">
+                <span class="max-sm:sr-only">
                     <T t={t("Pray along")} />
                 </span>
             </a>
@@ -156,7 +154,7 @@ const prayBtn =
     </div>
     <span
         aria-hidden="true"
-        class="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-[var(--read,0)] bg-primary"
+        class="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-(--read,0) bg-primary"
         data-read-progress
     ></span>
 </header>
