@@ -49,13 +49,15 @@ const svg = (title: string, sub: string, brand: string, font: string) => `
 
 const dir = join(tmpdir(), "salah-og");
 mkdirSync(dir, { recursive: true });
+const outDir = "public/og";
+mkdirSync(outDir, { recursive: true });
 for (const p of pages) {
     for (const lang of ["en", "bn"] as const) {
         const pick = (k: TKey) => (lang === "bn" ? bn[k] : k);
         const font = lang === "bn" ? "Noto Sans Bengali, Noto Sans" : "Noto Sans";
         const src = join(dir, `${p.id}-${lang}.svg`);
         writeFileSync(src, svg(pick(p.title), pick(p.sub), pick("Salah Guide"), font));
-        const out = `public/og/${p.id}-${lang}.png`;
+        const out = join(outDir, `${p.id}-${lang}.png`);
         const res = Bun.spawnSync(["rsvg-convert", "-w", "1200", "-h", "630", "-o", out, src]);
         if (res.exitCode !== 0) throw new Error(res.stderr.toString());
         console.log(out);
