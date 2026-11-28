@@ -206,6 +206,8 @@ const prayBtn =
 </header>
 
 <script>
+    import { setParams } from "@/lib/url";
+
     const root = document.documentElement;
     let lastY = scrollY;
     let ticking = false;
@@ -239,7 +241,6 @@ const prayBtn =
     update();
 
     // Practice mode: blur every recitation until the reader taps it.
-    const PRACTICE_KEY = "salah:practice";
     const practiceBtn = document.querySelector<HTMLButtonElement>("[data-practice-toggle]")!;
 
     const setRevealed = (rec: HTMLElement, revealed: boolean) => {
@@ -254,9 +255,7 @@ const prayBtn =
         document
             .querySelectorAll<HTMLElement>("[data-rec][data-revealed]")
             .forEach((r) => setRevealed(r, false));
-        try {
-            localStorage.setItem(PRACTICE_KEY, on ? "1" : "0");
-        } catch {}
+        setParams({ practice: on ? "" : null });
     };
 
     practiceBtn.addEventListener("click", () => setPractice(!root.hasAttribute("data-practice")));

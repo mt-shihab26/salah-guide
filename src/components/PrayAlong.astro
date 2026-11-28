@@ -173,6 +173,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     import { t, tf } from "@/lib/i18n";
     import { pick } from "@/lib/lang";
     import { cloneCard, keepAwake, lockPage } from "@/lib/overlay";
+    import { getParam, setParams } from "@/lib/url";
 
     const root = document.getElementById("pray")!;
     document.body.append(root);
@@ -197,6 +198,17 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     let view: keyof typeof views = "pick";
     let name: { en: string; bn: string } | null = null;
     let opener: HTMLElement | null = null;
+    let partId: string | null = null;
+    let inAfter = false;
+
+    // URL: ?pray (picker), ?pray=<part>&step=<n>, step=done, step=after-<n>
+    const syncUrl = () => {
+        if (root.hidden) return setParams({ pray: null, step: null });
+        let step: string | null = null;
+        if (view === "done") step = "done";
+        else if (view === "step") step = inAfter ? `after-${index + 1}` : String(index + 1);
+        setParams({ pray: partId ?? "", step });
+    };
 
     const show = (v: keyof typeof views) => {
         view = v;
@@ -204,6 +216,14 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         nav.hidden = v !== "step";
         scroller.scrollTop = 0;
         renderChrome();
+        syncUrl();
+    };
+
+    const toPicker = () => {
+        partId = null;
+        name = null;
+        inAfter = false;
+        show("pick");
     };
 
     const phaseText = (slot: TPraySlot) => {
@@ -236,10 +256,8 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     const go = (delta: number) => {
         if (view !== "step") return;
         const next = index + delta;
-        if (next < 0) return show("pick");
-        if (next >= seq.length) {
-            return seq[0]?.rakat === "after" ? close() : show("done");
-        }
+        if (next < 0) return inAfter ? show("done") : toPicker();
+        if (next >= seq.length) return inAfter ? close() : show("done");
         index = next;
         renderStep();
     };
@@ -248,14 +266,14 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         opener = trigger;
         root.hidden = false;
         lockPage(root, true);
-        name = null;
-        show("pick");
+        toPicker();
         keepAwake(true);
         root.querySelector<HTMLElement>("[data-pray-start]")?.focus();
     };
 
     const close = () => {
         root.hidden = true;
+        syncUrl();
         lockPage(root, false);
         keepAwake(false);
         opener?.focus();
@@ -265,6 +283,8 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         rakats = Number(btn.dataset.rakats);
         seq = sequenceFor(rakats, btn.dataset.kind as TPrayKind);
         name = { en: btn.dataset.nameEn!, bn: btn.dataset.nameBn! };
+        partId = btn.dataset.prayStart!;
+        inAfter = false;
         index = 0;
         renderStep();
         root.querySelector<HTMLElement>("[data-pray-next]")?.focus();
@@ -280,9 +300,10 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         if (target.closest("[data-pray-close]")) return close();
         if (target.closest("[data-pray-next]")) return go(1);
         if (target.closest("[data-pray-prev]")) return go(-1);
-        if (target.closest("[data-pray-again]")) return show("pick");
+        if (target.closest("[data-pray-again]")) return toPicker();
         if (target.closest("[data-pray-after]")) {
             seq = afterSalah;
+            inAfter = true;
             index = 0;
             renderStep();
         }
@@ -328,16 +349,25 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
 
     document.addEventListener("langchange", renderChrome);
 
-    // Opened from another page via /salah?pray
-    const params = new URLSearchParams(location.search);
-    if (params.has("pray")) {
-        params.delete("pray");
-        const query = params.toString();
-        history.replaceState(
-            null,
-            "",
-            `${location.pathname}${query ? `?${query}` : ""}${location.hash}`,
-        );
+    // Restore from the URL: reload, shared link, or the header link from another page (/salah?pray)
+    const restore = () => {
+        const part = getParam("pray");
+        const step = getParam("step") ?? "1";
+        if (part === null) return;
         open(null);
-    }
+        const btn = part
+            ? root.querySelector<HTMLElement>(`[data-pray-start="${CSS.escape(part)}"]`)
+            : null;
+        if (!btn) return;
+        start(btn);
+        if (step === "done") return show("done");
+        if (step.startsWith("after-")) {
+            seq = afterSalah;
+            inAfter = true;
+        }
+        const n = Number.parseInt(step.replace("after-", ""), 10);
+        index = Math.min(Math.max((Number.isNaN(n) ? 1 : n) - 1, 0), seq.length - 1);
+        renderStep();
+    };
+    restore();
 </script>

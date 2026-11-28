@@ -58,16 +58,18 @@ const { title, description } = Astro.props as TProps;
                     );
                     if (s.ar) d.style.setProperty("--ar-scale", s.ar / 100);
                     if (s.tx) d.style.setProperty("--tx-scale", s.tx / 100);
-                    if (localStorage.getItem("salah:practice") === "1")
-                        d.setAttribute("data-practice", "");
                     var lang = localStorage.getItem("salah:lang");
                     if (lang !== "bn" && lang !== "en")
                         lang = /^bn\b/i.test(navigator.language || "") ? "bn" : "en";
                     d.setAttribute("data-ui-lang", lang);
                     d.lang = lang;
-                    var c = JSON.parse(localStorage.getItem("salah:layout") || "{}");
-                    for (var p in c)
-                        if (c[p] === true) d.setAttribute("data-" + p + "-collapsed", "");
+                    // Page state lives in the URL (settings stay in localStorage above).
+                    var q = new URLSearchParams(location.search);
+                    if (q.has("practice")) d.setAttribute("data-practice", "");
+                    if (q.get("sidebar") === "collapsed") d.setAttribute("data-toc-collapsed", "");
+                    ["salah:practice", "salah:layout", "salah:toc-groups"].forEach(function (k) {
+                        localStorage.removeItem(k);
+                    });
                 } catch (e) {}
             })();
         </script>

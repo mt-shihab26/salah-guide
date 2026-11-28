@@ -65,6 +65,7 @@ import T from "@/components/T.astro";
     import { tf } from "@/lib/i18n";
     import { pick } from "@/lib/lang";
     import { cloneCard, keepAwake, lockPage } from "@/lib/overlay";
+    import { getParam, setParams } from "@/lib/url";
 
     const root = document.getElementById("zen")!;
     document.body.append(root);
@@ -86,12 +87,7 @@ import T from "@/components/T.astro";
             ? null
             : document.getElementById(ids[index])?.querySelector<HTMLInputElement>("[data-check]");
 
-    const setUrl = (id: string | null) => {
-        const url = new URL(location.href);
-        if (id) url.searchParams.set("zen", id);
-        else url.searchParams.delete("zen");
-        history.replaceState(null, "", url);
-    };
+    const setUrl = (id: string | null) => setParams({ zen: id });
 
     const render = () => {
         const id = ids[index];
@@ -206,6 +202,6 @@ import T from "@/components/T.astro";
     document.addEventListener("langchange", () => !root.hidden && render());
 
     // Reopen from a shared link: /salah?zen=sana
-    const fromUrl = new URLSearchParams(location.search).get("zen");
+    const fromUrl = getParam("zen");
     if (fromUrl) open(fromUrl, null);
 </script>

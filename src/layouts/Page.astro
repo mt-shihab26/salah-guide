@@ -61,7 +61,8 @@ const { title, description, current } = Astro.props as TProps;
 </Base>
 
 <script>
-    const LAYOUT_KEY = "salah:layout";
+    import { getParam, setParams } from "@/lib/url";
+
     const root = document.documentElement;
     const backdrop = document.querySelector<HTMLElement>("[data-drawer-backdrop]")!;
     const triggers = [...document.querySelectorAll<HTMLElement>("[data-drawer-open]")];
@@ -81,11 +82,9 @@ const { title, description, current } = Astro.props as TProps;
         }
     };
 
+    // Collapsed desktop sidebar is page state: ?sidebar=collapsed
     const saveLayout = () => {
-        const state = Object.fromEntries(panels.map((p) => [p.id, root.hasAttribute(attrOf(p))]));
-        try {
-            localStorage.setItem(LAYOUT_KEY, JSON.stringify(state));
-        } catch {}
+        setParams({ sidebar: root.hasAttribute("data-toc-collapsed") ? "collapsed" : null });
     };
 
     const setCollapsed = (panel: HTMLElement, collapsed: boolean) => {
@@ -103,6 +102,7 @@ const { title, description, current } = Astro.props as TProps;
         backdrop.hidden = true;
         document.body.style.overflow = "";
         sync();
+        setParams({ panel: null });
         if (returnFocus) trigger.focus();
     };
 
@@ -114,6 +114,7 @@ const { title, description, current } = Astro.props as TProps;
         requestAnimationFrame(() => backdrop.setAttribute("data-open", ""));
         document.body.style.overflow = "hidden";
         sync();
+        setParams({ panel: panel.id });
         panel.querySelector<HTMLElement>("a[aria-current]")?.scrollIntoView({ block: "center" });
         panel.querySelector<HTMLElement>("[data-drawer-close]")?.focus();
     };
@@ -145,6 +146,15 @@ const { title, description, current } = Astro.props as TProps;
         if (e.key === "Escape") close();
     });
     sync();
+
+    // Reopen a drawer that was open before reload (?panel=checklist or ?panel=toc on phones)
+    const openPanel = getParam("panel");
+    const restorePanel = openPanel ? document.getElementById(openPanel) : null;
+    const restoreTrigger = triggers.find((tr) => tr.dataset.drawerOpen === openPanel);
+    if (restorePanel?.hasAttribute("data-drawer") && restoreTrigger) {
+        if (isDesktop(restorePanel)) setParams({ panel: null });
+        else open(restorePanel, restoreTrigger);
+    }
 
     document.addEventListener("click", (e) => {
         const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
