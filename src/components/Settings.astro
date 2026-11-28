@@ -22,6 +22,10 @@ const extras = [
         sub: t("“Say Allahu Akbar and bow down”"),
     },
 ];
+const uiLangs = [
+    { id: "en", label: "English" },
+    { id: "bn", label: t("Bangla").bn },
+];
 const themes = ["system", "light", "dark"];
 const themeLabels: Record<string, ReturnType<typeof L>> = {
     system: t("System"),
@@ -65,6 +69,31 @@ const switchTrack =
                 </svg>
             </button>
         </header>
+
+        <fieldset class={group}>
+            <legend class={legend}>
+                <T t={t("Interface language")} />
+            </legend>
+            <div class="grid grid-cols-2 gap-1 bg-muted p-1">
+                {uiLangs.map((l) => (
+                    <label class="relative">
+                        <input
+                            type="radio"
+                            name="ui-lang"
+                            value={l.id}
+                            checked={l.id === "en"}
+                            class="peer absolute inset-0 m-0 cursor-pointer opacity-0"
+                        />
+                        <span
+                            lang={l.id}
+                            class="pointer-events-none grid min-h-9 place-items-center text-sm font-medium text-muted-foreground peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-ring"
+                        >
+                            {l.label}
+                        </span>
+                    </label>
+                ))}
+            </div>
+        </fieldset>
 
         <fieldset class={group}>
             <legend class={legend}>
@@ -278,7 +307,7 @@ const switchTrack =
 </dialog>
 
 <script>
-    import { pick } from "@/lib/lang";
+    import { lang, pick, setLang, type TLang } from "@/lib/lang";
     import { t } from "@/lib/i18n";
     import type { TLayerKey, TSettings, TTheme } from "@/types/settings";
 
@@ -426,6 +455,15 @@ const switchTrack =
 
     apply();
     document.addEventListener("langchange", syncControls);
+
+    // Interface language (also switchable from the header button)
+    const langInputs = [...dialog.querySelectorAll<HTMLInputElement>('input[name="ui-lang"]')];
+    const syncLang = () => langInputs.forEach((i) => (i.checked = i.value === lang()));
+    langInputs.forEach((i) =>
+        i.addEventListener("change", () => i.checked && setLang(i.value as TLang)),
+    );
+    document.addEventListener("langchange", syncLang);
+    syncLang();
 
     // Install & offline status
     const offlineDot = dialog.querySelector<HTMLElement>("[data-offline-dot]")!;

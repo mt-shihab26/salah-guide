@@ -274,4 +274,5 @@ export const bn = {
     "Pray another": "আরেকটি নামাজ",
     "Use ← → or Space to move between steps, Esc to close.":
         "ধাপ বদলাতে ← → বা Space, বন্ধ করতে Esc চাপুন।",
+    "Interface language": "ইন্টারফেসের ভাষা",
 } satisfies Record<TKey, string>;

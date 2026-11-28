@@ -237,6 +237,7 @@ export const en = [
     "After-Salah adhkar",
     "Pray another",
     "Use ← → or Space to move between steps, Esc to close.",
+    "Interface language",
 ] as const;
 
 export type TKey = (typeof en)[number];

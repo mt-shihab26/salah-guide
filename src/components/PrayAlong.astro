@@ -359,4 +359,17 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         if (!root.hidden && document.visibilityState === "visible") keepAwake();
     });
     document.addEventListener("langchange", renderChrome);
+
+    // Opened from another page via /salah?pray
+    const params = new URLSearchParams(location.search);
+    if (params.has("pray")) {
+        params.delete("pray");
+        const query = params.toString();
+        history.replaceState(
+            null,
+            "",
+            `${location.pathname}${query ? `?${query}` : ""}${location.hash}`,
+        );
+        open(null);
+    }
 </script>
