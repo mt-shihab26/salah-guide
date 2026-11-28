@@ -71,6 +71,8 @@ const CurrentFlag = current.flag;
         const list = menu.querySelector<HTMLElement>("ul")!;
         const options = [...menu.querySelectorAll<HTMLAnchorElement>("[data-lang-option]")];
 
+        const isOpen = () => trigger.getAttribute("aria-expanded") === "true";
+
         const setOpen = (open: boolean, focus = false) => {
             list.hidden = !open;
             trigger.setAttribute("aria-expanded", String(open));
@@ -78,7 +80,7 @@ const CurrentFlag = current.flag;
                 (options.find((o) => o.hasAttribute("aria-current")) ?? options[0]).focus();
         };
 
-        trigger.addEventListener("click", () => setOpen(list.hidden, true));
+        trigger.addEventListener("click", () => setOpen(!isOpen(), true));
         trigger.addEventListener("keydown", (e) => {
             if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
             e.preventDefault();
@@ -104,10 +106,10 @@ const CurrentFlag = current.flag;
             }),
         );
         document.addEventListener("click", (e) => {
-            if (!list.hidden && !menu.contains(e.target as Node)) setOpen(false);
+            if (isOpen() && !menu.contains(e.target as Node)) setOpen(false);
         });
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && !list.hidden) {
+            if (e.key === "Escape" && isOpen()) {
                 setOpen(false);
                 trigger.focus();
             }
