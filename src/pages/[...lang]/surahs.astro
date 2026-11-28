@@ -1,5 +1,5 @@
 ---
-import Page from "@/layouts/page.astro";
+import { PageLayout } from "@/layouts";
 import { Surahs, SurahsHero } from "@/components/screens/surahs";
 import { Disclaimer } from "@/components/elements";
 import { langOf, pageTitle, t } from "@/lib/i18n";
@@ -10,7 +10,7 @@ const lang = langOf(Astro.url);
 const name = t("Short Surahs");
 ---
 
-<Page
+<PageLayout
     title={pageTitle(t("Short Surahs for Salah with Meaning"))}
     description={t(
         "Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning.",
@@ -22,4 +22,4 @@ const name = t("Short Surahs");
     <SurahsHero />
     <Surahs />
     <Disclaimer />
-</Page>
+</PageLayout>

@@ -1,6 +1,6 @@
 ---
 import { IconCheck } from "@/components/icons";
-import Page from "@/layouts/page.astro";
+import { PageLayout } from "@/layouts";
 import { Hero, RakatChart } from "@/components/screens/salah";
 import { Disclaimer, SectionHead, StepCard, T } from "@/components/elements";
 import { sections, steps } from "@/data/steps";
@@ -16,7 +16,7 @@ const description = t(
 );
 ---
 
-<Page
+<PageLayout
     current="salah"
     title={pageTitle(title)}
     description={description}
@@ -81,4 +81,4 @@ const description = t(
             "The additional Surahs shown in the steps are examples, not mandatory specific Surahs.",
         )}
     />
-</Page>
+</PageLayout>

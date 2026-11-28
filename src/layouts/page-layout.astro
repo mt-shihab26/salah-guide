@@ -1,5 +1,5 @@
 ---
-import Base from "@/layouts/base.astro";
+import BaseLayout from "@/layouts/base-layout.astro";
 import { Checklist, Header, Review, Settings, Sidebar, T, Zen } from "@/components/elements";
 import { t, langOf, withLang, type TL } from "@/lib/i18n";
 
@@ -23,7 +23,7 @@ const {
 } = Astro.props as TProps;
 ---
 
-<Base title={title} description={description} image={image} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} image={image} jsonLd={jsonLd}>
     {chrome && <Header current={current} sidebar={sidebar} />}
 
     <div
@@ -76,7 +76,7 @@ const {
         <span class="size-2 bg-gold" aria-hidden="true"></span>
         <T t={t("Offline — showing the saved copy")} />
     </p>
-</Base>
+</BaseLayout>
 
 <script>
     import { lockPage } from "@/lib/overlay";

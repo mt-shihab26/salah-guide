@@ -1,5 +1,5 @@
 ---
-import Page from "@/layouts/page.astro";
+import { PageLayout } from "@/layouts";
 import { PrayerTimes } from "@/components/screens/times";
 import { langOf, pageTitle, t } from "@/lib/i18n";
 import { breadcrumb, langPaths } from "@/lib/seo";
@@ -9,7 +9,7 @@ const lang = langOf(Astro.url);
 const name = t("Prayer times & Qibla");
 ---
 
-<Page
+<PageLayout
     title={pageTitle(t("Prayer Times Today & Qibla Direction"))}
     description={t(
         "Today's prayer times (Karachi method, Hanafi Asr) and the Qibla direction for where you are, calculated on your device.",
@@ -19,4 +19,4 @@ const name = t("Prayer times & Qibla");
     current="times"
 >
     <PrayerTimes />
-</Page>
+</PageLayout>

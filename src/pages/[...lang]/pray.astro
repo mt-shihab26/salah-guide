@@ -1,5 +1,5 @@
 ---
-import Page from "@/layouts/page.astro";
+import { PageLayout } from "@/layouts";
 import { PrayAlong } from "@/components/screens/pray";
 import { StepCard, SurahCard } from "@/components/elements";
 import { steps } from "@/data/steps";
@@ -14,7 +14,7 @@ const name = t("Pray along");
 const extra = surahs.filter((s) => s.id === "falaq" || s.id === "nas");
 ---
 
-<Page
+<PageLayout
     title={pageTitle(t("Pray Along: Salah Step by Step for Any Prayer"))}
     description={t(
         "Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply.",
@@ -34,4 +34,4 @@ const extra = surahs.filter((s) => s.id === "falaq" || s.id === "nas");
             <SurahCard surah={s} />
         ))}
     </div>
-</Page>
+</PageLayout>
