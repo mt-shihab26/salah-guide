@@ -244,7 +244,7 @@ export const surahs: TSurah[] = [
                 bnPron: "ফাসাব্বিহ বিহামদি রাব্বিকা ওয়াসতাগফিরহ, ইন্নাহূ কানা তাওয়াবা।",
                 enPron: "Fasabbiḥ biḥamdi rabbika wastaghfirh, innahū kāna tawwābā.",
                 bnMean: "তখন আপনার প্রতিপালকের প্রশংসাসহ পবিত্রতা ঘোষণা করুন এবং তাঁর কাছে ক্ষমা চান। নিশ্চয়ই তিনি তওবা কবুলকারী।",
-                enMean: "then glorify the praise of your Lord and ask His forgiveness. Indeed, He is ever accepting of repentance.",
+                enMean: "then glorify your Lord with praise and ask His forgiveness. Indeed, He is ever accepting of repentance.",
             },
         ],
     },

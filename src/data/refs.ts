@@ -46,7 +46,7 @@ export const stepRefs: Record<string, TStepRefs> = {
     ruku: { refs: [h("muslim", "772")] },
     qawma: { refs: [h("bukhari", "789")] },
     "sujood-1": { refs: [h("muslim", "772")] },
-    jalsa: { refs: [h("abudawud", "850"), h("tirmidhi", "284")] },
+    jalsa: { refs: [h("abudawud", "874"), h("ibnmajah", "897")] },
     "sujood-2": { refs: [h("muslim", "772")] },
     "fatiha-2": { refs: [q("1:1-7"), h("bukhari", "756")] },
     ikhlas: { refs: [q("112:1-4")] },
@@ -68,7 +68,7 @@ export const stepRefs: Record<string, TStepRefs> = {
     "dua-masura": { refs: [h("bukhari", "834"), h("muslim", "2705")] },
     taslim: { refs: [h("abudawud", "996"), h("tirmidhi", "295")] },
     istighfar: { refs: [h("muslim", "591")] },
-    tasbih: { refs: [h("muslim", "597")] },
+    tasbih: { refs: [h("tirmidhi", "3412")] },
     "ayatul-kursi": { refs: [q("2:255")] },
 };
 

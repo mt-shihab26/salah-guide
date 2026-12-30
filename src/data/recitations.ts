@@ -130,7 +130,7 @@ export const kawthar: TRecitation[] = [
         bnPron: "ইন্না আতাইনাকাল কাওসার।",
         enPron: "Innā a'ṭaynākal-kawthar.",
         bnMean: "নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি।",
-        enMean: "Indeed, We have granted you abundant goodness.",
+        enMean: "Indeed, We have granted you Al-Kawthar (abundant goodness).",
     },
     {
         ar: "فَصَلِّ لِرَبِّكَ وَانْحَرْ",
