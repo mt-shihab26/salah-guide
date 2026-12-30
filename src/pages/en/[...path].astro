@@ -1,0 +1,34 @@
+---
+import { sitePaths } from "@/data/pages";
+
+export const getStaticPaths = () =>
+    sitePaths.map((p) => ({ params: { path: p.slice(1) || undefined }, props: { target: p } }));
+
+type TProps = {
+    target: string;
+};
+
+const { target } = Astro.props as TProps;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Salah Guide</title>
+        <meta name="robots" content="noindex" />
+        <link rel="canonical" href={new URL(target, Astro.site).href} />
+        <script is:inline define:vars={{ target }}>
+            try {
+                localStorage.setItem("salah:lang", "en");
+            } catch {}
+            location.replace(target + location.search + location.hash);
+        </script>
+        <noscript>
+            <meta http-equiv="refresh" content={`0; url=${target}`} />
+        </noscript>
+    </head>
+    <body>
+        <a href={target}>Salah Guide</a>
+    </body>
+</html>
