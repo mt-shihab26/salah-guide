@@ -520,4 +520,6 @@ export const bn = {
     "Show posture for": "কার নামাজের ভঙ্গি দেখাবে",
     "Some postures differ for men and women. You can also change this on a card.":
         "নারী ও পুরুষের কিছু ভঙ্গি আলাদা। এটি কার্ড থেকেও বদলানো যায়।",
+    "Standing with hands on the chest": "বুকের ওপর হাত রেখে দাঁড়ানো",
+    "Sitting with both feet out to the right": "দুই পা ডান দিকে বের করে বসা",
 } satisfies Record<TKey, string>;

@@ -422,6 +422,8 @@ export const en = [
     "Posture for",
     "Show posture for",
     "Some postures differ for men and women. You can also change this on a card.",
+    "Standing with hands on the chest",
+    "Sitting with both feet out to the right",
 ] as const;
 
 export type TKey = (typeof en)[number];
