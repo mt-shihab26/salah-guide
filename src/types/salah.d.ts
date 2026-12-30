@@ -42,7 +42,7 @@ export type TStep = {
     outro?: TL[];
     branches?: TBranch[];
     branchesIntro?: TL;
-    kindNotes?: { fard: TL; other: TL };
+    kindNotes?: { fard?: TL; other: TL };
     imamNote?: TL;
     genderNotes?: TGenderNote[];
     repeatFrom?: string[];

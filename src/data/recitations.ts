@@ -34,7 +34,7 @@ export const fatiha: TRecitation[] = [
     },
     {
         ar: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
-        bnPron: "ইয়্যাকা নাবুদু ওয়া ইয়্যাকা নাসতাঈন।",
+        bnPron: "ইয়্যাকা না’বুদু ওয়া ইয়্যাকা নাসতাঈন।",
         enPron: "Iyyāka na'budu wa iyyāka nasta'īn.",
         bnMean: "আমরা শুধু আপনারই ইবাদত করি এবং শুধু আপনারই সাহায্য চাই।",
         enMean: "You alone we worship, and You alone we ask for help.",
@@ -128,7 +128,7 @@ export const tashahhud: TRecitation = {
 export const kawthar: TRecitation[] = [
     {
         ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
-        bnPron: "ইন্না আতাইনাকাল কাওসার।",
+        bnPron: "ইন্না আ’তাইনাকাল কাওসার।",
         enPron: "Innā a'ṭaynākal-kawthar.",
         bnMean: "নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি।",
         enMean: "Indeed, We have granted you Al-Kawthar (abundant goodness).",

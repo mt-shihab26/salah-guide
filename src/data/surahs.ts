@@ -95,7 +95,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ",
-                bnPron: "ফালইয়াবুদূ রাব্বা হাযাল বাইত।",
+                bnPron: "ফালইয়া’বুদূ রাব্বা হাযাল বাইত।",
                 enPron: "Falya'budū rabba hādhal-bayt.",
                 bnMean: "তারা যেন এই ঘরের (কাবার) প্রতিপালকের ইবাদত করে,",
                 enMean: "let them worship the Lord of this House,",
@@ -185,14 +185,14 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "لَا أَعْبُدُ مَا تَعْبُدُونَ",
-                bnPron: "লা আবুদু মা তাবুদূন।",
+                bnPron: "লা আ’বুদু মা তা’বুদূন।",
                 enPron: "Lā a'budu mā ta'budūn.",
                 bnMean: "তোমরা যার ইবাদত করো, আমি তার ইবাদত করি না,",
                 enMean: "I do not worship what you worship,",
             },
             {
                 ar: "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
-                bnPron: "ওয়া লা আনতুম আবিদূনা মা আবুদ।",
+                bnPron: "ওয়া লা আনতুম আবিদূনা মা আ’বুদ।",
                 enPron: "Wa lā antum 'ābidūna mā a'bud.",
                 bnMean: "এবং আমি যাঁর ইবাদত করি, তোমরা তাঁর ইবাদতকারী নও,",
                 enMean: "nor do you worship what I worship,",
@@ -206,7 +206,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
-                bnPron: "ওয়া লা আনতুম আবিদূনা মা আবুদ।",
+                bnPron: "ওয়া লা আনতুম আবিদূনা মা আ’বুদ।",
                 enPron: "Wa lā antum 'ābidūna mā a'bud.",
                 bnMean: "এবং আমি যাঁর ইবাদত করি, তোমরা তাঁর ইবাদতকারী নও।",
                 enMean: "nor will you worship what I worship.",

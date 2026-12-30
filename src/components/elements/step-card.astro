@@ -46,6 +46,7 @@ const textBlock =
 >
     <header class="flex flex-wrap items-center gap-3">
         <span
+            data-step-num
             class="grid size-9 flex-none place-items-center border bg-secondary text-sm font-semibold text-secondary-foreground tabular-nums group-has-[[data-check]:checked]/step:border-primary group-has-[[data-check]:checked]/step:bg-primary group-has-[[data-check]:checked]/step:text-primary-foreground"
             aria-hidden="true"
         >
@@ -56,7 +57,7 @@ const textBlock =
                 id={`${step.id}-title`}
                 class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-lg font-semibold tracking-tight sm:text-xl"
             >
-                <span class="sr-only">
+                <span class="sr-only" data-step-num>
                     <T t={tf("Step {n}: ", { n: step.num })} />
                 </span>
                 <T t={step.title} />
@@ -88,9 +89,11 @@ const textBlock =
                     ))}
                     {step.kindNotes && (
                         <>
-                            <p data-kind-note="fard">
-                                <T t={step.kindNotes.fard} md />
-                            </p>
+                            {step.kindNotes.fard && (
+                                <p data-kind-note="fard">
+                                    <T t={step.kindNotes.fard} md />
+                                </p>
+                            )}
                             <p data-kind-note="other">
                                 <T t={step.kindNotes.other} md />
                             </p>

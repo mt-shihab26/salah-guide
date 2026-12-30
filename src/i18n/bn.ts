@@ -4,7 +4,7 @@ export const bnDigits = "০১২৩৪৫৬৭৮৯";
 
 export const bn = {
     "Salah Steps": "নামাজের ধাপ",
-    "Every recitation of Salah, step by step": "নামাজের প্রতিটি তিলাওয়াত, ধাপে ধাপে",
+    "Every recitation of Salah, step by step": "নামাজের প্রতিটি পাঠ, ধাপে ধাপে",
     "Short Surahs": "ছোট সূরা",
     "Surahs to recite after Al-Fatihah": "আল-ফাতিহার পর পড়ার সূরা",
     Arabic: "আরবি",
@@ -46,8 +46,8 @@ export const bn = {
     "To memorize": "মুখস্থ করার",
     "Step-by-step guide": "ধাপে ধাপে গাইড",
     "Every recitation of Salah — 2, 3 and 4 rakat prayers, Witr, and the adhkar after Salah — with the original Arabic, pronunciation and meaning.":
-        "নামাজের প্রতিটি তিলাওয়াত — ২, ৩ ও ৪ রাকাতের নামাজ, বিতর এবং নামাজের পরের জিকির — মূল আরবি, উচ্চারণ ও অর্থসহ।",
-    "Included on every recitation": "প্রতিটি তিলাওয়াতে যা থাকে",
+        "নামাজের প্রতিটি পাঠ — ২, ৩ ও ৪ রাকাতের নামাজ, বিতর এবং নামাজের পরের জিকির — মূল আরবি, উচ্চারণ ও অর্থসহ।",
+    "Included on every recitation": "প্রতিটি পাঠে যা থাকে",
     "Customize display": "দেখার ধরন বদলান",
     "Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may vary between madhhabs.":
         "বাংলাদেশে প্রচলিত সুন্নি হানাফি পদ্ধতি অনুসরণ করা হয়েছে। কিছু বিষয় মাজহাব ভেদে ভিন্ন হতে পারে।",
@@ -65,7 +65,6 @@ export const bn = {
     Practice: "অনুশীলন",
     "Show or hide memorization checklist": "মুখস্থের তালিকা দেখান বা লুকান",
     Settings: "সেটিংস",
-    More: "আরও",
     "Rakat chart": "রাকাতের তালিকা",
     Surahs: "সূরা",
     "Collapse all sections": "সব অংশ গুটিয়ে নিন",
@@ -84,41 +83,43 @@ export const bn = {
     "Every Salah ends with this sitting — after the 2nd rakat in a 2-rakat prayer, after the 3rd in a 3-rakat prayer, and after the 4th in a 4-rakat prayer.":
         "প্রতিটি নামাজ এই বৈঠক দিয়ে শেষ হয় — ২ রাকাতের নামাজে ২য় রাকাতের পর, ৩ রাকাতের নামাজে ৩য় রাকাতের পর এবং ৪ রাকাতের নামাজে ৪র্থ রাকাতের পর।",
     "After Salah": "নামাজের পর",
-    "These are not part of the Salah itself. They are Sunnah to recite after the Salam, especially after the Fard prayers.":
-        "এগুলো নামাজের অংশ নয়। সালাম ফেরানোর পর, বিশেষ করে ফরজ নামাজের পর, এগুলো পড়া সুন্নাত।",
+    "These are not part of the Salah itself. They are Sunnah to recite after the Salam, especially after the Fard prayers. After Dhuhr, Maghrib and Isha, Hanafis usually keep them short, pray the Sunnah, and then recite the rest.":
+        "এগুলো নামাজের অংশ নয়। সালাম ফেরানোর পর, বিশেষ করে ফরজ নামাজের পর, এগুলো পড়া সুন্নাত। যোহর, মাগরিব ও এশার ফরজের পর হানাফি মাজহাবে সাধারণত সংক্ষেপে পড়ে সুন্নাত নামাজ আদায় করা হয়, তারপর বাকিগুলো পড়া হয়।",
     Niyyah: "নিয়ত",
     "Make the intention in your heart for the specific Salah you are praying — for example, “two rakats Fard of Fajr for Allah”. There is no mandatory verbal recitation for Niyyah.":
         "যে নামাজ পড়ছেন, মনে মনে তার নিয়ত করুন — যেমন, “আল্লাহর জন্য ফজরের দুই রাকাত ফরজ”। নিয়তের জন্য মুখে নির্দিষ্ট কিছু বলা জরুরি নয়।",
     Takbir: "তাকবির",
-    "Raise your hands and begin the prayer.": "দুই হাত তুলে নামাজ শুরু করুন।",
+    "Raise your hands, say **Allahu Akbar** to begin the prayer, then fold your hands.":
+        "দুই হাত তুলে **আল্লাহু আকবার** বলে নামাজ শুরু করুন, তারপর হাত বাঁধুন।",
     Sana: "ছানা",
     "Ta'awwudh": "তাআউউজ",
     Tasmiyah: "তাসমিয়া",
     "Surah Al-Fatihah": "সূরা আল-ফাতিহা",
     "Additional Surah — Al-Kawthar": "অতিরিক্ত সূরা — আল-কাওসার",
     "Additional Surah": "অতিরিক্ত সূরা",
-    "Recite any Surah (or at least three short verses) from the Quran. Al-Kawthar is an example.":
-        "কুরআন থেকে যেকোনো একটি সূরা (অথবা অন্তত তিনটি ছোট আয়াত) পড়ুন। আল-কাওসার একটি উদাহরণ।",
+    "Recite any Surah from the Quran, or at least three short verses, or one long verse of the same length. Al-Kawthar is an example.":
+        "কুরআন থেকে যেকোনো একটি সূরা, অথবা অন্তত তিনটি ছোট আয়াত, অথবা সমপরিমাণ একটি বড় আয়াত পড়ুন। আল-কাওসার একটি উদাহরণ।",
     "Recite Bismillah first.": "প্রথমে বিসমিল্লাহ পড়ুন।",
     "More Surahs to choose from": "আরও সূরা থেকে বেছে নিন",
     "Say **Allahu Akbar** and bow down.": "**আল্লাহু আকবার** বলে রুকুতে যান।",
     "Standing up from Ruku": "রুকু থেকে দাঁড়ানো",
-    "Say **Allahu Akbar** and go into prostration.": "**আল্লাহু আকবার** বলে সিজদায় যান।",
+    "Say **Allahu Akbar** and go into prostration. Place your forehead and nose, both hands, both knees and both feet on the ground.":
+        "**আল্লাহু আকবার** বলে সিজদায় যান। কপাল ও নাক, দুই হাত, দুই হাঁটু ও দুই পা মাটিতে রাখুন।",
     "Sitting between two Sujood": "দুই সিজদার মাঝে বসা",
-    "Sitting (Jalsa)": "বসা (জলসা)",
+    "Sitting (Jalsa)": "বসা (জালসা)",
     "Say **Allahu Akbar** and sit upright.": "**আল্লাহু আকবার** বলে সোজা হয়ে বসুন।",
     "Say **Allahu Akbar** and prostrate again.": "**আল্লাহু আকবার** বলে আবার সিজদা করুন।",
     "Bismillah and Surah Al-Fatihah": "বিসমিল্লাহ ও সূরা আল-ফাতিহা",
     "Al-Fatihah": "আল-ফাতিহা",
     "Repeat Bismillah and the complete Surah Al-Fatihah as mentioned above, followed by Ameen.":
         "উপরে যেভাবে বলা হয়েছে, বিসমিল্লাহ ও পূর্ণ সূরা আল-ফাতিহা পড়ুন, তারপর আমীন বলুন।",
-    "You do not need to repeat Sana or Ta’awwudh.": "ছানা বা তাআউউজ আবার পড়তে হবে না।",
+    "You do not need to repeat Sana or Ta'awwudh.": "ছানা বা তাআউউজ আবার পড়তে হবে না।",
     "Additional Surah — Al-Ikhlas": "অতিরিক্ত সূরা — আল-ইখলাস",
-    "Recite a different Surah from the first rakat. Al-Ikhlas is an example.":
-        "প্রথম রাকাতের চেয়ে ভিন্ন একটি সূরা পড়ুন। আল-ইখলাস একটি উদাহরণ।",
+    "Recite a different Surah from the first rakat, one that comes later in the Quran. Al-Ikhlas is an example.":
+        "প্রথম রাকাতের চেয়ে ভিন্ন একটি সূরা পড়ুন, যা কুরআনে তার পরে আছে। আল-ইখলাস একটি উদাহরণ।",
     "Ruku and Sujood": "রুকু ও সিজদা",
     "Repeat the same recitations and movements as in the first rakat:":
-        "প্রথম রাকাতের মতোই একই তিলাওয়াত ও কাজগুলো করুন:",
+        "প্রথম রাকাতের মতোই একই পাঠ ও কাজগুলো করুন:",
     "After the second Sujood, say **Allahu Akbar** and sit down.":
         "দ্বিতীয় সিজদার পর **আল্লাহু আকবার** বলে বসুন।",
     "Where you go next depends on your prayer:": "এরপর কী করবেন তা আপনার নামাজের ওপর নির্ভর করে:",
@@ -158,7 +159,7 @@ export const bn = {
         "তারপর বাম দিকে মুখ ফিরিয়ে একই কথা বলুন।",
     "Istighfar and Dua": "ইস্তিগফার ও দোয়া",
     Istighfar: "ইস্তিগফার",
-    Optional: "ঐচ্ছিক",
+    Recommended: "উত্তম",
     "Then say:": "তারপর বলুন:",
     "Tasbih (Tasbih-e-Fatimi)": "তাসবিহ (তাসবিহে ফাতেমি)",
     Tasbih: "তাসবিহ",
@@ -169,8 +170,8 @@ export const bn = {
     "You may recite:": "পড়তে পারেন:",
     "Your Salah is now complete.": "আপনার নামাজ সম্পূর্ণ হয়েছে।",
     "Made a mistake? Sajdah Sahw": "ভুল হয়েছে? সাহু সিজদা",
-    "If you forget a wajib part of Salah by mistake — for example the First Sitting — perform Sajdah Sahw: in the final sitting, recite Tashahhud, then give one Salam to the right, make two Sujood (with **Subhana rabbiyal a'la** ×3 in each), sit again and recite Tashahhud, Durood Ibrahim and Dua Masura, then finish with Salam on both sides.":
-        "ভুলবশত নামাজের কোনো ওয়াজিব বাদ পড়লে — যেমন প্রথম বৈঠক — সাহু সিজদা দিন: শেষ বৈঠকে তাশাহহুদ পড়ে ডান দিকে এক সালাম ফেরান, দুটি সিজদা করুন (প্রতিটিতে **সুবহানা রাব্বিয়াল আ’লা** ৩ বার), আবার বসে তাশাহহুদ, দরুদে ইবরাহিম ও দোয়া মাসুরা পড়ুন, তারপর দুই দিকে সালাম ফিরিয়ে শেষ করুন।",
+    "If you miss a wajib part of Salah by mistake — for example the First Sitting — perform Sajdah Sahw before you finish: in the final sitting, recite Tashahhud, then give one Salam to the right, make two Sujood (with **Subhana rabbiyal a'la** ×3 in each), sit again and recite Tashahhud, Durood Ibrahim and Dua Masura, then finish with Salam on both sides.":
+        "ভুলবশত নামাজের কোনো ওয়াজিব বাদ পড়লে — যেমন প্রথম বৈঠক — নামাজ শেষ করার আগে সাহু সিজদা দিন: শেষ বৈঠকে তাশাহহুদ পড়ে ডান দিকে এক সালাম ফেরান, দুটি সিজদা করুন (প্রতিটিতে **সুবহানা রাব্বিয়াল আ’লা** ৩ বার), আবার বসে তাশাহহুদ, দরুদে ইবরাহিম ও দোয়া মাসুরা পড়ুন, তারপর দুই দিকে সালাম ফিরিয়ে শেষ করুন।",
     "The additional Surahs shown in the steps are examples, not mandatory specific Surahs.":
         "ধাপগুলোতে দেখানো অতিরিক্ত সূরাগুলো উদাহরণ মাত্র, নির্দিষ্ট কোনো সূরা বাধ্যতামূলক নয়।",
     "First & Second Rakat": "প্রথম ও দ্বিতীয় রাকাত",
@@ -183,7 +184,7 @@ export const bn = {
     "May Allah accept your Salah.": "আল্লাহ আপনার নামাজ কবুল করুন।",
     "Back to top ↑": "উপরে যান ↑",
     "Offline — showing the saved copy": "অফলাইন — সংরক্ষিত কপি দেখানো হচ্ছে",
-    "Bengali and English transliteration cannot perfectly represent every Arabic sound. Use it as a memorization aid, but learn the correct Arabic pronunciation from a qualified Quran teacher or reliable recitation.":
+    "Bangla and English transliteration cannot perfectly represent every Arabic sound. Use it as a memorization aid, but learn the correct Arabic pronunciation from a qualified Quran teacher or reliable recitation.":
         "বাংলা ও ইংরেজি উচ্চারণ দিয়ে আরবির প্রতিটি ধ্বনি নিখুঁতভাবে প্রকাশ করা যায় না। মুখস্থের সহায়ক হিসেবে এটি ব্যবহার করুন, তবে সঠিক আরবি উচ্চারণ একজন যোগ্য কুরআন শিক্ষক বা নির্ভরযোগ্য তিলাওয়াত থেকে শিখুন।",
     Important: "গুরুত্বপূর্ণ",
     "Ruku and Sujood summary": "রুকু ও সিজদার সারসংক্ষেপ",
@@ -219,7 +220,7 @@ export const bn = {
     Dark: "গাঢ়",
     "Display settings": "দেখার সেটিংস",
     "Close settings": "সেটিংস বন্ধ করুন",
-    "Show on each recitation": "প্রতিটি তিলাওয়াতে দেখান",
+    "Show on each recitation": "প্রতিটি পাঠে দেখান",
     "Quick presets": "দ্রুত বাছাই",
     Extras: "অতিরিক্ত",
     "Text size": "লেখার আকার",
@@ -351,7 +352,7 @@ export const bn = {
     "Hanafi men fold the hands below the navel; some other schools place them on the chest.":
         "হানাফি মাজহাবে পুরুষেরা নাভির নিচে হাত বাঁধেন; অন্য কিছু মাজহাবে বুকের উপর হাত রাখা হয়।",
     "Hanafis say Ameen quietly after Al-Fatihah; some other schools say it aloud in the prayers recited aloud.":
-        "হানাফি মাজহাবে আল-ফাতিহার পর আমীন নিঃশব্দে বলা হয়; অন্য কিছু মাজহাবে জোরে পড়া নামাজে তা জোরে বলা হয়।",
+        "হানাফি মাজহাবে আল-ফাতিহার পর আমীন আস্তে বলা হয়; অন্য কিছু মাজহাবে জোরে পড়া নামাজে তা জোরে বলা হয়।",
     "Hanafis recite Dua Qunut in the 3rd rakat of Witr, before Ruku; some other schools recite it after Ruku, or also in Fajr.":
         "হানাফি মাজহাবে বিতরের ৩য় রাকাতে রুকুর আগে দোয়া কুনুত পড়া হয়; অন্য কিছু মাজহাবে রুকুর পরে, বা ফজরেও পড়া হয়।",
     "Nothing to review on this page": "এই পাতায় রিভিশনের কিছু নেই",
@@ -383,7 +384,7 @@ export const bn = {
     "Prayer Times Today & Qibla Direction": "আজকের নামাজের সময়সূচি ও কিবলার দিক",
     "Pray Along: Salah Step by Step for Any Prayer": "দেখে দেখে নামাজ পড়ুন: যেকোনো নামাজ ধাপে ধাপে",
     "Every recitation of Salah — 2, 3 and 4 rakat, Witr and after-prayer adhkar — with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist.":
-        "নামাজের প্রতিটি তিলাওয়াত — ২, ৩ ও ৪ রাকাত, বিতর ও নামাজের পরের জিকির — আরবি, বাংলা ও ইংরেজি উচ্চারণ, বাংলা ও ইংরেজি অর্থ এবং মুখস্থের চেকলিস্টসহ।",
+        "নামাজের প্রতিটি পাঠ — ২, ৩ ও ৪ রাকাত, বিতর ও নামাজের পরের জিকির — আরবি, বাংলা ও ইংরেজি উচ্চারণ, বাংলা ও ইংরেজি অর্থ এবং মুখস্থের চেকলিস্টসহ।",
     "Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning.":
         "নামাজে আল-ফাতিহার পর পড়ার ছোট সূরা — আরবি, বাংলা ও ইংরেজি উচ্চারণ ও অর্থসহ।",
     "Today's prayer times (Karachi method, Hanafi Asr) and the Qibla direction for where you are, calculated on your device.":
@@ -401,7 +402,7 @@ export const bn = {
         "যে নামাজ পড়বেন সেটিতে ট্যাপ করুন, নিয়ত থেকে সালাম পর্যন্ত ধাপে ধাপে অনুসরণ করুন।",
     "Know what you are saying": "কী পড়ছেন, তা বুঝে পড়ুন",
     "Every recitation looks like this one, from the opening of Al-Fatihah. Show only the lines you need, and change the text size, in the settings.":
-        "প্রতিটি তিলাওয়াত এভাবেই দেখানো হয়; এটি আল-ফাতিহার শুরুর অংশ। সেটিংস থেকে শুধু প্রয়োজনীয় লাইনগুলো দেখাতে এবং লেখার আকার বদলাতে পারবেন।",
+        "প্রতিটি পাঠ এভাবেই দেখানো হয়; এটি আল-ফাতিহার শুরুর অংশ। সেটিংস থেকে শুধু প্রয়োজনীয় লাইনগুলো দেখাতে এবং লেখার আকার বদলাতে পারবেন।",
     "Read all of Al-Fatihah": "পুরো আল-ফাতিহা পড়ুন",
     "Memorize it and keep it": "মুখস্থ করুন, মনে রাখুন",
     "Tick what you know": "যা মুখস্থ, তাতে টিক দিন",
@@ -416,7 +417,7 @@ export const bn = {
         "সাইটটি একবার খুললেই আপনার ডিভাইসে সংরক্ষিত হয়। চাইলে অ্যাপ হিসেবেও ইনস্টল করতে পারবেন।",
     "Learn Salah in Bangla & English": "বাংলায় নামাজ শিক্ষা",
     "Learn to pray step by step: every recitation of Salah in Arabic with Bangla & English pronunciation and meaning, short Surahs, prayer times and the Qibla.":
-        "ধাপে ধাপে নামাজ শিখুন: নামাজের প্রতিটি তিলাওয়াত আরবি, বাংলা ও ইংরেজি উচ্চারণ ও অর্থসহ, সাথে ছোট সূরা, নামাজের সময় ও কিবলা।",
+        "ধাপে ধাপে নামাজ শিখুন: নামাজের প্রতিটি পাঠ আরবি, বাংলা ও ইংরেজি উচ্চারণ ও অর্থসহ, সাথে ছোট সূরা, নামাজের সময় ও কিবলা।",
     Cancel: "বাতিল",
     Reset: "রিসেট করুন",
     "Stop prayer": "নামাজ থামান",
@@ -442,26 +443,26 @@ export const bn = {
         "পুরো মুখমণ্ডল ৩ বার ধোন — চুলের গোড়া থেকে থুতনির নিচ এবং এক কানের লতি থেকে আরেক কানের লতি পর্যন্ত।",
     "Wash your right arm, then your left, including the elbows, 3 times.":
         "আগে ডান হাত, তারপর বাম হাত কনুইসহ ৩ বার ধোন।",
-    "Wipe your head with wet hands, at least a quarter of it, then your ears.":
-        "ভেজা হাতে মাথা মাসেহ করুন, অন্তত চার ভাগের এক ভাগ; তারপর দুই কান মাসেহ করুন।",
+    "Wipe your head with wet hands, at least a quarter of it.":
+        "ভেজা হাতে মাথা মাসেহ করুন, অন্তত চার ভাগের এক ভাগ।",
     "Wash your right foot, then your left, including the ankles, 3 times.":
         "আগে ডান পা, তারপর বাম পা টাখনুসহ ৩ বার ধোন।",
     "In the Hanafi school, wudu is not valid without the four parts marked Fard (Quran 5:6). Washing each part 3 times and the other steps are Sunnah.":
         "হানাফি মাজহাবে ফরজ চিহ্নিত চারটি কাজ ছাড়া ওজু হয় না (কুরআন ৫:৬)। প্রতিটি অঙ্গ ৩ বার ধোয়া এবং বাকি কাজগুলো সুন্নাত।",
     "Praying behind an imam": "ইমামের পেছনে নামাজ",
     "Behind an imam": "ইমামের পেছনে",
-    "The steps above are for praying alone. In congregation, including every Jumu'ah, these things change:":
-        "উপরের ধাপগুলো একা নামাজ পড়ার জন্য। জামাতে, প্রতিটি জুমাসহ, এই বিষয়গুলো বদলে যায়:",
+    "The steps on this page are for praying alone. In congregation, including every Jumu'ah, these things change:":
+        "এই পাতার ধাপগুলো একা নামাজ পড়ার জন্য। জামাতে, প্রতিটি জুমাসহ, এই বিষয়গুলো বদলে যায়:",
     "**Intention:** intend in your heart to follow the imam.":
         "**নিয়ত:** মনে মনে ইমামের অনুসরণের নিয়ত করুন।",
     "**Start:** say the opening Takbir after the imam, then recite Sana quietly. If he has already started reciting, skip Sana and listen.":
-        "**শুরু:** ইমামের পরে তাকবিরে তাহরিমা বলুন, তারপর নিঃশব্দে ছানা পড়ুন। তিনি কিরাত শুরু করে থাকলে ছানা না পড়ে শুনুন।",
-    "**Recitation:** stay silent in every rakat, whether the imam recites aloud or quietly. Do not recite Ta'awwudh, Al-Fatihah or another Surah. Say Ameen quietly after Al-Fatihah.":
-        "**কিরাত:** ইমাম জোরে বা আস্তে যেভাবেই পড়ুন, প্রতি রাকাতে চুপ থাকুন। তাআউউজ, আল-ফাতিহা বা অন্য সূরা পড়বেন না। আল-ফাতিহার পর নিঃশব্দে আমীন বলুন।",
+        "**শুরু:** ইমামের পরে তাকবিরে তাহরিমা বলুন, তারপর আস্তে ছানা পড়ুন। তিনি কিরাত শুরু করে থাকলে ছানা না পড়ে শুনুন।",
+    "**Recitation:** stay silent in every rakat, whether the imam recites aloud or quietly. Do not recite Ta'awwudh, Bismillah, Al-Fatihah or another Surah. When he finishes Al-Fatihah aloud, say Ameen quietly.":
+        "**কিরাত:** ইমাম জোরে বা আস্তে যেভাবেই পড়ুন, প্রতি রাকাতে চুপ থাকুন। তাআউউজ, বিসমিল্লাহ, আল-ফাতিহা বা অন্য সূরা পড়বেন না। তিনি জোরে আল-ফাতিহা শেষ করলে আস্তে আমীন বলুন।",
     "**Rising from Ruku:** the imam says Sami'allahu liman hamidah. You say only Rabbana lakal hamd.":
         "**রুকু থেকে ওঠা:** ইমাম সামিআল্লাহু লিমান হামিদাহ বলবেন। আপনি শুধু রাব্বানা লাকাল হামদ বলুন।",
-    "**Everything else:** recite it yourself, quietly: the tasbih in Ruku and Sujood, Tashahhud, Durood Ibrahim and Dua Masura.":
-        "**বাকি সব:** নিজে নিঃশব্দে পড়ুন: রুকু ও সিজদার তাসবিহ, তাশাহহুদ, দরুদে ইবরাহিম ও দোয়া মাসুরা।",
+    "**Everything else:** recite it yourself, quietly: every Takbir, the tasbih in Ruku and Sujood, the dua between Sujood, Tashahhud, Durood Ibrahim, Dua Masura and the Salam.":
+        "**বাকি সব:** নিজে আস্তে পড়ুন: প্রতিটি তাকবির, রুকু ও সিজদার তাসবিহ, দুই সিজদার মাঝের দোয়া, তাশাহহুদ, দরুদে ইবরাহিম, দোয়া মাসুরা ও সালাম।",
     "**Movement:** move after the imam, never before him.":
         "**ওঠাবসা:** প্রতিটি কাজ ইমামের পরে করুন, কখনো আগে নয়।",
     "**Joining late:** a rakat counts if you join the imam before he rises from Ruku. After he finishes both Salams, stand up and complete the rakats you missed.":
@@ -471,22 +472,22 @@ export const bn = {
     "Also intend to follow the imam.": "ইমামের অনুসরণের নিয়তও করুন।",
     "If the imam has already started reciting, skip Sana and listen.":
         "ইমাম কিরাত শুরু করে থাকলে ছানা না পড়ে শুনুন।",
-    "Stay silent and listen. Do not recite Ta'awwudh, Al-Fatihah or the additional Surah in any rakat; the imam's recitation is enough for you.":
-        "চুপ থেকে শুনুন। কোনো রাকাতেই তাআউউজ, আল-ফাতিহা বা অতিরিক্ত সূরা পড়বেন না; ইমামের কিরাতই আপনার জন্য যথেষ্ট।",
+    "Stay silent and listen. Do not recite Ta'awwudh, Bismillah, Al-Fatihah or the additional Surah in any rakat; the imam's recitation is enough for you.":
+        "চুপ থেকে শুনুন। কোনো রাকাতেই তাআউউজ, বিসমিল্লাহ, আল-ফাতিহা বা অতিরিক্ত সূরা পড়বেন না; ইমামের কিরাতই আপনার জন্য যথেষ্ট।",
     "The imam says **Sami'allahu liman hamidah**. You say only **Rabbana lakal hamd**.":
         "ইমাম **সামিআল্লাহু লিমান হামিদাহ** বলবেন। আপনি শুধু **রাব্বানা লাকাল হামদ** বলুন।",
     "Stay silent and listen to the imam": "চুপ থেকে ইমামের কিরাত শুনুন",
     "The imam recites for you. Do not recite Al-Fatihah or a Surah yourself, even when he recites quietly.":
         "ইমামের কিরাতই আপনার জন্য যথেষ্ট। তিনি আস্তে পড়লেও নিজে আল-ফাতিহা বা সূরা পড়বেন না।",
     "When he finishes Al-Fatihah aloud, say Ameen quietly.":
-        "তিনি জোরে আল-ফাতিহা শেষ করলে নিঃশব্দে আমীন বলুন।",
+        "তিনি জোরে আল-ফাতিহা শেষ করলে আস্তে আমীন বলুন।",
     "Follow him into Ruku. Move after the imam, never before him.":
         "তাঁর সাথে রুকুতে যান। প্রতিটি কাজ ইমামের পরে করুন, কখনো আগে নয়।",
     "Women's prayer": "নারীদের নামাজ",
     Women: "নারী",
     Sujood: "সিজদা",
     "The recitations and the number of rakats are the same for everyone. In the Hanafi school, these postures differ:":
-        "তিলাওয়াত ও রাকাতের সংখ্যা সবার জন্য একই। হানাফি মাজহাবে এই ভঙ্গিগুলো আলাদা:",
+        "পাঠ ও রাকাতের সংখ্যা সবার জন্য একই। হানাফি মাজহাবে এই ভঙ্গিগুলো আলাদা:",
     "Women do not pray during menstruation or postnatal bleeding, and do not make up those prayers.":
         "মাসিক বা নিফাসের সময় নারীরা নামাজ পড়েন না এবং সেই নামাজগুলোর কাজাও করতে হয় না।",
     "These differences are recommended, and the prayer is valid without them. Some scholars say men and women pray in the same posture.":
@@ -504,7 +505,7 @@ export const bn = {
     "Raise your hands to the level of your shoulders.": "দুই হাত কাঁধ পর্যন্ত তুলুন।",
     "Fold your right hand over your left below the navel.":
         "নাভির নিচে বাম হাতের ওপর ডান হাত বাঁধুন।",
-    "Place your right hand over your left on your chest.": "বুকের ওপর বাম হাতের ওপর ডান হাত রাখুন।",
+    "Place your right hand over your left on your chest.": "বুকে বাম হাতের ওপর ডান হাত রাখুন।",
     "Bow with a flat back and grasp your knees with your fingers apart.":
         "পিঠ সোজা রেখে ঝুঁকুন এবং আঙুল ফাঁক করে হাঁটু ধরুন।",
     "Bow only far enough to reach your knees, with your fingers together and your arms close to your sides.":
@@ -525,4 +526,18 @@ export const bn = {
         "নারী ও পুরুষের কিছু ভঙ্গি আলাদা। এটি কার্ড থেকেও বদলানো যায়।",
     "Standing with hands on the chest": "বুকের ওপর হাত রেখে দাঁড়ানো",
     "Sitting with both feet out to the right": "দুই পা ডান দিকে বের করে বসা",
+    "Stay silent and listen. When the imam finishes Al-Fatihah aloud, say Ameen quietly.":
+        "চুপ থেকে শুনুন। ইমাম জোরে আল-ফাতিহা শেষ করলে আস্তে আমীন বলুন।",
+    "Rise from Ruku and stand up straight with your hands at your sides.":
+        "রুকু থেকে উঠে দুই হাত পাশে রেখে সোজা হয়ে দাঁড়ান।",
+    "Say **Allahu Akbar** each time you change position, except when rising from Ruku.":
+        "রুকু থেকে ওঠা ছাড়া প্রতিবার অবস্থান বদলানোর সময় **আল্লাহু আকবার** বলুন।",
+    "In “ash-hadu al-la ilaha illallah”, raise your right index finger at “la ilaha” and lower it at “illallah”.":
+        "“আশহাদু আল্লা ইলাহা ইল্লাল্লাহ” পড়ার সময় “লা ইলাহা” বলতে ডান হাতের শাহাদাত আঙুল তুলুন এবং “ইল্লাল্লাহ” বলতে নামিয়ে নিন।",
+    "**Non-emphasised 4-rakat Sunnah (before Asr and Isha) and Nafl:** it is better to also recite Durood Ibrahim and Dua Masura here, and to begin the 3rd rakat with Sana and Ta'awwudh. Reciting only the Tashahhud is also valid.":
+        "**৪ রাকাত সুন্নাতে গায়রে মুয়াক্কাদা (আসর ও এশার আগে) ও নফল:** এখানে দরুদে ইবরাহিম ও দোয়া মাসুরাও পড়া এবং ৩য় রাকাত ছানা ও তাআউউজ দিয়ে শুরু করা উত্তম। শুধু তাশাহহুদ পড়লেও নামাজ হয়ে যায়।",
+    "Sajdah Sahw does not make up for a missed Fard part, such as Ruku or Sujood. If you leave one out completely, pray the Salah again.":
+        "রুকু বা সিজদার মতো কোনো ফরজ বাদ পড়লে সাহু সিজদায় তা পূরণ হয় না। কোনো ফরজ একেবারে বাদ পড়ে গেলে নামাজ আবার পড়ুন।",
+    "Taslim (Salam)": "সালাম ফেরানো",
+    "Wipe your ears with wet hands.": "ভেজা হাতে দুই কান মাসেহ করুন।",
 } satisfies Record<TKey, string>;

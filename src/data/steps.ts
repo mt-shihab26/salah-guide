@@ -44,7 +44,7 @@ export const sections: TSection[] = [
         badge: "۞",
         title: t("After Salah"),
         intro: t(
-            "These are not part of the Salah itself. They are Sunnah to recite after the Salam, especially after the Fard prayers.",
+            "These are not part of the Salah itself. They are Sunnah to recite after the Salam, especially after the Fard prayers. After Dhuhr, Maghrib and Isha, Hanafis usually keep them short, pray the Sunnah, and then recite the rest.",
         ),
     },
 ];
@@ -53,7 +53,7 @@ export const steps: TStep[] = [
     {
         id: "niyyah",
         imamNote: t("Also intend to follow the imam."),
-        posture: "standing",
+        posture: "standing-sides",
         num: 1,
         section: "r1",
         title: t("Niyyah"),
@@ -70,7 +70,9 @@ export const steps: TStep[] = [
         num: 2,
         section: "r1",
         title: t("Takbir"),
-        intro: [t("Raise your hands and begin the prayer.")],
+        intro: [
+            t("Raise your hands, say **Allahu Akbar** to begin the prayer, then fold your hands."),
+        ],
         recitations: [
             {
                 ar: "اللَّهُ أَكْبَرُ",
@@ -101,6 +103,9 @@ export const steps: TStep[] = [
     },
     {
         id: "taawwudh",
+        imamNote: t(
+            "Stay silent and listen. Do not recite Ta'awwudh, Bismillah, Al-Fatihah or the additional Surah in any rakat; the imam's recitation is enough for you.",
+        ),
         posture: "standing",
         num: 4,
         section: "r1",
@@ -126,7 +131,7 @@ export const steps: TStep[] = [
     {
         id: "fatiha",
         imamNote: t(
-            "Stay silent and listen. Do not recite Ta'awwudh, Al-Fatihah or the additional Surah in any rakat; the imam's recitation is enough for you.",
+            "Stay silent and listen. When the imam finishes Al-Fatihah aloud, say Ameen quietly.",
         ),
         posture: "standing",
         num: 6,
@@ -143,7 +148,7 @@ export const steps: TStep[] = [
         tocTitle: t("Additional Surah"),
         intro: [
             t(
-                "Recite any Surah (or at least three short verses) from the Quran. Al-Kawthar is an example.",
+                "Recite any Surah from the Quran, or at least three short verses, or one long verse of the same length. Al-Kawthar is an example.",
             ),
             t("Recite Bismillah first."),
         ],
@@ -172,6 +177,7 @@ export const steps: TStep[] = [
         section: "r1",
         title: t("Standing up from Ruku"),
         tocTitle: t("Rising from Ruku"),
+        intro: [t("Rise from Ruku and stand up straight with your hands at your sides.")],
         recitations: qawmaRecs,
     },
     {
@@ -181,7 +187,11 @@ export const steps: TStep[] = [
         num: 10,
         section: "r1",
         title: t("First Sujood"),
-        intro: [t("Say **Allahu Akbar** and go into prostration.")],
+        intro: [
+            t(
+                "Say **Allahu Akbar** and go into prostration. Place your forehead and nose, both hands, both knees and both feet on the ground.",
+            ),
+        ],
         recitations: [sujoodTasbih],
     },
     {
@@ -217,7 +227,7 @@ export const steps: TStep[] = [
             t(
                 "Repeat Bismillah and the complete Surah Al-Fatihah as mentioned above, followed by Ameen.",
             ),
-            t("You do not need to repeat Sana or Ta’awwudh."),
+            t("You do not need to repeat Sana or Ta'awwudh."),
         ],
         repeatFrom: ["tasmiyah", "fatiha"],
     },
@@ -229,7 +239,9 @@ export const steps: TStep[] = [
         title: t("Additional Surah — Al-Ikhlas"),
         tocTitle: t("Additional Surah"),
         intro: [
-            t("Recite a different Surah from the first rakat. Al-Ikhlas is an example."),
+            t(
+                "Recite a different Surah from the first rakat, one that comes later in the Quran. Al-Ikhlas is an example.",
+            ),
             t("Recite Bismillah first."),
         ],
         bismillahPeek: true,
@@ -246,7 +258,10 @@ export const steps: TStep[] = [
         num: 15,
         section: "r2",
         title: t("Ruku and Sujood"),
-        intro: [t("Repeat the same recitations and movements as in the first rakat:")],
+        intro: [
+            t("Say **Allahu Akbar** each time you change position, except when rising from Ruku."),
+            t("Repeat the same recitations and movements as in the first rakat:"),
+        ],
         table: true,
         outro: [t("After the second Sujood, say **Allahu Akbar** and sit down.")],
         branchesIntro: t("Where you go next depends on your prayer:"),
@@ -274,7 +289,15 @@ export const steps: TStep[] = [
             t(
                 "In a 3- or 4-rakat prayer, sit after the second rakat and recite **only the Tashahhud**, up to “…abduhu wa rasuluh”.",
             ),
+            t(
+                "In “ash-hadu al-la ilaha illallah”, raise your right index finger at “la ilaha” and lower it at “illallah”.",
+            ),
         ],
+        kindNotes: {
+            other: t(
+                "**Non-emphasised 4-rakat Sunnah (before Asr and Isha) and Nafl:** it is better to also recite Durood Ibrahim and Dua Masura here, and to begin the 3rd rakat with Sana and Ta'awwudh. Reciting only the Tashahhud is also valid.",
+            ),
+        },
         recitations: [tashahhud],
         outro: [t("Then say **Allahu Akbar** and stand up for the third rakat.")],
     },
@@ -320,7 +343,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَىٰ وَنَحْفِدُ وَنَرْجُو رَحْمَتَكَ وَنَخْشَىٰ عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
-                bnPron: "আল্লাহুম্মা ইয়্যাকা নাবুদু ওয়া লাকা নুসাল্লী ওয়া নাসজুদু ওয়া ইলাইকা নাসআ ওয়া নাহফিদু, ওয়া নারজূ রাহমাতাকা ওয়া নাখশা আযাবাকা, ইন্না আযাবাকা বিল কুফফারি মুলহিক।",
+                bnPron: "আল্লাহুম্মা ইয়্যাকা না’বুদু ওয়া লাকা নুসাল্লী ওয়া নাসজুদু ওয়া ইলাইকা নাসআ ওয়া নাহফিদু, ওয়া নারজূ রাহমাতাকা ওয়া নাখশা আযাবাকা, ইন্না আযাবাকা বিল কুফফারি মুলহিক।",
                 enPron: "Allāhumma iyyāka na'budu wa laka nuṣallī wa nasjudu wa ilayka nas'ā wa naḥfidu, wa narjū raḥmataka wa nakhshā 'adhābak, inna 'adhābaka bil-kuffāri mulḥiq.",
                 bnMean: "হে আল্লাহ, আমরা শুধু আপনারই ইবাদত করি, আপনার জন্যই নামাজ পড়ি ও সিজদা করি, আপনার দিকেই ছুটে যাই ও দ্রুত অগ্রসর হই। আমরা আপনার রহমতের আশা করি এবং আপনার শাস্তিকে ভয় করি। নিশ্চয়ই আপনার শাস্তি কাফিরদের ওপর আপতিত হবে।",
                 enMean: "O Allah, You alone we worship, to You we pray and prostrate, and towards You we strive and hasten. We hope for Your mercy and fear Your punishment. Indeed, Your punishment will overtake the disbelievers.",
@@ -336,7 +359,10 @@ export const steps: TStep[] = [
         num: 19,
         section: "r34",
         title: t("Ruku and Sujood"),
-        intro: [t("Repeat the same recitations and movements as in the first rakat:")],
+        intro: [
+            t("Say **Allahu Akbar** each time you change position, except when rising from Ruku."),
+            t("Repeat the same recitations and movements as in the first rakat:"),
+        ],
         table: true,
         outro: [
             t(
@@ -367,6 +393,11 @@ export const steps: TStep[] = [
         section: "final",
         title: t("Tashahhud / Attahiyyatu"),
         tocTitle: t("Tashahhud"),
+        intro: [
+            t(
+                "In “ash-hadu al-la ilaha illallah”, raise your right index finger at “la ilaha” and lower it at “illallah”.",
+            ),
+        ],
         recitations: [tashahhud],
     },
     {
@@ -380,14 +411,14 @@ export const steps: TStep[] = [
                 ar: "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
                 bnPron: "আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিন ওয়া আলা আ-লি মুহাম্মাদ, কামা সাল্লাইতা আলা ইব্রাহীমা ওয়া আলা আ-লি ইব্রাহীম, ইন্নাকা হামীদুম মাজীদ।",
                 enPron: "Allāhumma ṣalli 'alā Muḥammadin wa 'alā āli Muḥammad, kamā ṣallayta 'alā Ibrāhīma wa 'alā āli Ibrāhīm, innaka ḥamīdum majīd.",
-                bnMean: "হে আল্লাহ, মুহাম্মদ (সা.) ও তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করুন, যেমন আপনি ইব্রাহিম (আ.) ও তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করেছেন। নিশ্চয়ই আপনি প্রশংসিত ও মহিমান্বিত।",
+                bnMean: "হে আল্লাহ, মুহাম্মদ (সা.) ও তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করুন, যেমন আপনি ইবরাহিম (আ.) ও তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করেছেন। নিশ্চয়ই আপনি প্রশংসিত ও মহিমান্বিত।",
                 enMean: "O Allah, send blessings upon Muhammad and the family of Muhammad, as You sent blessings upon Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy and Glorious.",
             },
             {
                 ar: "اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
                 bnPron: "আল্লাহুম্মা বারিক আলা মুহাম্মাদিন ওয়া আলা আ-লি মুহাম্মাদ, কামা বারাকতা আলা ইব্রাহীমা ওয়া আলা আ-লি ইব্রাহীম, ইন্নাকা হামীদুম মাজীদ।",
                 enPron: "Allāhumma bārik 'alā Muḥammadin wa 'alā āli Muḥammad, kamā bārakta 'alā Ibrāhīma wa 'alā āli Ibrāhīm, innaka ḥamīdum majīd.",
-                bnMean: "হে আল্লাহ, মুহাম্মদ (সা.) ও তাঁর পরিবারবর্গের ওপর বরকত দান করুন, যেমন আপনি ইব্রাহিম (আ.) ও তাঁর পরিবারবর্গের ওপর বরকত দান করেছেন। নিশ্চয়ই আপনি প্রশংসিত ও মহিমান্বিত।",
+                bnMean: "হে আল্লাহ, মুহাম্মদ (সা.) ও তাঁর পরিবারবর্গের ওপর বরকত দান করুন, যেমন আপনি ইবরাহিম (আ.) ও তাঁর পরিবারবর্গের ওপর বরকত দান করেছেন। নিশ্চয়ই আপনি প্রশংসিত ও মহিমান্বিত।",
                 enMean: "O Allah, grant blessings to Muhammad and the family of Muhammad, as You granted blessings to Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy and Glorious.",
             },
         ],
@@ -413,7 +444,8 @@ export const steps: TStep[] = [
         posture: "salam",
         num: 23,
         section: "final",
-        title: t("Taslim"),
+        title: t("Taslim (Salam)"),
+        tocTitle: t("Taslim"),
         recitations: [
             {
                 lead: t("Turn your head to the right and say:"),
@@ -433,7 +465,7 @@ export const steps: TStep[] = [
         section: "after",
         title: t("Istighfar and Dua"),
         tocTitle: t("Istighfar"),
-        applies: t("Optional"),
+        applies: t("Recommended"),
         recitations: [
             {
                 ar: "أَسْتَغْفِرُ اللَّهَ",
@@ -460,7 +492,7 @@ export const steps: TStep[] = [
         section: "after",
         title: t("Tasbih (Tasbih-e-Fatimi)"),
         tocTitle: t("Tasbih"),
-        applies: t("Optional"),
+        applies: t("Recommended"),
         recitations: [
             {
                 ar: "سُبْحَانَ اللَّهِ",
@@ -494,7 +526,7 @@ export const steps: TStep[] = [
         num: 26,
         section: "after",
         title: t("Ayatul Kursi"),
-        applies: t("Optional"),
+        applies: t("Recommended"),
         intro: [t("Surah Al-Baqarah, verse 255.")],
         recitations: [
             {

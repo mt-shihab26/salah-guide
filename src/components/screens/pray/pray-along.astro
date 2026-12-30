@@ -282,6 +282,7 @@ const mode = `${btnOutline} min-h-11 aria-pressed:border-primary aria-pressed:bg
 
     const renderStep = () => {
         const card = cloneCard(seq[index].step);
+        card.querySelectorAll("[data-step-num]").forEach((el) => el.remove());
         const note = kind === "fard" ? "fard" : "other";
         card.querySelectorAll<HTMLElement>("[data-kind-note]").forEach((el) => {
             if (el.dataset.kindNote !== note) el.remove();
