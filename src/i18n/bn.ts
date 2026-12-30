@@ -319,6 +319,9 @@ export const bn = {
     "Hold the phone flat and turn until the Kaaba is at the top.":
         "ফোন সমতলে ধরে কাবার চিহ্ন উপরে না আসা পর্যন্ত ঘুরুন।",
     "Copy Arabic": "আরবি কপি করুন",
+    "Play Arabic": "আরবি শুনুন",
+    "Listen to the whole card": "পুরো কার্ডটি শুনুন",
+    "Couldn't play the audio": "অডিও চালানো যায়নি",
     Copied: "কপি হয়েছে",
     "Share this step": "এই ধাপটি শেয়ার করুন",
     "Link copied": "লিংক কপি হয়েছে",
@@ -652,6 +655,9 @@ export const bn = {
     "The Inter, Noto Sans Bengali and Amiri fonts are not part of this dedication. They belong to their own authors and are used under the SIL Open Font License 1.1.":
         "Inter, Noto Sans Bengali ও Amiri ফন্ট এই উৎসর্গের অংশ নয়। এগুলোর স্বত্ব নির্মাতাদের এবং এগুলো SIL Open Font License 1.1-এর অধীনে ব্যবহার করা হয়েছে।",
     "SIL Open Font License": "SIL Open Font License",
+    Audio: "অডিও",
+    "The audio recordings are not part of this dedication. They belong to their reciters and publishers. The Quran is recited by Mahmoud Khalil Al-Husary (EveryAyah). The duas come from Masnun Dua, Hisn al-Muslim and Small Khadem.":
+        "অডিও রেকর্ডিংগুলো এই উৎসর্গের অংশ নয়। এগুলোর স্বত্ব তিলাওয়াতকারী ও প্রকাশকদের। কুরআন তিলাওয়াত করেছেন মাহমুদ খলিল আল-হুসারি (EveryAyah)। দোয়াগুলো Masnun Dua, হিসনুল মুসলিম ও Small Khadem থেকে নেওয়া।",
     "If you believe something here uses your work without permission, get in touch on GitHub. Say which page and which content you mean.":
         "এখানে আপনার কাজ অনুমতি ছাড়া ব্যবহার হয়েছে মনে হলে GitHub-এ যোগাযোগ করুন। কোন পাতা ও কোন বিষয়বস্তু, তা উল্লেখ করুন।",
     "How to report a mistake, ask a question or suggest an improvement.":

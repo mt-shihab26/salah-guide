@@ -1,4 +1,4 @@
-import type { TL } from "@/lib/i18n";
+import type { TL, TText } from "@/lib/i18n";
 
 import { t, tf } from "@/lib/i18n";
 
@@ -10,7 +10,7 @@ const issuesUrl = `${repoUrl}/issues`;
 const licenseUrl = `${repoUrl}/blob/main/LICENSE`;
 export const legalUpdated = "2026-12-31";
 
-type TLegalLink = { label: TL; href: string };
+type TLegalLink = { label: TText; href: string };
 
 type TLegalSection = {
     id: string;
@@ -328,6 +328,24 @@ export const legalPages: TLegalPage[] = [
                     {
                         label: t("SIL Open Font License"),
                         href: "https://openfontlicense.org/",
+                    },
+                ],
+            },
+            {
+                id: "audio",
+                title: t("Audio"),
+                body: [
+                    t(
+                        "The audio recordings are not part of this dedication. They belong to their reciters and publishers. The Quran is recited by Mahmoud Khalil Al-Husary (EveryAyah). The duas come from Masnun Dua, Hisn al-Muslim and Small Khadem.",
+                    ),
+                ],
+                links: [
+                    { label: "EveryAyah", href: "https://everyayah.com/" },
+                    { label: "Masnun Dua", href: "https://github.com/islamicapi/masnun-dua" },
+                    { label: "Hisn al-Muslim", href: "https://www.hisnmuslim.com/" },
+                    {
+                        label: "Small Khadem",
+                        href: "https://archive.org/details/DuaQunootWww.smallkhadem.com",
                     },
                 ],
             },

@@ -53,6 +53,17 @@ export default defineConfig({
                 navigateFallback: "/404",
                 navigateFallbackDenylist: [/^\/(?:sitemap\.xml|robots\.txt|og\/|icons\/)/],
                 ignoreURLParametersMatching: [/./],
+                runtimeCaching: [
+                    {
+                        urlPattern: /\/audio\/.+\.mp3$/,
+                        handler: "CacheFirst",
+                        options: {
+                            cacheName: "audio",
+                            cacheableResponse: { statuses: [200] },
+                            rangeRequests: true,
+                        },
+                    },
+                ],
             },
             experimental: {
                 directoryAndTrailingSlashHandler: true,

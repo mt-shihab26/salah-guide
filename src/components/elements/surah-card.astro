@@ -8,6 +8,7 @@ import { t, tf, num } from "@/lib/i18n";
 
 import {
     CardCheck,
+    ListenButton,
     Peek,
     Recitation,
     ShareButton,
@@ -50,6 +51,7 @@ const { surah: s } = Astro.props as TProps;
         </div>
         <div class="flex flex-none items-center gap-2 max-sm:w-full max-sm:justify-end">
             <CardCheck id={checkIdFor(`surah-${s.id}`)!} label={s.name} />
+            <ListenButton />
             <ShareButton id={`surah-${s.id}`} label={t("Share this Surah")} />
             <ZenButton id={`surah-${s.id}`} />
         </div>

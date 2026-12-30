@@ -3,6 +3,7 @@ import type { TL } from "@/lib/i18n";
 export type TRecitation = {
     lead?: TL;
     ar: string;
+    audio?: string;
     bnPron: string;
     enPron: string;
     bnMean: string;

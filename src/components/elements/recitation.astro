@@ -5,7 +5,7 @@ import { t, tf, ariaL, tipL } from "@/lib/i18n";
 import { hide, practice, tipStart } from "@/lib/ui";
 
 import { RevealButton, T } from "@/components/elements";
-import { IconCheck, IconCopy, IconRepeat } from "@/components/icons";
+import { IconCheck, IconCopy, IconPlay, IconRepeat, IconStop } from "@/components/icons";
 
 type TProps = {
     rec: TRecitation;
@@ -42,7 +42,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                     <T t={t("Arabic")} />
                 </dt>
                 <dd
-                    class="relative m-0 border-r-2 border-primary bg-background/70 py-2 pr-4 pl-11 text-right font-ar text-[calc(1.75rem*var(--ar-scale))] leading-loose"
+                    class="relative m-0 min-h-19 border-r-2 border-primary bg-background/70 py-2 pr-4 pl-11 text-right font-ar text-[calc(1.75rem*var(--ar-scale))] leading-loose"
                     lang="ar"
                     dir="rtl"
                 >
@@ -58,6 +58,19 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                         <IconCopy class="in-data-copied:hidden" />
                         <IconCheck class="hidden in-data-copied:block" strokeWidth={2.5} />
                     </button>
+                    {rec.audio && (
+                        <button
+                            type="button"
+                            data-audio={`/audio/${rec.audio}.mp3`}
+                            class={`${tipStart} absolute top-9.5 left-1.5 grid size-8 place-items-center font-sans text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-playing:text-primary print:hidden`}
+                            dir="ltr"
+                            {...ariaL(t("Play Arabic"))}
+                            {...tipL(t("Play Arabic"))}
+                        >
+                            <IconPlay class="in-data-playing:hidden" />
+                            <IconStop class="hidden in-data-playing:block" />
+                        </button>
+                    )}
                 </dd>
             </div>
             <div class={`grid gap-1 ${hide.bnPron}`}>
@@ -103,6 +116,10 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
     import { pick } from "@/lib/lang";
 
     import { flashTip } from "@/lib/tip";
+
+    import { initAudio } from "@/lib/audio";
+
+    initAudio();
 
     document.addEventListener("click", (e) => {
         const btn = (e.target as HTMLElement).closest("[data-reveal]");

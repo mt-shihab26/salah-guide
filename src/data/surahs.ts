@@ -11,6 +11,7 @@ export const surahs: TSurah[] = [
         recitations: [
             {
                 ar: "وَالْعَصْرِ",
+                audio: "surahs/al-asr/ayah-1",
                 bnPron: "ওয়াল আসর।",
                 enPron: "Wal-'aṣr.",
                 bnMean: "সময়ের শপথ।",
@@ -18,6 +19,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ",
+                audio: "surahs/al-asr/ayah-2",
                 bnPron: "ইন্নাল ইনসানা লাফী খুসর।",
                 enPron: "Innal-insāna lafī khusr.",
                 bnMean: "নিশ্চয়ই মানুষ ক্ষতির মধ্যে রয়েছে।",
@@ -25,6 +27,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+                audio: "surahs/al-asr/ayah-3",
                 bnPron: "ইল্লাল্লাযীনা আমানূ ওয়া আমিলুস সালিহাতি ওয়া তাওয়াসাও বিল হাক্কি ওয়া তাওয়াসাও বিস সাবর।",
                 enPron: "Illal-ladhīna āmanū wa 'amiluṣ-ṣāliḥāti wa tawāṣaw bil-ḥaqqi wa tawāṣaw biṣ-ṣabr.",
                 bnMean: "তবে তারা নয়, যারা ঈমান এনেছে, সৎকাজ করেছে, পরস্পরকে সত্যের উপদেশ দিয়েছে এবং ধৈর্যের উপদেশ দিয়েছে।",
@@ -39,6 +42,7 @@ export const surahs: TSurah[] = [
         recitations: [
             {
                 ar: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ",
+                audio: "surahs/al-fil/ayah-1",
                 bnPron: "আলাম তারা কাইফা ফাআলা রাব্বুকা বিআসহাবিল ফীল।",
                 enPron: "Alam tara kayfa fa'ala rabbuka bi-aṣḥābil-fīl.",
                 bnMean: "আপনি কি দেখেননি, আপনার প্রতিপালক হাতিওয়ালাদের সাথে কী করেছিলেন?",
@@ -46,6 +50,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ",
+                audio: "surahs/al-fil/ayah-2",
                 bnPron: "আলাম ইয়াজআল কাইদাহুম ফী তাদলীল।",
                 enPron: "Alam yaj'al kaydahum fī taḍlīl.",
                 bnMean: "তিনি কি তাদের চক্রান্ত ব্যর্থ করে দেননি?",
@@ -53,6 +58,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+                audio: "surahs/al-fil/ayah-3",
                 bnPron: "ওয়া আরসালা আলাইহিম তাইরান আবাবীল।",
                 enPron: "Wa arsala 'alayhim ṭayran abābīl.",
                 bnMean: "আর তিনি তাদের ওপর ঝাঁকে ঝাঁকে পাখি পাঠালেন,",
@@ -60,6 +66,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ",
+                audio: "surahs/al-fil/ayah-4",
                 bnPron: "তারমীহিম বিহিজারাতিম মিন সিজ্জীল।",
                 enPron: "Tarmīhim bi-ḥijāratim min sijjīl.",
                 bnMean: "যারা তাদের ওপর পোড়া মাটির পাথর নিক্ষেপ করছিল।",
@@ -67,6 +74,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ",
+                audio: "surahs/al-fil/ayah-5",
                 bnPron: "ফাজাআলাহুম কাআসফিম মা’কূল।",
                 enPron: "Fa-ja'alahum ka-'aṣfim ma'kūl.",
                 bnMean: "অতঃপর তিনি তাদের ভক্ষিত খড়কুটোর মতো করে দিলেন।",
@@ -81,6 +89,7 @@ export const surahs: TSurah[] = [
         recitations: [
             {
                 ar: "لِإِيلَافِ قُرَيْشٍ",
+                audio: "surahs/quraysh/ayah-1",
                 bnPron: "লিঈলাফি কুরাইশ।",
                 enPron: "Li-īlāfi Quraysh.",
                 bnMean: "কুরাইশদের অভ্যস্ততার কারণে,",
@@ -88,6 +97,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ",
+                audio: "surahs/quraysh/ayah-2",
                 bnPron: "ঈলাফিহিম রিহলাতাশ শিতাই ওয়াস সাইফ।",
                 enPron: "Īlāfihim riḥlatash-shitā'i waṣ-ṣayf.",
                 bnMean: "শীত ও গ্রীষ্মের সফরে তাদের অভ্যস্ততার কারণে,",
@@ -95,6 +105,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ",
+                audio: "surahs/quraysh/ayah-3",
                 bnPron: "ফালইয়া’বুদূ রাব্বা হাযাল বাইত।",
                 enPron: "Falya'budū rabba hādhal-bayt.",
                 bnMean: "তারা যেন এই ঘরের (কাবার) প্রতিপালকের ইবাদত করে,",
@@ -102,6 +113,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ",
+                audio: "surahs/quraysh/ayah-4",
                 bnPron: "আল্লাযী আতআমাহুম মিন জূইওঁ ওয়া আমানাহুম মিন খাওফ।",
                 enPron: "Alladhī aṭ'amahum min jū'iw wa āmanahum min khawf.",
                 bnMean: "যিনি তাদের ক্ষুধায় আহার দিয়েছেন এবং ভয় থেকে নিরাপদ রেখেছেন।",
@@ -116,6 +128,7 @@ export const surahs: TSurah[] = [
         recitations: [
             {
                 ar: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ",
+                audio: "surahs/al-maun/ayah-1",
                 bnPron: "আরাআইতাল্লাযী ইউকাযযিবু বিদ্দীন।",
                 enPron: "Ara'aytal-ladhī yukadhdhibu bid-dīn.",
                 bnMean: "আপনি কি তাকে দেখেছেন, যে বিচার দিবসকে অস্বীকার করে?",
@@ -123,6 +136,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ",
+                audio: "surahs/al-maun/ayah-2",
                 bnPron: "ফাযালিকাল্লাযী ইয়াদু’উল ইয়াতীম।",
                 enPron: "Fadhālikal-ladhī yaduʿʿul-yatīm.",
                 bnMean: "সে তো সেই, যে এতিমকে রূঢ়ভাবে তাড়িয়ে দেয়,",
@@ -130,6 +144,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ",
+                audio: "surahs/al-maun/ayah-3",
                 bnPron: "ওয়া লা ইয়াহুদ্দু আলা তাআমিল মিসকীন।",
                 enPron: "Wa lā yaḥuḍḍu 'alā ṭa'āmil-miskīn.",
                 bnMean: "এবং মিসকিনকে খাদ্য দিতে উৎসাহ দেয় না।",
@@ -137,6 +152,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "فَوَيْلٌ لِلْمُصَلِّينَ",
+                audio: "surahs/al-maun/ayah-4",
                 bnPron: "ফাওয়াইলুল লিল মুসাল্লীন।",
                 enPron: "Fa-waylul lil-muṣallīn.",
                 bnMean: "অতএব দুর্ভোগ সেই নামাজিদের জন্য,",
@@ -144,6 +160,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ",
+                audio: "surahs/al-maun/ayah-5",
                 bnPron: "আল্লাযীনা হুম আন সালাতিহিম সাহূন।",
                 enPron: "Alladhīna hum 'an ṣalātihim sāhūn.",
                 bnMean: "যারা তাদের নামাজ সম্পর্কে উদাসীন,",
@@ -151,6 +168,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "الَّذِينَ هُمْ يُرَاءُونَ",
+                audio: "surahs/al-maun/ayah-6",
                 bnPron: "আল্লাযীনা হুম ইউরাঊন।",
                 enPron: "Alladhīna hum yurā'ūn.",
                 bnMean: "যারা লোক দেখানোর জন্য কাজ করে,",
@@ -158,6 +176,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَيَمْنَعُونَ الْمَاعُونَ",
+                audio: "surahs/al-maun/ayah-7",
                 bnPron: "ওয়া ইয়ামনাঊনাল মাঊন।",
                 enPron: "Wa yamna'ūnal-mā'ūn.",
                 bnMean: "এবং ছোটখাটো সাহায্যও আটকে রাখে।",
@@ -178,6 +197,7 @@ export const surahs: TSurah[] = [
         recitations: [
             {
                 ar: "قُلْ يَا أَيُّهَا الْكَافِرُونَ",
+                audio: "surahs/al-kafirun/ayah-1",
                 bnPron: "কুল ইয়া আইয়্যুহাল কাফিরূন।",
                 enPron: "Qul yā ayyuhal-kāfirūn.",
                 bnMean: "বলুন, হে কাফিররা!",
@@ -185,6 +205,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "لَا أَعْبُدُ مَا تَعْبُدُونَ",
+                audio: "surahs/al-kafirun/ayah-2",
                 bnPron: "লা আ’বুদু মা তা’বুদূন।",
                 enPron: "Lā a'budu mā ta'budūn.",
                 bnMean: "তোমরা যার ইবাদত করো, আমি তার ইবাদত করি না,",
@@ -192,6 +213,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+                audio: "surahs/al-kafirun/ayah-3",
                 bnPron: "ওয়া লা আনতুম আবিদূনা মা আ’বুদ।",
                 enPron: "Wa lā antum 'ābidūna mā a'bud.",
                 bnMean: "এবং আমি যাঁর ইবাদত করি, তোমরা তাঁর ইবাদতকারী নও,",
@@ -199,6 +221,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ",
+                audio: "surahs/al-kafirun/ayah-4",
                 bnPron: "ওয়া লা আনা আবিদুম মা আবাদতুম।",
                 enPron: "Wa lā ana 'ābidum mā 'abadtum.",
                 bnMean: "এবং তোমরা যার ইবাদত করেছ, আমি তার ইবাদতকারী নই,",
@@ -206,6 +229,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+                audio: "surahs/al-kafirun/ayah-5",
                 bnPron: "ওয়া লা আনতুম আবিদূনা মা আ’বুদ।",
                 enPron: "Wa lā antum 'ābidūna mā a'bud.",
                 bnMean: "এবং আমি যাঁর ইবাদত করি, তোমরা তাঁর ইবাদতকারী নও।",
@@ -213,6 +237,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+                audio: "surahs/al-kafirun/ayah-6",
                 bnPron: "লাকুম দীনুকুম ওয়ালিয়া দীন।",
                 enPron: "Lakum dīnukum wa liya dīn.",
                 bnMean: "তোমাদের দ্বীন তোমাদের জন্য, আর আমার দ্বীন আমার জন্য।",
@@ -227,6 +252,7 @@ export const surahs: TSurah[] = [
         recitations: [
             {
                 ar: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",
+                audio: "surahs/an-nasr/ayah-1",
                 bnPron: "ইযা জাআ নাসরুল্লাহি ওয়াল ফাতহ।",
                 enPron: "Idhā jā'a naṣrullāhi wal-fatḥ.",
                 bnMean: "যখন আল্লাহর সাহায্য ও বিজয় আসবে,",
@@ -234,6 +260,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",
+                audio: "surahs/an-nasr/ayah-2",
                 bnPron: "ওয়া রাআইতান নাসা ইয়াদখুলূনা ফী দীনিল্লাহি আফওয়াজা।",
                 enPron: "Wa ra'aytan-nāsa yadkhulūna fī dīnillāhi afwājā.",
                 bnMean: "এবং আপনি দেখবেন মানুষ দলে দলে আল্লাহর দ্বীনে প্রবেশ করছে,",
@@ -241,6 +268,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا",
+                audio: "surahs/an-nasr/ayah-3",
                 bnPron: "ফাসাব্বিহ বিহামদি রাব্বিকা ওয়াসতাগফিরহ, ইন্নাহূ কানা তাওওয়াবা।",
                 enPron: "Fasabbiḥ biḥamdi rabbika wastaghfirh, innahū kāna tawwābā.",
                 bnMean: "তখন আপনার প্রতিপালকের প্রশংসাসহ পবিত্রতা ঘোষণা করুন এবং তাঁর কাছে ক্ষমা চান। নিশ্চয়ই তিনি তওবা কবুলকারী।",
@@ -255,6 +283,7 @@ export const surahs: TSurah[] = [
         recitations: [
             {
                 ar: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+                audio: "surahs/al-masad/ayah-1",
                 bnPron: "তাব্বাত ইয়াদা আবী লাহাবিওঁ ওয়া তাব্ব।",
                 enPron: "Tabbat yadā Abī Lahabiw wa tabb.",
                 bnMean: "আবু লাহাবের দুই হাত ধ্বংস হোক, এবং সে নিজেও ধ্বংস হোক।",
@@ -262,6 +291,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ",
+                audio: "surahs/al-masad/ayah-2",
                 bnPron: "মা আগনা আনহু মালুহূ ওয়া মা কাসাব।",
                 enPron: "Mā aghnā 'anhu māluhū wa mā kasab.",
                 bnMean: "তার ধন-সম্পদ ও উপার্জন তার কোনো কাজে আসেনি।",
@@ -269,6 +299,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ",
+                audio: "surahs/al-masad/ayah-3",
                 bnPron: "সাইয়াসলা নারান যাতা লাহাব।",
                 enPron: "Sa-yaṣlā nāran dhāta lahab.",
                 bnMean: "শীঘ্রই সে লেলিহান শিখাবিশিষ্ট আগুনে প্রবেশ করবে,",
@@ -276,6 +307,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ",
+                audio: "surahs/al-masad/ayah-4",
                 bnPron: "ওয়ামরাআতুহূ হাম্মালাতাল হাতাব।",
                 enPron: "Wamra'atuhū ḥammālatal-ḥaṭab.",
                 bnMean: "এবং তার স্ত্রীও, যে কাঠ বহনকারিণী,",
@@ -283,6 +315,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ",
+                audio: "surahs/al-masad/ayah-5",
                 bnPron: "ফী জীদিহা হাবলুম মিম মাসাদ।",
                 enPron: "Fī jīdihā ḥablum mim masad.",
                 bnMean: "তার গলায় খেজুর আঁশের পাকানো রশি।",
@@ -303,6 +336,7 @@ export const surahs: TSurah[] = [
         recitations: [
             {
                 ar: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+                audio: "surahs/al-falaq/ayah-1",
                 bnPron: "কুল আউযু বিরাব্বিল ফালাক।",
                 enPron: "Qul a'ūdhu bi-rabbil-falaq.",
                 bnMean: "বলুন, আমি আশ্রয় চাই ভোরের প্রতিপালকের কাছে,",
@@ -310,6 +344,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "مِنْ شَرِّ مَا خَلَقَ",
+                audio: "surahs/al-falaq/ayah-2",
                 bnPron: "মিন শাররি মা খালাক।",
                 enPron: "Min sharri mā khalaq.",
                 bnMean: "তিনি যা সৃষ্টি করেছেন তার অনিষ্ট থেকে,",
@@ -317,6 +352,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+                audio: "surahs/al-falaq/ayah-3",
                 bnPron: "ওয়া মিন শাররি গাসিকিন ইযা ওয়াকাব।",
                 enPron: "Wa min sharri ghāsiqin idhā waqab.",
                 bnMean: "এবং অন্ধকার রাতের অনিষ্ট থেকে, যখন তা ছেয়ে যায়,",
@@ -324,6 +360,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",
+                audio: "surahs/al-falaq/ayah-4",
                 bnPron: "ওয়া মিন শাররিন নাফফাসাতি ফিল উকাদ।",
                 enPron: "Wa min sharrin-naffāthāti fil-'uqad.",
                 bnMean: "এবং গিরায় ফুঁ দানকারিণীদের অনিষ্ট থেকে,",
@@ -331,6 +368,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+                audio: "surahs/al-falaq/ayah-5",
                 bnPron: "ওয়া মিন শাররি হাসিদিন ইযা হাসাদ।",
                 enPron: "Wa min sharri ḥāsidin idhā ḥasad.",
                 bnMean: "এবং হিংসুকের অনিষ্ট থেকে, যখন সে হিংসা করে।",
@@ -345,6 +383,7 @@ export const surahs: TSurah[] = [
         recitations: [
             {
                 ar: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+                audio: "surahs/an-nas/ayah-1",
                 bnPron: "কুল আউযু বিরাব্বিন নাস।",
                 enPron: "Qul a'ūdhu bi-rabbin-nās.",
                 bnMean: "বলুন, আমি আশ্রয় চাই মানুষের প্রতিপালকের কাছে,",
@@ -352,6 +391,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "مَلِكِ النَّاسِ",
+                audio: "surahs/an-nas/ayah-2",
                 bnPron: "মালিকিন নাস।",
                 enPron: "Malikin-nās.",
                 bnMean: "মানুষের অধিপতির কাছে,",
@@ -359,6 +399,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "إِلَٰهِ النَّاسِ",
+                audio: "surahs/an-nas/ayah-3",
                 bnPron: "ইলাহিন নাস।",
                 enPron: "Ilāhin-nās.",
                 bnMean: "মানুষের উপাস্যের কাছে,",
@@ -366,6 +407,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
+                audio: "surahs/an-nas/ayah-4",
                 bnPron: "মিন শাররিল ওয়াসওয়াসিল খান্নাস।",
                 enPron: "Min sharril-waswāsil-khannās.",
                 bnMean: "আত্মগোপনকারী কুমন্ত্রণাদাতার অনিষ্ট থেকে,",
@@ -373,6 +415,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",
+                audio: "surahs/an-nas/ayah-5",
                 bnPron: "আল্লাযী ইউওয়াসউইসু ফী সুদূরিন নাস।",
                 enPron: "Alladhī yuwaswisu fī ṣudūrin-nās.",
                 bnMean: "যে মানুষের অন্তরে কুমন্ত্রণা দেয়,",
@@ -380,6 +423,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "مِنَ الْجِنَّةِ وَالنَّاسِ",
+                audio: "surahs/an-nas/ayah-6",
                 bnPron: "মিনাল জিন্নাতি ওয়ান নাস।",
                 enPron: "Minal-jinnati wan-nās.",
                 bnMean: "জিন ও মানুষের মধ্য থেকে।",

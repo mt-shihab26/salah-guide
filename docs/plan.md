@@ -51,9 +51,15 @@ Show where each step and recitation comes from, so readers can trust it and look
 - [x] Every Quran and Hadith reference checked against quran.com and an open hadith dataset (source, number and wording), and shown on the live site
 - [ ] The four "Scholars differ" notes in `src/data/refs.ts`, and whether each hadith fits the Hanafi ruling, checked by a qualified scholar (until then the notes show a "Not verified" badge, removed by setting `verified: true`)
 
-## 9. [ ] Audio for each recitation (later)
+## 9. [ ] Audio for each recitation
 
 A play button on every card, with a slow, repeating mode for learners. Correct pronunciation is the biggest thing missing, and the site already warns that transliteration isn't enough.
+
+- [x] A play button on every recitation, and a listen button that plays a whole card (sources in `docs/audio.md`)
+- [ ] A slow, repeating mode for learners
+- [ ] A recording of Ameen
+- [ ] Every clip listened to and approved by someone who knows the recitations
+- [ ] Permission or a licence confirmed for the EveryAyah, Hisn al-Muslim and Small Khadem recordings
 
 ## 10. [ ] SEO
 

@@ -7,6 +7,7 @@ export const cloneCard = (id: string) => {
     card.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
     card.querySelectorAll("[data-check]").forEach((el) => el.closest("label")?.remove());
     card.querySelectorAll("[data-branches], [data-zen], [data-share]").forEach((el) => el.remove());
+    card.querySelectorAll("[data-playing]").forEach((el) => el.removeAttribute("data-playing"));
     card.classList.remove("mb-3.5");
     return card;
 };

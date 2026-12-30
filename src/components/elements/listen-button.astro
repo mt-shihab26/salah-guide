@@ -1,0 +1,20 @@
+---
+import { t, ariaL, tipL } from "@/lib/i18n";
+
+import { hide, tipEnd } from "@/lib/ui";
+
+import { IconStop, IconVolume } from "@/components/icons";
+
+const label = t("Listen to the whole card");
+---
+
+<button
+    type="button"
+    data-audio-all
+    class={`relative ${tipEnd} ${hide.ar} inline-grid size-9 flex-none cursor-pointer place-items-center self-start border border-input bg-background text-muted-foreground shadow-xs transition-[color,background-color,scale] duration-150 hover:bg-accent hover:text-primary active:scale-90 data-playing:text-primary motion-reduce:active:scale-100 print:hidden`}
+    {...ariaL(label)}
+    {...tipL(label)}
+>
+    <IconVolume class="in-data-playing:hidden" />
+    <IconStop class="hidden in-data-playing:block" />
+</button>

@@ -30,5 +30,7 @@ export { default as IconSidebar } from "./sidebar.astro";
 export { default as IconSidebarCollapse } from "./sidebar-collapse.astro";
 export { default as IconSidebarExpand } from "./sidebar-expand.astro";
 export { default as IconSliders } from "./sliders.astro";
+export { default as IconStop } from "./stop.astro";
 export { default as IconSun } from "./sun.astro";
+export { default as IconVolume } from "./volume.astro";
 export { default as IconZen } from "./zen.astro";

@@ -8,6 +8,7 @@ export { default as GenderNotes } from "./gender-notes.astro";
 export { default as Header } from "./header.astro";
 export { default as HeroSurface } from "./hero-surface.astro";
 export { default as LangMenu } from "./lang-menu.astro";
+export { default as ListenButton } from "./listen-button.astro";
 export { default as Logo } from "./logo.astro";
 export { default as Peek } from "./peek.astro";
 export { default as Posture } from "./posture.astro";

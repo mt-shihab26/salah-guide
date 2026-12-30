@@ -76,6 +76,7 @@ export const steps: TStep[] = [
         recitations: [
             {
                 ar: "اللَّهُ أَكْبَرُ",
+                audio: "opening/allahu-akbar",
                 bnPron: "আল্লাহু আকবার।",
                 enPron: "Allāhu Akbar.",
                 bnMean: "আল্লাহ সর্বশ্রেষ্ঠ।",
@@ -94,6 +95,7 @@ export const steps: TStep[] = [
         recitations: [
             {
                 ar: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَلَا إِلَٰهَ غَيْرُكَ",
+                audio: "opening/sana",
                 bnPron: "সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারাকাসমুকা, ওয়া তাআলা জাদ্দুকা, ওয়া লা ইলাহা গাইরুক।",
                 enPron: "Subḥānaka Allāhumma wa biḥamdika, wa tabārakasmuka, wa ta'ālā jadduka, wa lā ilāha ghayruk.",
                 bnMean: "হে আল্লাহ! আপনি পবিত্র, সকল প্রশংসা আপনার। আপনার নাম বরকতময়, আপনার মর্যাদা সর্বোচ্চ এবং আপনি ছাড়া কোনো উপাস্য নেই।",
@@ -113,6 +115,7 @@ export const steps: TStep[] = [
         recitations: [
             {
                 ar: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+                audio: "opening/taawwudh",
                 bnPron: "আউযু বিল্লাহি মিনাশ শাইতানির রাজীম।",
                 enPron: "A'ūdhu billāhi minash-shayṭānir-rajīm.",
                 bnMean: "বিতাড়িত শয়তান থেকে আমি আল্লাহর আশ্রয় প্রার্থনা করছি।",
@@ -336,6 +339,7 @@ export const steps: TStep[] = [
         recitations: [
             {
                 ar: "اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ",
+                audio: "witr/dua-qunut-part-1",
                 bnPron: "আল্লাহুম্মা ইন্না নাসতাঈনুকা ওয়া নাসতাগফিরুকা ওয়া নু’মিনু বিকা ওয়া নাতাওয়াক্কালু আলাইকা ওয়া নুসনী আলাইকাল খাইর, ওয়া নাশকুরুকা ওয়া লা নাকফুরুকা, ওয়া নাখলাউ ওয়া নাতরুকু মাই ইয়াফজুরুক।",
                 enPron: "Allāhumma innā nasta'īnuka wa nastaghfiruka wa nu'minu bika wa natawakkalu 'alayka wa nuthnī 'alaykal-khayr, wa nashkuruka wa lā nakfuruk, wa nakhla'u wa natruku may-yafjuruk.",
                 bnMean: "হে আল্লাহ, আমরা আপনার কাছে সাহায্য চাই, ক্ষমা চাই, আপনার প্রতি ঈমান আনি, আপনার ওপর ভরসা করি এবং উত্তমভাবে আপনার প্রশংসা করি। আমরা আপনার কৃতজ্ঞতা প্রকাশ করি, অকৃতজ্ঞ হই না, এবং যে আপনার অবাধ্য হয় তাকে আমরা ত্যাগ করি ও পরিহার করি।",
@@ -343,6 +347,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَىٰ وَنَحْفِدُ وَنَرْجُو رَحْمَتَكَ وَنَخْشَىٰ عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+                audio: "witr/dua-qunut-part-2",
                 bnPron: "আল্লাহুম্মা ইয়্যাকা না’বুদু ওয়া লাকা নুসাল্লী ওয়া নাসজুদু ওয়া ইলাইকা নাসআ ওয়া নাহফিদু, ওয়া নারজূ রাহমাতাকা ওয়া নাখশা আযাবাকা, ইন্না আযাবাকা বিল কুফফারি মুলহিক।",
                 enPron: "Allāhumma iyyāka na'budu wa laka nuṣallī wa nasjudu wa ilayka nas'ā wa naḥfidu, wa narjū raḥmataka wa nakhshā 'adhābak, inna 'adhābaka bil-kuffāri mulḥiq.",
                 bnMean: "হে আল্লাহ, আমরা শুধু আপনারই ইবাদত করি, আপনার জন্যই নামাজ পড়ি ও সিজদা করি, আপনার দিকেই ছুটে যাই ও দ্রুত অগ্রসর হই। আমরা আপনার রহমতের আশা করি এবং আপনার শাস্তিকে ভয় করি। নিশ্চয়ই আপনার শাস্তি কাফিরদের ওপর আপতিত হবে।",
@@ -409,6 +414,7 @@ export const steps: TStep[] = [
         recitations: [
             {
                 ar: "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+                audio: "final-sitting/durood-ibrahim-part-1",
                 bnPron: "আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিন ওয়া আলা আ-লি মুহাম্মাদ, কামা সাল্লাইতা আলা ইব্রাহীমা ওয়া আলা আ-লি ইব্রাহীম, ইন্নাকা হামীদুম মাজীদ।",
                 enPron: "Allāhumma ṣalli 'alā Muḥammadin wa 'alā āli Muḥammad, kamā ṣallayta 'alā Ibrāhīma wa 'alā āli Ibrāhīm, innaka ḥamīdum majīd.",
                 bnMean: "হে আল্লাহ, মুহাম্মদ (সা.) ও তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করুন, যেমন আপনি ইবরাহিম (আ.) ও তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করেছেন। নিশ্চয়ই আপনি প্রশংসিত ও মহিমান্বিত।",
@@ -416,6 +422,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+                audio: "final-sitting/durood-ibrahim-part-2",
                 bnPron: "আল্লাহুম্মা বারিক আলা মুহাম্মাদিন ওয়া আলা আ-লি মুহাম্মাদ, কামা বারাকতা আলা ইব্রাহীমা ওয়া আলা আ-লি ইব্রাহীম, ইন্নাকা হামীদুম মাজীদ।",
                 enPron: "Allāhumma bārik 'alā Muḥammadin wa 'alā āli Muḥammad, kamā bārakta 'alā Ibrāhīma wa 'alā āli Ibrāhīm, innaka ḥamīdum majīd.",
                 bnMean: "হে আল্লাহ, মুহাম্মদ (সা.) ও তাঁর পরিবারবর্গের ওপর বরকত দান করুন, যেমন আপনি ইবরাহিম (আ.) ও তাঁর পরিবারবর্গের ওপর বরকত দান করেছেন। নিশ্চয়ই আপনি প্রশংসিত ও মহিমান্বিত।",
@@ -432,6 +439,7 @@ export const steps: TStep[] = [
         recitations: [
             {
                 ar: "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+                audio: "final-sitting/dua-masura",
                 bnPron: "আল্লাহুম্মা ইন্নী যালামতু নাফসী যুলমান কাসীরা, ওয়া লা ইয়াগফিরুয যুনূবা ইল্লা আনতা, ফাগফির লী মাগফিরাতাম মিন ইনদিকা, ওয়ারহামনী, ইন্নাকা আনতাল গাফূরুর রাহীম।",
                 enPron: "Allāhumma innī ẓalamtu nafsī ẓulman kathīrā, wa lā yaghfirudh-dhunūba illā anta, faghfir lī maghfiratam min 'indika, warḥamnī, innaka antal-ghafūrur-raḥīm.",
                 bnMean: "হে আল্লাহ, আমি নিজের প্রতি অনেক জুলুম করেছি। আপনি ছাড়া কেউ পাপ ক্ষমা করতে পারে না। অতএব আপনার পক্ষ থেকে আমাকে ক্ষমা করুন এবং আমার প্রতি দয়া করুন। নিশ্চয়ই আপনি পরম ক্ষমাশীল, অসীম দয়ালু।",
@@ -450,6 +458,7 @@ export const steps: TStep[] = [
             {
                 lead: t("Turn your head to the right and say:"),
                 ar: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+                audio: "final-sitting/salam",
                 bnPron: "আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ।",
                 enPron: "As-salāmu 'alaykum wa raḥmatullāh.",
                 bnMean: "আপনাদের ওপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।",
@@ -469,6 +478,7 @@ export const steps: TStep[] = [
         recitations: [
             {
                 ar: "أَسْتَغْفِرُ اللَّهَ",
+                audio: "after-salah/astaghfirullah",
                 bnPron: "আসতাগফিরুল্লাহ।",
                 enPron: "Astaghfirullāh.",
                 bnMean: "আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি।",
@@ -478,6 +488,7 @@ export const steps: TStep[] = [
             {
                 lead: t("Then say:"),
                 ar: "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+                audio: "after-salah/allahumma-antas-salam",
                 bnPron: "আল্লাহুম্মা আনতাস সালাম, ওয়া মিনকাস সালাম, তাবারাকতা ইয়া যাল জালালি ওয়াল ইকরাম।",
                 enPron: "Allāhumma antas-salām, wa minkas-salām, tabārakta yā dhal-jalāli wal-ikrām.",
                 bnMean: "হে আল্লাহ, আপনিই শান্তি, আর আপনার কাছ থেকেই শান্তি আসে। আপনি বরকতময়, হে মহিমা ও সম্মানের অধিকারী।",
@@ -496,6 +507,7 @@ export const steps: TStep[] = [
         recitations: [
             {
                 ar: "سُبْحَانَ اللَّهِ",
+                audio: "after-salah/subhanallah",
                 bnPron: "সুবহানাল্লাহ।",
                 enPron: "Subḥānallāh.",
                 bnMean: "আল্লাহ পবিত্র।",
@@ -504,6 +516,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "الْحَمْدُ لِلَّهِ",
+                audio: "after-salah/alhamdulillah",
                 bnPron: "আলহামদুলিল্লাহ।",
                 enPron: "Al-ḥamdu lillāh.",
                 bnMean: "সকল প্রশংসা আল্লাহর।",
@@ -512,6 +525,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "اللَّهُ أَكْبَرُ",
+                audio: "opening/allahu-akbar",
                 bnPron: "আল্লাহু আকবার।",
                 enPron: "Allāhu Akbar.",
                 bnMean: "আল্লাহ সর্বশ্রেষ্ঠ।",
@@ -531,6 +545,7 @@ export const steps: TStep[] = [
         recitations: [
             {
                 ar: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+                audio: "after-salah/ayatul-kursi/part-1",
                 bnPron: "আল্লাহু লা ইলাহা ইল্লা হুওয়াল হাইয়্যুল কাইয়্যূম।",
                 enPron: "Allāhu lā ilāha illā huwal-ḥayyul-qayyūm.",
                 bnMean: "আল্লাহ, তিনি ছাড়া কোনো উপাস্য নেই। তিনি চিরঞ্জীব, সবকিছুর ধারক।",
@@ -538,6 +553,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ",
+                audio: "after-salah/ayatul-kursi/part-2",
                 bnPron: "লা তা’খুযুহূ সিনাতুওঁ ওয়া লা নাউম।",
                 enPron: "Lā ta'khudhuhū sinatuw wa lā nawm.",
                 bnMean: "তন্দ্রা ও নিদ্রা তাঁকে স্পর্শ করে না।",
@@ -545,6 +561,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ",
+                audio: "after-salah/ayatul-kursi/part-3",
                 bnPron: "লাহূ মা ফিস সামাওয়াতি ওয়া মা ফিল আরদ।",
                 enPron: "Lahū mā fis-samāwāti wa mā fil-arḍ.",
                 bnMean: "আকাশ ও পৃথিবীতে যা কিছু আছে সবই তাঁর।",
@@ -552,6 +569,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ",
+                audio: "after-salah/ayatul-kursi/part-4",
                 bnPron: "মান যাল্লাযী ইয়াশফাউ ইনদাহূ ইল্লা বিইযনিহ।",
                 enPron: "Man dhal-ladhī yashfa'u 'indahū illā bi-idhnih.",
                 bnMean: "কে আছে, যে তাঁর অনুমতি ছাড়া তাঁর কাছে সুপারিশ করবে?",
@@ -559,6 +577,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ",
+                audio: "after-salah/ayatul-kursi/part-5",
                 bnPron: "ইয়া’লামু মা বাইনা আইদীহিম ওয়া মা খালফাহুম।",
                 enPron: "Ya'lamu mā bayna aydīhim wa mā khalfahum.",
                 bnMean: "তাদের সামনে ও পেছনে যা কিছু আছে, তিনি সবই জানেন।",
@@ -566,6 +585,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ",
+                audio: "after-salah/ayatul-kursi/part-6",
                 bnPron: "ওয়া লা ইউহীতূনা বিশাইয়িম মিন ইলমিহী ইল্লা বিমা শা-আ।",
                 enPron: "Wa lā yuḥīṭūna bi-shay'im min 'ilmihī illā bimā shā'.",
                 bnMean: "তিনি যতটুকু চান, তা ছাড়া তাঁর জ্ঞানের কিছুই তারা আয়ত্ত করতে পারে না।",
@@ -573,6 +593,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ",
+                audio: "after-salah/ayatul-kursi/part-7",
                 bnPron: "ওয়াসিআ কুরসিয়্যুহুস সামাওয়াতি ওয়াল আরদ।",
                 enPron: "Wasi'a kursiyyuhus-samāwāti wal-arḍ.",
                 bnMean: "তাঁর কুরসি আকাশ ও পৃথিবী পরিব্যাপ্ত।",
@@ -580,6 +601,7 @@ export const steps: TStep[] = [
             },
             {
                 ar: "وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+                audio: "after-salah/ayatul-kursi/part-8",
                 bnPron: "ওয়া লা ইয়াঊদুহূ হিফযুহুমা, ওয়া হুওয়াল আলিয়্যুল আযীম।",
                 enPron: "Wa lā ya'ūduhū ḥifẓuhumā, wa huwal-'aliyyul-'aẓīm.",
                 bnMean: "এ দুটির রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না। তিনি সর্বোচ্চ, মহান।",

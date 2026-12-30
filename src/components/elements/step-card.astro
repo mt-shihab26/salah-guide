@@ -2,6 +2,7 @@
 import {
     CardCheck,
     GenderNotes,
+    ListenButton,
     Peek,
     Posture,
     Recitation,
@@ -33,6 +34,7 @@ const { step } = Astro.props as TProps;
 const repeatRecs = (step.repeatFrom ?? []).flatMap(
     (id) => steps.find((s) => s.id === id)?.recitations ?? [],
 );
+const hasAudio = [...repeatRecs, ...(step.recitations ?? [])].some((r) => r.audio);
 const lang = langOf(Astro.url);
 const checkId = step.check ?? checkIdFor(step.id);
 const textBlock =
@@ -70,6 +72,7 @@ const textBlock =
         </div>
         <div class="flex flex-none items-center gap-2 max-sm:w-full max-sm:justify-end">
             {checkId && <CardCheck id={checkId} label={step.title} />}
+            {hasAudio && <ListenButton />}
             <ShareButton id={step.id} />
             <ZenButton id={step.id} />
         </div>
