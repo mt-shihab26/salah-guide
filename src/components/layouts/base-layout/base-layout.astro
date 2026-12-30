@@ -36,9 +36,9 @@ const path = enPath(Astro.url.pathname.replace(/(.)\/$/, "$1"));
 const abs = (p: string) => new URL(p, Astro.site).href;
 const canonical = abs(withLang(lang, path));
 const alternates = [
-    { hreflang: "en", href: abs(path) },
+    { hreflang: "en", href: abs(withLang("en", path)) },
     { hreflang: "bn", href: abs(withLang("bn", path)) },
-    { hreflang: "x-default", href: abs(path) },
+    { hreflang: "x-default", href: abs(withLang("en", path)) },
 ];
 const ogImage = abs(`/og/${image}-${lang}.png`);
 const siteName = t("Salah Guide")[lang];
@@ -115,12 +115,6 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
         <script is:inline>
             (function () {
                 try {
-                    var en = location.pathname.match(/^\/en(\/.*)?$/);
-                    if (en) {
-                        localStorage.setItem("salah:lang", "en");
-                        location.replace((en[1] || "/") + location.search + location.hash);
-                        return;
-                    }
                     var s = JSON.parse(localStorage.getItem("salah:settings") || "{}");
                     var d = document.documentElement;
                     var hide = [];
@@ -144,16 +138,24 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
                     if (s.ar) d.style.setProperty("--ar-scale", s.ar / 100);
                     if (s.tx) d.style.setProperty("--tx-scale", s.tx / 100);
                     if (s.pr) d.style.setProperty("--pr-scale", s.pr / 100);
-                    var page = d.getAttribute("data-ui-lang");
-                    var lang = localStorage.getItem("salah:lang");
-                    if (lang !== "bn" && lang !== "en")
-                        lang =
-                            page === "en" && /^bn\b/i.test(navigator.language || "") ? "bn" : page;
-                    if (lang !== page && !d.hasAttribute("data-fixed-lang")) {
-                        var p = location.pathname.replace(/^\/bn(?=\/|$)/, "") || "/";
-                        if (lang === "bn") p = "/bn" + (p === "/" ? "" : p);
-                        location.replace(p + location.search + location.hash);
-                        return;
+                    if (
+                        !d.hasAttribute("data-fixed-lang") &&
+                        !/^\/(en|bn)(\/|$)/.test(location.pathname)
+                    ) {
+                        var lang = localStorage.getItem("salah:lang");
+                        if (lang !== "bn" && lang !== "en")
+                            lang = /^bn\b/i.test(navigator.language || "") ? "bn" : "en";
+                        var to =
+                            "/" +
+                            lang +
+                            location.pathname.replace(/\/$/, "") +
+                            location.search +
+                            location.hash;
+                        if (lang === "bn") {
+                            location.replace(to);
+                            return;
+                        }
+                        history.replaceState(history.state, "", to);
                     }
                     if (localStorage.getItem("salah:practice") === "1")
                         d.setAttribute("data-practice", "");

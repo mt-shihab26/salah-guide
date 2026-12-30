@@ -27,7 +27,7 @@ export const langOf = (url: URL): TLang => (/^\/bn(\/|$)/.test(url.pathname) ? "
 export const enPath = (path: string) => path.replace(/^\/(?:bn|en)(?=\/|$)/, "") || "/";
 
 export const withLang = (lang: TLang, href: string) =>
-    lang === "bn" && href.startsWith("/") ? `/bn${href === "/" ? "" : href}` : href;
+    href.startsWith("/") ? `/${lang}${href === "/" ? "" : href}` : href;
 
 export const pageTitle = (x: TL): TL => ({
     en: `Salah Guide - ${x.en}`,
