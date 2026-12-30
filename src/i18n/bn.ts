@@ -423,8 +423,8 @@ export const bn = {
     "Before Salah": "নামাজের আগে",
     "Be ready to pray": "নামাজের প্রস্তুতি",
     "How to make wudu": "ওজু করার নিয়ম",
-    "**Purity:** be in wudu. If ghusl is required, for example after marital relations or menstruation, do that first.":
-        "**পবিত্রতা:** ওজু থাকতে হবে। গোসল ফরজ হলে, যেমন সহবাস বা মাসিকের পর, আগে গোসল করুন।",
+    "**Purity:** be in wudu. If ghusl is required, do that first.":
+        "**পবিত্রতা:** ওজু থাকতে হবে। গোসল ফরজ হলে আগে গোসল করুন।",
     "**Cleanliness:** your body, your clothes and the place where you pray are clean.":
         "**পরিচ্ছন্নতা:** শরীর, কাপড় ও নামাজের জায়গা পাক হতে হবে।",
     "**Covering:** men cover at least from the navel to below the knees. Women cover the whole body, including the hair, except the face, hands and feet.":

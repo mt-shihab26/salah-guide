@@ -12,6 +12,7 @@ export { default as Logo } from "./logo.astro";
 export { default as Peek } from "./peek.astro";
 export { default as Posture } from "./posture.astro";
 export { default as Recitation } from "./recitation.astro";
+export { default as RefLinks } from "./ref-links.astro";
 export { default as RevealButton } from "./reveal-button.astro";
 export { default as Review } from "./review.astro";
 export { default as RukuTable } from "./ruku-table.astro";

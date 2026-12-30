@@ -360,7 +360,7 @@ export const en = [
     "Before Salah",
     "Be ready to pray",
     "How to make wudu",
-    "**Purity:** be in wudu. If ghusl is required, for example after marital relations or menstruation, do that first.",
+    "**Purity:** be in wudu. If ghusl is required, do that first.",
     "**Cleanliness:** your body, your clothes and the place where you pray are clean.",
     "**Covering:** men cover at least from the navel to below the knees. Women cover the whole body, including the hair, except the face, hands and feet.",
     "**Time:** the time for this prayer has started.",

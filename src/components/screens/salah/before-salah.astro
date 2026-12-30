@@ -1,49 +1,68 @@
 ---
+import { readyRefs, wuduRefs } from "@/data/refs";
 import { card, viewIn } from "@/lib/ui";
 import { t, num, langOf, withLang } from "@/lib/i18n";
 
-import { SectionHead, T } from "@/components/elements";
+import { RefLinks, SectionHead, T } from "@/components/elements";
 import { IconCheck } from "@/components/icons";
 
 const lang = langOf(Astro.url);
 const ready = [
     {
-        text: t(
-            "**Purity:** be in wudu. If ghusl is required, for example after marital relations or menstruation, do that first.",
-        ),
+        refs: readyRefs.purity,
+        text: t("**Purity:** be in wudu. If ghusl is required, do that first."),
     },
-    { text: t("**Cleanliness:** your body, your clothes and the place where you pray are clean.") },
     {
+        refs: readyRefs.cleanliness,
+        text: t("**Cleanliness:** your body, your clothes and the place where you pray are clean."),
+    },
+    {
+        refs: readyRefs.covering,
         text: t(
             "**Covering:** men cover at least from the navel to below the knees. Women cover the whole body, including the hair, except the face, hands and feet.",
         ),
     },
     {
+        refs: readyRefs.time,
         text: t("**Time:** the time for this prayer has started."),
         link: { href: "/times", label: t("Prayer times") },
     },
     {
+        refs: readyRefs.qibla,
         text: t("**Qibla:** you are facing the Kaaba in Makkah."),
         link: { href: "/times#qibla", label: t("Qibla") },
     },
-    { text: t("**Intention:** you know in your heart which prayer you are about to pray.") },
+    {
+        refs: readyRefs.intention,
+        text: t("**Intention:** you know in your heart which prayer you are about to pray."),
+    },
 ];
 const wudu = [
-    { text: t("Make the intention and say Bismillah.") },
-    { text: t("Wash both hands up to the wrists, 3 times.") },
-    { text: t("Rinse your mouth 3 times.") },
-    { text: t("Rinse your nose 3 times.") },
+    { refs: wuduRefs.bismillah, text: t("Make the intention and say Bismillah.") },
+    { refs: wuduRefs.hands, text: t("Wash both hands up to the wrists, 3 times.") },
+    { refs: wuduRefs.mouth, text: t("Rinse your mouth 3 times.") },
+    { refs: wuduRefs.nose, text: t("Rinse your nose 3 times.") },
     {
+        refs: wuduRefs.face,
         text: t("Wash your whole face 3 times, from hairline to chin and from ear to ear."),
         fard: true,
     },
-    { text: t("Wash your right arm, then your left, including the elbows, 3 times."), fard: true },
     {
+        refs: wuduRefs.arms,
+        text: t("Wash your right arm, then your left, including the elbows, 3 times."),
+        fard: true,
+    },
+    {
+        refs: wuduRefs.head,
         text: t("Wipe your head with wet hands, at least a quarter of it."),
         fard: true,
     },
-    { text: t("Wipe your ears with wet hands.") },
-    { text: t("Wash your right foot, then your left, including the ankles, 3 times."), fard: true },
+    { refs: wuduRefs.ears, text: t("Wipe your ears with wet hands.") },
+    {
+        refs: wuduRefs.feet,
+        text: t("Wash your right foot, then your left, including the ankles, 3 times."),
+        fard: true,
+    },
 ];
 const box = `${card} ${viewIn} mb-3.5 scroll-mt-20 px-4 pt-4.5 pb-5 sm:px-7 sm:pt-6 sm:pb-6.5`;
 const title = "text-lg font-semibold tracking-tight sm:text-xl";
@@ -62,7 +81,7 @@ const body =
             {ready.map((r) => (
                 <li class="flex gap-2.5">
                     <IconCheck class="mt-1 flex-none text-primary" strokeWidth={2.5} />
-                    <span>
+                    <div>
                         <T t={r.text} md />
                         {r.link && (
                             <>
@@ -75,7 +94,8 @@ const body =
                                 </a>
                             </>
                         )}
-                    </span>
+                        <RefLinks refs={r.refs} />
+                    </div>
                 </li>
             ))}
         </ul>
@@ -94,14 +114,15 @@ const body =
                     >
                         <T t={num(i + 1)} />
                     </span>
-                    <span>
+                    <div>
                         <T t={w.text} />
                         {w.fard && (
                             <span class="ml-1.5 inline-flex border border-primary/30 bg-primary/10 px-1.5 text-xs font-semibold text-primary">
                                 <T t={t("Fard")} />
                             </span>
                         )}
-                    </span>
+                        <RefLinks refs={w.refs} />
+                    </div>
                 </li>
             ))}
         </ol>
