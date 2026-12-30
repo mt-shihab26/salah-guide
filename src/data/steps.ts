@@ -20,7 +20,6 @@ export const sections: TSection[] = [
         id: "r2",
         badge: "2",
         title: t("Second Rakat"),
-        intro: t("Say **Allahu Akbar** and stand up for the second rakat."),
     },
     {
         id: "r34",
@@ -189,6 +188,7 @@ export const steps: TStep[] = [
         title: t("Second Sujood"),
         intro: [t("Say **Allahu Akbar** and prostrate again.")],
         recitations: [sujoodTasbih],
+        outro: [t("Then say **Allahu Akbar** and stand up for the second rakat.")],
     },
     {
         id: "fatiha-2",
@@ -312,7 +312,11 @@ export const steps: TStep[] = [
         title: t("Ruku and Sujood"),
         intro: [t("Repeat the same recitations and movements as in the first rakat:")],
         table: true,
-        outro: [t("After the second Sujood, say **Allahu Akbar**.")],
+        outro: [
+            t(
+                "After the second Sujood, say **Allahu Akbar**. Stand up if you have another rakat to pray, or sit down if this was your last.",
+            ),
+        ],
         branchesIntro: t("Where you go next depends on your prayer:"),
         branches: [
             {

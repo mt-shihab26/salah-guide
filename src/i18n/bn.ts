@@ -75,8 +75,8 @@ export const bn = {
     "Expand sidebar": "সাইডবার বড় করুন",
     "First Rakat": "প্রথম রাকাত",
     "Second Rakat": "দ্বিতীয় রাকাত",
-    "Say **Allahu Akbar** and stand up for the second rakat.":
-        "**আল্লাহু আকবার** বলে দ্বিতীয় রাকাতের জন্য দাঁড়িয়ে যান।",
+    "Then say **Allahu Akbar** and stand up for the second rakat.":
+        "তারপর **আল্লাহু আকবার** বলে দ্বিতীয় রাকাতের জন্য দাঁড়িয়ে যান।",
     "Third & Fourth Rakat": "তৃতীয় ও চতুর্থ রাকাত",
     "Only for 3-rakat prayers (Maghrib, Witr) and 4-rakat prayers (Dhuhr, Asr, Isha and 4-rakat Sunnah). Praying 2 rakat? Skip to the Final Sitting.":
         "শুধু ৩ রাকাতের নামাজ (মাগরিব, বিতর) এবং ৪ রাকাতের নামাজের (যোহর, আসর, এশা ও ৪ রাকাত সুন্নাত) জন্য। ২ রাকাত পড়ছেন? সরাসরি শেষ বৈঠকে চলে যান।",
@@ -142,7 +142,8 @@ export const bn = {
     "Witr only — 3rd rakat": "শুধু বিতর — ৩য় রাকাত",
     "In the 3rd rakat of Witr, after Al-Fatihah and an additional Surah, say **Allahu Akbar** while raising your hands to your ears, fold them again, and recite Dua Qunut. Then go into Ruku.":
         "বিতরের ৩য় রাকাতে আল-ফাতিহা ও অতিরিক্ত সূরার পর দুই হাত কান পর্যন্ত তুলে **আল্লাহু আকবার** বলুন, আবার হাত বাঁধুন এবং দোয়া কুনুত পড়ুন। তারপর রুকুতে যান।",
-    "After the second Sujood, say **Allahu Akbar**.": "দ্বিতীয় সিজদার পর **আল্লাহু আকবার** বলুন।",
+    "After the second Sujood, say **Allahu Akbar**. Stand up if you have another rakat to pray, or sit down if this was your last.":
+        "দ্বিতীয় সিজদার পর **আল্লাহু আকবার** বলুন। আরও রাকাত বাকি থাকলে দাঁড়িয়ে যান, আর এটিই শেষ রাকাত হলে বসুন।",
     "End of 3rd rakat (Maghrib, Witr) → Final Sitting": "৩য় রাকাত শেষ (মাগরিব, বিতর) → শেষ বৈঠক",
     "End of 3rd rakat of 4 → stand, repeat steps 17 & 19":
         "৪ রাকাতের ৩য় রাকাত শেষ → দাঁড়িয়ে ১৭ ও ১৯ নম্বর ধাপ আবার করুন",
