@@ -1,6 +1,7 @@
 import type { TSurah } from "@/types/salah";
 
 import { t } from "@/lib/i18n";
+
 import { ikhlas, kawthar } from "@/data/recitations";
 
 export const surahs: TSurah[] = [
@@ -138,7 +139,7 @@ export const surahs: TSurah[] = [
                 ar: "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ",
                 audio: "surahs/al-maun/ayah-2",
                 bnPron: "ফাযালিকাল্লাযী ইয়াদু’উল ইয়াতীম।",
-                enPron: "Fadhālikal-ladhī yaduʿʿul-yatīm.",
+                enPron: "Fadhālikal-ladhī yadu''ul-yatīm.",
                 bnMean: "সে তো সেই, যে এতিমকে রূঢ়ভাবে তাড়িয়ে দেয়,",
                 enMean: "That is the one who drives away the orphan,",
             },

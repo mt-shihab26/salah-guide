@@ -1,17 +1,23 @@
 ---
 import { surahs } from "@/data/surahs";
+
 import { checkIdFor } from "@/data/checklist";
+
 import { btn } from "@/lib/ui";
+
 import { t, tf, num, langOf, withLang } from "@/lib/i18n";
 
-import { HeroSurface, T } from "@/components/elements";
-import { IconArrowRight } from "@/components/icons";
+import { ContinueLink } from "@/components/elements/continue-link";
 
-const items = surahs.map((s) => ({
-    id: checkIdFor(`surah-${s.id}`)!,
-    step: `surah-${s.id}`,
-    label: s.name,
-}));
+import { DoneCount } from "@/components/elements/done-count";
+
+import HeroSurface from "@/components/elements/hero-surface.astro";
+
+import { SettingsButton } from "@/components/elements/settings-button";
+
+import T from "@/components/elements/t.astro";
+
+const ids = surahs.flatMap((s) => checkIdFor(`surah-${s.id}`) ?? []);
 const lang = langOf(Astro.url);
 const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
 ---
@@ -41,30 +47,24 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                 />
             </p>
             <div class="mt-7 grid gap-2.5 sm:flex sm:flex-wrap print:hidden">
-                <a
-                    class={`${btn} min-h-11 border-transparent bg-white px-6 text-[0.95rem] text-emerald-900 hover:bg-white/90`}
-                    href={`#${items[0].step}`}
-                    data-continue={JSON.stringify(items)}
-                >
-                    <span data-continue-label>
-                        <T t={t("Start learning")} />
-                    </span>
-                    <IconArrowRight />
-                </a>
+                <ContinueLink
+                    client:load
+                    lang={lang}
+                    scope="surahs"
+                    first={`surah-${surahs[0].id}`}
+                />
                 <a
                     class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
                     href={withLang(lang, "/salah")}
                 >
                     <T t={t("Salah steps")} />
                 </a>
-                <button
-                    class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
-                    type="button"
-                    data-open-settings
-                    aria-haspopup="dialog"
-                >
-                    <T t={t("Customize display")} />
-                </button>
+                <SettingsButton
+                    client:load
+                    lang={lang}
+                    className={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
+                    label={t("Customize display")}
+                />
             </div>
         </div>
     </div>
@@ -91,19 +91,11 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                 <T t={t("Memorized")} />
             </dt>
             <dd class="m-0 mt-0.5 text-2xl font-bold tabular-nums">
-                <span data-group-done={JSON.stringify(items.map((it) => it.id))}>
-                    <T t={num(0)} />
-                </span>
+                <DoneCount client:load lang={lang} ids={ids} />
                 <span class="text-base font-semibold text-white/60">
-                    /<T t={num(items.length)} />
+                    /<T t={num(ids.length)} />
                 </span>
             </dd>
         </div>
     </dl>
 </HeroSurface>
-
-<script>
-    import { initContinue } from "@/lib/resume";
-
-    initContinue();
-</script>

@@ -1,5 +1,7 @@
 import { defineConfig } from "astro/config";
 
+import react from "@astrojs/react";
+
 import tailwindcss from "@tailwindcss/vite";
 import { AstroPWAIntegration } from "@vite-pwa/astro";
 
@@ -9,6 +11,7 @@ export default defineConfig({
         inlineStylesheets: "always",
     },
     integrations: [
+        react(),
         AstroPWAIntegration({
             registerType: "autoUpdate",
             manifest: {
@@ -56,7 +59,7 @@ export default defineConfig({
                 runtimeCaching: [
                     {
                         urlPattern: /\/audio\/.+\.mp3$/,
-                        handler: "CacheFirst",
+                        handler: "StaleWhileRevalidate",
                         options: {
                             cacheName: "audio",
                             cacheableResponse: { statuses: [200] },

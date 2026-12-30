@@ -18,30 +18,16 @@ export const tf = (key: TKey, vars: Record<string, string | number>): TL => {
     return { en: fill(key, false), bn: fill(bn[key], true) };
 };
 
-export const en = (x: TText) => (typeof x === "string" ? x : x.en);
-
-export const ariaL = (x: TText) => ({
-    "aria-label": en(x),
-    "data-aria-en": en(x),
-    "data-aria-bn": typeof x === "string" ? x : x.bn,
-});
-
-export const tipL = (x: TText) => ({
-    "data-tip": en(x),
-    "data-tip-en": en(x),
-    "data-tip-bn": typeof x === "string" ? x : x.bn,
-});
-
 export const num = (n: number | string): TL => ({ en: String(n), bn: bnNum(n) });
 
 export type TLang = "en" | "bn";
 
 export const langOf = (url: URL): TLang => (/^\/bn(\/|$)/.test(url.pathname) ? "bn" : "en");
 
-export const enPath = (path: string) => path.replace(/^\/bn(?=\/|$)/, "") || "/";
+export const enPath = (path: string) => path.replace(/^\/(?:bn|en)(?=\/|$)/, "") || "/";
 
 export const withLang = (lang: TLang, href: string) =>
-    lang === "bn" && href.startsWith("/") ? `/bn${href === "/" ? "" : href}` : href;
+    href.startsWith("/") ? `/${lang}${href === "/" ? "" : href}` : href;
 
 export const pageTitle = (x: TL): TL => ({
     en: `Salah Guide - ${x.en}`,

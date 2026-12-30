@@ -1,12 +1,25 @@
 ---
 import { steps } from "@/data/steps";
-import { surahs } from "@/data/surahs";
-import { checklist } from "@/data/checklist";
-import { btn } from "@/lib/ui";
-import { t, ariaL, num, langOf, withLang } from "@/lib/i18n";
 
-import { IconArrowRight, IconInfo, IconPlay } from "@/components/icons";
-import { HeroSurface, T } from "@/components/elements";
+import { surahs } from "@/data/surahs";
+
+import { checklist } from "@/data/checklist";
+
+import { btn } from "@/lib/ui";
+
+import { t, num, langOf, withLang } from "@/lib/i18n";
+
+import { InfoIcon } from "@/components/icons/info-icon";
+
+import { PlayIcon } from "@/components/icons/play-icon";
+
+import { ContinueLink } from "@/components/elements/continue-link";
+
+import HeroSurface from "@/components/elements/hero-surface.astro";
+
+import { SettingsButton } from "@/components/elements/settings-button";
+
+import T from "@/components/elements/t.astro";
 
 const lang = langOf(Astro.url);
 const stats = [
@@ -17,10 +30,6 @@ const stats = [
         label: t("To memorize"),
     },
 ];
-const resume = checklist
-    .flatMap((g) => g.items)
-    .filter((it) => !it.step.startsWith("surah-"))
-    .map((it) => ({ id: it.id, step: it.step, label: it.label }));
 const tags = [
     t("Arabic"),
     t("Bangla pronunciation"),
@@ -55,7 +64,7 @@ const tags = [
             </p>
             <ul
                 class="mt-5 flex list-none flex-wrap gap-1.5 p-0"
-                {...ariaL(t("Included on every recitation"))}
+                aria-label={t("Included on every recitation")[lang]}
             >
                 {tags.map((t) => (
                     <li class="bg-white/10 px-2.5 py-1 text-xs font-medium text-white/90 ring-1 ring-white/15">
@@ -64,21 +73,12 @@ const tags = [
                 ))}
             </ul>
             <div class="mt-7 grid gap-2.5 sm:flex sm:flex-wrap print:hidden">
-                <a
-                    class={`${btn} min-h-11 border-transparent bg-white px-6 text-[0.95rem] text-emerald-900 hover:bg-white/90`}
-                    href="#niyyah"
-                    data-continue={JSON.stringify(resume)}
-                >
-                    <span data-continue-label>
-                        <T t={t("Start learning")} />
-                    </span>
-                    <IconArrowRight />
-                </a>
+                <ContinueLink client:load lang={lang} scope="salah" first="niyyah" />
                 <a
                     class={`${btn} min-h-11 border-gold/60 bg-gold/15 px-6 text-[0.95rem] text-white shadow-none hover:bg-gold/25`}
                     href={withLang(lang, "/pray")}
                 >
-                    <IconPlay />
+                    <PlayIcon />
                     <T t={t("Pray along")} />
                 </a>
                 <a
@@ -87,14 +87,12 @@ const tags = [
                 >
                     <T t={t("Short Surahs")} />
                 </a>
-                <button
-                    class={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
-                    type="button"
-                    data-open-settings
-                    aria-haspopup="dialog"
-                >
-                    <T t={t("Customize display")} />
-                </button>
+                <SettingsButton
+                    client:load
+                    lang={lang}
+                    className={`${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`}
+                    label={t("Customize display")}
+                />
             </div>
         </div>
     </div>
@@ -113,7 +111,7 @@ const tags = [
     </dl>
 
     <p class="mt-5 flex gap-2.5 text-[0.82rem] text-white/70">
-        <IconInfo class="mt-0.5" />
+        <InfoIcon class="mt-0.5" />
         <span>
             <T
                 t={t(
@@ -123,9 +121,3 @@ const tags = [
         </span>
     </p>
 </HeroSurface>
-
-<script>
-    import { initContinue } from "@/lib/resume";
-
-    initContinue();
-</script>

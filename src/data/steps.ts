@@ -296,11 +296,9 @@ export const steps: TStep[] = [
                 "In “ash-hadu al-la ilaha illallah”, raise your right index finger at “la ilaha” and lower it at “illallah”.",
             ),
         ],
-        kindNotes: {
-            other: t(
-                "**Non-emphasised 4-rakat Sunnah (before Asr and Isha) and Nafl:** it is better to also recite Durood Ibrahim and Dua Masura here, and to begin the 3rd rakat with Sana and Ta'awwudh. Reciting only the Tashahhud is also valid.",
-            ),
-        },
+        naflNote: t(
+            "**Non-emphasised 4-rakat Sunnah (before Asr and Isha) and Nafl:** it is better to also recite Durood Ibrahim and Dua Masura here, and to begin the 3rd rakat with Sana and Ta'awwudh. Reciting only the Tashahhud is also valid.",
+        ),
         recitations: [tashahhud],
         outro: [t("Then say **Allahu Akbar** and stand up for the third rakat.")],
     },

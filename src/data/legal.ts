@@ -5,7 +5,7 @@ import { t, tf } from "@/lib/i18n";
 export const owner = "Shihab Mahamud";
 export const ownerUrl = "https://developershihab.com";
 
-const repoUrl = "https://github.com/mt-shihab26/salah-guide";
+export const repoUrl = "https://github.com/mt-shihab26/salah-guide";
 const issuesUrl = `${repoUrl}/issues`;
 const licenseUrl = `${repoUrl}/blob/main/LICENSE`;
 export const legalUpdated = "2026-12-31";

@@ -1,9 +1,11 @@
 ---
 import { langOf, pageTitle, t } from "@/lib/i18n";
+
 import { breadcrumb, langPaths } from "@/lib/seo";
 
-import { PageLayout } from "@/layouts";
-import { PrayerTimes } from "@/components/screens/times";
+import { PageLayout } from "@/components/layouts/page-layout";
+
+import { PrayerTimes } from "@/components/screens/times/prayer-times";
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
@@ -20,5 +22,5 @@ const name = t("Prayer times & Qibla");
     current="times"
     sidebar={false}
 >
-    <PrayerTimes />
+    <PrayerTimes client:load lang={lang} />
 </PageLayout>

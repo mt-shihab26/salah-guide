@@ -1,16 +1,21 @@
 ---
 import { pageTitle, t } from "@/lib/i18n";
+
 import { langPaths } from "@/lib/seo";
 
-import { PageLayout } from "@/layouts";
-import {
-    HomeFeatures,
-    HomeHero,
-    HomePages,
-    HomePrayers,
-    HomeSample,
-} from "@/components/screens/home";
-import { Disclaimer } from "@/components/elements";
+import { PageLayout } from "@/components/layouts/page-layout";
+
+import Features from "@/components/screens/home/features.astro";
+
+import Hero from "@/components/screens/home/hero.astro";
+
+import Pages from "@/components/screens/home/pages.astro";
+
+import Prayers from "@/components/screens/home/prayers.astro";
+
+import Sample from "@/components/screens/home/sample.astro";
+
+import Disclaimer from "@/components/elements/disclaimer.astro";
 
 export const getStaticPaths = langPaths;
 ---
@@ -24,10 +29,10 @@ export const getStaticPaths = langPaths;
     current="home"
     sidebar={false}
 >
-    <HomeHero />
-    <HomePages />
-    <HomePrayers />
-    <HomeSample />
-    <HomeFeatures />
+    <Hero />
+    <Pages />
+    <Prayers />
+    <Sample />
+    <Features />
     <Disclaimer />
 </PageLayout>

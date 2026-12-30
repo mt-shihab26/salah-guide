@@ -63,7 +63,6 @@ export const bn = {
     "Salah Guide": "সালাত গাইড",
     Pages: "পাতা",
     Practice: "অনুশীলন",
-    "Show or hide memorization checklist": "মুখস্থের তালিকা দেখান বা লুকান",
     Settings: "সেটিংস",
     "Rakat chart": "রাকাতের তালিকা",
     Surahs: "সূরা",
@@ -426,8 +425,8 @@ export const bn = {
     "Practice mode hides the text until you tap, so you can recite first and check after.":
         "অনুশীলন মোডে ট্যাপ না করা পর্যন্ত লেখা লুকানো থাকে, তাই আগে পড়ে পরে মিলিয়ে নিতে পারবেন।",
     "Use it offline": "অফলাইনেও চলবে",
-    "Open the site once and it is saved on your device. You can install it as an app too.":
-        "সাইটটি একবার খুললেই আপনার ডিভাইসে সংরক্ষিত হয়। চাইলে অ্যাপ হিসেবেও ইনস্টল করতে পারবেন।",
+    "Open the site once and the text is saved on your device. Audio works offline once you have played it. You can install it as an app too.":
+        "সাইটটি একবার খুললেই লেখাগুলো আপনার ডিভাইসে সংরক্ষিত হয়। অডিও একবার শুনলে তা অফলাইনেও চলে। চাইলে অ্যাপ হিসেবেও ইনস্টল করতে পারবেন।",
     "Learn Salah in Bangla & English": "বাংলায় নামাজ শিক্ষা",
     "Learn to pray step by step: every recitation of Salah in Arabic with Bangla & English pronunciation and meaning, short Surahs, prayer times and the Qibla.":
         "ধাপে ধাপে নামাজ শিখুন: নামাজের প্রতিটি পাঠ আরবি, বাংলা ও ইংরেজি উচ্চারণ ও অর্থসহ, সাথে ছোট সূরা, নামাজের সময় ও কিবলা।",

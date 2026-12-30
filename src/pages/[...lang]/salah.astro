@@ -1,20 +1,35 @@
 ---
 import { sections, steps } from "@/data/steps";
+
 import { langOf, pageTitle, t } from "@/lib/i18n";
+
 import { howTo, langPaths } from "@/lib/seo";
+
 import { hide, viewIn } from "@/lib/ui";
 
-import { IconCheck } from "@/components/icons";
-import { PageLayout } from "@/layouts";
-import {
-    BeforeSalah,
-    Hero,
-    RakatChart,
-    SajdahSahw,
-    WithImam,
-    WomenPosture,
-} from "@/components/screens/salah";
-import { Disclaimer, SectionHead, StepCard, T } from "@/components/elements";
+import { CheckIcon } from "@/components/icons/check-icon";
+
+import { PageLayout } from "@/components/layouts/page-layout";
+
+import BeforeSalah from "@/components/screens/salah/before-salah.astro";
+
+import Hero from "@/components/screens/salah/hero.astro";
+
+import RakatChart from "@/components/screens/salah/rakat-chart.astro";
+
+import SajdahSahw from "@/components/screens/salah/sajdah-sahw.astro";
+
+import WithImam from "@/components/screens/salah/with-imam.astro";
+
+import WomenPosture from "@/components/screens/salah/women-posture.astro";
+
+import Disclaimer from "@/components/elements/disclaimer.astro";
+
+import SectionHead from "@/components/elements/section-head.astro";
+
+import { StepCard } from "@/components/elements/step-card";
+
+import T from "@/components/elements/t.astro";
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
@@ -56,7 +71,7 @@ const description = t(
                 .map((s) => (
                     <>
                         {s.id === "taslim" && <SajdahSahw />}
-                        <StepCard step={s} />
+                        <StepCard client:visible={{ rootMargin: "600px" }} lang={lang} id={s.id} />
                     </>
                 ))}
             {sec.id === "final" && (
@@ -68,7 +83,7 @@ const description = t(
                         class="grid size-11 flex-none place-items-center bg-primary text-primary-foreground"
                         aria-hidden="true"
                     >
-                        <IconCheck size={24} strokeWidth={2.5} />
+                        <CheckIcon size={24} strokeWidth={2.5} />
                     </span>
                     <p class="font-semibold">
                         <T t={t("Your Salah is now complete.")} />

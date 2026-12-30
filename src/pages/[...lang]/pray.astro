@@ -1,18 +1,15 @@
 ---
-import { steps } from "@/data/steps";
-import { surahs } from "@/data/surahs";
 import { langOf, pageTitle, t } from "@/lib/i18n";
+
 import { breadcrumb, langPaths } from "@/lib/seo";
 
-import { PageLayout } from "@/layouts";
-import { ImamCard, PrayAlong } from "@/components/screens/pray";
-import { StepCard, SurahCard } from "@/components/elements";
+import { PageLayout } from "@/components/layouts/page-layout";
+
+import { PrayAlong } from "@/components/screens/pray/pray-along";
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
 const name = t("Pray along");
-
-const extra = surahs.filter((s) => s.id === "falaq" || s.id === "nas");
 ---
 
 <PageLayout
@@ -26,14 +23,9 @@ const extra = surahs.filter((s) => s.id === "falaq" || s.id === "nas");
     sidebar={false}
     chrome={false}
 >
-    <PrayAlong />
-    <div hidden data-pray-source>
-        {steps.map((s) => (
-            <StepCard step={s} />
-        ))}
-        <ImamCard />
-        {extra.map((s) => (
-            <SurahCard surah={s} />
-        ))}
-    </div>
+    <script is:inline>
+        if (new URLSearchParams(location.search).has("pray"))
+            document.documentElement.setAttribute("data-pray-open", "");
+    </script>
+    <PrayAlong client:load lang={lang} />
 </PageLayout>

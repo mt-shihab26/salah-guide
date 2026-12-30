@@ -1,12 +1,16 @@
 ---
 import { postureList } from "@/data/postures";
+
 import { card, viewIn } from "@/lib/ui";
+
 import { t } from "@/lib/i18n";
 
-import { SectionHead, T } from "@/components/elements";
+import SectionHead from "@/components/elements/section-head.astro";
+
+import T from "@/components/elements/t.astro";
 ---
 
-<section id="women" class="mt-11 scroll-mt-20" aria-labelledby="women-title" tabindex="-1">
+<section id="women" class="mt-11" aria-labelledby="women-title" tabindex="-1">
     <SectionHead id="women-title" badge="#" title={t("Women's prayer")} />
     <div class={`${card} ${viewIn} px-4 py-5 sm:px-7 sm:py-6`}>
         <p class="text-[0.95rem]">
