@@ -23,6 +23,7 @@ type TProps = {
     current: string;
     sidebar?: boolean;
     chrome?: boolean;
+    footer?: boolean;
 };
 
 const {
@@ -33,6 +34,7 @@ const {
     current,
     sidebar = true,
     chrome = true,
+    footer = true,
 } = Astro.props as TProps;
 ---
 
@@ -49,10 +51,14 @@ const {
     >
         {sidebar && <Sidebar current={current} />}
 
-        <main id="main" tabindex="-1" class="min-w-0 pb-12 outline-none lg:pb-16">
+        <main
+            id="main"
+            tabindex="-1"
+            class:list={["min-w-0 outline-none", footer && "pb-12 lg:pb-16"]}
+        >
             <slot />
 
-            {chrome && (
+            {chrome && footer && (
                 <footer class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-sm text-muted-foreground">
                     <p>
                         <T t={t("May Allah accept your Salah.")} />

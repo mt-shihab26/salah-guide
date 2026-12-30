@@ -18,6 +18,8 @@ const name = t("Prayer times & Qibla");
     image="times"
     jsonLd={[breadcrumb(Astro.site!, lang, name, "/times")]}
     current="times"
+    sidebar={false}
+    footer={false}
 >
     <PrayerTimes />
 </PageLayout>

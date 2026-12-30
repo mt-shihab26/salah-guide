@@ -32,70 +32,55 @@ const lang = langOf(Astro.url);
 type TItem = { id: string; num: string; label: TL; check?: string };
 type TGroup = { id: string; badge: string; title: TL; items: TItem[] };
 
-const timesGroups: TGroup[] = [
-    {
-        id: "times-page",
-        badge: "#",
-        title: t("Prayer times & Qibla"),
-        items: [
-            { id: "location", num: "1", label: t("Your location") },
-            { id: "times", num: "2", label: t("Prayer times") },
-            { id: "qibla", num: "3", label: t("Qibla") },
-        ],
-    },
-];
-
 const groups: TGroup[] =
-    current === "times"
-        ? timesGroups
-        : current === "surahs"
-          ? [
-                {
-                    id: "surahs",
-                    badge: "۞",
-                    title: t("Short Surahs"),
-                    items: surahs.map((s) => ({
-                        id: `surah-${s.id}`,
-                        num: String(s.number),
-                        label: s.name,
-                        check: checkIdFor(`surah-${s.id}`),
-                    })),
-                },
-            ]
-          : [
-                {
-                    id: "before",
-                    badge: "۞",
-                    title: t("Before Salah"),
-                    items: [
-                        { id: "ready", num: "#", label: t("Be ready to pray") },
-                        { id: "wudu", num: "#", label: t("How to make wudu") },
-                    ],
-                },
-                ...sections.map((sec) => ({
-                    id: sec.id,
-                    badge: sec.badge,
-                    title: sec.title,
-                    items: steps
-                        .filter((s) => s.section === sec.id)
-                        .map((s) => ({
-                            id: s.id,
-                            num: String(s.num),
-                            label: s.tocTitle ?? s.title,
-                            check: s.check ?? checkIdFor(s.id),
-                        })),
-                })),
-                {
-                    id: "more",
-                    badge: "#",
-                    title: t("More"),
-                    items: [
-                        { id: "imam", num: "#", label: t("Praying behind an imam") },
-                        { id: "women", num: "#", label: t("Women's prayer") },
-                        { id: "rakats", num: "#", label: t("Rakat chart") },
-                    ],
-                },
-            ];
+    current === "surahs"
+        ? [
+              {
+                  id: "surahs",
+                  badge: "۞",
+                  title: t("Short Surahs"),
+                  items: surahs.map((s) => ({
+                      id: `surah-${s.id}`,
+                      num: String(s.number),
+                      label: s.name,
+                      check: checkIdFor(`surah-${s.id}`),
+                  })),
+              },
+          ]
+        : [
+              {
+                  id: "before",
+                  badge: "۞",
+                  title: t("Before Salah"),
+                  items: [
+                      { id: "ready", num: "#", label: t("Be ready to pray") },
+                      { id: "wudu", num: "#", label: t("How to make wudu") },
+                  ],
+              },
+              ...sections.map((sec) => ({
+                  id: sec.id,
+                  badge: sec.badge,
+                  title: sec.title,
+                  items: steps
+                      .filter((s) => s.section === sec.id)
+                      .map((s) => ({
+                          id: s.id,
+                          num: String(s.num),
+                          label: s.tocTitle ?? s.title,
+                          check: s.check ?? checkIdFor(s.id),
+                      })),
+              })),
+              {
+                  id: "more",
+                  badge: "#",
+                  title: t("More"),
+                  items: [
+                      { id: "imam", num: "#", label: t("Praying behind an imam") },
+                      { id: "women", num: "#", label: t("Women's prayer") },
+                      { id: "rakats", num: "#", label: t("Rakat chart") },
+                  ],
+              },
+          ];
 
 const rail =
     groups.length === 1
@@ -107,8 +92,7 @@ const rail =
               group: gi,
           }));
 
-const heading =
-    current === "times" ? t("Prayer times") : current === "surahs" ? t("Surahs") : t("Steps");
+const heading = current === "surahs" ? t("Surahs") : t("Steps");
 const total = groups.reduce((n, g) => n + g.items.length, 0);
 
 const summary =

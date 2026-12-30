@@ -1,9 +1,9 @@
 ---
-import { t } from "@/lib/i18n";
-import { btnOutline, btnPrimary, card } from "@/lib/ui";
+import { ariaL, t, tipL } from "@/lib/i18n";
+import { btnOutline, btnPrimary, iconBtn, tipEnd } from "@/lib/ui";
 
-import { IconPin } from "@/components/icons";
-import { SectionHead, T } from "@/components/elements";
+import { IconClose, IconInfo, IconKaaba, IconPin } from "@/components/icons";
+import { T } from "@/components/elements";
 
 const rows = [
     { id: "fajr", label: t("Fajr") },
@@ -13,63 +13,225 @@ const rows = [
     { id: "maghrib", label: t("Maghrib") },
     { id: "isha", label: t("Isha") },
 ];
+const ticks = Array.from({ length: 72 }, (_, i) => i * 5);
+const layer =
+    "absolute inset-0 transition-transform duration-200 ease-linear motion-reduce:transition-none";
 ---
 
-<header class="mt-6 border-b pb-5">
-    <h1 class="text-[clamp(1.9rem,6vw,2.6rem)] leading-tight font-bold tracking-tight">
-        <T t={t("Prayer times & Qibla")} />
-    </h1>
-    <p class="mt-1.5 text-muted-foreground">
-        <T t={t("Today's times and the Qibla, for where you are")} />
-    </p>
-    <p data-times-date class="mt-1 text-sm font-medium text-primary"></p>
-</header>
-
-<section id="location" class="mt-8 scroll-mt-20" aria-labelledby="location-title" tabindex="-1">
-    <SectionHead id="location-title" badge="1" title={t("Your location")} />
-    <div class={`${card} px-5 py-5`}>
-        <div data-loc-empty>
-            <p class="text-[0.95rem] text-muted-foreground">
-                <T t={t("Allow location to see today's prayer times and the Qibla direction.")} />
+<div
+    data-times-app
+    class="mx-auto flex min-h-[calc(100dvh-3.75rem)] max-w-3xl flex-col pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pt-5"
+>
+    <header class="flex items-start justify-between gap-3">
+        <div class="min-w-0 flex-1">
+            <h1 class="sr-only">
+                <T t={t("Prayer times & Qibla")} />
+            </h1>
+            <p data-loc-empty class="text-lg leading-7 font-bold tracking-tight" aria-hidden="true">
+                <T t={t("Prayer times & Qibla")} />
             </p>
-            <button type="button" class={`${btnPrimary} mt-4`} data-times-locate>
-                <IconPin />
-                <T t={t("Use my location")} />
-            </button>
-        </div>
-
-        <div data-loc-ready hidden class="flex flex-wrap items-start justify-between gap-4">
-            <div class="flex min-w-0 items-start gap-3">
-                <span class="grid size-11 flex-none place-items-center bg-primary/10 text-primary ring-1 ring-primary/20">
-                    <IconPin size={22} />
+            <button
+                type="button"
+                data-times-locate
+                data-loc-ready
+                hidden
+                class="relative -ml-1 flex max-w-full cursor-pointer items-center gap-1.5 px-1 text-left text-base leading-7 font-bold sm:text-lg tracking-tight after:absolute after:-inset-y-2 after:inset-x-0 hover:bg-accent disabled:opacity-60"
+            >
+                <IconPin size={18} class="flex-none text-primary" />
+                <span data-loc-name class="truncate"></span>
+                <span class="sr-only">
+                    <T t={t("Update location")} />
                 </span>
-                <div class="min-w-0">
-                    <p data-loc-name class="text-lg font-semibold"></p>
-                    <dl class="mt-1 grid gap-0.5 text-sm text-muted-foreground">
-                        <div class="flex flex-wrap gap-x-2">
-                            <dt>
-                                <T t={t("Coordinates")} />:
-                            </dt>
-                            <dd
-                                data-loc-coords
-                                class="m-0 font-medium text-foreground tabular-nums"
-                            ></dd>
+            </button>
+            <p data-times-date class="mt-0.5 min-h-5 text-sm font-medium text-primary"></p>
+        </div>
+        <button
+            type="button"
+            class={`relative ${tipEnd} ${iconBtn} flex-none border border-input bg-background shadow-xs`}
+            data-times-info-open
+            aria-haspopup="dialog"
+            {...ariaL(t("About these times"))}
+            {...tipL(t("About these times"))}
+        >
+            <IconInfo size={18} />
+        </button>
+    </header>
+
+    <section
+        id="qibla"
+        class="flex flex-1 scroll-mt-20 flex-col items-center outline-none"
+        {...ariaL(t("Qibla"))}
+        tabindex="-1"
+    >
+        <div class="relative my-3 min-h-40 w-full flex-1">
+            <div class="@container-size absolute inset-0 grid place-items-center">
+                <div
+                    data-qibla
+                    class="group/qibla relative size-[min(100cqw,100cqh,28rem)] rounded-full border bg-card shadow-sm transition-colors data-facing:border-primary data-facing:bg-primary/5"
+                >
+                    <div class={layer} data-qibla-dial aria-hidden="true">
+                        <svg viewBox="0 0 100 100" class="size-full text-muted-foreground">
+                            {ticks.map((deg) => (
+                                <path
+                                    d={deg % 45 ? "M50 3v2" : "M50 3v4"}
+                                    transform={`rotate(${deg} 50 50)`}
+                                    stroke="currentColor"
+                                    stroke-width={deg % 45 ? 0.4 : 0.9}
+                                    stroke-opacity={deg % 45 ? 0.5 : 0.9}
+                                />
+                            ))}
+                        </svg>
+                        <span class="absolute inset-x-0 top-[9%] text-center text-xs font-bold text-muted-foreground">
+                            <T t={t("N")} />
+                        </span>
+                    </div>
+
+                    <div class={layer} data-qibla-arrow data-qibla-ready hidden aria-hidden="true">
+                        <svg viewBox="0 0 100 100" class="size-full text-primary">
+                            <path
+                                d="M50 50L38 9A43 43 0 0 1 62 9z"
+                                fill="currentColor"
+                                opacity="0.12"
+                            />
+                        </svg>
+                        <span class="absolute top-[7%] left-1/2 grid size-[15%] -translate-1/2 place-items-center rounded-full bg-primary text-primary-foreground shadow-md ring-4 ring-background">
+                            <span
+                                data-qibla-upright
+                                class="grid size-3/5 place-items-center transition-transform duration-200 ease-linear motion-reduce:transition-none"
+                            >
+                                <IconKaaba class="size-full" />
+                            </span>
+                        </span>
+                    </div>
+
+                    <div class="absolute inset-[19%] flex flex-col items-center justify-center text-center">
+                        <div data-loc-ready hidden>
+                            <p class="text-sm text-muted-foreground">
+                                <T t={t("Next prayer")} />
+                            </p>
+                            <p
+                                data-next-name
+                                class="text-[clamp(1rem,6cqmin,1.5rem)] leading-tight font-semibold text-primary"
+                            ></p>
+                            <p
+                                data-next-time
+                                class="text-[clamp(1.6rem,11cqmin,3rem)] leading-tight font-bold tracking-tight whitespace-nowrap tabular-nums"
+                            ></p>
+                            <p
+                                data-next-left
+                                class="text-[clamp(0.75rem,4.5cqmin,1rem)] text-muted-foreground tabular-nums"
+                            ></p>
                         </div>
-                    </dl>
-                    <p data-loc-acc class="text-sm text-muted-foreground empty:hidden"></p>
+                        <div data-loc-empty>
+                            <p class="mb-3 text-xs text-balance text-muted-foreground sm:text-sm">
+                                <T
+                                    t={t(
+                                        "Allow location to see today's prayer times and the Qibla direction.",
+                                    )}
+                                />
+                            </p>
+                            <button
+                                type="button"
+                                class={`${btnPrimary} px-3 whitespace-normal`}
+                                data-times-locate
+                            >
+                                <IconPin class="flex-none" />
+                                <T t={t("Use my location")} />
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <button type="button" class={btnOutline} data-times-locate>
-                <T t={t("Update location")} />
-            </button>
         </div>
 
-        <p
-            data-times-status
-            class="mt-3 text-sm text-muted-foreground empty:hidden"
-            aria-live="polite"
-        ></p>
-        <p class="mt-4 border-t border-dashed pt-3 text-[0.8rem] text-muted-foreground">
+        <div
+            data-qibla-ready
+            hidden
+            class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
+        >
+            <p class="text-sm font-semibold tabular-nums sm:text-base">
+                <T t={t("Qibla")} />: <span data-qibla-deg></span>
+            </p>
+            <button type="button" class={`${btnOutline} px-3`} data-compass-start hidden>
+                <span data-compass-label="off">
+                    <T t={t("Use compass")} />
+                </span>
+                <span data-compass-label="on" hidden>
+                    <T t={t("Stop compass")} />
+                </span>
+            </button>
+        </div>
+        <div class="mt-1.5 text-center text-sm text-balance text-muted-foreground">
+            <p data-compass-hint hidden class="text-xs sm:text-sm">
+                <T t={t("Hold the phone flat and turn until the Kaaba is at the top.")} />
+            </p>
+            <p data-compass-facing class="font-semibold text-primary" aria-live="polite"></p>
+            <p data-compass-status aria-live="polite"></p>
+            <p data-times-status aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section id="times" class="mt-3 scroll-mt-20" {...ariaL(t("Prayer times"))} tabindex="-1">
+        <ul class="m-0 grid list-none grid-cols-3 gap-px border bg-border p-0 shadow-xs sm:grid-cols-6">
+            {rows.map((r) => (
+                <li
+                    data-time-row={r.id}
+                    class="group/row flex flex-col items-center bg-card px-1 py-2.5 text-center data-next:bg-primary data-next:text-primary-foreground sm:py-3.5"
+                >
+                    <span class="text-sm text-muted-foreground group-data-next/row:text-primary-foreground">
+                        <T t={r.label} />
+                        <span data-time-next hidden class="sr-only">
+                            <T t={t("Next")} />
+                        </span>
+                    </span>
+                    <span
+                        data-time={r.id}
+                        class="font-semibold whitespace-nowrap tabular-nums group-data-past/row:text-muted-foreground"
+                    >
+                        —
+                    </span>
+                </li>
+            ))}
+        </ul>
+        <p data-times-tz hidden class="mt-2 border-l-2 border-gold pl-2.5 text-xs text-foreground">
+            <T
+                t={t(
+                    "Your device's time zone doesn't seem to match this location. Times are shown in your device's time zone.",
+                )}
+            />
+        </p>
+    </section>
+</div>
+
+<dialog
+    data-times-info
+    aria-labelledby="times-info-title"
+    class="m-auto w-[min(28rem,100vw)] max-w-none border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-black/50 max-sm:mb-0 max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+>
+    <form method="dialog" class="flex items-center justify-between gap-3">
+        <h2 id="times-info-title" class="text-lg font-semibold tracking-tight">
+            <T t={t("About these times")} />
+        </h2>
+        <button class={iconBtn} {...ariaL(t("Close"))}>
+            <IconClose size={20} />
+        </button>
+    </form>
+    <div class="mt-3 grid gap-3 text-sm text-muted-foreground">
+        <div data-loc-ready hidden>
+            <p>
+                <T t={t("Coordinates")} />:{" "}
+                <span data-loc-coords class="font-medium text-foreground tabular-nums"></span>
+            </p>
+            <p data-loc-acc></p>
+        </div>
+        <p>
+            <T
+                t={t(
+                    "Times are calculated on this device (Karachi method, Hanafi Asr). Check with your local mosque.",
+                )}
+            />
+        </p>
+        <p>
             <T
                 t={t(
                     "The place name is looked up online (BigDataCloud) from your approximate coordinates; your exact location, the times and the Qibla stay on this device.",
@@ -77,130 +239,7 @@ const rows = [
             />
         </p>
     </div>
-</section>
-
-<section id="times" class="mt-11 scroll-mt-20" aria-labelledby="times-title" tabindex="-1">
-    <SectionHead id="times-title" badge="2" title={t("Prayer times")} />
-    <div data-times-ready hidden class={`${card} overflow-hidden`}>
-        <ul class="m-0 list-none divide-y p-0">
-            {rows.map((r) => (
-                <li
-                    data-time-row={r.id}
-                    class="flex items-center justify-between gap-3 px-5 py-4 text-lg data-next:bg-primary/10 data-next:font-semibold"
-                >
-                    <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                        <T t={r.label} />
-                        <span
-                            data-time-next
-                            hidden
-                            class="bg-primary px-1.5 py-px text-xs font-semibold text-primary-foreground"
-                        >
-                            <T t={t("Next")} />
-                        </span>
-                        <span
-                            data-time-left
-                            class="text-sm font-normal text-muted-foreground"
-                        ></span>
-                    </span>
-                    <span data-time={r.id} class="text-xl tabular-nums"></span>
-                </li>
-            ))}
-        </ul>
-    </div>
-    <p data-times-wait class="text-sm text-muted-foreground">
-        <T t={t("Allow location to see today's prayer times and the Qibla direction.")} />
-    </p>
-    <p class="mt-2.5 text-[0.82rem] text-muted-foreground">
-        <T
-            t={t(
-                "Times are calculated on this device (Karachi method, Hanafi Asr). Check with your local mosque.",
-            )}
-        />
-    </p>
-    <p
-        data-times-tz
-        hidden
-        class="mt-2 border-l-2 border-gold pl-2.5 text-[0.82rem] text-foreground"
-    >
-        <T
-            t={t(
-                "Your device's time zone doesn't seem to match this location. Times are shown in your device's time zone.",
-            )}
-        />
-    </p>
-</section>
-
-<section id="qibla" class="mt-11 scroll-mt-20" aria-labelledby="qibla-title" tabindex="-1">
-    <SectionHead id="qibla-title" badge="3" title={t("Qibla")} />
-    <div data-qibla-ready hidden class={`${card} flex flex-col items-center px-5 py-7 text-center`}>
-        <div class="relative size-60 max-w-full">
-            <svg
-                viewBox="0 0 100 100"
-                class="size-full text-muted-foreground transition-transform duration-200 motion-reduce:transition-none"
-                data-qibla-dial
-                aria-hidden="true"
-            >
-                <circle
-                    cx="50"
-                    cy="50"
-                    r="47"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-opacity="0.35"
-                    stroke-width="1.5"
-                ></circle>
-                <g stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2">
-                    <path d="M50 4v6M50 90v6M4 50h6M90 50h6"></path>
-                </g>
-                <text
-                    x="50"
-                    y="18"
-                    text-anchor="middle"
-                    font-size="7"
-                    font-weight="700"
-                    fill="currentColor"
-                >
-                    N
-                </text>
-            </svg>
-            <svg
-                viewBox="0 0 100 100"
-                class="absolute inset-0 size-full text-primary transition-transform duration-200 motion-reduce:transition-none"
-                data-qibla-arrow
-                aria-hidden="true"
-            >
-                <path d="M50 14l8 18H42z" fill="currentColor"></path>
-                <path
-                    d="M50 28V78"
-                    stroke="currentColor"
-                    stroke-width="3.5"
-                    stroke-linecap="round"
-                ></path>
-                <rect x="45" y="40" width="10" height="10" fill="var(--gold)"></rect>
-            </svg>
-        </div>
-        <p class="mt-3 text-lg font-semibold tabular-nums" data-qibla-deg aria-live="polite"></p>
-        <button type="button" class={`${btnOutline} mt-4`} data-compass-start hidden>
-            <span data-compass-label="off">
-                <T t={t("Use compass")} />
-            </span>
-            <span data-compass-label="on" hidden>
-                <T t={t("Stop compass")} />
-            </span>
-        </button>
-        <p data-compass-hint hidden class="mt-2 text-sm text-muted-foreground">
-            <T t={t("Hold the phone flat and turn until the arrow points up.")} />
-        </p>
-        <p
-            data-compass-status
-            class="mt-2 text-sm text-muted-foreground empty:hidden"
-            aria-live="polite"
-        ></p>
-    </div>
-    <p data-qibla-wait class="text-sm text-muted-foreground">
-        <T t={t("Allow location to see today's prayer times and the Qibla direction.")} />
-    </p>
-</section>
+</dialog>
 
 <script>
     import { bnNum, t, tf } from "@/lib/i18n";
@@ -209,15 +248,27 @@ const rows = [
 
     import { prayerTimes, qiblaBearing } from "@/lib/prayer-times";
 
+    import { getParam, setParams } from "@/lib/url";
+
     const KEY = "salah:location";
     const $ = <T extends Element>(sel: string) => document.querySelector<T>(sel)!;
     const $$ = <T extends Element>(sel: string) => [...document.querySelectorAll<T>(sel)];
     const status = $<HTMLElement>("[data-times-status]");
-    const arrow = $<SVGElement>("[data-qibla-arrow]");
+    const arrow = $<HTMLElement>("[data-qibla-arrow]");
     const compassBtn = $<HTMLButtonElement>("[data-compass-start]");
     const compassHint = $<HTMLElement>("[data-compass-hint]");
     const compassStatus = $<HTMLElement>("[data-compass-status]");
-    const dial = $<SVGElement>("[data-qibla-dial]");
+    const dial = $<HTMLElement>("[data-qibla-dial]");
+    const dialBox = $<HTMLElement>("[data-qibla]");
+    const upright = $<HTMLElement>("[data-qibla-upright]");
+    const compassFacing = $<HTMLElement>("[data-compass-facing]");
+    const names = {
+        fajr: "Fajr",
+        dhuhr: "Dhuhr",
+        asr: "Asr",
+        maghrib: "Maghrib",
+        isha: "Isha",
+    } as const;
 
     type TLoc = {
         lat: number;
@@ -260,12 +311,19 @@ const rows = [
     let shownArrow = 0;
     let shownDial = 0;
     let looking = false;
+    let compassOn = false;
     const spin = (from: number, to: number) => from + ((((to - from) % 360) + 540) % 360) - 180;
     const turnArrow = () => {
         shownArrow = spin(shownArrow, bearing - (heading ?? 0));
         shownDial = spin(shownDial, -(heading ?? 0));
         arrow.style.transform = `rotate(${shownArrow}deg)`;
         dial.style.transform = `rotate(${shownDial}deg)`;
+        upright.style.transform = `rotate(${-shownArrow}deg)`;
+        const off = Math.abs(spin(0, bearing - (heading ?? 0)));
+        const facing = heading !== null && off <= (dialBox.hasAttribute("data-facing") ? 7 : 4);
+        dialBox.toggleAttribute("data-facing", facing);
+        compassHint.hidden = !compassOn || facing;
+        setText(compassFacing, facing ? pick(t("You are facing the Qibla.")) : "");
     };
     const setText = (el: HTMLElement, text: string) => {
         if (el.textContent !== text) el.textContent = text;
@@ -282,12 +340,8 @@ const rows = [
             year: "numeric",
         }).format(new Date());
 
-        $<HTMLElement>("[data-loc-empty]").hidden = !!loc;
-        $<HTMLElement>("[data-loc-ready]").hidden = !loc;
-        for (const sel of ["[data-times-ready]", "[data-qibla-ready]"])
-            $<HTMLElement>(sel).hidden = !loc;
-        for (const sel of ["[data-times-wait]", "[data-qibla-wait]"])
-            $<HTMLElement>(sel).hidden = !!loc;
+        for (const el of $$<HTMLElement>("[data-loc-empty]")) el.hidden = !!loc;
+        for (const el of $$<HTMLElement>("[data-loc-ready], [data-qibla-ready]")) el.hidden = !loc;
         if (!loc) return;
 
         $<HTMLElement>("[data-loc-name]").textContent = loc.name
@@ -330,17 +384,23 @@ const rows = [
                 : fmt.format(time);
             const isNext = id === next;
             row.toggleAttribute("data-next", isNext);
+            row.toggleAttribute("data-past", !isNext && time < now);
             row.querySelector<HTMLElement>("[data-time-next]")!.hidden = !isNext;
-            const left = row.querySelector<HTMLElement>("[data-time-left]")!;
-            if (isNext) {
-                const mins = Math.max(0, Math.round((time.getTime() - now.getTime()) / 60000));
-                const h = Math.floor(mins / 60);
-                const until = pick(
+            if (!isNext) continue;
+            const mins = Math.max(0, Math.round((time.getTime() - now.getTime()) / 60000));
+            const h = Math.floor(mins / 60);
+            const name = pick(t(names[next as keyof typeof names]));
+            setText(
+                $<HTMLElement>("[data-next-name]"),
+                tomorrowFajr ? `${name} · ${pick(t("Tomorrow"))}` : name,
+            );
+            setText($<HTMLElement>("[data-next-time]"), fmt.format(time));
+            setText(
+                $<HTMLElement>("[data-next-left]"),
+                pick(
                     h ? tf("in {h} h {m} min", { h, m: mins % 60 }) : tf("in {m} min", { m: mins }),
-                );
-                left.textContent =
-                    id === "fajr" && tomorrowFajr ? `${pick(t("Tomorrow"))} · ${until}` : until;
-            } else left.textContent = "";
+                ),
+            );
         }
 
         bearing = qiblaBearing(loc.lat, loc.lng);
@@ -410,14 +470,13 @@ const rows = [
         turnArrow();
     };
     const orientEvents = ["deviceorientationabsolute", "deviceorientation"];
-    let compassOn = false;
     let compassTimer = 0;
     const setCompass = (on: boolean) => {
         compassOn = on;
         compassBtn.querySelector<HTMLElement>('[data-compass-label="off"]')!.hidden = on;
         compassBtn.querySelector<HTMLElement>('[data-compass-label="on"]')!.hidden = !on;
-        compassHint.hidden = !on;
         clearTimeout(compassTimer);
+        turnArrow();
         if (on) {
             orientEvents.forEach((type) => addEventListener(type, onOrient));
             compassTimer = window.setTimeout(() => {
@@ -454,6 +513,25 @@ const rows = [
         }
         setCompass(true);
     });
+
+    const info = $<HTMLDialogElement>("[data-times-info]");
+    const openInfo = () => {
+        info.showModal();
+        setParams({ panel: "times-info" });
+    };
+    $<HTMLButtonElement>("[data-times-info-open]").addEventListener("click", openInfo);
+    info.addEventListener("close", () => setParams({ panel: null }));
+    info.addEventListener("click", (e) => {
+        if (e.target !== info) return;
+        const box = info.getBoundingClientRect();
+        const inside =
+            e.clientX >= box.left &&
+            e.clientX <= box.right &&
+            e.clientY >= box.top &&
+            e.clientY <= box.bottom;
+        if (!inside) info.close();
+    });
+    if (getParam("panel") === "times-info") openInfo();
 
     render();
     document.addEventListener("langchange", render);

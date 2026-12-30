@@ -316,8 +316,8 @@ export const bn = {
     Qibla: "কিবলা",
     "{deg}° from North": "উত্তর থেকে {deg}°",
     "Use compass": "কম্পাস ব্যবহার করুন",
-    "Hold the phone flat and turn until the arrow points up.":
-        "ফোন সমতলে ধরে তীর উপরের দিকে না আসা পর্যন্ত ঘুরুন।",
+    "Hold the phone flat and turn until the Kaaba is at the top.":
+        "ফোন সমতলে ধরে কাবার চিহ্ন উপরে না আসা পর্যন্ত ঘুরুন।",
     "Copy Arabic": "আরবি কপি করুন",
     Copied: "কপি হয়েছে",
     "Share this step": "এই ধাপটি শেয়ার করুন",
@@ -371,6 +371,9 @@ export const bn = {
     "Finding your location took too long. Try again.":
         "লোকেশন খুঁজতে অনেক সময় লাগছে। আবার চেষ্টা করুন।",
     "Stop compass": "কম্পাস বন্ধ করুন",
+    "Next prayer": "পরের নামাজ",
+    "About these times": "এই সময়গুলো সম্পর্কে",
+    "You are facing the Qibla.": "আপনি কিবলার দিকে মুখ করে আছেন।",
     "Compass permission was denied.": "কম্পাসের অনুমতি দেওয়া হয়নি।",
     "No compass reading. This device may not have a compass.":
         "কম্পাসের কোনো তথ্য পাওয়া যাচ্ছে না। এই ডিভাইসে হয়তো কম্পাস নেই।",

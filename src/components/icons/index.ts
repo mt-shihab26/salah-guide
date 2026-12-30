@@ -16,6 +16,7 @@ export { default as IconFlagUs } from "./flag-us.astro";
 export { default as IconFold } from "./fold.astro";
 export { default as IconHistory } from "./history.astro";
 export { default as IconInfo } from "./info.astro";
+export { default as IconKaaba } from "./kaaba.astro";
 export { default as IconList } from "./list.astro";
 export { default as IconMenu } from "./menu.astro";
 export { default as IconMonitor } from "./monitor.astro";
