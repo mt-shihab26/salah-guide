@@ -131,7 +131,7 @@ export const steps: TStep[] = [
     {
         id: "fatiha",
         imamNote: t(
-            "Stay silent and listen. When the imam finishes Al-Fatihah aloud, say Ameen quietly.",
+            "Stay silent and listen. When the imam finishes Al-Fatihah aloud, say Ameen quietly. The hadith that there is no prayer without Al-Fatihah applies, in the Hanafi view, to the imam and to someone praying alone.",
         ),
         posture: "standing",
         num: 6,

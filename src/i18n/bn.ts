@@ -344,7 +344,7 @@ export const bn = {
     Sahih: "সহিহ",
     Hasan: "হাসান",
     "Da'if": "দুর্বল",
-    "Needs review": "যাচাই বাকি",
+    "Not verified": "যাচাই করা হয়নি",
     "Scholars differ": "আলেমদের মধ্যে মতভেদ",
     "Opens in a new tab": "নতুন ট্যাবে খোলে",
     "Hanafis raise the hands only at the opening Takbir (and in Witr and the Eid prayers); some other schools also raise them before and after Ruku.":
@@ -526,8 +526,8 @@ export const bn = {
         "নারী ও পুরুষের কিছু ভঙ্গি আলাদা। এটি কার্ড থেকেও বদলানো যায়।",
     "Standing with hands on the chest": "বুকের ওপর হাত রেখে দাঁড়ানো",
     "Sitting with both feet out to the right": "দুই পা ডান দিকে বের করে বসা",
-    "Stay silent and listen. When the imam finishes Al-Fatihah aloud, say Ameen quietly.":
-        "চুপ থেকে শুনুন। ইমাম জোরে আল-ফাতিহা শেষ করলে আস্তে আমীন বলুন।",
+    "Stay silent and listen. When the imam finishes Al-Fatihah aloud, say Ameen quietly. The hadith that there is no prayer without Al-Fatihah applies, in the Hanafi view, to the imam and to someone praying alone.":
+        "চুপ থেকে শুনুন। ইমাম জোরে আল-ফাতিহা শেষ করলে আস্তে আমীন বলুন। আল-ফাতিহা ছাড়া নামাজ হয় না — এই হাদিসটি হানাফি মতে ইমাম ও একা নামাজ আদায়কারীর জন্য প্রযোজ্য।",
     "Rise from Ruku and stand up straight with your hands at your sides.":
         "রুকু থেকে উঠে দুই হাত পাশে রেখে সোজা হয়ে দাঁড়ান।",
     "Say **Allahu Akbar** each time you change position, except when rising from Ruku.":

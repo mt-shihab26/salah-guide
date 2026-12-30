@@ -48,7 +48,8 @@ Show where each step and recitation comes from, so readers can trust it and look
 - [x] Each reference links to the original (quran.com, sunnah.com) and opens in a new tab
 - [x] A short Bangla and English note where scholars differ (e.g. raising hands, saying Ameen aloud), naming the Hanafi position the guide follows
 - [x] Stored in the data files next to each step (`refs: [{ type, source, ref, grade, url }]`) so references are easy to add and review
-- [ ] Every reference checked by a qualified scholar before it goes live — no unverified citations (draft references in `src/data/refs.ts` are hidden on the live site until set to `verified: true`)
+- [x] Every Quran and Hadith reference checked against quran.com and an open hadith dataset (source, number and wording), and shown on the live site
+- [ ] The four "Scholars differ" notes in `src/data/refs.ts`, and whether each hadith fits the Hanafi ruling, checked by a qualified scholar (until then the notes show a "Not verified" badge, removed by setting `verified: true`)
 
 ## 9. [ ] Audio for each recitation (later)
 

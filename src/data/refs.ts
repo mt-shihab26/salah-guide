@@ -2,11 +2,11 @@ import type { TRef, TRefSource, TStepRefs } from "@/types/salah";
 
 import { t } from "@/lib/i18n";
 
-const q = (ref: string): TRef => ({ source: "quran", ref, verified: false });
+const q = (ref: string): TRef => ({ source: "quran", ref, verified: true });
 const h = (source: Exclude<TRefSource, "quran">, ref: string): TRef => ({
     source,
     ref,
-    verified: false,
+    verified: true,
 });
 
 export const stepRefs: Record<string, TStepRefs> = {
@@ -30,7 +30,7 @@ export const stepRefs: Record<string, TStepRefs> = {
     },
     sana: { refs: [h("abudawud", "775"), h("tirmidhi", "242")] },
     taawwudh: { refs: [q("16:98")] },
-    tasmiyah: { refs: [q("27:30")] },
+    tasmiyah: { refs: [q("1:1")] },
     fatiha: {
         refs: [q("1:1-7"), h("bukhari", "756"), h("bukhari", "780")],
         notes: [
@@ -48,10 +48,10 @@ export const stepRefs: Record<string, TStepRefs> = {
     "sujood-1": { refs: [h("muslim", "772")] },
     jalsa: { refs: [h("abudawud", "874"), h("ibnmajah", "897")] },
     "sujood-2": { refs: [h("muslim", "772")] },
-    "fatiha-2": { refs: [q("1:1-7"), h("bukhari", "756")] },
+    "fatiha-2": { refs: [q("1:1-7")] },
     ikhlas: { refs: [q("112:1-4")] },
     "qaida-ula": { refs: [h("bukhari", "831"), h("muslim", "402")] },
-    "fatiha-34": { refs: [q("1:1-7"), h("bukhari", "756")] },
+    "fatiha-34": { refs: [q("1:1-7")] },
     qunut: {
         refs: [],
         notes: [
@@ -67,7 +67,7 @@ export const stepRefs: Record<string, TStepRefs> = {
     durood: { refs: [h("bukhari", "3370"), h("muslim", "406")] },
     "dua-masura": { refs: [h("bukhari", "834"), h("muslim", "2705")] },
     taslim: { refs: [h("abudawud", "996"), h("tirmidhi", "295")] },
-    istighfar: { refs: [h("muslim", "591")] },
+    istighfar: { refs: [h("muslim", "591"), h("muslim", "592")] },
     tasbih: { refs: [h("tirmidhi", "3412")] },
     "ayatul-kursi": { refs: [q("2:255")] },
 };

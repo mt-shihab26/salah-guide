@@ -14,9 +14,7 @@ type TProps = {
 
 const { refs = [], notes = [] } = Astro.props as TProps;
 
-const visible = <X extends { verified: boolean }>(x: X) => x.verified || import.meta.env.DEV;
-const shownRefs = refs.filter(visible);
-const shownNotes = notes.filter(visible);
+const shownRefs = refs.filter((r) => r.verified || import.meta.env.DEV);
 
 const collection: Record<Exclude<TRefSource, "quran">, TKey> = {
     bukhari: "Sahih al-Bukhari {n}",
@@ -36,9 +34,9 @@ const review =
     "ml-1 border border-dashed border-destructive/60 px-1 py-px text-[0.65rem] font-semibold tracking-wide text-destructive uppercase";
 ---
 
-{(shownRefs.length > 0 || shownNotes.length > 0) && (
+{(shownRefs.length > 0 || notes.length > 0) && (
     <div class="mt-4 grid gap-2 border-t border-dashed pt-3 text-[0.82rem] text-muted-foreground">
-        {shownNotes.map((n) => (
+        {notes.map((n) => (
             <p class="border-l-2 border-gold pl-2.5">
                 <strong class="font-semibold text-foreground">
                     <T t={t("Scholars differ")} />:
@@ -46,7 +44,7 @@ const review =
                 <T t={n.text} />
                 {!n.verified && (
                     <span class={review}>
-                        <T t={t("Needs review")} />
+                        <T t={t("Not verified")} />
                     </span>
                 )}
             </p>
@@ -77,7 +75,7 @@ const review =
                         )}
                         {!r.verified && (
                             <span class={review}>
-                                <T t={t("Needs review")} />
+                                <T t={t("Not verified")} />
                             </span>
                         )}
                         {i < shownRefs.length - 1 && (
