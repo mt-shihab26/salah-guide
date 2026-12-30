@@ -6,7 +6,7 @@ import { setLang } from "@/lib/lang";
 
 import { CheckIcon, FlagBdIcon, FlagUsIcon } from "@/components/icons";
 
-import { Menu } from "@/components/elements";
+import { Menu } from "@/components/layouts/partials";
 
 type TProps = {
     path: string;

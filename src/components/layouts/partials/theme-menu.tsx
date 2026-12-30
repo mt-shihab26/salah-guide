@@ -6,7 +6,9 @@ import { useStore } from "@/lib/store";
 
 import { CheckIcon, MonitorIcon, MoonIcon, SunIcon } from "@/components/icons";
 
-import { Menu, T } from "@/components/elements";
+import { T } from "@/components/elements";
+
+import { Menu } from "@/components/layouts/partials";
 
 type TProps = {
     className?: string;

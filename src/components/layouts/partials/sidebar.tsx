@@ -31,15 +31,9 @@ import {
     UnfoldIcon,
 } from "@/components/icons";
 
-import {
-    DoneCount,
-    LangMenu,
-    MemorizedMark,
-    PracticeButton,
-    SettingsButton,
-    T,
-    ThemeMenu,
-} from "@/components/elements";
+import { DoneCount, MemorizedMark, PracticeButton, SettingsButton, T } from "@/components/elements";
+
+import { LangMenu, ThemeMenu } from "@/components/layouts/partials";
 
 type TProps = {
     current: string;

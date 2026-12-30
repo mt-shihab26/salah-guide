@@ -22,14 +22,9 @@ import { iconBtn, tip } from "@/lib/ui";
 
 import { BookIcon, ClockIcon, ListIcon, MenuIcon, PlayIcon, SlidersIcon } from "@/components/icons";
 
-import {
-    LangMenu,
-    Logo,
-    PracticeButton,
-    SettingsButton,
-    T,
-    ThemeMenu,
-} from "@/components/elements";
+import { Logo, PracticeButton, SettingsButton, T } from "@/components/elements";
+
+import { LangMenu, ThemeMenu } from "@/components/layouts/partials";
 
 type TProps = {
     current: string;

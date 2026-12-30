@@ -5,22 +5,21 @@ import { cx } from "@/lib/cx";
 
 import { enPath, langOf, withLang } from "@/lib/i18n";
 
-import { BaseLayout } from "@/layouts";
+import { BaseLayout } from "@/components/layouts";
 
 import {
     Checklist,
     ConfirmDialog,
     DrawerBackdrop,
-    Footer,
-    Header,
     KeyboardNav,
     OfflineNotice,
     Player,
     Review,
     Settings,
-    Sidebar,
     Zen,
 } from "@/components/elements";
+
+import { Footer, Header, Sidebar } from "@/components/layouts/partials";
 
 type TProps = {
     title: TL;
