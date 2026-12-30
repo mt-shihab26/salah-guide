@@ -5,7 +5,7 @@ import { t, tf, ariaL, tipL } from "@/lib/i18n";
 import { hide, practice, tipStart } from "@/lib/ui";
 
 import { RevealButton, T } from "@/components/elements";
-import { IconCheck, IconCopy, IconPlay, IconRepeat, IconStop } from "@/components/icons";
+import { IconCheck, IconCopy, IconPause, IconPlay, IconRepeat } from "@/components/icons";
 
 type TProps = {
     rec: TRecitation;
@@ -68,7 +68,7 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
                             {...tipL(t("Play Arabic"))}
                         >
                             <IconPlay class="in-data-playing:hidden" />
-                            <IconStop class="hidden in-data-playing:block" />
+                            <IconPause class="hidden in-data-playing:block" />
                         </button>
                     )}
                 </dd>
@@ -116,10 +116,6 @@ const label = `text-[0.7rem] font-semibold tracking-wide text-muted-foreground u
     import { pick } from "@/lib/lang";
 
     import { flashTip } from "@/lib/tip";
-
-    import { initAudio } from "@/lib/audio";
-
-    initAudio();
 
     document.addEventListener("click", (e) => {
         const btn = (e.target as HTMLElement).closest("[data-reveal]");

@@ -3,7 +3,7 @@ import { t, ariaL, tipL } from "@/lib/i18n";
 
 import { hide, tipEnd } from "@/lib/ui";
 
-import { IconStop, IconVolume } from "@/components/icons";
+import { IconPause, IconVolume } from "@/components/icons";
 
 const label = t("Listen to the whole card");
 ---
@@ -16,5 +16,5 @@ const label = t("Listen to the whole card");
     {...tipL(label)}
 >
     <IconVolume class="in-data-playing:hidden" />
-    <IconStop class="hidden in-data-playing:block" />
+    <IconPause class="hidden in-data-playing:block" />
 </button>

@@ -71,6 +71,7 @@ export const fatiha: TRecitation[] = [
     {
         lead: t("Then say:"),
         ar: "آمِين",
+        audio: "surahs/al-fatihah/ameen",
         bnPron: "আমীন।",
         enPron: "Āmīn.",
         bnMean: "হে আল্লাহ, কবুল করুন।",

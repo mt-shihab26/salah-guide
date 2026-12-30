@@ -55,9 +55,9 @@ Show where each step and recitation comes from, so readers can trust it and look
 
 A play button on every card, with a slow, repeating mode for learners. Correct pronunciation is the biggest thing missing, and the site already warns that transliteration isn't enough.
 
-- [x] A play button on every recitation, and a listen button that plays a whole card (sources in `docs/audio.md`)
-- [ ] A slow, repeating mode for learners
-- [ ] A recording of Ameen
+- [x] A play button on every recitation that carries on to the next ones until paused, and a listen button that plays a whole card (sources in `docs/audio.md`)
+- [x] A player at the bottom of the screen with pause, next and previous, a slower speed (0.75×, 0.5×) and repeat (3× or until stopped)
+- [x] A recording of Ameen
 - [ ] Every clip listened to and approved by someone who knows the recitations
 - [ ] Permission or a licence confirmed for the EveryAyah, Hisn al-Muslim and Small Khadem recordings
 

@@ -1,0 +1,93 @@
+---
+import { t, ariaL } from "@/lib/i18n";
+import { btnPrimary, iconBtn } from "@/lib/ui";
+
+import {
+    IconChevronLeft,
+    IconChevronRight,
+    IconClose,
+    IconPause,
+    IconPlay,
+    IconRepeat,
+} from "@/components/icons";
+
+const option =
+    "inline-flex min-h-10 min-w-12 cursor-pointer items-center justify-center gap-1 border border-input bg-background px-2 text-xs font-semibold tabular-nums hover:bg-accent data-on:border-primary data-on:bg-primary/10 data-on:text-primary";
+---
+
+<div
+    id="player"
+    role="region"
+    hidden
+    data-lock-keep
+    class="fixed inset-x-0 bottom-0 z-70 border-t bg-background pb-[env(safe-area-inset-bottom)] text-foreground shadow-lg print:hidden"
+    {...ariaL(t("Audio player"))}
+>
+    <div
+        data-player-progress
+        aria-hidden="true"
+        class="h-0.5 origin-left scale-x-[var(--played,0)] bg-primary"
+    ></div>
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 sm:flex-nowrap sm:px-5">
+        <div class="flex min-w-0 flex-1 items-center justify-between gap-3 max-sm:basis-full sm:order-2">
+            <p class="min-w-0 truncate text-xs text-muted-foreground">
+                <span data-player-title class="font-medium text-foreground"></span>
+                <span data-player-count class="tabular-nums"></span>
+            </p>
+            <p
+                data-player-ar
+                lang="ar"
+                dir="rtl"
+                class="max-w-[60%] min-w-0 truncate font-ar text-lg leading-loose"
+            ></p>
+        </div>
+        <div class="flex items-center gap-1 sm:order-1">
+            <button
+                type="button"
+                class={`${iconBtn} disabled:pointer-events-none disabled:opacity-40`}
+                data-player-prev
+                {...ariaL(t("Previous recitation"))}
+            >
+                <IconChevronLeft size={20} />
+            </button>
+            <button
+                type="button"
+                class={`${btnPrimary} group/play size-10 px-0!`}
+                data-player-toggle
+                {...ariaL(t("Pause"))}
+            >
+                <IconPause size={20} class="group-data-paused/play:hidden" />
+                <IconPlay size={20} class="hidden group-data-paused/play:block" />
+            </button>
+            <button
+                type="button"
+                class={`${iconBtn} disabled:pointer-events-none disabled:opacity-40`}
+                data-player-next
+                {...ariaL(t("Next recitation"))}
+            >
+                <IconChevronRight size={20} />
+            </button>
+        </div>
+        <div class="flex items-center gap-1.5 max-sm:ml-auto sm:order-3">
+            <button type="button" class={option} data-player-rate></button>
+            <button type="button" class={option} data-player-repeat>
+                <IconRepeat size={14} />
+                <span></span>
+            </button>
+            <button
+                type="button"
+                class={iconBtn}
+                data-player-close
+                {...ariaL(t("Close audio player"))}
+            >
+                <IconClose size={20} />
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    import { initAudio } from "@/lib/audio";
+
+    initAudio();
+</script>

@@ -11,6 +11,7 @@ export { default as LangMenu } from "./lang-menu.astro";
 export { default as ListenButton } from "./listen-button.astro";
 export { default as Logo } from "./logo.astro";
 export { default as Peek } from "./peek.astro";
+export { default as Player } from "./player.astro";
 export { default as Posture } from "./posture.astro";
 export { default as Recitation } from "./recitation.astro";
 export { default as RefLinks } from "./ref-links.astro";

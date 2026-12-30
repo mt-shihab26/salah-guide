@@ -7,8 +7,6 @@ Files are in `public/audio/`, grouped by part of the prayer and by surah, as mon
 - **Hisn al-Muslim**: read by Hamad Al-Duraihim, `https://www.hisnmuslim.com/audio/ar/<file>`. No licence is stated.
 - **Small Khadem**: Dua Qunut, `https://archive.org/details/DuaQunootWww.smallkhadem.com`. No licence is stated.
 
-Ameen has no recording yet.
-
 | File                                      | Source         | Original file                        | Part used (seconds) |
 | ----------------------------------------- | -------------- | ------------------------------------ | ------------------- |
 | `surahs/al-fatihah/ayah-2.mp3`            | EveryAyah      | `001002.mp3`                         | whole               |
@@ -18,6 +16,7 @@ Ameen has no recording yet.
 | `surahs/al-fatihah/ayah-6.mp3`            | EveryAyah      | `001006.mp3`                         | whole               |
 | `surahs/al-fatihah/ayah-7-part-1.mp3`     | EveryAyah      | `001007.mp3`                         | 0–4.225             |
 | `surahs/al-fatihah/ayah-7-part-2.mp3`     | EveryAyah      | `001007.mp3`                         | 4.225–14.4          |
+| `surahs/al-fatihah/ameen.mp3`             | Masnun Dua     | `760.mp3`                            | 133.2–end           |
 | `after-salah/ayatul-kursi/part-1.mp3`     | EveryAyah      | `002255.mp3`                         | 1.05–9.3            |
 | `after-salah/ayatul-kursi/part-2.mp3`     | EveryAyah      | `002255.mp3`                         | 10.1–15.75          |
 | `after-salah/ayatul-kursi/part-3.mp3`     | EveryAyah      | `002255.mp3`                         | 16.15–21.4          |
