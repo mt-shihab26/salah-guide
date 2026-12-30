@@ -27,33 +27,33 @@ if (isBrowser) {
     });
 }
 
-type TLock = { panel: HTMLElement; saved: [HTMLElement, boolean][]; overflow: string };
-const locks: TLock[] = [];
+const locks: HTMLElement[] = [];
+let blocked: [HTMLElement, boolean][] = [];
 
-export const lockPage = (panel: HTMLElement, on: boolean) => {
-    if (!on) {
-        const i = locks.findIndex((l) => l.panel === panel);
-        if (i < 0) return;
-        const [lock] = locks.splice(i, 1);
-        lock.saved.forEach(([el, inert]) => (el.inert = inert));
-        document.body.style.overflow = lock.overflow;
-        return;
-    }
-    if (locks.some((l) => l.panel === panel)) return;
-    const saved: [HTMLElement, boolean][] = [];
+const blockAround = (panel: HTMLElement) => {
     let node: HTMLElement = panel;
     while (node !== document.body && node.parentElement) {
         const parent: HTMLElement = node.parentElement;
         for (const el of parent.children) {
             if (el === node || !(el instanceof HTMLElement) || el.tagName === "SCRIPT") continue;
             if (el.hasAttribute("data-lock-keep")) continue;
-            saved.push([el, el.inert]);
+            blocked.push([el, el.inert]);
             el.inert = true;
         }
         node = parent;
     }
-    locks.push({ panel, saved, overflow: document.body.style.overflow });
-    document.body.style.overflow = "hidden";
+};
+
+export const lockPage = (panel: HTMLElement, on: boolean) => {
+    const i = locks.indexOf(panel);
+    if (on === i >= 0) return;
+    if (on) locks.push(panel);
+    else locks.splice(i, 1);
+    blocked.forEach(([el, inert]) => (el.inert = inert));
+    blocked = [];
+    const top = locks.at(-1);
+    if (top) blockAround(top);
+    document.body.style.overflow = top ? "hidden" : "";
 };
 
 export const inScrollX = (el: Element | null, stop: Element) => {

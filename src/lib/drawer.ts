@@ -8,6 +8,8 @@ import { createSavedStore, createStore, isBrowser, useStore } from "@/lib/store"
 
 import { getParam, setParams } from "@/lib/url";
 
+import { useBackClose } from "@/lib/use-back-close";
+
 export type TDrawerId = "toc" | "checklist";
 
 const MEDIA: Record<TDrawerId, string> = { toc: "(min-width: 1024px)", checklist: "not all" };
@@ -49,6 +51,12 @@ export const dismissDrawer = (id: TDrawerId) => {
 
 export const useDrawer = (id: TDrawerId, panel: RefObject<HTMLElement | null>) => {
     const open = useStore(drawerStore, (current) => current === id);
+
+    useBackClose(
+        open,
+        () => getParam("panel") === id,
+        () => closeDrawer(),
+    );
 
     useEffect(() => {
         if (getParam("panel") === id) {

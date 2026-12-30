@@ -2,6 +2,9 @@ const rad = (d: number) => (d * Math.PI) / 180;
 const deg = (r: number) => (r * 180) / Math.PI;
 const fix = (a: number, b: number) => ((a % b) + b) % b;
 
+const TWILIGHT = 18;
+const DHUHR_MARGIN = 2;
+
 const julian = (y: number, m: number, d: number) => {
     if (m <= 2) {
         y -= 1;
@@ -50,13 +53,19 @@ export const prayerTimes = (date: Date, lat: number, lng: number): TPrayerTimes 
         return d;
     };
 
+    const sunrise = angleTime(0.833, 6 / 24, true);
+    const sunset = angleTime(0.833, 18 / 24, false);
+    const longest = (24 - (sunset - sunrise)) * (TWILIGHT / 60);
+    const fajr = angleTime(TWILIGHT, 5 / 24, true);
+    const isha = angleTime(TWILIGHT, 18 / 24, false);
+
     return {
-        fajr: toDate(angleTime(18, 5 / 24, true)),
-        sunrise: toDate(angleTime(0.833, 6 / 24, true)),
-        dhuhr: toDate(noon(12 / 24)),
+        fajr: toDate(sunrise - fajr <= longest ? fajr : sunrise - longest),
+        sunrise: toDate(sunrise),
+        dhuhr: toDate(noon(12 / 24) + DHUHR_MARGIN / 60),
         asr: toDate(asr(13 / 24)),
-        maghrib: toDate(angleTime(0.833, 18 / 24, false)),
-        isha: toDate(angleTime(18, 18 / 24, false)),
+        maghrib: toDate(sunset),
+        isha: toDate(isha - sunset <= longest ? isha : sunset + longest),
     };
 };
 

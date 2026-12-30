@@ -26,6 +26,9 @@ export const AppSection = () => {
     useEffect(() => {
         navigator.serviceWorker?.ready.then(() => setReady(true));
         setIosHint(!isStandalone() && isIos());
+        setInstallPrompt(
+            (window as Window & { installPrompt?: TInstallPrompt }).installPrompt ?? null,
+        );
         const onPrompt = (e: Event) => {
             e.preventDefault();
             setInstallPrompt(e as TInstallPrompt);

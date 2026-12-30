@@ -47,7 +47,7 @@ export const SurahCard = island(({ id, mode = "page" }: TProps) => {
                 card,
                 viewIn,
                 onPage && "mb-3.5",
-                "group/surah scroll-mt-20 px-4 pt-4.5 pb-5 transition-colors target:border-ring target:ring-3 target:ring-ring/20 has-[[data-check]:checked]:border-primary/40 sm:px-7 sm:pt-6 sm:pb-6.5 print:break-inside-avoid print:shadow-none",
+                "group/surah px-4 pt-4.5 pb-5 transition-colors target:border-ring target:ring-3 target:ring-ring/20 has-[[data-check]:checked]:border-primary/40 sm:px-7 sm:pt-6 sm:pb-6.5 print:break-inside-avoid print:shadow-none",
             )}
             id={onPage ? id : undefined}
             aria-labelledby={onPage ? `${id}-title` : undefined}

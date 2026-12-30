@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 
 import { sitePaths } from "@/data/pages";
+
 import { withLang } from "@/lib/i18n";
 
 export const GET: APIRoute = ({ site }) => {

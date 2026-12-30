@@ -59,7 +59,7 @@ export default defineConfig({
                 runtimeCaching: [
                     {
                         urlPattern: /\/audio\/.+\.mp3$/,
-                        handler: "CacheFirst",
+                        handler: "StaleWhileRevalidate",
                         options: {
                             cacheName: "audio",
                             cacheableResponse: { statuses: [200] },

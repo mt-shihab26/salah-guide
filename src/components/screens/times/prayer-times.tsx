@@ -191,7 +191,7 @@ export const PrayerTimes = island(() => {
 
                 <section
                     id="qibla"
-                    className="flex flex-1 scroll-mt-20 flex-col items-center outline-none"
+                    className="flex flex-1 flex-col items-center outline-none"
                     aria-label={pick(t("Qibla"))}
                     tabIndex={-1}
                 >
@@ -284,7 +284,7 @@ export const PrayerTimes = island(() => {
 
                 <section
                     id="times"
-                    className="mt-3 scroll-mt-20"
+                    className="mt-3"
                     aria-label={pick(t("Prayer times"))}
                     tabIndex={-1}
                 >

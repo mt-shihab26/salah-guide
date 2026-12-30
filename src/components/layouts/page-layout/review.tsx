@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-import { cardIdOf } from "@/lib/cards";
+import { cardIdOf, PracticeContext } from "@/lib/cards";
 
 import { reviewOpenStore } from "@/lib/dialogs";
 
@@ -17,6 +17,8 @@ import { useStore } from "@/lib/store";
 import { btnOutline, btnPrimary, iconBtn, zenCard } from "@/lib/ui";
 
 import { getParam, setParams } from "@/lib/url";
+
+import { useBackClose } from "@/lib/use-back-close";
 
 import { CheckIcon } from "@/components/icons/check-icon";
 
@@ -57,6 +59,8 @@ export const Review = island(() => {
         grade(current, remembered);
         setSession({ ...session, index: session.index + 1, reviewed: true });
     };
+
+    useBackClose(open, () => getParam("review") !== null, close);
 
     const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
         if (!open || e.key !== "Escape") return;
@@ -150,7 +154,9 @@ export const Review = island(() => {
                                 <T t={t("Recite it from memory, then tap to check.")} />
                             </p>
                             <div data-practice data-zen-card data-review-card className={zenCard}>
-                                <AnyCard id={cardId} mode="overlay" />
+                                <PracticeContext value>
+                                    <AnyCard id={cardId} mode="overlay" />
+                                </PracticeContext>
                             </div>
                         </section>
                     )}

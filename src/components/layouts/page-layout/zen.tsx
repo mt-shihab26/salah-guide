@@ -20,6 +20,8 @@ import { btnOutline, iconBtn, zenCard } from "@/lib/ui";
 
 import { getParam, setParams } from "@/lib/url";
 
+import { useBackClose } from "@/lib/use-back-close";
+
 import { useSwipe } from "@/lib/use-swipe";
 
 import { openZen, pageCards, zenStore } from "@/lib/zen";
@@ -67,6 +69,8 @@ export const Zen = island(() => {
     };
     const swipe = useSwipe(go);
 
+    useBackClose(open, () => getParam("zen") !== null, close);
+
     const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
         if (hasModifier(e)) return;
         const key = e.key.toLowerCase();
@@ -109,6 +113,7 @@ export const Zen = island(() => {
             setParams({ zen: null });
             const card = document.getElementById(last.current!.id);
             card?.scrollIntoView({ block: "start" });
+            if (card && !card.hasAttribute("tabindex")) card.setAttribute("tabindex", "-1");
             (last.current!.trigger ?? card)?.focus({ preventScroll: true });
         };
     }, [open]);

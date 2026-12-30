@@ -9,6 +9,7 @@ export type TPrayPart = {
     kind: TPrayKind;
     label: TL;
     alwaysImam?: boolean;
+    nafl?: boolean;
 };
 export type TPrayer = { id: string; name: TL; parts: TPrayPart[] };
 
@@ -32,7 +33,11 @@ export const prayers: TPrayer[] = [
         name: t("Dhuhr"),
         parts: [sunnah("dhuhr-before", 4), fard("dhuhr-fard", 4), sunnah("dhuhr-after", 2)],
     },
-    { id: "asr", name: t("Asr"), parts: [sunnah("asr-before", 4), fard("asr-fard", 4)] },
+    {
+        id: "asr",
+        name: t("Asr"),
+        parts: [{ ...sunnah("asr-before", 4), nafl: true }, fard("asr-fard", 4)],
+    },
     {
         id: "maghrib",
         name: t("Maghrib"),
@@ -42,7 +47,7 @@ export const prayers: TPrayer[] = [
         id: "isha",
         name: t("Isha"),
         parts: [
-            sunnah("isha-before", 4),
+            { ...sunnah("isha-before", 4), nafl: true },
             fard("isha-fard", 4),
             sunnah("isha-after", 2),
             { id: "witr", rakats: 3, kind: "witr", label: tf("{n} Witr", { n: 3 }) },
@@ -63,7 +68,13 @@ export const prayers: TPrayer[] = [
         name: t("Other"),
         parts: [
             { id: "nafl-2", rakats: 2, kind: "sunnah", label: tf("{n} Sunnah or Nafl", { n: 2 }) },
-            { id: "nafl-4", rakats: 4, kind: "sunnah", label: tf("{n} Sunnah or Nafl", { n: 4 }) },
+            {
+                id: "nafl-4",
+                rakats: 4,
+                kind: "sunnah",
+                nafl: true,
+                label: tf("{n} Sunnah or Nafl", { n: 4 }),
+            },
         ],
     },
 ];

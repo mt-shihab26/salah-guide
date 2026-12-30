@@ -16,6 +16,8 @@ import { num, t, tf, withLang } from "@/lib/i18n";
 
 import { island, useLang, usePick } from "@/lib/island";
 
+import { leaveByLink } from "@/lib/use-back-close";
+
 import { memorizedStore, resetMemorized, useMemorizedCount } from "@/lib/memorized";
 
 import { useDueIds } from "@/lib/review";
@@ -62,7 +64,9 @@ export const Checklist = island(({ home }: TProps) => {
             data-drawer
             data-open={open ? "" : undefined}
             onClickCapture={(e) => {
-                if ((e.target as HTMLElement).closest("a")) closeDrawer(false);
+                if (!(e.target as HTMLElement).closest("a")) return;
+                leaveByLink();
+                closeDrawer(false);
             }}
             className="invisible fixed inset-y-0 right-0 z-50 flex w-[min(22rem,90vw)] translate-x-full flex-col border-l border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[max(env(safe-area-inset-bottom),var(--player-h,0px))] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 outline-none data-open:visible data-open:translate-x-0 print:hidden"
         >

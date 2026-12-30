@@ -18,7 +18,7 @@ import { keepAwake } from "@/lib/overlay";
 
 import { btn, btnOutline, btnPrimary } from "@/lib/ui";
 
-import { getParam, setParams } from "@/lib/url";
+import { getParam, pushParams, setParams } from "@/lib/url";
 
 import { useSwipe } from "@/lib/use-swipe";
 
@@ -93,6 +93,7 @@ export const PrayAlong = island(() => {
     const prev = useRef<HTMLButtonElement>(null);
     const finish = useRef<HTMLButtonElement>(null);
     const left = useRef<string | null>(null);
+    const visited = useRef(false);
 
     const place = saved ?? picker;
     const { view, after, index, partId } = place;
@@ -130,21 +131,29 @@ export const PrayAlong = island(() => {
     });
 
     useEffect(() => {
-        const imam = getParam("imam") === "1";
-        setWithImam(imam);
-        setPlace(placeFromUrl(imam));
+        const restore = () => {
+            const imam = getParam("imam") === "1";
+            setWithImam(imam);
+            setPlace(placeFromUrl(imam));
+        };
+        restore();
+        document.documentElement.removeAttribute("data-pray-open");
+        addEventListener("popstate", restore);
         const listener = (e: KeyboardEvent) => onKeyDown(e);
         document.addEventListener("keydown", listener);
-        return () => document.removeEventListener("keydown", listener);
+        return () => {
+            removeEventListener("popstate", restore);
+            document.removeEventListener("keydown", listener);
+        };
     }, []);
 
     useEffect(() => {
         if (!saved) return;
-        setParams({
-            pray: saved.partId,
-            step: stepParam(saved),
-            imam: withImam ? "1" : null,
-        });
+        const step = stepParam(saved);
+        const moved = getParam("pray") !== saved.partId || getParam("step") !== step;
+        const save = visited.current && moved ? pushParams : setParams;
+        visited.current = true;
+        save({ pray: saved.partId, step, imam: withImam ? "1" : null });
     }, [saved, withImam]);
 
     useEffect(() => {
@@ -169,7 +178,9 @@ export const PrayAlong = island(() => {
     return (
         <div className="mx-auto w-full max-w-3xl">
             {view === "pick" && (
-                <PrayPicker withImam={withImam} onImamChange={setWithImam} onStart={start} />
+                <div className="in-data-pray-open:invisible">
+                    <PrayPicker withImam={withImam} onImamChange={setWithImam} onStart={start} />
+                </div>
             )}
 
             {prayer && view !== "pick" && (
@@ -231,6 +242,7 @@ export const PrayAlong = island(() => {
                                     mode="pray"
                                     kind={prayer.part.kind === "fard" ? "fard" : "other"}
                                     follower={prayer.behindImam}
+                                    nafl={prayer.part.nafl}
                                 />
                             )}
                         </div>

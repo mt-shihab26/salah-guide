@@ -6,9 +6,16 @@ import { steps } from "@/data/steps";
 
 export type TCardMode = "page" | "overlay" | "pray";
 
-export type TCardView = { mode: TCardMode; kind?: "fard" | "other"; follower?: boolean };
+export type TCardView = {
+    mode: TCardMode;
+    kind?: "fard" | "other";
+    follower?: boolean;
+    nafl?: boolean;
+};
 
 export const FollowerContext = createContext(false);
+
+export const PracticeContext = createContext(false);
 
 export const checkIdOf = (cardId: string) =>
     steps.find((s) => s.id === cardId)?.check ?? checkIdFor(cardId);

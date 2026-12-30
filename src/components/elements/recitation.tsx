@@ -48,7 +48,7 @@ const Layer = ({ label, hidden, children }: TLayerProps) => (
 );
 
 export const Recitation = island(({ rec }: TProps) => {
-    const { revealed, toggle } = useReveal();
+    const { revealed, concealed, toggle } = useReveal();
     const follower = useContext(FollowerContext);
     if (follower && rec.followerSkips) return null;
 
@@ -72,7 +72,7 @@ export const Recitation = island(({ rec }: TProps) => {
             )}
             <div className="relative">
                 <RevealButton revealed={revealed} onToggle={toggle} />
-                <dl className={`m-0 grid gap-3.5 ${practice.body}`}>
+                <dl inert={concealed} className={`m-0 grid gap-3.5 ${practice.body}`}>
                     <Layer label={t("Arabic")} hidden={hide.ar}>
                         <dd
                             className="relative m-0 min-h-19 border-r-2 border-primary bg-background/70 py-2 pr-4 pl-11 text-right font-ar text-[calc(1.75rem*var(--ar-scale))] leading-loose"
@@ -93,7 +93,10 @@ export const Recitation = island(({ rec }: TProps) => {
                         </dd>
                     </Layer>
                     <Layer label={t("English pronunciation")} hidden={hide.enPron}>
-                        <dd className="m-0 text-[calc(1.05rem*var(--pr-scale))] font-medium whitespace-pre-line italic">
+                        <dd
+                            lang="en"
+                            className="m-0 text-[calc(1.05rem*var(--pr-scale))] font-medium whitespace-pre-line italic"
+                        >
                             {rec.enPron}
                         </dd>
                     </Layer>
@@ -103,7 +106,9 @@ export const Recitation = island(({ rec }: TProps) => {
                         </dd>
                     </Layer>
                     <Layer label={t("English meaning")} hidden={hide.enMean}>
-                        <dd className="m-0 text-muted-foreground">{rec.enMean}</dd>
+                        <dd lang="en" className="m-0 text-muted-foreground">
+                            {rec.enMean}
+                        </dd>
                     </Layer>
                 </dl>
             </div>

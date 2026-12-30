@@ -16,6 +16,8 @@ import { num, t, withLang } from "@/lib/i18n";
 
 import { island, useLang, usePick } from "@/lib/island";
 
+import { leaveByLink } from "@/lib/use-back-close";
+
 import { createSavedStore, useStore } from "@/lib/store";
 
 import { iconBtn, tip, tipRight } from "@/lib/ui";
@@ -218,8 +220,9 @@ export const Sidebar = island(({ current, path }: TProps) => {
             data-drawer
             data-open={open ? "" : undefined}
             onClickCapture={(e) => {
-                if ((e.target as HTMLElement).closest("a, [aria-haspopup=dialog]"))
-                    closeDrawer(false);
+                const target = e.target as HTMLElement;
+                if (target.closest("a")) leaveByLink();
+                if (target.closest("a, [aria-haspopup=dialog]")) closeDrawer(false);
             }}
             className="invisible fixed inset-y-0 left-0 z-50 flex w-[min(20rem,86vw)] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[max(env(safe-area-inset-bottom),var(--player-h,0px))] text-sidebar-foreground shadow-lg transition-[translate,visibility] duration-250 data-open:visible data-open:translate-x-0 lg:visible lg:sticky lg:top-21 lg:z-20 lg:mt-6 lg:max-h-[calc(100dvh-6.75rem)] lg:w-auto lg:translate-x-0 lg:self-start lg:border lg:bg-sidebar/80 lg:shadow-xs lg:backdrop-blur lg:transition-[top,max-height] lg:duration-300 lg:in-data-header-hidden:top-6 lg:in-data-header-hidden:max-h-[calc(100dvh-3rem)] print:hidden"
         >

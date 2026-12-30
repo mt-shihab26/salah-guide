@@ -1,4 +1,5 @@
 import type { TPosture } from "@/types/salah";
+
 import type { TL } from "@/lib/i18n";
 
 import { t } from "@/lib/i18n";

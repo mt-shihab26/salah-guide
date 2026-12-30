@@ -1,8 +1,10 @@
 ---
 import { langOf, pageTitle, t } from "@/lib/i18n";
+
 import { breadcrumb, langPaths } from "@/lib/seo";
 
 import { PageLayout } from "@/components/layouts/page-layout";
+
 import { PrayAlong } from "@/components/screens/pray/pray-along";
 
 export const getStaticPaths = langPaths;
@@ -21,5 +23,9 @@ const name = t("Pray along");
     sidebar={false}
     chrome={false}
 >
+    <script is:inline>
+        if (new URLSearchParams(location.search).has("pray"))
+            document.documentElement.setAttribute("data-pray-open", "");
+    </script>
     <PrayAlong client:load lang={lang} />
 </PageLayout>

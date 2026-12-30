@@ -18,7 +18,7 @@ import { T } from "@/components/elements/t";
 
 export const RukuTable = () => {
     const pick = usePick();
-    const { revealed, toggle } = useReveal();
+    const { revealed, concealed, toggle } = useReveal();
     const follower = useContext(FollowerContext);
     const rows = rukuSujoodTable.filter((row) => !(follower && row.rec.followerSkips));
 
@@ -26,6 +26,7 @@ export const RukuTable = () => {
         <div data-revealed={revealed ? "" : undefined} className="relative mt-3.5">
             <RevealButton revealed={revealed} onToggle={toggle} />
             <ul
+                inert={concealed}
                 className={`list-none divide-y overflow-hidden border bg-card p-0 ${practice.body}`}
                 aria-label={pick(t("Ruku and Sujood summary"))}
             >
@@ -51,7 +52,10 @@ export const RukuTable = () => {
                             >
                                 {row.rec.bnPron}
                             </p>
-                            <p className={`text-[calc(1em*var(--pr-scale))] italic ${hide.enPron}`}>
+                            <p
+                                lang="en"
+                                className={`text-[calc(1em*var(--pr-scale))] italic ${hide.enPron}`}
+                            >
                                 {row.rec.enPron}
                             </p>
                         </div>
