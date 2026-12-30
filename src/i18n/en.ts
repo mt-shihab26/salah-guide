@@ -435,7 +435,7 @@ export const en = [
     "Wipe your ears with wet hands.",
     "Legal",
     "All rights reserved.",
-    "Owner's website",
+    "Developer's website",
     "Last updated: {date}",
     "Contact",
     "Issues on GitHub are public, so don't include private information.",

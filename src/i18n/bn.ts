@@ -541,7 +541,7 @@ export const bn = {
     "Wipe your ears with wet hands.": "ভেজা হাতে দুই কান মাসেহ করুন।",
     Legal: "আইনি তথ্য",
     "All rights reserved.": "সর্বস্বত্ব সংরক্ষিত।",
-    "Owner's website": "মালিকের ওয়েবসাইট",
+    "Developer's website": "ডেভেলপারের ওয়েবসাইট",
     "Last updated: {date}": "সর্বশেষ হালনাগাদ: {date}",
     Contact: "যোগাযোগ",
     "Issues on GitHub are public, so don't include private information.":

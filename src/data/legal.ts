@@ -35,7 +35,7 @@ const contact = (body: TL): TLegalSection => ({
             label: t("Open an issue on GitHub"),
             href: issuesUrl,
         },
-        { label: t("Owner's website"), href: ownerUrl },
+        { label: t("Developer's website"), href: ownerUrl },
     ],
 });
 
@@ -353,7 +353,7 @@ export const legalPages: TLegalPage[] = [
                         owner,
                     }),
                 ],
-                links: [{ label: t("Owner's website"), href: ownerUrl }],
+                links: [{ label: t("Developer's website"), href: ownerUrl }],
             },
             {
                 id: "rulings",
