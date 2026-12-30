@@ -17,7 +17,7 @@ export const breadcrumb = (site: URL, lang: TLang, name: TL, path: string) => ({
             "@type": "ListItem",
             position: 1,
             name: t("Salah Guide")[lang],
-            item: abs(site, lang, "/salah"),
+            item: abs(site, lang, "/"),
         },
         { "@type": "ListItem", position: 2, name: name[lang], item: abs(site, lang, path) },
     ],

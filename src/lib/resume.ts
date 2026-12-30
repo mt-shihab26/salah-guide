@@ -12,7 +12,7 @@ export const initContinue = () => {
     const label = link?.querySelector<HTMLElement>("[data-continue-label]");
     if (!link || !label) return;
     const items: TResume[] = JSON.parse(link.dataset.continue || "[]");
-    const first = link.getAttribute("href")!.slice(1);
+    const [base, first] = link.getAttribute("href")!.split("#");
 
     const render = () => {
         let done = new Set<string>();
@@ -21,13 +21,13 @@ export const initContinue = () => {
         } catch {}
         const next = items.find((it) => !done.has(it.id));
         if (!items.some((it) => done.has(it.id))) {
-            link.href = `#${first}`;
+            link.href = `${base}#${first}`;
             label.textContent = pick(START);
         } else if (next) {
-            link.href = `#${next.step}`;
+            link.href = `${base}#${next.step}`;
             label.textContent = `${pick(CONTINUE)}: ${pick(next.label)}`;
         } else {
-            link.href = `#${first}`;
+            link.href = `${base}#${first}`;
             label.textContent = pick(REVIEW);
         }
     };

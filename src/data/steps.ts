@@ -371,7 +371,7 @@ export const steps: TStep[] = [
             {
                 ar: "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
                 bnPron: "আল্লাহুম্মা ইন্নী যালামতু নাফসী যুলমান কাসীরা, ওয়া লা ইয়াগফিরুয যুনূবা ইল্লা আনতা, ফাগফির লী মাগফিরাতাম মিন ইনদিকা, ওয়ারহামনী, ইন্নাকা আনতাল গাফূরুর রাহীম।",
-                enPron: "Allāhumma innī ẓalamtu nafsī ẓulman kathīran, wa lā yaghfirudh-dhunūba illā anta, faghfir lī maghfiratan min 'indika, warḥamnī, innaka antal-ghafūrur-raḥīm.",
+                enPron: "Allāhumma innī ẓalamtu nafsī ẓulman kathīrā, wa lā yaghfirudh-dhunūba illā anta, faghfir lī maghfiratam min 'indika, warḥamnī, innaka antal-ghafūrur-raḥīm.",
                 bnMean: "হে আল্লাহ, আমি নিজের প্রতি অনেক জুলুম করেছি। আপনি ছাড়া কেউ পাপ ক্ষমা করতে পারে না। অতএব আপনার পক্ষ থেকে আমাকে ক্ষমা করুন এবং আমার প্রতি দয়া করুন। নিশ্চয়ই আপনি পরম ক্ষমাশীল, অসীম দয়ালু।",
                 enMean: "O Allah, I have greatly wronged myself, and none forgives sins except You. So grant me forgiveness from Yourself and have mercy upon me. Indeed, You are the Most Forgiving, the Most Merciful.",
             },
@@ -475,14 +475,14 @@ export const steps: TStep[] = [
             },
             {
                 ar: "لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ",
-                bnPron: "লা তা’খুযুহু সিনাতুঁও ওয়া লা নাউম।",
+                bnPron: "লা তা’খুযুহূ সিনাতুওঁ ওয়া লা নাউম।",
                 enPron: "Lā ta'khudhuhū sinatuw wa lā nawm.",
                 bnMean: "তন্দ্রা ও নিদ্রা তাঁকে স্পর্শ করে না।",
                 enMean: "Neither drowsiness nor sleep overtakes Him.",
             },
             {
                 ar: "لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ",
-                bnPron: "লাহু মা ফিস সামাওয়াতি ওয়া মা ফিল আরদ।",
+                bnPron: "লাহূ মা ফিস সামাওয়াতি ওয়া মা ফিল আরদ।",
                 enPron: "Lahū mā fis-samāwāti wa mā fil-arḍ.",
                 bnMean: "আকাশ ও পৃথিবীতে যা কিছু আছে সবই তাঁর।",
                 enMean: "To Him belongs whatever is in the heavens and whatever is on the earth.",

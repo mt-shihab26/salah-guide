@@ -8,10 +8,6 @@ export default defineConfig({
     build: {
         inlineStylesheets: "always",
     },
-    redirects: {
-        "/": "/salah",
-        "/bn": "/bn/salah",
-    },
     integrations: [
         AstroPWAIntegration({
             registerType: "autoUpdate",

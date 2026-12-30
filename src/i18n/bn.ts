@@ -128,7 +128,7 @@ export const bn = {
     "First Sitting": "প্রথম বৈঠক",
     "3 & 4 rakat only": "শুধু ৩ ও ৪ রাকাতে",
     "In a 3- or 4-rakat prayer, sit after the second rakat and recite **only the Tashahhud**, up to “…abduhu wa rasuluh”.":
-        "৩ বা ৪ রাকাতের নামাজে দ্বিতীয় রাকাতের পর বসুন এবং “…আবদুহু ওয়া রাসূলুহ” পর্যন্ত **শুধু তাশাহহুদ** পড়ুন।",
+        "৩ বা ৪ রাকাতের নামাজে দ্বিতীয় রাকাতের পর বসুন এবং “…আবদুহূ ওয়া রাসূলুহ” পর্যন্ত **শুধু তাশাহহুদ** পড়ুন।",
     "Then say **Allahu Akbar** and stand up for the third rakat.":
         "তারপর **আল্লাহু আকবার** বলে তৃতীয় রাকাতের জন্য দাঁড়িয়ে যান।",
     "Recite Bismillah and Surah Al-Fatihah, followed by Ameen.":
@@ -169,7 +169,7 @@ export const bn = {
     "Your Salah is now complete.": "আপনার নামাজ সম্পূর্ণ হয়েছে।",
     "Made a mistake? Sajdah Sahw": "ভুল হয়েছে? সাহু সিজদা",
     "If you forget a wajib part of Salah by mistake — for example the First Sitting — perform Sajdah Sahw: in the final sitting, recite Tashahhud, then give one Salam to the right, make two Sujood (with **Subhana rabbiyal a'la** ×3 in each), sit again and recite Tashahhud, Durood Ibrahim and Dua Masura, then finish with Salam on both sides.":
-        "ভুলবশত নামাজের কোনো ওয়াজিব বাদ পড়লে — যেমন প্রথম বৈঠক — সাহু সিজদা দিন: শেষ বৈঠকে তাশাহহুদ পড়ে ডান দিকে এক সালাম ফেরান, দুটি সিজদা করুন (প্রতিটিতে **সুবহানা রাব্বিয়াল আ'লা** ৩ বার), আবার বসে তাশাহহুদ, দরুদে ইবরাহিম ও দোয়া মাসুরা পড়ুন, তারপর দুই দিকে সালাম ফিরিয়ে শেষ করুন।",
+        "ভুলবশত নামাজের কোনো ওয়াজিব বাদ পড়লে — যেমন প্রথম বৈঠক — সাহু সিজদা দিন: শেষ বৈঠকে তাশাহহুদ পড়ে ডান দিকে এক সালাম ফেরান, দুটি সিজদা করুন (প্রতিটিতে **সুবহানা রাব্বিয়াল আ’লা** ৩ বার), আবার বসে তাশাহহুদ, দরুদে ইবরাহিম ও দোয়া মাসুরা পড়ুন, তারপর দুই দিকে সালাম ফিরিয়ে শেষ করুন।",
     "The additional Surahs shown in the steps are examples, not mandatory specific Surahs.":
         "ধাপগুলোতে দেখানো অতিরিক্ত সূরাগুলো উদাহরণ মাত্র, নির্দিষ্ট কোনো সূরা বাধ্যতামূলক নয়।",
     "First & Second Rakat": "প্রথম ও দ্বিতীয় রাকাত",
@@ -252,7 +252,7 @@ export const bn = {
     "Shortcuts:": "শর্টকাট:",
     "next / previous step ·": "পরের / আগের ধাপ ·",
     "practice mode": "অনুশীলন মোড",
-    "Pray along": "সাথে সাথে নামাজ পড়ুন",
+    "Pray along": "দেখে দেখে নামাজ পড়ুন",
     "Which prayer are you praying?": "কোন নামাজ পড়ছেন?",
     "Follow each step full screen, one at a time. Steps that don't apply to your prayer are skipped.":
         "প্রতিটি ধাপ পুরো স্ক্রিনে, একটি একটি করে অনুসরণ করুন। আপনার নামাজে যে ধাপ প্রযোজ্য নয়, তা বাদ যাবে।",
@@ -377,7 +377,7 @@ export const bn = {
     "How to Pray Salah Step by Step in Bangla & English": "নামাজ শিক্ষা: ধাপে ধাপে নামাজ পড়ার নিয়ম",
     "Short Surahs for Salah with Meaning": "নামাজের ছোট সূরা — বাংলা উচ্চারণ ও অর্থসহ",
     "Prayer Times Today & Qibla Direction": "আজকের নামাজের সময়সূচি ও কিবলার দিক",
-    "Pray Along: Salah Step by Step for Any Prayer": "সাথে সাথে নামাজ: যেকোনো নামাজ ধাপে ধাপে",
+    "Pray Along: Salah Step by Step for Any Prayer": "দেখে দেখে নামাজ পড়ুন: যেকোনো নামাজ ধাপে ধাপে",
     "Every recitation of Salah — 2, 3 and 4 rakat, Witr and after-prayer adhkar — with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist.":
         "নামাজের প্রতিটি তিলাওয়াত — ২, ৩ ও ৪ রাকাত, বিতর ও নামাজের পরের জিকির — আরবি, বাংলা ও ইংরেজি উচ্চারণ, বাংলা ও ইংরেজি অর্থ এবং মুখস্থের চেকলিস্টসহ।",
     "Short Surahs to recite after Al-Fatihah in Salah, with Arabic, Bangla & English pronunciation and meaning.":
@@ -386,4 +386,31 @@ export const bn = {
         "আপনার জায়গার আজকের নামাজের সময় (করাচি পদ্ধতি, হানাফি আসর) ও কিবলার দিক, আপনার ডিভাইসেই হিসাব করা।",
     "Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply.":
         "আপনার নামাজ বেছে নিন এবং নামাজের প্রতিটি ধাপ একটি একটি করে অনুসরণ করুন; যে ধাপগুলো প্রযোজ্য নয় সেগুলো বাদ যাবে।",
+    "Learn to pray, one step at a time": "ধাপে ধাপে নামাজ শিখুন",
+    "Everything you recite in Salah, in Arabic, with pronunciation and meaning in Bangla and English. Free, with no account needed.":
+        "নামাজে যা যা পড়তে হয় তার সবই আরবিতে, সাথে বাংলা ও ইংরেজি উচ্চারণ ও অর্থ। বিনামূল্যে, কোনো অ্যাকাউন্ট লাগবে না।",
+    "“And establish the prayer”": "“আর তোমরা নামাজ কায়েম করো”",
+    "{n} steps": "{n}টি ধাপ",
+    "{n} Surahs": "{n}টি সূরা",
+    "What would you like to do?": "আপনি কী করতে চান?",
+    "Tap a prayer to follow it step by step, from Niyyah to Salam.":
+        "যে নামাজ পড়বেন সেটিতে ট্যাপ করুন, নিয়ত থেকে সালাম পর্যন্ত ধাপে ধাপে অনুসরণ করুন।",
+    "Know what you are saying": "কী পড়ছেন, তা বুঝে পড়ুন",
+    "Every recitation looks like this one, from the opening of Al-Fatihah. Show only the lines you need, and change the text size, in the settings.":
+        "প্রতিটি তিলাওয়াত এভাবেই দেখানো হয়; এটি আল-ফাতিহার শুরুর অংশ। সেটিংস থেকে শুধু প্রয়োজনীয় লাইনগুলো দেখাতে এবং লেখার আকার বদলাতে পারবেন।",
+    "Read all of Al-Fatihah": "পুরো আল-ফাতিহা পড়ুন",
+    "Memorize it and keep it": "মুখস্থ করুন, মনে রাখুন",
+    "Tick what you know": "যা মুখস্থ, তাতে টিক দিন",
+    "Mark each part once you can recite it from memory and see how far you have come.":
+        "কোনো অংশ মুখস্থ হলে টিক দিন এবং কতটুকু এগোলেন তা দেখুন।",
+    "Review before you forget": "ভুলে যাওয়ার আগেই রিভিশন",
+    "Test yourself": "নিজেকে যাচাই করুন",
+    "Practice mode hides the text until you tap, so you can recite first and check after.":
+        "অনুশীলন মোডে ট্যাপ না করা পর্যন্ত লেখা লুকানো থাকে, তাই আগে পড়ে পরে মিলিয়ে নিতে পারবেন।",
+    "Use it offline": "অফলাইনেও চলবে",
+    "Open the site once and it is saved on your device. You can install it as an app too.":
+        "সাইটটি একবার খুললেই আপনার ডিভাইসে সংরক্ষিত হয়। চাইলে অ্যাপ হিসেবেও ইনস্টল করতে পারবেন।",
+    "Learn Salah in Bangla & English": "বাংলায় নামাজ শিক্ষা",
+    "Learn to pray step by step: every recitation of Salah in Arabic with Bangla & English pronunciation and meaning, short Surahs, prayer times and the Qibla.":
+        "ধাপে ধাপে নামাজ শিখুন: নামাজের প্রতিটি তিলাওয়াত আরবি, বাংলা ও ইংরেজি উচ্চারণ ও অর্থসহ, সাথে ছোট সূরা, নামাজের সময় ও কিবলা।",
 } satisfies Record<TKey, string>;

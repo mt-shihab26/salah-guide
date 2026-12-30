@@ -50,12 +50,12 @@ export const fatiha: TRecitation[] = [
         ar: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
         bnPron: "সিরাতাল্লাযীনা আনআমতা আলাইহিম।",
         enPron: "Ṣirāṭal-ladhīna an'amta 'alayhim.",
-        bnMean: "তাদের পথ, যাদের আপনি অনুগ্রহ করেছেন।",
+        bnMean: "তাদের পথ, যাদের প্রতি আপনি অনুগ্রহ করেছেন।",
         enMean: "The path of those You have blessed.",
     },
     {
         ar: "غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
-        bnPron: "গাইরিল মাগদূবি আলাইহিম ওয়ালাদ্দল্লীন।",
+        bnPron: "গাইরিল মাগদূবি আলাইহিম ওয়ালাদ্দাল্লীন।",
         enPron: "Ghayril-maghḍūbi 'alayhim wa laḍ-ḍāllīn.",
         bnMean: "তাদের পথ নয়, যারা আপনার ক্রোধের পাত্র হয়েছে কিংবা পথভ্রষ্ট হয়েছে।",
         enMean: "Not those who have incurred anger, nor those who have gone astray.",
@@ -72,7 +72,7 @@ export const fatiha: TRecitation[] = [
 
 export const rukuTasbih: TRecitation = {
     ar: "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
-    bnPron: "সুবহানা রাব্বিয়াল আজীম।",
+    bnPron: "সুবহানা রাব্বিয়াল আযীম।",
     enPron: "Subḥāna rabbiyal-'aẓīm.",
     bnMean: "আমার মহান প্রতিপালক পবিত্র।",
     enMean: "Glory be to my Lord, the Magnificent.",
@@ -81,7 +81,7 @@ export const rukuTasbih: TRecitation = {
 
 export const sujoodTasbih: TRecitation = {
     ar: "سُبْحَانَ رَبِّيَ الْأَعْلَىٰ",
-    bnPron: "সুবহানা রাব্বিয়াল আলা।",
+    bnPron: "সুবহানা রাব্বিয়াল আ’লা।",
     enPron: "Subḥāna rabbiyal-a'lā.",
     bnMean: "আমার সর্বোচ্চ প্রতিপালক পবিত্র।",
     enMean: "Glory be to my Lord, the Most High.",
@@ -118,7 +118,7 @@ export const jalsaDua: TRecitation = {
 
 export const tashahhud: TRecitation = {
     ar: "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
-    bnPron: "আত্তাহিয়্যাতু লিল্লাহি ওয়াস সালাওয়াতু ওয়াত তায়্যিবাতু।\nআসসালামু আলাইকা আইয়্যুহান নাবিয়্যু ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহু।\nআসসালামু আলাইনা ওয়া আলা ইবাদিল্লাহিস সালিহীন।\nআশহাদু আল্লা ইলাহা ইল্লাল্লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহু।",
+    bnPron: "আত্তাহিয়্যাতু লিল্লাহি ওয়াস সালাওয়াতু ওয়াত তায়্যিবাত।\nআসসালামু আলাইকা আইয়্যুহান নাবিয়্যু ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহ।\nআসসালামু আলাইনা ওয়া আলা ইবাদিল্লাহিস সালিহীন।\nআশহাদু আল্লা ইলাহা ইল্লাল্লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহূ ওয়া রাসূলুহ।",
     enPron: "At-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt.\nAs-salāmu 'alayka ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh.\nAs-salāmu 'alaynā wa 'alā 'ibādillāhiṣ-ṣāliḥīn.\nAsh-hadu al-lā ilāha illallāhu wa ash-hadu anna Muḥammadan 'abduhū wa rasūluh.",
     bnMean: "সকল সম্মান, ইবাদত ও পবিত্র বিষয় আল্লাহর জন্য। হে নবী, আপনার ওপর শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক। আমাদের ওপর এবং আল্লাহর নেক বান্দাদের ওপর শান্তি বর্ষিত হোক। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো উপাস্য নেই এবং মুহাম্মদ (সা.) তাঁর বান্দা ও রাসূল।",
     enMean: "All greetings, prayers and good things belong to Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no deity except Allah, and I bear witness that Muhammad is His servant and Messenger.",
@@ -127,9 +127,9 @@ export const tashahhud: TRecitation = {
 export const kawthar: TRecitation[] = [
     {
         ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
-        bnPron: "ইন্না আতাইনাকাল কাউসার।",
+        bnPron: "ইন্না আতাইনাকাল কাওসার।",
         enPron: "Innā a'ṭaynākal-kawthar.",
-        bnMean: "নিশ্চয়ই আমি আপনাকে কাউসার দান করেছি।",
+        bnMean: "নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি।",
         enMean: "Indeed, We have granted you abundant goodness.",
     },
     {
@@ -141,7 +141,7 @@ export const kawthar: TRecitation[] = [
     },
     {
         ar: "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
-        bnPron: "ইন্না শানিআকা হুয়াল আবতার।",
+        bnPron: "ইন্না শানিআকা হুওয়াল আবতার।",
         enPron: "Inna shāni'aka huwal-abtar.",
         bnMean: "নিশ্চয়ই আপনার বিদ্বেষীই নির্বংশ।",
         enMean: "Indeed, your enemy is the one cut off.",
@@ -172,7 +172,7 @@ export const ikhlas: TRecitation[] = [
     },
     {
         ar: "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
-        bnPron: "ওয়া লাম ইয়াকুল্লাহু কুফুওয়ান আহাদ।",
+        bnPron: "ওয়া লাম ইয়াকুল্লাহূ কুফুওয়ান আহাদ।",
         enPron: "Wa lam yakul-lahū kufuwan aḥad.",
         bnMean: "এবং তাঁর সমতুল্য কেউ নেই।",
         enMean: "And there is none comparable to Him.",

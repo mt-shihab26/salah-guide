@@ -48,7 +48,7 @@ const toolBtn = `relative ${tip} inline-grid size-10 cursor-pointer place-items-
             )}
             <a
                 class="flex min-w-0 items-center gap-2.5 text-foreground no-underline"
-                href={withLang(lang, "/salah")}
+                href={withLang(lang, "/")}
                 {...ariaL(t("Salah Guide, home"))}
             >
                 <Logo size={30} />
@@ -81,7 +81,7 @@ const toolBtn = `relative ${tip} inline-grid size-10 cursor-pointer place-items-
             ))}
         </nav>
         <div class="flex items-center gap-1.5 sm:gap-2">
-            <LangMenu class="max-sm:hidden" />
+            <LangMenu class={sidebar ? "max-sm:hidden" : undefined} />
             <ThemeMenu class="max-sm:hidden" />
             <button
                 type="button"

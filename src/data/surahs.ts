@@ -102,7 +102,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ",
-                bnPron: "আল্লাযী আতআমাহুম মিন জূ, ওয়া আমানাহুম মিন খাওফ।",
+                bnPron: "আল্লাযী আতআমাহুম মিন জূইওঁ ওয়া আমানাহুম মিন খাওফ।",
                 enPron: "Alladhī aṭ'amahum min jū'iw wa āmanahum min khawf.",
                 bnMean: "যিনি তাদের ক্ষুধায় আহার দিয়েছেন এবং ভয় থেকে নিরাপদ রেখেছেন।",
                 enMean: "who fed them against hunger and made them safe from fear.",

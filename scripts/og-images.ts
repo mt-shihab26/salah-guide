@@ -9,6 +9,7 @@ import { join } from "path";
 import { bn } from "@/i18n/bn";
 
 const pages: { id: string; title: TKey; sub: TKey }[] = [
+    { id: "home", title: "Salah Guide", sub: "Learn to pray, one step at a time" },
     { id: "salah", title: "Salah Steps", sub: "Every recitation of Salah, step by step" },
     { id: "surahs", title: "Short Surahs", sub: "Surahs to recite after Al-Fatihah" },
     {

@@ -1,0 +1,90 @@
+---
+import { checklist } from "@/data/checklist";
+import { btn } from "@/lib/ui";
+import { t, tf, langOf, withLang } from "@/lib/i18n";
+
+import { HeroSurface, T } from "@/components/elements";
+import { IconArrowRight, IconInfo, IconPlay } from "@/components/icons";
+
+const lang = langOf(Astro.url);
+const resume = checklist
+    .flatMap((g) => g.items)
+    .filter((it) => !it.step.startsWith("surah-"))
+    .map((it) => ({ id: it.id, step: it.step, label: it.label }));
+const ghost = `${btn} min-h-11 border-white/25 bg-white/5 px-6 text-[0.95rem] text-white shadow-none hover:bg-white/15`;
+---
+
+<HeroSurface labelledby="home-title">
+    <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-14">
+        <div>
+            <h1
+                id="home-title"
+                class="max-w-2xl text-[clamp(2.25rem,7vw,3.75rem)] leading-[1.1] font-bold tracking-tight text-balance"
+            >
+                <T t={t("Learn to pray, one step at a time")} />
+            </h1>
+            <p class="mt-4 max-w-xl text-[1.05rem] text-white/80">
+                <T
+                    t={t(
+                        "Everything you recite in Salah, in Arabic, with pronunciation and meaning in Bangla and English. Free, with no account needed.",
+                    )}
+                />
+            </p>
+            <div class="mt-7 grid gap-2.5 sm:flex sm:flex-wrap print:hidden">
+                <a
+                    class={`${btn} min-h-11 border-transparent bg-white px-6 text-[0.95rem] text-emerald-900 hover:bg-white/90`}
+                    href={`${withLang(lang, "/salah")}#niyyah`}
+                    data-continue={JSON.stringify(resume)}
+                >
+                    <span data-continue-label>
+                        <T t={t("Start learning")} />
+                    </span>
+                    <IconArrowRight />
+                </a>
+                <a
+                    class={`${btn} min-h-11 border-gold/60 bg-gold/15 px-6 text-[0.95rem] text-white shadow-none hover:bg-gold/25`}
+                    href={withLang(lang, "/pray")}
+                >
+                    <IconPlay />
+                    <T t={t("Pray along")} />
+                </a>
+                <button class={ghost} type="button" data-open-settings aria-haspopup="dialog">
+                    <T t={t("Customize display")} />
+                </button>
+            </div>
+        </div>
+
+        <figure class="m-0 border-t border-white/15 pt-6 text-center lg:border-t-0 lg:pt-0">
+            <blockquote
+                class="m-0 font-ar text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.7] text-gold"
+                lang="ar"
+                dir="rtl"
+            >
+                وَأَقِيمُوا الصَّلَاةَ
+            </blockquote>
+            <figcaption class="mt-1 text-sm text-white/80">
+                <T t={t("“And establish the prayer”")} />
+                <span class="mt-0.5 block text-xs text-white/70">
+                    <T t={tf("Quran {ref}", { ref: "2:43" })} />
+                </span>
+            </figcaption>
+        </figure>
+    </div>
+
+    <p class="mt-8 flex gap-2.5 text-[0.82rem] text-white/70">
+        <IconInfo class="mt-0.5 flex-none" />
+        <span>
+            <T
+                t={t(
+                    "Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may vary between madhhabs.",
+                )}
+            />
+        </span>
+    </p>
+</HeroSurface>
+
+<script>
+    import { initContinue } from "@/lib/resume";
+
+    initContinue();
+</script>
