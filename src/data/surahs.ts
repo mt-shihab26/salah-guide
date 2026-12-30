@@ -123,8 +123,8 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ",
-                bnPron: "ফাযালিকাল্লাযী ইয়াদুউল ইয়াতীম।",
-                enPron: "Fadhālikal-ladhī yadu''ul-yatīm.",
+                bnPron: "ফাযালিকাল্লাযী ইয়াদু’উল ইয়াতীম।",
+                enPron: "Fadhālikal-ladhī yaduʿʿul-yatīm.",
                 bnMean: "সে তো সেই, যে এতিমকে রূঢ়ভাবে তাড়িয়ে দেয়,",
                 enMean: "That is the one who drives away the orphan,",
             },
@@ -241,7 +241,7 @@ export const surahs: TSurah[] = [
             },
             {
                 ar: "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا",
-                bnPron: "ফাসাব্বিহ বিহামদি রাব্বিকা ওয়াসতাগফিরহ, ইন্নাহূ কানা তাওয়াবা।",
+                bnPron: "ফাসাব্বিহ বিহামদি রাব্বিকা ওয়াসতাগফিরহ, ইন্নাহূ কানা তাওওয়াবা।",
                 enPron: "Fasabbiḥ biḥamdi rabbika wastaghfirh, innahū kāna tawwābā.",
                 bnMean: "তখন আপনার প্রতিপালকের প্রশংসাসহ পবিত্রতা ঘোষণা করুন এবং তাঁর কাছে ক্ষমা চান। নিশ্চয়ই তিনি তওবা কবুলকারী।",
                 enMean: "then glorify your Lord with praise and ask His forgiveness. Indeed, He is ever accepting of repentance.",

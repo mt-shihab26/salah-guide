@@ -48,7 +48,7 @@ export const en = [
     "Memorized",
     "Show Bismillah",
     "Show Bismillah & Al-Fatihah again",
-    "Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them in the order they appear in the Quran. Recite Bismillah before each one.",
+    "Recite any of these after Al-Fatihah. In Fard prayers, recite one in the first two rakats only; in Sunnah, Nafl and Witr, recite one in every rakat. Use a different Surah each time, in the order they appear in the Quran, and recite Bismillah before each one.",
     "Tap to reveal",
     "Hide",
     "Toggle sidebar",

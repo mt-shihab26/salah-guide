@@ -1,10 +1,9 @@
 ---
 import { surahs } from "@/data/surahs";
-import { bismillah } from "@/data/recitations";
 import { hide } from "@/lib/ui";
 import { t } from "@/lib/i18n";
 
-import { Peek, Recitation, SectionHead, SurahCard, T } from "@/components/elements";
+import { SectionHead, SurahCard, T } from "@/components/elements";
 ---
 
 <section id="surahs" class="mt-11 scroll-mt-20" aria-labelledby="surahs-title" tabindex="-1">
@@ -14,13 +13,10 @@ import { Peek, Recitation, SectionHead, SurahCard, T } from "@/components/elemen
     >
         <T
             t={t(
-                "Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them in the order they appear in the Quran. Recite Bismillah before each one.",
+                "Recite any of these after Al-Fatihah. In Fard prayers, recite one in the first two rakats only; in Sunnah, Nafl and Witr, recite one in every rakat. Use a different Surah each time, in the order they appear in the Quran, and recite Bismillah before each one.",
             )}
         />
     </p>
-    <Peek title={t("Show Bismillah")}>
-        <Recitation rec={bismillah} />
-    </Peek>
     <div class="mt-3.5">
         {surahs.map((s) => (
             <SurahCard surah={s} />

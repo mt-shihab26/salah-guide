@@ -54,8 +54,8 @@ export const bn = {
     Memorized: "মুখস্থ",
     "Show Bismillah": "বিসমিল্লাহ দেখুন",
     "Show Bismillah & Al-Fatihah again": "বিসমিল্লাহ ও আল-ফাতিহা আবার দেখুন",
-    "Recite any of these after Al-Fatihah. Use a different Surah in each rakat, and recite them in the order they appear in the Quran. Recite Bismillah before each one.":
-        "আল-ফাতিহার পর এগুলোর যেকোনোটি পড়ুন। প্রতি রাকাতে ভিন্ন সূরা পড়ুন এবং কুরআনে যে ক্রমে আছে সেই ক্রমে পড়ুন। প্রতিটির আগে বিসমিল্লাহ পড়ুন।",
+    "Recite any of these after Al-Fatihah. In Fard prayers, recite one in the first two rakats only; in Sunnah, Nafl and Witr, recite one in every rakat. Use a different Surah each time, in the order they appear in the Quran, and recite Bismillah before each one.":
+        "আল-ফাতিহার পর এগুলোর যেকোনোটি পড়ুন। ফরজ নামাজে শুধু প্রথম দুই রাকাতে, আর সুন্নাত, নফল ও বিতরে প্রতি রাকাতে একটি করে সূরা পড়ুন। প্রতিবার ভিন্ন সূরা পড়ুন, কুরআনে যে ক্রমে আছে সেই ক্রমে, এবং প্রতিটির আগে বিসমিল্লাহ পড়ুন।",
     "Tap to reveal": "দেখতে ট্যাপ করুন",
     Hide: "লুকান",
     "Toggle sidebar": "সাইডবার দেখান বা লুকান",

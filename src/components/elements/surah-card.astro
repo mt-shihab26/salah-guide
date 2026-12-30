@@ -2,10 +2,19 @@
 import type { TSurah } from "@/types/salah";
 
 import { checkIdFor } from "@/data/checklist";
-import { card, viewIn } from "@/lib/ui";
+import { bismillah } from "@/data/recitations";
+import { card, hide, viewIn } from "@/lib/ui";
 import { t, tf, num } from "@/lib/i18n";
 
-import { CardCheck, Recitation, ShareButton, Sources, T, ZenButton } from "@/components/elements";
+import {
+    CardCheck,
+    Peek,
+    Recitation,
+    ShareButton,
+    Sources,
+    T,
+    ZenButton,
+} from "@/components/elements";
 
 type TProps = {
     surah: TSurah;
@@ -45,6 +54,12 @@ const { surah: s } = Astro.props as TProps;
             <ZenButton id={`surah-${s.id}`} />
         </div>
     </header>
+    <p class={`mt-3 text-[0.95rem] text-muted-foreground ${hide.instructions}`}>
+        <T t={t("Recite Bismillah first.")} />
+    </p>
+    <Peek title={t("Show Bismillah")}>
+        <Recitation rec={bismillah} />
+    </Peek>
     <div class="mt-4 grid gap-3">
         {s.recitations.map((r) => (
             <Recitation rec={r} />
