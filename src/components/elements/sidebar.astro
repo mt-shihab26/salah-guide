@@ -63,6 +63,15 @@ const groups: TGroup[] =
                 },
             ]
           : [
+                {
+                    id: "before",
+                    badge: "۞",
+                    title: t("Before Salah"),
+                    items: [
+                        { id: "ready", num: "#", label: t("Be ready to pray") },
+                        { id: "wudu", num: "#", label: t("How to make wudu") },
+                    ],
+                },
                 ...sections.map((sec) => ({
                     id: sec.id,
                     badge: sec.badge,
@@ -80,7 +89,11 @@ const groups: TGroup[] =
                     id: "more",
                     badge: "#",
                     title: t("More"),
-                    items: [{ id: "rakats", num: "#", label: t("Rakat chart") }],
+                    items: [
+                        { id: "imam", num: "#", label: t("Praying behind an imam") },
+                        { id: "women", num: "#", label: t("Women's prayer") },
+                        { id: "rakats", num: "#", label: t("Rakat chart") },
+                    ],
                 },
             ];
 

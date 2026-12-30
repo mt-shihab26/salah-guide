@@ -5,6 +5,10 @@ export const btnOutline = `${btn} border-input bg-background text-foreground hov
 export const iconBtn =
     "inline-grid size-10 cursor-pointer place-items-center text-foreground transition-[color,background-color,scale] duration-150 hover:bg-accent hover:text-accent-foreground active:scale-90 motion-reduce:active:scale-100";
 export const card = " border bg-card text-card-foreground shadow-xs";
+export const genderOnly = {
+    men: "[[data-gender=women]_&]:hidden",
+    women: "[[data-gender=men]_&]:hidden",
+};
 export const hide = {
     ar: "[[data-hide~=ar]_&]:hidden",
     bnPron: "[[data-hide~=bnPron]_&]:hidden",

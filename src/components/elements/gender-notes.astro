@@ -1,0 +1,49 @@
+---
+import type { TGenderNote } from "@/types/salah";
+
+import { t } from "@/lib/i18n";
+import { genderOnly } from "@/lib/ui";
+
+import { StepNote, T } from "@/components/elements";
+
+type TProps = {
+    notes: TGenderNote[];
+};
+
+const { notes } = Astro.props as TProps;
+
+const options = [
+    { id: "men", label: t("Men") },
+    { id: "women", label: t("Women") },
+] as const;
+---
+
+<div class="grid gap-2">
+    <div class="flex flex-wrap items-center gap-2.5 print:hidden">
+        <span class="text-sm font-medium" aria-hidden="true">
+            <T t={t("Posture for")} />
+        </span>
+        <div class="flex gap-1.5">
+            {options.map((o) => (
+                <button
+                    type="button"
+                    data-set-gender={o.id}
+                    aria-pressed="false"
+                    class="min-h-9 cursor-pointer border border-input bg-background px-3.5 text-sm font-medium shadow-xs transition-colors hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                >
+                    <span class="sr-only">
+                        <T t={t("Posture for")} />:{" "}
+                    </span>
+                    <T t={o.label} />
+                </button>
+            ))}
+        </div>
+    </div>
+    {options.map((o) =>
+        notes.map((n) => (
+            <div class={genderOnly[o.id]}>
+                <StepNote label={o.label} text={n[o.id]} />
+            </div>
+        )),
+    )}
+</div>

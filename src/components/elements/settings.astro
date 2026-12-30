@@ -43,6 +43,11 @@ const uiLangs = [
     { id: "en", label: "English" },
     { id: "bn", label: t("Bangla").bn },
 ];
+const genders = [
+    { id: "both", label: t("Both") },
+    { id: "men", label: t("Men") },
+    { id: "women", label: t("Women") },
+];
 const themes = ["system", "light", "dark"];
 const themeLabels: Record<string, TL> = {
     system: t("System"),
@@ -111,6 +116,35 @@ const switchTrack =
                     </label>
                 ))}
             </div>
+        </fieldset>
+
+        <fieldset class={group}>
+            <legend class={legend}>
+                <T t={t("Show posture for")} />
+            </legend>
+            <div class="grid grid-cols-3 gap-1 bg-muted p-1">
+                {genders.map((g) => (
+                    <label class="relative">
+                        <input
+                            type="radio"
+                            name="gender"
+                            value={g.id}
+                            checked={g.id === "both"}
+                            class="peer absolute inset-0 m-0 cursor-pointer opacity-0"
+                        />
+                        <span class="pointer-events-none grid min-h-9 place-items-center text-sm font-medium text-muted-foreground peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-ring">
+                            <T t={g.label} />
+                        </span>
+                    </label>
+                ))}
+            </div>
+            <p class="mt-2 text-xs text-muted-foreground">
+                <T
+                    t={t(
+                        "Some postures differ for men and women. You can also change this on a card.",
+                    )}
+                />
+            </p>
         </fieldset>
 
         <fieldset class={group}>
@@ -331,9 +365,10 @@ const switchTrack =
     import { lang, pick, setLang } from "@/lib/lang";
 
     import { bnNum, t } from "@/lib/i18n";
+    import { setGender } from "@/lib/gender";
     import { applyTheme, setTheme } from "@/lib/theme";
 
-    import type { TLayerKey, TSettings, TTheme } from "@/types/settings";
+    import type { TGender, TLayerKey, TSettings, TTheme } from "@/types/settings";
 
     const KEY = "salah:settings";
     const LAYER_KEYS: TLayerKey[] = ["ar", "bnPron", "enPron", "bnMean", "enMean"];
@@ -352,6 +387,7 @@ const switchTrack =
         tx: 100,
         pr: 100,
         theme: "system",
+        gender: "both",
     });
 
     const load = (): TSettings => {
@@ -380,6 +416,7 @@ const switchTrack =
     const txOut = dialog.querySelector<HTMLOutputElement>("#tx-size-out")!;
     const prOut = dialog.querySelector<HTMLOutputElement>("#pr-size-out")!;
     const themeInputs = [...dialog.querySelectorAll<HTMLInputElement>('input[name="theme"]')];
+    const genderInputs = [...dialog.querySelectorAll<HTMLInputElement>('input[name="gender"]')];
     const hint = dialog.querySelector<HTMLElement>("#layer-hint")!;
     const presetBtns = [...dialog.querySelectorAll<HTMLButtonElement>("[data-preset]")];
 
@@ -404,6 +441,7 @@ const switchTrack =
         txOut.value = pct(settings.tx);
         prOut.value = pct(settings.pr);
         for (const t of themeInputs) t.checked = t.value === settings.theme;
+        for (const g of genderInputs) g.checked = g.value === settings.gender;
         for (const btn of presetBtns) {
             const preset = PRESETS[btn.dataset.preset!];
             btn.setAttribute(
@@ -457,6 +495,11 @@ const switchTrack =
             setTheme(t.value as TTheme);
         }),
     );
+    genderInputs.forEach((g) => g.addEventListener("change", () => setGender(g.value as TGender)));
+    document.addEventListener("genderchange", (e) => {
+        settings.gender = (e as CustomEvent<TGender>).detail;
+        syncControls();
+    });
     presetBtns.forEach((btn) =>
         btn.addEventListener("click", () => {
             settings.layers = { ...PRESETS[btn.dataset.preset!] };
@@ -467,6 +510,7 @@ const switchTrack =
         settings = defaults();
         apply();
         setTheme(settings.theme);
+        setGender(settings.gender);
     });
     document.addEventListener("themechange", (e) => {
         settings.theme = (e as CustomEvent<TTheme>).detail;

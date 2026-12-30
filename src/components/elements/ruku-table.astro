@@ -14,7 +14,10 @@ import { RevealButton, T } from "@/components/elements";
         {...ariaL(t("Ruku and Sujood summary"))}
     >
         {rukuSujoodTable.map((row) => (
-            <li class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 px-3.5 py-3 sm:grid-cols-[10rem_1fr_auto] sm:items-start">
+            <li
+                data-follower-skip={row.rec.followerSkips ? "" : undefined}
+                class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 px-3.5 py-3 sm:grid-cols-[10rem_1fr_auto] sm:items-start"
+            >
                 <p class="font-semibold">
                     <T t={row.pos} />
                 </p>

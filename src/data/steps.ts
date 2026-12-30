@@ -14,6 +14,8 @@ import type { TSection, TStep } from "@/types/salah";
 
 import { t } from "@/lib/i18n";
 
+import { postures } from "@/data/postures";
+
 export const sections: TSection[] = [
     { id: "r1", badge: "1", title: t("First Rakat") },
     {
@@ -50,6 +52,7 @@ export const sections: TSection[] = [
 export const steps: TStep[] = [
     {
         id: "niyyah",
+        imamNote: t("Also intend to follow the imam."),
         posture: "standing",
         num: 1,
         section: "r1",
@@ -62,6 +65,7 @@ export const steps: TStep[] = [
     },
     {
         id: "takbir",
+        genderNotes: [postures.takbir],
         posture: "takbir",
         num: 2,
         section: "r1",
@@ -79,6 +83,8 @@ export const steps: TStep[] = [
     },
     {
         id: "sana",
+        genderNotes: [postures.standing],
+        imamNote: t("If the imam has already started reciting, skip Sana and listen."),
         posture: "standing",
         num: 3,
         section: "r1",
@@ -119,6 +125,9 @@ export const steps: TStep[] = [
     },
     {
         id: "fatiha",
+        imamNote: t(
+            "Stay silent and listen. Do not recite Ta'awwudh, Al-Fatihah or the additional Surah in any rakat; the imam's recitation is enough for you.",
+        ),
         posture: "standing",
         num: 6,
         section: "r1",
@@ -145,6 +154,7 @@ export const steps: TStep[] = [
     },
     {
         id: "ruku",
+        genderNotes: [postures.ruku],
         posture: "ruku",
         num: 8,
         section: "r1",
@@ -154,6 +164,9 @@ export const steps: TStep[] = [
     },
     {
         id: "qawma",
+        imamNote: t(
+            "The imam says **Sami'allahu liman hamidah**. You say only **Rabbana lakal hamd**.",
+        ),
         posture: "standing-sides",
         num: 9,
         section: "r1",
@@ -163,6 +176,7 @@ export const steps: TStep[] = [
     },
     {
         id: "sujood-1",
+        genderNotes: [postures.sujood],
         posture: "sujood",
         num: 10,
         section: "r1",
@@ -172,6 +186,7 @@ export const steps: TStep[] = [
     },
     {
         id: "jalsa",
+        genderNotes: [postures.sitting],
         posture: "sitting",
         num: 11,
         section: "r1",
@@ -182,6 +197,7 @@ export const steps: TStep[] = [
     },
     {
         id: "sujood-2",
+        genderNotes: [postures.sujood],
         posture: "sujood",
         num: 12,
         section: "r1",
@@ -223,6 +239,10 @@ export const steps: TStep[] = [
     },
     {
         id: "ruku-sujood-2",
+        genderNotes: [postures.ruku, postures.sujood],
+        imamNote: t(
+            "The imam says **Sami'allahu liman hamidah**. You say only **Rabbana lakal hamd**.",
+        ),
         num: 15,
         section: "r2",
         title: t("Ruku and Sujood"),
@@ -243,6 +263,7 @@ export const steps: TStep[] = [
     },
     {
         id: "qaida-ula",
+        genderNotes: [postures.sitting],
         posture: "sitting",
         num: 16,
         section: "r2",
@@ -278,6 +299,7 @@ export const steps: TStep[] = [
     },
     {
         id: "qunut",
+        genderNotes: [postures.takbir],
         posture: "takbir",
         num: 18,
         section: "r34",
@@ -285,7 +307,7 @@ export const steps: TStep[] = [
         applies: t("Witr only — 3rd rakat"),
         intro: [
             t(
-                "In the 3rd rakat of Witr, after Al-Fatihah and an additional Surah, say **Allahu Akbar** while raising your hands to your ears, fold them again, and recite Dua Qunut. Then go into Ruku.",
+                "In the 3rd rakat of Witr, after Al-Fatihah and an additional Surah, say **Allahu Akbar** while raising your hands, fold them again, and recite Dua Qunut. Then go into Ruku.",
             ),
         ],
         recitations: [
@@ -307,6 +329,10 @@ export const steps: TStep[] = [
     },
     {
         id: "ruku-sujood-34",
+        genderNotes: [postures.ruku, postures.sujood],
+        imamNote: t(
+            "The imam says **Sami'allahu liman hamidah**. You say only **Rabbana lakal hamd**.",
+        ),
         num: 19,
         section: "r34",
         title: t("Ruku and Sujood"),
@@ -335,6 +361,7 @@ export const steps: TStep[] = [
     },
     {
         id: "tashahhud",
+        genderNotes: [postures.sitting],
         posture: "sitting",
         num: 20,
         section: "final",

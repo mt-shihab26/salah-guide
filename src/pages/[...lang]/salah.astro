@@ -6,7 +6,7 @@ import { card, hide, viewIn } from "@/lib/ui";
 
 import { IconCheck } from "@/components/icons";
 import { PageLayout } from "@/layouts";
-import { Hero, RakatChart } from "@/components/screens/salah";
+import { BeforeSalah, Hero, RakatChart, WithImam, WomenPosture } from "@/components/screens/salah";
 import { Disclaimer, SectionHead, StepCard, T } from "@/components/elements";
 
 export const getStaticPaths = langPaths;
@@ -25,6 +25,8 @@ const description = t(
     jsonLd={[howTo(Astro.site!, lang, title, description, steps)]}
 >
     <Hero />
+
+    <BeforeSalah />
 
     {sections.map((sec) => (
         <section class="mt-11" aria-labelledby={`sec-${sec.id}`}>
@@ -77,6 +79,10 @@ const description = t(
             )}
         </section>
     ))}
+
+    <WithImam />
+
+    <WomenPosture />
 
     <RakatChart />
 

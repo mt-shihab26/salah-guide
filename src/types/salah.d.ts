@@ -8,7 +8,10 @@ export type TRecitation = {
     bnMean: string;
     enMean: string;
     repeat?: number;
+    followerSkips?: boolean;
 };
+
+export type TGenderNote = { men: TL; women: TL };
 
 export type TSectionId = "r1" | "r2" | "r34" | "final" | "after";
 
@@ -40,6 +43,8 @@ export type TStep = {
     branches?: TBranch[];
     branchesIntro?: TL;
     kindNotes?: { fard: TL; other: TL };
+    imamNote?: TL;
+    genderNotes?: TGenderNote[];
     repeatFrom?: string[];
     bismillahPeek?: boolean;
     check?: string;

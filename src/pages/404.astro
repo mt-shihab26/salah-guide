@@ -1,0 +1,50 @@
+---
+import { pageTitle, t, withLang } from "@/lib/i18n";
+import { btnOutline, btnPrimary } from "@/lib/ui";
+
+import { BaseLayout } from "@/layouts";
+import { Logo } from "@/components/elements";
+
+const title = t("Page not found");
+const text = t("This link is wrong or the page has moved.");
+const home = t("Go to the home page");
+const links = [
+    { href: "/salah", label: t("Salah Steps") },
+    { href: "/surahs", label: t("Short Surahs") },
+    { href: "/pray", label: t("Pray along") },
+    { href: "/times", label: t("Prayer times") },
+];
+const langs = ["en", "bn"] as const;
+---
+
+<BaseLayout title={pageTitle(title)} description={text} image="home" notFound>
+    <main
+        id="main"
+        tabindex="-1"
+        class="mx-auto grid min-h-dvh max-w-4xl content-center gap-8 px-4 py-12 outline-none"
+    >
+        <Logo size={48} />
+        <div class="grid gap-10 sm:grid-cols-2">
+            {langs.map((l) => (
+                <section lang={l} aria-labelledby={`not-found-${l}`}>
+                    <h1 id={`not-found-${l}`} class="text-3xl font-bold tracking-tight">
+                        {title[l]}
+                    </h1>
+                    <p class="mt-2 text-muted-foreground">{text[l]}</p>
+                    <a href={withLang(l, "/")} class={`${btnPrimary} mt-5 min-h-11`}>
+                        {home[l]}
+                    </a>
+                    <ul class="mt-4 flex list-none flex-wrap gap-2 p-0">
+                        {links.map((x) => (
+                            <li>
+                                <a href={withLang(l, x.href)} class={btnOutline}>
+                                    {x.label[l]}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
+        </div>
+    </main>
+</BaseLayout>

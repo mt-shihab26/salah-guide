@@ -91,6 +91,7 @@ export const sujoodTasbih: TRecitation = {
 export const qawmaRecs: TRecitation[] = [
     {
         lead: t("While rising, say:"),
+        followerSkips: true,
         ar: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
         bnPron: "সামিআল্লাহু লিমান হামিদাহ।",
         enPron: "Sami'allāhu liman ḥamidah.",

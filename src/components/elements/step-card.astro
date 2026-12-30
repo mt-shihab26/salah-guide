@@ -1,12 +1,14 @@
 ---
 import {
     CardCheck,
+    GenderNotes,
     Peek,
     Posture,
     Recitation,
     RukuTable,
     ShareButton,
     Sources,
+    StepNote,
     T,
     ZenButton,
 } from "@/components/elements";
@@ -94,6 +96,17 @@ const textBlock =
                             </p>
                         </>
                     )}
+                </div>
+            )}
+        </div>
+    )}
+
+    {(step.imamNote || step.genderNotes) && (
+        <div class={`mt-3.5 grid gap-2 ${hide.instructions}`}>
+            {step.genderNotes && <GenderNotes notes={step.genderNotes} />}
+            {step.imamNote && (
+                <div data-imam-note>
+                    <StepNote label={t("Behind an imam")} text={step.imamNote} />
                 </div>
             )}
         </div>

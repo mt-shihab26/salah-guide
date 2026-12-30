@@ -17,9 +17,10 @@ type TProps = {
     description: TL;
     image: string;
     jsonLd?: Record<string, unknown>[];
+    notFound?: boolean;
 };
 
-const { title, description, image, jsonLd = [] } = Astro.props as TProps;
+const { title, description, image, jsonLd = [], notFound = false } = Astro.props as TProps;
 
 const lang = langOf(Astro.url);
 const path = enPath(Astro.url.pathname.replace(/(.)\/$/, "$1"));
@@ -49,6 +50,7 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
 <html
     lang={lang}
     data-ui-lang={lang}
+    data-fixed-lang={notFound ? "" : undefined}
     data-theme="system"
     dir="ltr"
     class="scrollbar-slim scroll-pt-20 scroll-smooth motion-reduce:scroll-auto"
@@ -58,8 +60,12 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>{title[lang]}</title>
         <meta name="description" content={description[lang]} />
-        <link rel="canonical" href={canonical} />
-        {alternates.map((a) => (
+        {notFound ? (
+            <meta name="robots" content="noindex" />
+        ) : (
+            <link rel="canonical" href={canonical} />
+        )}
+        {(notFound ? [] : alternates).map((a) => (
             <link rel="alternate" hreflang={a.hreflang} href={a.href} />
         ))}
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -109,6 +115,10 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
                         t === "dark" ||
                             (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches),
                     );
+                    d.setAttribute(
+                        "data-gender",
+                        s.gender === "men" || s.gender === "women" ? s.gender : "both",
+                    );
                     if (s.ar) d.style.setProperty("--ar-scale", s.ar / 100);
                     if (s.tx) d.style.setProperty("--tx-scale", s.tx / 100);
                     if (s.pr) d.style.setProperty("--pr-scale", s.pr / 100);
@@ -117,7 +127,7 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
                     if (lang !== "bn" && lang !== "en")
                         lang =
                             page === "en" && /^bn\b/i.test(navigator.language || "") ? "bn" : page;
-                    if (lang !== page) {
+                    if (lang !== page && !d.hasAttribute("data-fixed-lang")) {
                         var p = location.pathname.replace(/^\/bn(?=\/|$)/, "") || "/";
                         if (lang === "bn") p = "/bn" + (p === "/" ? "" : p);
                         location.replace(p + location.search + location.hash);
@@ -146,12 +156,15 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
         <script>
             import { applyLang } from "@/lib/lang";
 
+            import { initGender } from "@/lib/gender";
+
             import { initPractice } from "@/lib/practice";
 
             import { registerSW } from "virtual:pwa-register";
 
             applyLang();
             initPractice();
+            initGender();
 
             registerSW({ immediate: true });
             const syncOnline = () =>

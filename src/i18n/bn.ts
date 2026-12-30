@@ -140,8 +140,8 @@ export const bn = {
     "Choose a Surah": "একটি সূরা বেছে নিন",
     "Dua Qunut": "দোয়া কুনুত",
     "Witr only — 3rd rakat": "শুধু বিতর — ৩য় রাকাত",
-    "In the 3rd rakat of Witr, after Al-Fatihah and an additional Surah, say **Allahu Akbar** while raising your hands to your ears, fold them again, and recite Dua Qunut. Then go into Ruku.":
-        "বিতরের ৩য় রাকাতে আল-ফাতিহা ও অতিরিক্ত সূরার পর দুই হাত কান পর্যন্ত তুলে **আল্লাহু আকবার** বলুন, আবার হাত বাঁধুন এবং দোয়া কুনুত পড়ুন। তারপর রুকুতে যান।",
+    "In the 3rd rakat of Witr, after Al-Fatihah and an additional Surah, say **Allahu Akbar** while raising your hands, fold them again, and recite Dua Qunut. Then go into Ruku.":
+        "বিতরের ৩য় রাকাতে আল-ফাতিহা ও অতিরিক্ত সূরার পর দুই হাত তুলে **আল্লাহু আকবার** বলুন, আবার হাত বাঁধুন এবং দোয়া কুনুত পড়ুন। তারপর রুকুতে যান।",
     "After the second Sujood, say **Allahu Akbar**. Stand up if you have another rakat to pray, or sit down if this was your last.":
         "দ্বিতীয় সিজদার পর **আল্লাহু আকবার** বলুন। আরও রাকাত বাকি থাকলে দাঁড়িয়ে যান, আর এটিই শেষ রাকাত হলে বসুন।",
     "End of 3rd rakat (Maghrib, Witr) → Final Sitting": "৩য় রাকাত শেষ (মাগরিব, বিতর) → শেষ বৈঠক",
@@ -417,4 +417,107 @@ export const bn = {
     Cancel: "বাতিল",
     Reset: "রিসেট করুন",
     "Stop prayer": "নামাজ থামান",
+    "Before Salah": "নামাজের আগে",
+    "Be ready to pray": "নামাজের প্রস্তুতি",
+    "How to make wudu": "ওজু করার নিয়ম",
+    "**Purity:** be in wudu. If ghusl is required, for example after marital relations or menstruation, do that first.":
+        "**পবিত্রতা:** ওজু থাকতে হবে। গোসল ফরজ হলে, যেমন সহবাস বা মাসিকের পর, আগে গোসল করুন।",
+    "**Cleanliness:** your body, your clothes and the place where you pray are clean.":
+        "**পরিচ্ছন্নতা:** শরীর, কাপড় ও নামাজের জায়গা পাক হতে হবে।",
+    "**Covering:** men cover at least from the navel to below the knees. Women cover the whole body, including the hair, except the face, hands and feet.":
+        "**সতর ঢাকা:** পুরুষের অন্তত নাভি থেকে হাঁটুর নিচ পর্যন্ত ঢাকা থাকতে হবে। নারীর মুখমণ্ডল, দুই হাত (কবজি পর্যন্ত) ও দুই পা ছাড়া চুলসহ পুরো শরীর ঢাকা থাকতে হবে।",
+    "**Time:** the time for this prayer has started.": "**ওয়াক্ত:** এই নামাজের ওয়াক্ত শুরু হতে হবে।",
+    "**Qibla:** you are facing the Kaaba in Makkah.":
+        "**কিবলা:** মক্কার কাবার দিকে মুখ করে দাঁড়াতে হবে।",
+    "**Intention:** you know in your heart which prayer you are about to pray.":
+        "**নিয়ত:** কোন নামাজ পড়ছেন, মনে মনে তা ঠিক করে নিতে হবে।",
+    "Make the intention and say Bismillah.": "নিয়ত করুন এবং বিসমিল্লাহ বলুন।",
+    "Wash both hands up to the wrists, 3 times.": "দুই হাত কবজি পর্যন্ত ৩ বার ধোন।",
+    "Rinse your mouth 3 times.": "৩ বার কুলি করুন।",
+    "Rinse your nose 3 times.": "৩ বার নাকে পানি দিয়ে পরিষ্কার করুন।",
+    "Wash your whole face 3 times, from hairline to chin and from ear to ear.":
+        "পুরো মুখমণ্ডল ৩ বার ধোন — চুলের গোড়া থেকে থুতনির নিচ এবং এক কানের লতি থেকে আরেক কানের লতি পর্যন্ত।",
+    "Wash your right arm, then your left, including the elbows, 3 times.":
+        "আগে ডান হাত, তারপর বাম হাত কনুইসহ ৩ বার ধোন।",
+    "Wipe your head with wet hands, at least a quarter of it, then your ears.":
+        "ভেজা হাতে মাথা মাসেহ করুন, অন্তত চার ভাগের এক ভাগ; তারপর দুই কান মাসেহ করুন।",
+    "Wash your right foot, then your left, including the ankles, 3 times.":
+        "আগে ডান পা, তারপর বাম পা টাখনুসহ ৩ বার ধোন।",
+    "In the Hanafi school, wudu is not valid without the four parts marked Fard (Quran 5:6). Washing each part 3 times and the other steps are Sunnah.":
+        "হানাফি মাজহাবে ফরজ চিহ্নিত চারটি কাজ ছাড়া ওজু হয় না (কুরআন ৫:৬)। প্রতিটি অঙ্গ ৩ বার ধোয়া এবং বাকি কাজগুলো সুন্নাত।",
+    "Praying behind an imam": "ইমামের পেছনে নামাজ",
+    "Behind an imam": "ইমামের পেছনে",
+    "The steps above are for praying alone. In congregation, including every Jumu'ah, these things change:":
+        "উপরের ধাপগুলো একা নামাজ পড়ার জন্য। জামাতে, প্রতিটি জুমাসহ, এই বিষয়গুলো বদলে যায়:",
+    "**Intention:** intend in your heart to follow the imam.":
+        "**নিয়ত:** মনে মনে ইমামের অনুসরণের নিয়ত করুন।",
+    "**Start:** say the opening Takbir after the imam, then recite Sana quietly. If he has already started reciting, skip Sana and listen.":
+        "**শুরু:** ইমামের পরে তাকবিরে তাহরিমা বলুন, তারপর নিঃশব্দে ছানা পড়ুন। তিনি কিরাত শুরু করে থাকলে ছানা না পড়ে শুনুন।",
+    "**Recitation:** stay silent in every rakat, whether the imam recites aloud or quietly. Do not recite Ta'awwudh, Al-Fatihah or another Surah. Say Ameen quietly after Al-Fatihah.":
+        "**কিরাত:** ইমাম জোরে বা আস্তে যেভাবেই পড়ুন, প্রতি রাকাতে চুপ থাকুন। তাআউউজ, আল-ফাতিহা বা অন্য সূরা পড়বেন না। আল-ফাতিহার পর নিঃশব্দে আমীন বলুন।",
+    "**Rising from Ruku:** the imam says Sami'allahu liman hamidah. You say only Rabbana lakal hamd.":
+        "**রুকু থেকে ওঠা:** ইমাম সামিআল্লাহু লিমান হামিদাহ বলবেন। আপনি শুধু রাব্বানা লাকাল হামদ বলুন।",
+    "**Everything else:** recite it yourself, quietly: the tasbih in Ruku and Sujood, Tashahhud, Durood Ibrahim and Dua Masura.":
+        "**বাকি সব:** নিজে নিঃশব্দে পড়ুন: রুকু ও সিজদার তাসবিহ, তাশাহহুদ, দরুদে ইবরাহিম ও দোয়া মাসুরা।",
+    "**Movement:** move after the imam, never before him.":
+        "**ওঠাবসা:** প্রতিটি কাজ ইমামের পরে করুন, কখনো আগে নয়।",
+    "**Joining late:** a rakat counts if you join the imam before he rises from Ruku. After he finishes both Salams, stand up and complete the rakats you missed.":
+        "**দেরিতে যোগ দিলে:** ইমাম রুকু থেকে ওঠার আগে তাঁর সাথে রুকুতে শরিক হতে পারলে সেই রাকাত পাওয়া হয়। ইমাম দুই দিকে সালাম ফেরানোর পর দাঁড়িয়ে ছুটে যাওয়া রাকাতগুলো পূর্ণ করুন।",
+    "This is the Hanafi position. Some other schools say the follower also recites Al-Fatihah.":
+        "এটি হানাফি মাজহাবের মত। অন্য কিছু মাজহাবে মুক্তাদিও আল-ফাতিহা পড়েন।",
+    "Also intend to follow the imam.": "ইমামের অনুসরণের নিয়তও করুন।",
+    "If the imam has already started reciting, skip Sana and listen.":
+        "ইমাম কিরাত শুরু করে থাকলে ছানা না পড়ে শুনুন।",
+    "Stay silent and listen. Do not recite Ta'awwudh, Al-Fatihah or the additional Surah in any rakat; the imam's recitation is enough for you.":
+        "চুপ থেকে শুনুন। কোনো রাকাতেই তাআউউজ, আল-ফাতিহা বা অতিরিক্ত সূরা পড়বেন না; ইমামের কিরাতই আপনার জন্য যথেষ্ট।",
+    "The imam says **Sami'allahu liman hamidah**. You say only **Rabbana lakal hamd**.":
+        "ইমাম **সামিআল্লাহু লিমান হামিদাহ** বলবেন। আপনি শুধু **রাব্বানা লাকাল হামদ** বলুন।",
+    "Stay silent and listen to the imam": "চুপ থেকে ইমামের কিরাত শুনুন",
+    "The imam recites for you. Do not recite Al-Fatihah or a Surah yourself, even when he recites quietly.":
+        "ইমামের কিরাতই আপনার জন্য যথেষ্ট। তিনি আস্তে পড়লেও নিজে আল-ফাতিহা বা সূরা পড়বেন না।",
+    "When he finishes Al-Fatihah aloud, say Ameen quietly.":
+        "তিনি জোরে আল-ফাতিহা শেষ করলে নিঃশব্দে আমীন বলুন।",
+    "Follow him into Ruku. Move after the imam, never before him.":
+        "তাঁর সাথে রুকুতে যান। প্রতিটি কাজ ইমামের পরে করুন, কখনো আগে নয়।",
+    "Women's prayer": "নারীদের নামাজ",
+    Women: "নারী",
+    Sujood: "সিজদা",
+    "The recitations and the number of rakats are the same for everyone. In the Hanafi school, these postures differ:":
+        "তিলাওয়াত ও রাকাতের সংখ্যা সবার জন্য একই। হানাফি মাজহাবে এই ভঙ্গিগুলো আলাদা:",
+    "Women do not pray during menstruation or postnatal bleeding, and do not make up those prayers.":
+        "মাসিক বা নিফাসের সময় নারীরা নামাজ পড়েন না এবং সেই নামাজগুলোর কাজাও করতে হয় না।",
+    "These differences are recommended, and the prayer is valid without them. Some scholars say men and women pray in the same posture.":
+        "এই পার্থক্যগুলো উত্তম; এগুলো ছাড়াও নামাজ হয়ে যায়। কোনো কোনো আলেমের মতে নারী ও পুরুষের নামাজের ভঙ্গি একই।",
+    "First time?": "প্রথমবার পড়ছেন?",
+    "See wudu and what to do before Salah": "ওজু ও নামাজের আগের করণীয় দেখুন",
+    "How are you praying?": "কীভাবে নামাজ পড়ছেন?",
+    Alone: "একা",
+    "This applies to the Fard prayers. Jumu'ah Fard is always prayed behind an imam.":
+        "এটি ফরজ নামাজের জন্য। জুমার ফরজ সবসময় ইমামের পেছনে পড়া হয়।",
+    "Page not found": "পাতাটি পাওয়া যায়নি",
+    "This link is wrong or the page has moved.": "লিংকটি ভুল অথবা পাতাটি সরিয়ে নেওয়া হয়েছে।",
+    "Go to the home page": "হোম পাতায় যান",
+    "Raise your hands to the level of your ears.": "দুই হাত কান পর্যন্ত তুলুন।",
+    "Raise your hands to the level of your shoulders.": "দুই হাত কাঁধ পর্যন্ত তুলুন।",
+    "Fold your right hand over your left below the navel.":
+        "নাভির নিচে বাম হাতের ওপর ডান হাত বাঁধুন।",
+    "Place your right hand over your left on your chest.": "বুকের ওপর বাম হাতের ওপর ডান হাত রাখুন।",
+    "Bow with a flat back and grasp your knees with your fingers apart.":
+        "পিঠ সোজা রেখে ঝুঁকুন এবং আঙুল ফাঁক করে হাঁটু ধরুন।",
+    "Bow only far enough to reach your knees, with your fingers together and your arms close to your sides.":
+        "হাত হাঁটু পর্যন্ত পৌঁছায় এতটুকু ঝুঁকুন, আঙুল মিলিয়ে ও বাহু শরীরের সাথে লাগিয়ে রাখুন।",
+    "Keep your stomach away from your thighs, your arms away from your sides and your forearms off the floor.":
+        "পেট উরু থেকে, বাহু শরীর থেকে আলাদা রাখুন এবং কনুই মাটি থেকে উঁচু রাখুন।",
+    "Keep your body close together: stomach against your thighs, arms at your sides and forearms on the floor.":
+        "শরীর গুটিয়ে সিজদা করুন: পেট উরুর সাথে, বাহু শরীরের সাথে এবং কনুইসহ হাত মাটিতে লাগিয়ে রাখুন।",
+    "Sit on your left foot with your right foot upright.":
+        "বাম পায়ের ওপর বসুন এবং ডান পা খাড়া রাখুন।",
+    "Sit on your left side with both feet out to the right.":
+        "দুই পা ডান দিকে বের করে বাম নিতম্বের ওপর বসুন।",
+    Men: "পুরুষ",
+    Both: "উভয়",
+    "Posture for": "কার ভঙ্গি",
+    "Show posture for": "কার নামাজের ভঙ্গি দেখাবে",
+    "Some postures differ for men and women. You can also change this on a card.":
+        "নারী ও পুরুষের কিছু ভঙ্গি আলাদা। এটি কার্ড থেকেও বদলানো যায়।",
 } satisfies Record<TKey, string>;

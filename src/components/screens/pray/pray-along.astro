@@ -9,6 +9,7 @@ import { PrayTools } from "@/components/screens/pray";
 
 const lang = langOf(Astro.url);
 const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0.95rem]`;
+const mode = `${btnOutline} min-h-11 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary`;
 ---
 
 <div id="pray" class="mx-auto w-full max-w-3xl">
@@ -36,6 +37,35 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
                 )}
             />
         </p>
+        <p class="mt-3 text-sm text-muted-foreground">
+            <T t={t("First time?")} />{" "}
+            <a
+                href={`${withLang(lang, "/salah")}#before`}
+                class="font-medium text-primary no-underline hover:underline"
+            >
+                <T t={t("See wudu and what to do before Salah")} />
+            </a>
+        </p>
+        <div class="mt-6">
+            <p id="pray-mode" class="text-sm font-semibold">
+                <T t={t("How are you praying?")} />
+            </p>
+            <div class="mt-2 grid grid-cols-2 gap-2" role="group" aria-labelledby="pray-mode">
+                <button type="button" class={mode} data-pray-mode="alone" aria-pressed="true">
+                    <T t={t("Alone")} />
+                </button>
+                <button type="button" class={mode} data-pray-mode="imam" aria-pressed="false">
+                    <T t={t("Behind an imam")} />
+                </button>
+            </div>
+            <p class="mt-2 text-[0.82rem] text-muted-foreground">
+                <T
+                    t={t(
+                        "This applies to the Fard prayers. Jumu'ah Fard is always prayed behind an imam.",
+                    )}
+                />
+            </p>
+        </div>
         <div class="mt-6 grid gap-3">
             {prayers.map((p) => (
                 <div class="border bg-card p-3.5 sm:p-4">
@@ -50,6 +80,7 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
                                 data-pray-start={part.id}
                                 data-rakats={part.rakats}
                                 data-kind={part.kind}
+                                data-always-imam={part.alwaysImam ? "" : undefined}
                                 data-name-en={`${p.name.en} · ${part.label.en}`}
                                 data-name-bn={`${p.name.bn} · ${part.label.bn}`}
                             >
@@ -191,12 +222,14 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     let partId: string | null = null;
     let inAfter = false;
     let afterDone = false;
+    let withImam = getParam("imam") === "1";
+    let behindImam = false;
 
     const syncUrl = () => {
         let step: string | null = null;
         if (view === "done") step = afterDone ? "after-done" : "done";
         else if (view === "step") step = inAfter ? `after-${index + 1}` : String(index + 1);
-        setParams({ pray: partId, step });
+        setParams({ pray: partId, step, imam: withImam ? "1" : null });
     };
 
     const show = (v: keyof typeof views) => {
@@ -233,7 +266,8 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
     };
 
     const renderChrome = () => {
-        nameEl.textContent = name ? pick(name) : "";
+        const imamLabel = behindImam ? ` · ${pick(t("Behind an imam"))}` : "";
+        nameEl.textContent = name ? `${pick(name)}${imamLabel}` : "";
         if (view !== "step") {
             countEl.textContent = "";
             bar.style.setProperty("--p", view === "done" ? "1" : "0");
@@ -252,6 +286,9 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         card.querySelectorAll<HTMLElement>("[data-kind-note]").forEach((el) => {
             if (el.dataset.kindNote !== note) el.remove();
         });
+        card.querySelectorAll(behindImam ? "[data-follower-skip]" : "[data-imam-note]").forEach(
+            (el) => el.remove(),
+        );
         cardEl.replaceChildren(card);
         show("step");
     };
@@ -270,10 +307,19 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         if (focused === prevBtn && prevBtn.disabled) nextBtn.focus({ preventScroll: true });
     };
 
+    const modeBtns = [...root.querySelectorAll<HTMLElement>("[data-pray-mode]")];
+    const setMode = (imam: boolean) => {
+        withImam = imam;
+        for (const b of modeBtns)
+            b.setAttribute("aria-pressed", String((b.dataset.prayMode === "imam") === imam));
+    };
+    setMode(withImam);
+
     const start = (btn: HTMLElement) => {
         rakats = Number(btn.dataset.rakats);
         kind = btn.dataset.kind as TPrayKind;
-        seq = sequenceFor(rakats, kind);
+        behindImam = kind === "fard" && (withImam || btn.dataset.alwaysImam !== undefined);
+        seq = sequenceFor(rakats, kind, behindImam);
         name = { en: btn.dataset.nameEn!, bn: btn.dataset.nameBn! };
         partId = btn.dataset.prayStart!;
         inAfter = false;
@@ -287,6 +333,11 @@ const chip = `${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0
         const target = e.target as HTMLElement;
         const startBtn = target.closest<HTMLElement>("[data-pray-start]");
         if (startBtn) return start(startBtn);
+        const modeBtn = target.closest<HTMLElement>("[data-pray-mode]");
+        if (modeBtn) {
+            setMode(modeBtn.dataset.prayMode === "imam");
+            return syncUrl();
+        }
         if (target.closest("[data-pray-next]")) return go(1);
         if (target.closest("[data-pray-prev]")) return go(-1);
         if (target.closest("[data-pray-again]")) {

@@ -50,7 +50,8 @@ export default defineConfig({
                     "**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2",
                     "og/**",
                 ],
-                navigateFallback: "/salah",
+                navigateFallback: "/404",
+                navigateFallbackDenylist: [/^\/(?:sitemap\.xml|robots\.txt|og\/|icons\/)/],
                 ignoreURLParametersMatching: [/./],
             },
             experimental: {
