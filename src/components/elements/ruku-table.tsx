@@ -12,7 +12,9 @@ import { hide, practice } from "@/lib/ui";
 
 import { useReveal } from "@/lib/use-reveal";
 
-import { RevealButton, T } from "@/components/elements";
+import { RevealButton } from "@/components/elements/reveal-button";
+
+import { T } from "@/components/elements/t";
 
 export const RukuTable = () => {
     const pick = usePick();

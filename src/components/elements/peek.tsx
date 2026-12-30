@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 
 import type { TText } from "@/lib/i18n";
 
-import { ChevronRightIcon } from "@/components/icons";
+import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 
-import { T } from "@/components/elements";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     title: TText;

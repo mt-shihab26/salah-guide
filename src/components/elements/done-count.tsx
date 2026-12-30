@@ -4,7 +4,7 @@ import { island } from "@/lib/island";
 
 import { useMemorizedCount } from "@/lib/memorized";
 
-import { T } from "@/components/elements";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     ids: string[];

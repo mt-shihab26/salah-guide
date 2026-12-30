@@ -1,19 +1,23 @@
 ---
-import { langOf, pageTitle, t } from "@/lib/i18n";
+import { pageTitle, t } from "@/lib/i18n";
+
 import { langPaths } from "@/lib/seo";
 
-import { PageLayout } from "@/components/layouts";
-import {
-    HomeFeatures,
-    HomeHero,
-    HomePages,
-    HomePrayers,
-    HomeSample,
-} from "@/components/screens/home";
-import { Disclaimer } from "@/components/elements";
+import { PageLayout } from "@/components/layouts/page-layout";
+
+import Features from "@/components/screens/home/features.astro";
+
+import Hero from "@/components/screens/home/hero.astro";
+
+import Pages from "@/components/screens/home/pages.astro";
+
+import Prayers from "@/components/screens/home/prayers.astro";
+
+import Sample from "@/components/screens/home/sample.astro";
+
+import Disclaimer from "@/components/elements/disclaimer.astro";
 
 export const getStaticPaths = langPaths;
-const lang = langOf(Astro.url);
 ---
 
 <PageLayout
@@ -25,10 +29,10 @@ const lang = langOf(Astro.url);
     current="home"
     sidebar={false}
 >
-    <HomeHero client:load lang={lang} />
-    <HomePages lang={lang} />
-    <HomePrayers lang={lang} />
-    <HomeSample client:visible lang={lang} />
-    <HomeFeatures lang={lang} />
-    <Disclaimer lang={lang} />
+    <Hero />
+    <Pages />
+    <Prayers />
+    <Sample />
+    <Features />
+    <Disclaimer />
 </PageLayout>

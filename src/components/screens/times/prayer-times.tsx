@@ -20,11 +20,15 @@ import { getParam, setParams } from "@/lib/url";
 
 import { useCompass } from "@/lib/use-compass";
 
-import { InfoIcon, PinIcon } from "@/components/icons";
+import { InfoIcon } from "@/components/icons/info-icon";
 
-import { T } from "@/components/elements";
+import { PinIcon } from "@/components/icons/pin-icon";
 
-import { QiblaDial, TimesInfo } from "@/components/screens/times";
+import { T } from "@/components/elements/t";
+
+import { QiblaDial } from "@/components/screens/times/qibla-dial";
+
+import { TimesInfo } from "@/components/screens/times/times-info";
 
 type TTimeId = keyof TPrayerTimes;
 

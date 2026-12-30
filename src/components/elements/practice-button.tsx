@@ -8,7 +8,7 @@ import { practiceStore, togglePractice } from "@/lib/practice";
 
 import { useStore } from "@/lib/store";
 
-import { EyeOffIcon } from "@/components/icons";
+import { EyeOffIcon } from "@/components/icons/eye-off-icon";
 
 type TProps = {
     className: string;

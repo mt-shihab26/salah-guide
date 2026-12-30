@@ -16,22 +16,31 @@ import { island, useLang } from "@/lib/island";
 
 import { card, hide, viewIn } from "@/lib/ui";
 
-import { ChevronRightIcon } from "@/components/icons";
+import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 
-import {
-    CardCheck,
-    GenderNotes,
-    ListenButton,
-    Peek,
-    Posture,
-    Recitation,
-    RukuTable,
-    ShareButton,
-    Sources,
-    StepNote,
-    T,
-    ZenButton,
-} from "@/components/elements";
+import { CardCheck } from "@/components/elements/card-check";
+
+import { GenderNotes } from "@/components/elements/gender-notes";
+
+import { ListenButton } from "@/components/elements/listen-button";
+
+import { Peek } from "@/components/elements/peek";
+
+import { Posture } from "@/components/elements/posture";
+
+import { Recitation } from "@/components/elements/recitation";
+
+import { RukuTable } from "@/components/elements/ruku-table";
+
+import { ShareButton } from "@/components/elements/share-button";
+
+import { Sources } from "@/components/elements/sources";
+
+import { StepNote } from "@/components/elements/step-note";
+
+import { T } from "@/components/elements/t";
+
+import { ZenButton } from "@/components/elements/zen-button";
 
 type TProps = Partial<TCardView> & {
     id: string;

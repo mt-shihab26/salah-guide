@@ -16,9 +16,15 @@ import { hide, practice } from "@/lib/ui";
 
 import { useReveal } from "@/lib/use-reveal";
 
-import { RepeatIcon } from "@/components/icons";
+import { RepeatIcon } from "@/components/icons/repeat-icon";
 
-import { CopyButton, PlayButton, RevealButton, T } from "@/components/elements";
+import { CopyButton } from "@/components/elements/copy-button";
+
+import { PlayButton } from "@/components/elements/play-button";
+
+import { RevealButton } from "@/components/elements/reveal-button";
+
+import { T } from "@/components/elements/t";
 
 type TProps = {
     rec: TRecitation;

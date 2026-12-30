@@ -1,6 +1,6 @@
 import { setMemorized, useMemorized, usePop } from "@/lib/memorized";
 
-import { CheckIcon } from "@/components/icons";
+import { CheckIcon } from "@/components/icons/check-icon";
 
 type TProps = {
     id: string;

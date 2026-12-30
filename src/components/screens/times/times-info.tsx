@@ -12,9 +12,9 @@ import { iconBtn } from "@/lib/ui";
 
 import { setParams } from "@/lib/url";
 
-import { CloseIcon } from "@/components/icons";
+import { CloseIcon } from "@/components/icons/close-icon";
 
-import { T } from "@/components/elements";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     dialog: RefObject<HTMLDialogElement | null>;

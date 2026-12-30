@@ -1,6 +1,6 @@
 import type { TIconProps } from "@/types/icon";
 
-import { Icon } from "@/components/icons";
+import { Icon } from "@/components/icons/icon";
 
 export const EyeOffIcon = (props: TIconProps) => (
     <Icon {...props}>

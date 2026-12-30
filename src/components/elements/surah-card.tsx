@@ -14,16 +14,21 @@ import { island } from "@/lib/island";
 
 import { card, hide, viewIn } from "@/lib/ui";
 
-import {
-    CardCheck,
-    ListenButton,
-    Peek,
-    Recitation,
-    ShareButton,
-    Sources,
-    T,
-    ZenButton,
-} from "@/components/elements";
+import { CardCheck } from "@/components/elements/card-check";
+
+import { ListenButton } from "@/components/elements/listen-button";
+
+import { Peek } from "@/components/elements/peek";
+
+import { Recitation } from "@/components/elements/recitation";
+
+import { ShareButton } from "@/components/elements/share-button";
+
+import { Sources } from "@/components/elements/sources";
+
+import { T } from "@/components/elements/t";
+
+import { ZenButton } from "@/components/elements/zen-button";
 
 type TProps = Pick<Partial<TCardView>, "mode"> & {
     id: string;

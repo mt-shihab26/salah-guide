@@ -3,7 +3,7 @@ import type { TStep } from "@/types/salah";
 
 import { t, withLang } from "@/lib/i18n";
 
-export const langPaths = () => [{ params: { lang: undefined } }, { params: { lang: "bn" } }];
+export const langPaths = () => [undefined, "en", "bn"].map((lang) => ({ params: { lang } }));
 
 const abs = (site: URL, lang: TLang, path: string) => new URL(withLang(lang, path), site).href;
 

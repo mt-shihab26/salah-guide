@@ -8,7 +8,7 @@ import { tipEnd } from "@/lib/ui";
 
 import { useFlash } from "@/lib/use-flash";
 
-import { ShareIcon } from "@/components/icons";
+import { ShareIcon } from "@/components/icons/share-icon";
 
 type TProps = {
     id: string;

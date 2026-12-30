@@ -10,7 +10,9 @@ import { useStore } from "@/lib/store";
 
 import { hide, tipEnd } from "@/lib/ui";
 
-import { PauseIcon, VolumeIcon } from "@/components/icons";
+import { PauseIcon } from "@/components/icons/pause-icon";
+
+import { VolumeIcon } from "@/components/icons/volume-icon";
 
 export const ListenButton = () => {
     const ref = useRef<HTMLButtonElement>(null);

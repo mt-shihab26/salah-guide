@@ -8,7 +8,9 @@ import { useStore } from "@/lib/store";
 
 import { genderOnly } from "@/lib/ui";
 
-import { StepNote, T } from "@/components/elements";
+import { StepNote } from "@/components/elements/step-note";
+
+import { T } from "@/components/elements/t";
 
 type TProps = {
     notes: TGenderNote[];

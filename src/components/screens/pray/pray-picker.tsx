@@ -6,11 +6,11 @@ import { useLang } from "@/lib/island";
 
 import { btnOutline } from "@/lib/ui";
 
-import { ChevronLeftIcon } from "@/components/icons";
+import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 
-import { T } from "@/components/elements";
+import { T } from "@/components/elements/t";
 
-import { PrayTools } from "@/components/screens/pray";
+import { PrayTools } from "@/components/screens/pray/pray-tools";
 
 type TProps = {
     withImam: boolean;

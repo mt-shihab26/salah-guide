@@ -8,7 +8,7 @@ import { t } from "@/lib/i18n";
 
 import { island, usePick } from "@/lib/island";
 
-import { T } from "@/components/elements";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     className: string;

@@ -2,7 +2,9 @@ import type { TText } from "@/lib/i18n";
 
 import { t } from "@/lib/i18n";
 
-import { CheckBox, T } from "@/components/elements";
+import { CheckBox } from "@/components/elements/check-box";
+
+import { T } from "@/components/elements/t";
 
 type TProps = {
     id: string;

@@ -1,0 +1,16 @@
+---
+import type { TText } from "@/lib/i18n";
+
+import { T } from "@/components/elements/t";
+
+import { langOf } from "@/lib/i18n";
+
+type TProps = {
+    t: TText;
+    md?: boolean;
+};
+
+const props = Astro.props as TProps;
+---
+
+<T {...props} lang={langOf(Astro.url)} />

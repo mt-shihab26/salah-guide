@@ -2,8 +2,8 @@
 import { langOf, pageTitle, t } from "@/lib/i18n";
 import { breadcrumb, langPaths } from "@/lib/seo";
 
-import { PageLayout } from "@/components/layouts";
-import { PrayAlong } from "@/components/screens/pray";
+import { PageLayout } from "@/components/layouts/page-layout";
+import { PrayAlong } from "@/components/screens/pray/pray-along";
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);

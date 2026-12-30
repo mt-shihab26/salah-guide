@@ -10,7 +10,9 @@ import { tipStart } from "@/lib/ui";
 
 import { useFlash } from "@/lib/use-flash";
 
-import { PauseIcon, PlayIcon } from "@/components/icons";
+import { PauseIcon } from "@/components/icons/pause-icon";
+
+import { PlayIcon } from "@/components/icons/play-icon";
 
 type TProps = {
     audio: string;

@@ -2,7 +2,11 @@ import type { TRef, TRefNote } from "@/types/salah";
 
 import { t } from "@/lib/i18n";
 
-import { NotVerified, RefLinks, T } from "@/components/elements";
+import { NotVerified } from "@/components/elements/not-verified";
+
+import { RefLinks } from "@/components/elements/ref-links";
+
+import { T } from "@/components/elements/t";
 
 type TProps = {
     refs?: TRef[];

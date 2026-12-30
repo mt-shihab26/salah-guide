@@ -22,11 +22,23 @@ import { getParam, setParams } from "@/lib/url";
 
 import { useSwipe } from "@/lib/use-swipe";
 
-import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "@/components/icons";
+import { CheckIcon } from "@/components/icons/check-icon";
 
-import { AnyCard, T } from "@/components/elements";
+import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 
-import { ImamCard, PrayPicker, PrayTools } from "@/components/screens/pray";
+import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
+
+import { CloseIcon } from "@/components/icons/close-icon";
+
+import { AnyCard } from "@/components/elements/any-card";
+
+import { T } from "@/components/elements/t";
+
+import { ImamCard } from "@/components/screens/pray/imam-card";
+
+import { PrayPicker } from "@/components/screens/pray/pray-picker";
+
+import { PrayTools } from "@/components/screens/pray/pray-tools";
 
 type TPlace = {
     partId: string | null;

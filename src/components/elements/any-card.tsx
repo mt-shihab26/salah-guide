@@ -1,6 +1,8 @@
 import type { TCardView } from "@/lib/cards";
 
-import { StepCard, SurahCard } from "@/components/elements";
+import { StepCard } from "@/components/elements/step-card";
+
+import { SurahCard } from "@/components/elements/surah-card";
 
 type TProps = TCardView & {
     id: string;

@@ -1,6 +1,6 @@
 import type { TIconProps } from "@/types/icon";
 
-import { Icon } from "@/components/icons";
+import { Icon } from "@/components/icons/icon";
 
 export const ChevronLeftIcon = (props: TIconProps) => (
     <Icon {...props}>

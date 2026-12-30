@@ -2,7 +2,9 @@ import { card } from "@/lib/ui";
 
 import { t } from "@/lib/i18n";
 
-import { Posture, T } from "@/components/elements";
+import { Posture } from "@/components/elements/posture";
+
+import { T } from "@/components/elements/t";
 
 import { island } from "@/lib/island";
 

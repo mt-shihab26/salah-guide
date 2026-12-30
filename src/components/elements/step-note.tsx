@@ -1,6 +1,6 @@
 import type { TL } from "@/lib/i18n";
 
-import { T } from "@/components/elements";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     label: TL;

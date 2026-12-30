@@ -2,9 +2,9 @@ import { t } from "@/lib/i18n";
 
 import { practice } from "@/lib/ui";
 
-import { EyeIcon } from "@/components/icons";
+import { EyeIcon } from "@/components/icons/eye-icon";
 
-import { T } from "@/components/elements";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     revealed: boolean;

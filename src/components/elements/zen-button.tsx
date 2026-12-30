@@ -6,7 +6,7 @@ import { tipEnd } from "@/lib/ui";
 
 import { openZen } from "@/lib/zen";
 
-import { ZenIcon } from "@/components/icons";
+import { ZenIcon } from "@/components/icons/zen-icon";
 
 type TProps = {
     id: string;

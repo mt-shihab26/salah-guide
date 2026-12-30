@@ -4,9 +4,9 @@ import { useRef } from "react";
 
 import { t } from "@/lib/i18n";
 
-import { KaabaIcon } from "@/components/icons";
+import { KaabaIcon } from "@/components/icons/kaaba-icon";
 
-import { T } from "@/components/elements";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     bearing: number | null;

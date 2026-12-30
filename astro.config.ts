@@ -52,6 +52,7 @@ export default defineConfig({
                 globIgnores: [
                     "**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2",
                     "og/**",
+                    "en/**",
                 ],
                 navigateFallback: "/404",
                 navigateFallbackDenylist: [/^\/(?:sitemap\.xml|robots\.txt|og\/|icons\/)/],

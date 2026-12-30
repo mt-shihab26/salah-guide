@@ -10,9 +10,9 @@ import { useStore } from "@/lib/store";
 
 import { btn } from "@/lib/ui";
 
-import { ArrowRightIcon } from "@/components/icons";
+import { ArrowRightIcon } from "@/components/icons/arrow-right-icon";
 
-import { T } from "@/components/elements";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     scope: "salah" | "surahs";

@@ -1,6 +1,6 @@
 import type { TIconProps } from "@/types/icon";
 
-import { Icon } from "@/components/icons";
+import { Icon } from "@/components/icons/icon";
 
 export const MoonIcon = (props: TIconProps) => (
     <Icon {...props}>

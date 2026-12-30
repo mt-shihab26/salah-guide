@@ -8,7 +8,9 @@ import { t, tf } from "@/lib/i18n";
 
 import { island } from "@/lib/island";
 
-import { NotVerified, T } from "@/components/elements";
+import { NotVerified } from "@/components/elements/not-verified";
+
+import { T } from "@/components/elements/t";
 
 type TProps = {
     refs?: TRef[];
