@@ -1,5 +1,5 @@
-export { default as HomeFeatures } from "./home-features.astro";
-export { default as HomeHero } from "./home-hero.astro";
-export { default as HomePages } from "./home-pages.astro";
-export { default as HomePrayers } from "./home-prayers.astro";
-export { default as HomeSample } from "./home-sample.astro";
+export { HomeFeatures } from "./home-features";
+export { HomeHero } from "./home-hero";
+export { HomePages } from "./home-pages";
+export { HomePrayers } from "./home-prayers";
+export { HomeSample } from "./home-sample";

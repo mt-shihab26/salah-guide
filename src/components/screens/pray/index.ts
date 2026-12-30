@@ -1,3 +1,4 @@
-export { default as ImamCard } from "./imam-card.astro";
-export { default as PrayAlong } from "./pray-along.astro";
-export { default as PrayTools } from "./pray-tools.astro";
+export { ImamCard } from "./imam-card";
+export { PrayAlong } from "./pray-along";
+export { PrayPicker } from "./pray-picker";
+export { PrayTools } from "./pray-tools";

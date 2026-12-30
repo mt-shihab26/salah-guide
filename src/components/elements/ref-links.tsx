@@ -1,0 +1,71 @@
+import type { TKey } from "@/lib/i18n";
+
+import type { TRef, TRefSource } from "@/types/salah";
+
+import { refUrl } from "@/data/refs";
+
+import { t, tf } from "@/lib/i18n";
+
+import { island } from "@/lib/island";
+
+import { NotVerified, T } from "@/components/elements";
+
+type TProps = {
+    refs?: TRef[];
+};
+
+const collection: Record<Exclude<TRefSource, "quran">, TKey> = {
+    bukhari: "Sahih al-Bukhari {n}",
+    muslim: "Sahih Muslim {n}",
+    abudawud: "Sunan Abi Dawud {n}",
+    tirmidhi: "Jami' at-Tirmidhi {n}",
+    nasai: "Sunan an-Nasa'i {n}",
+    ibnmajah: "Sunan Ibn Majah {n}",
+};
+
+const grades = { sahih: t("Sahih"), hasan: t("Hasan"), daif: t("Da'if") };
+
+const label = (r: TRef) =>
+    r.source === "quran"
+        ? tf("Quran {ref}", { ref: r.ref })
+        : tf(collection[r.source], { n: r.ref });
+
+export const RefLinks = island(({ refs = [] }: TProps) => {
+    const shown = refs.filter((r) => r.verified || import.meta.env.DEV);
+    if (!shown.length) return null;
+
+    return (
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.82rem] text-muted-foreground">
+            <span className="font-semibold text-foreground">
+                <T t={t("Sources")} />:
+            </span>
+            {shown.map((r, i) => (
+                <span key={i} className="inline-flex items-center">
+                    <a
+                        href={refUrl(r)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground underline decoration-dotted underline-offset-2 hover:text-primary"
+                    >
+                        <T t={label(r)} />
+                        <span className="sr-only">
+                            {" "}
+                            (<T t={t("Opens in a new tab")} />)
+                        </span>
+                    </a>
+                    {r.grade && (
+                        <span className="ml-1 bg-primary/10 px-1 py-px text-[0.68rem] font-semibold text-primary">
+                            <T t={grades[r.grade]} />
+                        </span>
+                    )}
+                    {!r.verified && <NotVerified />}
+                    {i < shown.length - 1 && (
+                        <span aria-hidden="true" className="ml-2">
+                            ·
+                        </span>
+                    )}
+                </span>
+            ))}
+        </p>
+    );
+});

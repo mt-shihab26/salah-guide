@@ -161,28 +161,13 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
             class="fixed -top-16 left-4 z-100 bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
             href="#main"
         >
-            <T t={t("Skip to content")} />
+            <T lang={lang} t={t("Skip to content")} />
         </a>
         <slot />
         <script>
-            import { applyLang } from "@/lib/lang";
-
-            import { initGender } from "@/lib/gender";
-
-            import { initPractice } from "@/lib/practice";
-
             import { registerSW } from "virtual:pwa-register";
 
-            applyLang();
-            initPractice();
-            initGender();
-
             registerSW({ immediate: true });
-            const syncOnline = () =>
-                document.documentElement.toggleAttribute("data-offline", !navigator.onLine);
-            addEventListener("online", syncOnline);
-            addEventListener("offline", syncOnline);
-            syncOnline();
         </script>
     </body>
 </html>

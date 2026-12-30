@@ -1,5 +1,8 @@
-const KEY = "salah:review";
-export const INTERVALS = [1, 3, 7, 14, 30, 60];
+import { useMemo } from "react";
+
+import { createSavedStore, createStore, isBrowser, useStore } from "@/lib/store";
+
+const INTERVALS = [1, 3, 7, 14, 30, 60];
 
 type TEntry = { stage: number; due: string };
 type TSchedule = Record<string, TEntry>;
@@ -10,60 +13,45 @@ const day = (offset = 0) => {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
-const load = (): TSchedule => {
-    try {
-        return JSON.parse(localStorage.getItem(KEY) || "{}");
-    } catch {
-        return {};
-    }
+const scheduleStore = createSavedStore<TSchedule>({
+    key: "salah:review",
+    initial: {},
+    parse: (raw) => JSON.parse(raw) ?? {},
+});
+
+const todayStore = createStore("");
+
+export const syncSchedule = (memorized: ReadonlySet<string>) => {
+    const old = scheduleStore.get();
+    const next: TSchedule = {};
+    for (const id of memorized) next[id] = old[id] ?? { stage: 0, due: day(1) };
+    const same =
+        Object.keys(old).length === memorized.size && [...memorized].every((id) => old[id]);
+    if (!same) scheduleStore.set(next);
 };
 
-const save = (s: TSchedule) => {
-    try {
-        localStorage.setItem(KEY, JSON.stringify(s));
-    } catch {}
-    document.dispatchEvent(new CustomEvent("reviewchange"));
-};
-
-export const memorized = (): Set<string> => {
-    try {
-        return new Set(JSON.parse(localStorage.getItem("salah:checklist") || "{}").ids ?? []);
-    } catch {
-        return new Set();
-    }
-};
-
-export const syncSchedule = () => {
-    const done = memorized();
-    const s = load();
-    let changed = false;
-    for (const id of done) {
-        if (!s[id]) {
-            s[id] = { stage: 0, due: day(1) };
-            changed = true;
-        }
-    }
-    for (const id of Object.keys(s)) {
-        if (!done.has(id)) {
-            delete s[id];
-            changed = true;
-        }
-    }
-    if (changed) save(s);
-};
-
-export const dueIds = (): string[] => {
-    const today = day();
-    const s = load();
-    return Object.entries(s)
+const dueOn = (schedule: TSchedule, today: string) =>
+    Object.entries(schedule)
         .filter(([, e]) => e.due <= today)
         .sort(([, a], [, b]) => a.due.localeCompare(b.due))
         .map(([id]) => id);
+
+export const dueIds = () => dueOn(scheduleStore.get(), day());
+
+export const useDueIds = () => {
+    const schedule = useStore(scheduleStore);
+    const today = useStore(todayStore);
+    return useMemo(() => dueOn(schedule, today), [schedule, today]);
 };
 
 export const grade = (id: string, remembered: boolean) => {
-    const s = load();
+    const s = scheduleStore.get();
     const stage = remembered ? Math.min((s[id]?.stage ?? 0) + 1, INTERVALS.length - 1) : 0;
-    s[id] = { stage, due: day(remembered ? INTERVALS[stage] : 1) };
-    save(s);
+    scheduleStore.set({ ...s, [id]: { stage, due: day(remembered ? INTERVALS[stage] : 1) } });
 };
+
+if (isBrowser) {
+    const syncToday = () => todayStore.set(day());
+    syncToday();
+    document.addEventListener("visibilitychange", syncToday);
+}

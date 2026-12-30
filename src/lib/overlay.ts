@@ -1,16 +1,4 @@
-export const cloneCard = (id: string) => {
-    const source = document.getElementById(id);
-    if (!source) return document.createElement("div");
-    const card = source.cloneNode(true) as HTMLElement;
-    card.removeAttribute("id");
-    card.removeAttribute("aria-labelledby");
-    card.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-    card.querySelectorAll("[data-check]").forEach((el) => el.closest("label")?.remove());
-    card.querySelectorAll("[data-branches], [data-zen], [data-share]").forEach((el) => el.remove());
-    card.querySelectorAll("[data-playing]").forEach((el) => el.removeAttribute("data-playing"));
-    card.classList.remove("mb-3.5");
-    return card;
-};
+import { isBrowser } from "@/lib/store";
 
 type TWakeLock = { release: () => Promise<void> };
 let wakeLock: TWakeLock | null = null;
@@ -33,9 +21,11 @@ export const keepAwake = (on: boolean) => {
         wakeLock = null;
     }
 };
-document.addEventListener("visibilitychange", () => {
-    if (wakeWanted && document.visibilityState === "visible") requestWake();
-});
+if (isBrowser) {
+    document.addEventListener("visibilitychange", () => {
+        if (wakeWanted && document.visibilityState === "visible") requestWake();
+    });
+}
 
 type TLock = { panel: HTMLElement; saved: [HTMLElement, boolean][]; overflow: string };
 const locks: TLock[] = [];

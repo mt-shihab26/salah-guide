@@ -33,32 +33,32 @@ const updated = new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-GB", {
     <article class="mx-auto max-w-3xl pt-8 lg:pt-12">
         <header class="border-b pb-6">
             <h1 class="text-[clamp(1.9rem,6vw,2.75rem)] leading-tight font-bold tracking-tight">
-                <T t={page.label} />
+                <T lang={lang} t={page.label} />
             </h1>
             <p class="mt-2 text-muted-foreground">
-                <T t={page.desc} />
+                <T lang={lang} t={page.desc} />
             </p>
             {page.id !== "contact" && (
                 <p class="mt-3 text-sm text-muted-foreground">
-                    <T t={tf("Last updated: {date}", { date: updated })} />
+                    <T lang={lang} t={tf("Last updated: {date}", { date: updated })} />
                 </p>
             )}
         </header>
         {page.sections.map((s) => (
             <section class="mt-8" aria-labelledby={`legal-${s.id}`}>
                 <h2 id={`legal-${s.id}`} class="scroll-mt-20 text-xl font-semibold tracking-tight">
-                    <T t={s.title} />
+                    <T lang={lang} t={s.title} />
                 </h2>
                 {s.body.map((x) => (
                     <p class="mt-2.5">
-                        <T t={x} />
+                        <T lang={lang} t={x} />
                     </p>
                 ))}
                 {s.list && (
                     <ul class="mt-2.5 grid list-disc gap-1.5 pl-5 marker:text-primary">
                         {s.list.map((x) => (
                             <li>
-                                <T t={x} />
+                                <T lang={lang} t={x} />
                             </li>
                         ))}
                     </ul>
@@ -71,10 +71,10 @@ const updated = new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-GB", {
                             rel="noopener noreferrer"
                             class="font-medium text-primary underline underline-offset-4"
                         >
-                            <T t={x.label} />
+                            <T lang={lang} t={x.label} />
                             <span class="sr-only">
                                 {" "}
-                                (<T t={t("Opens in a new tab")} />)
+                                (<T lang={lang} t={t("Opens in a new tab")} />)
                             </span>
                         </a>
                     </p>

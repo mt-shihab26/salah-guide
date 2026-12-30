@@ -1,5 +1,7 @@
 import { defineConfig } from "astro/config";
 
+import react from "@astrojs/react";
+
 import tailwindcss from "@tailwindcss/vite";
 import { AstroPWAIntegration } from "@vite-pwa/astro";
 
@@ -9,6 +11,7 @@ export default defineConfig({
         inlineStylesheets: "always",
     },
     integrations: [
+        react(),
         AstroPWAIntegration({
             registerType: "autoUpdate",
             manifest: {

@@ -1,10 +1,12 @@
 ---
+import { surahs } from "@/data/surahs";
+import { hide } from "@/lib/ui";
 import { langOf, pageTitle, t } from "@/lib/i18n";
 import { breadcrumb, langPaths } from "@/lib/seo";
 
 import { PageLayout } from "@/layouts";
-import { Surahs, SurahsHero } from "@/components/screens/surahs";
-import { Disclaimer } from "@/components/elements";
+import { SurahsHero } from "@/components/screens/surahs";
+import { Disclaimer, SectionHead, SurahCard, T } from "@/components/elements";
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
@@ -20,7 +22,28 @@ const name = t("Short Surahs");
     jsonLd={[breadcrumb(Astro.site!, lang, name, "/surahs")]}
     current="surahs"
 >
-    <SurahsHero />
-    <Surahs />
-    <Disclaimer />
+    <SurahsHero client:load lang={lang} />
+    <section id="surahs" class="mt-11 scroll-mt-20" aria-labelledby="surahs-title" tabindex="-1">
+        <SectionHead lang={lang} id="surahs-title" badge="۞" title={t("Short Surahs")} />
+        <p
+            class={`mb-3.5 border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground ${hide.instructions}`}
+        >
+            <T
+                lang={lang}
+                t={t(
+                    "Recite any of these after Al-Fatihah. In Fard prayers, recite one in the first two rakats only; in Sunnah, Nafl and Witr, recite one in every rakat. Use a different Surah each time, in the order they appear in the Quran, and recite Bismillah before each one.",
+                )}
+            />
+        </p>
+        <div class="mt-3.5">
+            {surahs.map((s) => (
+                <SurahCard
+                    client:visible={{ rootMargin: "600px" }}
+                    lang={lang}
+                    id={`surah-${s.id}`}
+                />
+            ))}
+        </div>
+    </section>
+    <Disclaimer lang={lang} />
 </PageLayout>
