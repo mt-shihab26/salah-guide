@@ -540,7 +540,7 @@ export const bn = {
     "Taslim (Salam)": "সালাম ফেরানো",
     "Wipe your ears with wet hands.": "ভেজা হাতে দুই কান মাসেহ করুন।",
     Legal: "আইনি তথ্য",
-    "All rights reserved.": "সর্বস্বত্ব সংরক্ষিত।",
+    "No rights reserved.": "কোনো স্বত্ব সংরক্ষিত নয়।",
     "Developer's website": "ডেভেলপারের ওয়েবসাইট",
     "Last updated: {date}": "সর্বশেষ হালনাগাদ: {date}",
     Contact: "যোগাযোগ",
@@ -592,12 +592,10 @@ export const bn = {
     "Salah Guide is free to use, and you don't need an account.":
         "সালাত গাইড বিনামূল্যে ব্যবহার করা যায়, কোনো অ্যাকাউন্ট লাগে না।",
     "What you may do": "যা করতে পারবেন",
-    "You may read, print and share the guide for personal use or free teaching. The Copyright page explains other uses.":
-        "ব্যক্তিগত ব্যবহার বা বিনামূল্যে শেখানোর জন্য গাইডটি পড়তে, প্রিন্ট করতে ও শেয়ার করতে পারবেন। অন্য ব্যবহারের নিয়ম কপিরাইট পাতায় আছে।",
+    "You may read, copy, change, print and share the guide for any purpose. The Public Domain page explains more.":
+        "যেকোনো উদ্দেশ্যে গাইডটি পড়তে, কপি করতে, বদলাতে, প্রিন্ট করতে ও শেয়ার করতে পারবেন। বিস্তারিত পাবলিক ডোমেইন পাতায় আছে।",
     "What you may not do": "যা করতে পারবেন না",
     "Please don't:": "অনুগ্রহ করে এগুলো করবেন না:",
-    "Change the recitations or their meanings and present them as Salah Guide's":
-        "পাঠ বা অর্থ বদলে তা সালাত গাইডের বলে প্রচার করা",
     "Disrupt the site or try to break its security":
         "সাইটের কাজে বাধা দেওয়া বা নিরাপত্তা ভাঙার চেষ্টা করা",
     "Use the site for anything unlawful": "বেআইনি কোনো কাজে সাইটটি ব্যবহার করা",
@@ -635,25 +633,26 @@ export const bn = {
     "Did you find a mistake? Please report it on GitHub so it can be fixed.":
         "কোনো ভুল পেয়েছেন? ঠিক করার জন্য অনুগ্রহ করে GitHub-এ জানান।",
     Copyright: "কপিরাইট",
-    "Who owns the content of Salah Guide, and how you may use it.":
-        "সালাত গাইডের বিষয়বস্তুর মালিক কে এবং আপনি তা কীভাবে ব্যবহার করতে পারবেন।",
-    "What is covered": "যা কপিরাইটের আওতায়",
-    "Unless noted otherwise, the design, code, illustrations and original writing of Salah Guide belong to its owner. All rights are reserved, except for the uses allowed below.":
-        "অন্যভাবে উল্লেখ না থাকলে সালাত গাইডের ডিজাইন, কোড, ছবি ও মৌলিক লেখার স্বত্ব এর মালিকের। নিচে অনুমোদিত ব্যবহার ছাড়া সর্বস্বত্ব সংরক্ষিত।",
+    "Public Domain": "পাবলিক ডোমেইন",
+    "CC0 1.0 Public Domain Dedication": "CC0 1.0 পাবলিক ডোমেইন ঘোষণা",
+    "Salah Guide is in the public domain. Anyone may use it freely.":
+        "সালাত গাইড পাবলিক ডোমেইনে আছে। যে কেউ এটি স্বাধীনভাবে ব্যবহার করতে পারবেন।",
+    "No copyright": "কোনো কপিরাইট নেই",
+    "Salah Guide is dedicated to the public domain under CC0 1.0. As far as the law allows, its owner gives up all copyright in its design, code, illustrations and original writing.":
+        "সালাত গাইড CC0 1.0-এর অধীনে পাবলিক ডোমেইনে উৎসর্গ করা হয়েছে। আইনে যতটুকু অনুমোদিত, এর ডিজাইন, কোড, ছবি ও মৌলিক লেখার সব কপিরাইট এর মালিক ছেড়ে দিয়েছেন।",
     "Quran and Hadith": "কুরআন ও হাদিস",
     "We claim no copyright over the Arabic text of the Quran, the Hadith or the duas.":
         "কুরআন, হাদিস বা দোয়ার আরবি পাঠের ওপর আমরা কোনো কপিরাইট দাবি করি না।",
-    "Uses that are allowed": "যেসব ব্যবহার অনুমোদিত",
-    "You may print, copy and share parts of the guide for personal use or free teaching, if you name Salah Guide as the source and don't change the recitations or their meanings.":
-        "ব্যক্তিগত ব্যবহার বা বিনামূল্যে শেখানোর জন্য গাইডের অংশ প্রিন্ট, কপি ও শেয়ার করতে পারবেন, যদি সূত্র হিসেবে সালাত গাইডের নাম উল্লেখ করেন এবং পাঠ বা অর্থ না বদলান।",
-    "Ask for permission before you sell the content, republish large parts of it or reuse the code.":
-        "বিষয়বস্তু বিক্রি করা, বড় অংশ পুনঃপ্রকাশ করা বা কোড ব্যবহার করার আগে অনুমতি নিন।",
+    "You may copy, change, print, share, republish or sell any of it, for any purpose. You don't need to ask for permission or name Salah Guide as the source.":
+        "যেকোনো উদ্দেশ্যে এর যেকোনো অংশ কপি, পরিবর্তন, প্রিন্ট, শেয়ার, পুনঃপ্রকাশ বা বিক্রি করতে পারবেন। অনুমতি নেওয়া বা সূত্র হিসেবে সালাত গাইডের নাম উল্লেখ করার দরকার নেই।",
+    "When you share the recitations, please keep the text and meanings correct. This is a request, not a condition.":
+        "পাঠগুলো শেয়ার করার সময় অনুগ্রহ করে মূল পাঠ ও অর্থ ঠিক রাখুন। এটি একটি অনুরোধ, শর্ত নয়।",
     Fonts: "ফন্ট",
-    "The Inter, Noto Sans Bengali and Amiri fonts belong to their own authors and are used under the SIL Open Font License 1.1.":
-        "Inter, Noto Sans Bengali ও Amiri ফন্টের স্বত্ব সেগুলোর নির্মাতাদের। এগুলো SIL Open Font License 1.1-এর অধীনে ব্যবহার করা হয়েছে।",
+    "The Inter, Noto Sans Bengali and Amiri fonts are not part of this dedication. They belong to their own authors and are used under the SIL Open Font License 1.1.":
+        "Inter, Noto Sans Bengali ও Amiri ফন্ট এই উৎসর্গের অংশ নয়। এগুলোর স্বত্ব নির্মাতাদের এবং এগুলো SIL Open Font License 1.1-এর অধীনে ব্যবহার করা হয়েছে।",
     "SIL Open Font License": "SIL Open Font License",
-    "To ask for permission, or if you believe something here uses your work without permission, get in touch on GitHub. Say which page and which content you mean.":
-        "অনুমতি চাইতে, অথবা এখানে আপনার কাজ অনুমতি ছাড়া ব্যবহার হয়েছে মনে হলে GitHub-এ যোগাযোগ করুন। কোন পাতা ও কোন বিষয়বস্তু, তা উল্লেখ করুন।",
+    "If you believe something here uses your work without permission, get in touch on GitHub. Say which page and which content you mean.":
+        "এখানে আপনার কাজ অনুমতি ছাড়া ব্যবহার হয়েছে মনে হলে GitHub-এ যোগাযোগ করুন। কোন পাতা ও কোন বিষয়বস্তু, তা উল্লেখ করুন।",
     "How to report a mistake, ask a question or suggest an improvement.":
         "ভুল জানাতে, প্রশ্ন করতে বা পরামর্শ দিতে যেভাবে যোগাযোগ করবেন।",
     "Mistakes, questions and ideas": "ভুল, প্রশ্ন ও পরামর্শ",

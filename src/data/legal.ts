@@ -6,7 +6,7 @@ export const owner = "Shihab Mahamud";
 export const ownerUrl = "https://developershihab.com";
 
 const issuesUrl = "https://github.com/mt-shihab26/salah-guide/issues";
-export const legalUpdated = "2026-12-30";
+export const legalUpdated = "2026-12-31";
 
 type TLegalLink = { label: TL; href: string };
 
@@ -21,6 +21,7 @@ type TLegalSection = {
 type TLegalPage = {
     id: "privacy" | "terms" | "disclaimer" | "copyright" | "contact";
     label: TL;
+    footerLabel?: TL;
     desc: TL;
     href: string;
     sections: TLegalSection[];
@@ -157,7 +158,7 @@ export const legalPages: TLegalPage[] = [
                 title: t("What you may do"),
                 body: [
                     t(
-                        "You may read, print and share the guide for personal use or free teaching. The Copyright page explains other uses.",
+                        "You may read, copy, change, print and share the guide for any purpose. The Public Domain page explains more.",
                     ),
                 ],
             },
@@ -166,7 +167,6 @@ export const legalPages: TLegalPage[] = [
                 title: t("What you may not do"),
                 body: [t("Please don't:")],
                 list: [
-                    t("Change the recitations or their meanings and present them as Salah Guide's"),
                     t("Disrupt the site or try to break its security"),
                     t("Use the site for anything unlawful"),
                 ],
@@ -272,17 +272,24 @@ export const legalPages: TLegalPage[] = [
     },
     {
         id: "copyright",
-        label: t("Copyright"),
-        desc: t("Who owns the content of Salah Guide, and how you may use it."),
+        label: t("Public Domain"),
+        footerLabel: t("Copyright"),
+        desc: t("Salah Guide is in the public domain. Anyone may use it freely."),
         href: "/copyright",
         sections: [
             {
                 id: "ours",
-                title: t("What is covered"),
+                title: t("No copyright"),
                 body: [
                     t(
-                        "Unless noted otherwise, the design, code, illustrations and original writing of Salah Guide belong to its owner. All rights are reserved, except for the uses allowed below.",
+                        "Salah Guide is dedicated to the public domain under CC0 1.0. As far as the law allows, its owner gives up all copyright in its design, code, illustrations and original writing.",
                     ),
+                ],
+                links: [
+                    {
+                        label: t("CC0 1.0 Public Domain Dedication"),
+                        href: "https://creativecommons.org/publicdomain/zero/1.0/",
+                    },
                 ],
             },
             {
@@ -296,13 +303,13 @@ export const legalPages: TLegalPage[] = [
             },
             {
                 id: "use",
-                title: t("Uses that are allowed"),
+                title: t("What you may do"),
                 body: [
                     t(
-                        "You may print, copy and share parts of the guide for personal use or free teaching, if you name Salah Guide as the source and don't change the recitations or their meanings.",
+                        "You may copy, change, print, share, republish or sell any of it, for any purpose. You don't need to ask for permission or name Salah Guide as the source.",
                     ),
                     t(
-                        "Ask for permission before you sell the content, republish large parts of it or reuse the code.",
+                        "When you share the recitations, please keep the text and meanings correct. This is a request, not a condition.",
                     ),
                 ],
             },
@@ -311,7 +318,7 @@ export const legalPages: TLegalPage[] = [
                 title: t("Fonts"),
                 body: [
                     t(
-                        "The Inter, Noto Sans Bengali and Amiri fonts belong to their own authors and are used under the SIL Open Font License 1.1.",
+                        "The Inter, Noto Sans Bengali and Amiri fonts are not part of this dedication. They belong to their own authors and are used under the SIL Open Font License 1.1.",
                     ),
                 ],
                 links: [
@@ -323,7 +330,7 @@ export const legalPages: TLegalPage[] = [
             },
             contact(
                 t(
-                    "To ask for permission, or if you believe something here uses your work without permission, get in touch on GitHub. Say which page and which content you mean.",
+                    "If you believe something here uses your work without permission, get in touch on GitHub. Say which page and which content you mean.",
                 ),
             ),
         ],
