@@ -5,7 +5,9 @@ import { t, tf } from "@/lib/i18n";
 export const owner = "Shihab Mahamud";
 export const ownerUrl = "https://developershihab.com";
 
-const issuesUrl = "https://github.com/mt-shihab26/salah-guide/issues";
+const repoUrl = "https://github.com/mt-shihab26/salah-guide";
+const issuesUrl = `${repoUrl}/issues`;
+const licenseUrl = `${repoUrl}/blob/main/LICENSE`;
 export const legalUpdated = "2026-12-31";
 
 type TLegalLink = { label: TL; href: string };
@@ -290,6 +292,7 @@ export const legalPages: TLegalPage[] = [
                         label: t("CC0 1.0 Public Domain Dedication"),
                         href: "https://creativecommons.org/publicdomain/zero/1.0/",
                     },
+                    { label: t("LICENSE file on GitHub"), href: licenseUrl },
                 ],
             },
             {

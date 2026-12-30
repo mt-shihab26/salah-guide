@@ -635,6 +635,7 @@ export const bn = {
     Copyright: "কপিরাইট",
     "Public Domain": "পাবলিক ডোমেইন",
     "CC0 1.0 Public Domain Dedication": "CC0 1.0 পাবলিক ডোমেইন ঘোষণা",
+    "LICENSE file on GitHub": "GitHub-এ LICENSE ফাইল",
     "Salah Guide is in the public domain. Anyone may use it freely.":
         "সালাত গাইড পাবলিক ডোমেইনে আছে। যে কেউ এটি স্বাধীনভাবে ব্যবহার করতে পারবেন।",
     "No copyright": "কোনো কপিরাইট নেই",

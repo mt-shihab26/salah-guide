@@ -499,6 +499,7 @@ export const en = [
     "Copyright",
     "Public Domain",
     "CC0 1.0 Public Domain Dedication",
+    "LICENSE file on GitHub",
     "Salah Guide is in the public domain. Anyone may use it freely.",
     "No copyright",
     "Salah Guide is dedicated to the public domain under CC0 1.0. As far as the law allows, its owner gives up all copyright in its design, code, illustrations and original writing.",
