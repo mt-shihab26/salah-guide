@@ -50,7 +50,7 @@ Show where each step and recitation comes from, so readers can trust it and look
 - [x] Stored in the data files next to each step (`refs: [{ type, source, ref, grade, url }]`) so references are easy to add and review
 - [ ] Every reference checked by a qualified scholar before it goes live — no unverified citations (draft references in `src/data/refs.ts` are hidden on the live site until set to `verified: true`)
 
-## 9. Audio for each recitation
+## 9. [ ] Audio for each recitation (later)
 
 A play button on every card, with a slow, repeating mode for learners. Correct pronunciation is the biggest thing missing, and the site already warns that transliteration isn't enough.
 
@@ -64,4 +64,5 @@ Make the site as easy as possible to find in search engines, in both English and
 - [x] Structured data (JSON-LD): `WebSite`, `HowTo` for the Salah steps, `BreadcrumbList`
 - [x] Bangla versions crawlable on their own URLs, linked with `hreflang`
 - [x] One `h1` per page, logical heading order, descriptive link text and image `alt`
+- [x] Main text font of each page preloaded
 - [ ] Fast Core Web Vitals (fonts, LCP, layout shift) checked with Lighthouse

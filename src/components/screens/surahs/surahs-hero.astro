@@ -17,7 +17,7 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
 ---
 
 <HeroSurface labelledby="surahs-hero-title">
-    <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+    <div>
         <div>
             <p class="inline-flex items-center gap-2 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 ring-1 ring-white/20 backdrop-blur">
                 <span class="size-1.5 bg-gold"></span>
@@ -32,7 +32,7 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                     <T t={t("Surahs")} />
                 </span>
             </h1>
-            <p class="mt-4 max-w-xl text-[1.05rem] text-white/80">
+            <p class="mt-4 text-[1.05rem] text-white/80">
                 <T
                     t={tf(
                         "{n} short Surahs from the end of the Quran to recite in Salah — each with the Arabic, pronunciation and meaning.",
@@ -67,15 +67,6 @@ const verses = surahs.reduce((n, s) => n + s.recitations.length, 0);
                 </button>
             </div>
         </div>
-
-        <p
-            class="hidden text-center font-ar text-[clamp(2.25rem,4.5vw,3.25rem)] leading-[1.6] text-gold drop-shadow-sm lg:block"
-            lang="ar"
-            dir="rtl"
-            aria-hidden="true"
-        >
-            قُلْ هُوَ ٱللَّهُ أَحَدٌ
-        </p>
     </div>
 
     <dl class="mt-9 grid grid-cols-3 divide-x divide-white/15 bg-black/15 py-3.5 ring-1 ring-white/10">

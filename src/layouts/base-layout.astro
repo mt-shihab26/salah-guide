@@ -12,6 +12,10 @@ import { T } from "@/components/elements";
 import { enPath, langOf, t, withLang } from "@/lib/i18n";
 import { pwaInfo } from "virtual:pwa-info";
 
+import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+
+import bengaliFont from "@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2?url";
+
 type TProps = {
     title: TL;
     description: TL;
@@ -89,6 +93,13 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
         {graph.map((x) => (
             <script type="application/ld+json" set:html={ld(x)} />
         ))}
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href={lang === "bn" ? bengaliFont : interFont}
+            crossorigin
+        />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
