@@ -353,6 +353,9 @@ export const en = [
     "Open the site once and it is saved on your device. You can install it as an app too.",
     "Learn Salah in Bangla & English",
     "Learn to pray step by step: every recitation of Salah in Arabic with Bangla & English pronunciation and meaning, short Surahs, prayer times and the Qibla.",
+    "Cancel",
+    "Reset",
+    "Stop prayer",
 ] as const;
 
 export type TKey = (typeof en)[number];

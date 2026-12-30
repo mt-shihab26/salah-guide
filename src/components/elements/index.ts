@@ -1,6 +1,7 @@
 export { default as CardCheck } from "./card-check.astro";
 export { default as CheckBox } from "./check-box.astro";
 export { default as Checklist } from "./checklist.astro";
+export { default as ConfirmDialog } from "./confirm-dialog.astro";
 export { default as Disclaimer } from "./disclaimer.astro";
 export { default as Header } from "./header.astro";
 export { default as HeroSurface } from "./hero-surface.astro";

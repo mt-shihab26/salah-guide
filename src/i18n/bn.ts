@@ -413,4 +413,7 @@ export const bn = {
     "Learn Salah in Bangla & English": "বাংলায় নামাজ শিক্ষা",
     "Learn to pray step by step: every recitation of Salah in Arabic with Bangla & English pronunciation and meaning, short Surahs, prayer times and the Qibla.":
         "ধাপে ধাপে নামাজ শিখুন: নামাজের প্রতিটি তিলাওয়াত আরবি, বাংলা ও ইংরেজি উচ্চারণ ও অর্থসহ, সাথে ছোট সূরা, নামাজের সময় ও কিবলা।",
+    Cancel: "বাতিল",
+    Reset: "রিসেট করুন",
+    "Stop prayer": "নামাজ থামান",
 } satisfies Record<TKey, string>;

@@ -4,7 +4,16 @@ import type { TL } from "@/lib/i18n";
 import { t, langOf, withLang } from "@/lib/i18n";
 
 import { BaseLayout } from "@/layouts";
-import { Checklist, Header, Review, Settings, Sidebar, T, Zen } from "@/components/elements";
+import {
+    Checklist,
+    ConfirmDialog,
+    Header,
+    Review,
+    Settings,
+    Sidebar,
+    T,
+    Zen,
+} from "@/components/elements";
 
 type TProps = {
     title: TL;
@@ -68,6 +77,8 @@ const {
     ></div>
 
     <Settings cardKeys={current === "salah" || current === "surahs"} />
+
+    <ConfirmDialog />
 
     {chrome && <Zen />}
 
