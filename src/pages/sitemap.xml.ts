@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
 
+import { legalPages } from "@/data/legal";
 import { withLang } from "@/lib/i18n";
 
-const paths = ["/", "/salah", "/surahs", "/times", "/pray"];
+const paths = ["/", "/salah", "/surahs", "/times", "/pray", ...legalPages.map((p) => p.href)];
 
 export const GET: APIRoute = ({ site }) => {
     const url = (p: string) => new URL(p, site).href;

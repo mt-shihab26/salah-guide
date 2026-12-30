@@ -182,7 +182,6 @@ export const bn = {
     "First Sitting (Tashahhud only)": "প্রথম বৈঠক (শুধু তাশাহহুদ)",
     "Al-Fatihah in 3rd & 4th rakat": "৩য় ও ৪র্থ রাকাতে আল-ফাতিহা",
     "May Allah accept your Salah.": "আল্লাহ আপনার নামাজ কবুল করুন।",
-    "Back to top ↑": "উপরে যান ↑",
     "Offline — showing the saved copy": "অফলাইন — সংরক্ষিত কপি দেখানো হচ্ছে",
     "Bangla and English transliteration cannot perfectly represent every Arabic sound. Use it as a memorization aid, but learn the correct Arabic pronunciation from a qualified Quran teacher or reliable recitation.":
         "বাংলা ও ইংরেজি উচ্চারণ দিয়ে আরবির প্রতিটি ধ্বনি নিখুঁতভাবে প্রকাশ করা যায় না। মুখস্থের সহায়ক হিসেবে এটি ব্যবহার করুন, তবে সঠিক আরবি উচ্চারণ একজন যোগ্য কুরআন শিক্ষক বা নির্ভরযোগ্য তিলাওয়াত থেকে শিখুন।",
@@ -540,4 +539,130 @@ export const bn = {
         "রুকু বা সিজদার মতো কোনো ফরজ বাদ পড়লে সাহু সিজদায় তা পূরণ হয় না। কোনো ফরজ একেবারে বাদ পড়ে গেলে নামাজ আবার পড়ুন।",
     "Taslim (Salam)": "সালাম ফেরানো",
     "Wipe your ears with wet hands.": "ভেজা হাতে দুই কান মাসেহ করুন।",
+    Legal: "আইনি তথ্য",
+    "All rights reserved.": "সর্বস্বত্ব সংরক্ষিত।",
+    "Owner's website": "মালিকের ওয়েবসাইট",
+    "Last updated: {date}": "সর্বশেষ হালনাগাদ: {date}",
+    Contact: "যোগাযোগ",
+    "Issues on GitHub are public, so don't include private information.":
+        "GitHub-এর ইস্যু সবাই দেখতে পায়, তাই সেখানে ব্যক্তিগত তথ্য লিখবেন না।",
+    "Open an issue on GitHub": "GitHub-এ ইস্যু খুলুন",
+    "Privacy Policy": "গোপনীয়তা নীতি",
+    "What Salah Guide saves on your device, and what is sent to other services.":
+        "সালাত গাইড আপনার ডিভাইসে কী রাখে এবং অন্য সেবায় কী পাঠানো হয়।",
+    "In short": "সংক্ষেপে",
+    "Salah Guide has no accounts, ads or analytics, and it doesn't sell your data. Your settings and progress stay in your browser.":
+        "সালাত গাইডে কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা অ্যানালিটিক্স নেই এবং আপনার তথ্য বিক্রি করা হয় না। আপনার সেটিংস ও অগ্রগতি আপনার ব্রাউজারেই থাকে।",
+    "Cookies and data saved on your device": "কুকি ও আপনার ডিভাইসে রাখা তথ্য",
+    "Salah Guide doesn't set cookies. It uses your browser's local storage to remember:":
+        "সালাত গাইড কোনো কুকি ব্যবহার করে না। এটি ব্রাউজারের লোকাল স্টোরেজে এগুলো মনে রাখে:",
+    "Your language, theme, display and posture settings":
+        "আপনার ভাষা, থিম, দেখার ধরন ও ভঙ্গির সেটিংস",
+    "What you have memorized and when to review it": "কী মুখস্থ করেছেন এবং কবে রিভিশন করতে হবে",
+    "Practice mode and the sidebar layout": "অনুশীলন মোড ও সাইডবারের অবস্থা",
+    "Your last location and its place name, if you use prayer times":
+        "নামাজের সময় ব্যবহার করলে আপনার সর্বশেষ লোকেশন ও জায়গার নাম",
+    "Offline copy": "অফলাইন কপি",
+    "Your browser also saves a copy of the pages, so the site works without internet.":
+        "আপনার ব্রাউজার পাতাগুলোর একটি কপিও রাখে, যাতে ইন্টারনেট ছাড়াও সাইটটি চলে।",
+    "The prayer times page asks for your location only when you tap the location button. Prayer times and the Qibla are calculated on your device, and your exact location is saved only there.":
+        "নামাজের সময়ের পাতায় লোকেশনের বোতামে ট্যাপ করলেই কেবল আপনার লোকেশন চাওয়া হয়। নামাজের সময় ও কিবলা আপনার ডিভাইসেই হিসাব করা হয় এবং আপনার সঠিক লোকেশন শুধু সেখানেই রাখা হয়।",
+    "To find the place name, your browser sends coordinates rounded to about 1 km to BigDataCloud. Like any website you connect to, BigDataCloud also sees your IP address.":
+        "জায়গার নাম জানতে আপনার ব্রাউজার প্রায় ১ কিমি পর্যন্ত আনুমানিক স্থানাঙ্ক BigDataCloud-এ পাঠায়। যেকোনো ওয়েবসাইটের মতো BigDataCloud আপনার আইপি ঠিকানাও দেখতে পায়।",
+    "If you turn on the compass, your device's direction is used on the page and is not saved or sent.":
+        "কম্পাস চালু করলে আপনার ডিভাইসের দিক শুধু পাতাটিতেই ব্যবহার হয়, কোথাও রাখা বা পাঠানো হয় না।",
+    "BigDataCloud privacy policy": "BigDataCloud-এর গোপনীয়তা নীতি",
+    Hosting: "হোস্টিং",
+    "The site is hosted on Cloudflare. To deliver and protect the site, Cloudflare processes technical data such as your IP address and browser type.":
+        "সাইটটি Cloudflare-এ হোস্ট করা। সাইটটি দেখাতে ও সুরক্ষিত রাখতে Cloudflare আপনার আইপি ঠিকানা ও ব্রাউজারের ধরনের মতো কারিগরি তথ্য ব্যবহার করে।",
+    "Cloudflare privacy policy": "Cloudflare-এর গোপনীয়তা নীতি",
+    "Deleting your data": "আপনার তথ্য মুছে ফেলা",
+    "Clear this site's data in your browser settings to delete everything saved on your device, including your memorization progress. You can also turn off location access there.":
+        "ব্রাউজারের সেটিংস থেকে এই সাইটের ডেটা মুছে দিলে মুখস্থের অগ্রগতিসহ আপনার ডিভাইসে রাখা সব তথ্য মুছে যাবে। লোকেশনের অনুমতিও সেখান থেকে বন্ধ করা যায়।",
+    "Changes to this policy": "এই নীতির পরিবর্তন",
+    "If this policy changes, the new version and its date will be shown on this page.":
+        "এই নীতি বদলালে নতুন সংস্করণ ও তার তারিখ এই পাতায় দেখানো হবে।",
+    "Do you have a question about privacy? Get in touch on GitHub.":
+        "গোপনীয়তা নিয়ে প্রশ্ন আছে? GitHub-এ যোগাযোগ করুন।",
+    "Terms of Use": "ব্যবহারের শর্ত",
+    "The terms for using Salah Guide.": "সালাত গাইড ব্যবহারের শর্তাবলি।",
+    "Using the site": "সাইট ব্যবহার",
+    "By using Salah Guide, you agree to these terms. If you don't agree, please don't use the site.":
+        "সালাত গাইড ব্যবহার করলে আপনি এই শর্তগুলো মেনে নিচ্ছেন। একমত না হলে অনুগ্রহ করে সাইটটি ব্যবহার করবেন না।",
+    "Salah Guide is free to use, and you don't need an account.":
+        "সালাত গাইড বিনামূল্যে ব্যবহার করা যায়, কোনো অ্যাকাউন্ট লাগে না।",
+    "What you may do": "যা করতে পারবেন",
+    "You may read, print and share the guide for personal use or free teaching. The Copyright page explains other uses.":
+        "ব্যক্তিগত ব্যবহার বা বিনামূল্যে শেখানোর জন্য গাইডটি পড়তে, প্রিন্ট করতে ও শেয়ার করতে পারবেন। অন্য ব্যবহারের নিয়ম কপিরাইট পাতায় আছে।",
+    "What you may not do": "যা করতে পারবেন না",
+    "Please don't:": "অনুগ্রহ করে এগুলো করবেন না:",
+    "Change the recitations or their meanings and present them as Salah Guide's":
+        "পাঠ বা অর্থ বদলে তা সালাত গাইডের বলে প্রচার করা",
+    "Disrupt the site or try to break its security":
+        "সাইটের কাজে বাধা দেওয়া বা নিরাপত্তা ভাঙার চেষ্টা করা",
+    "Use the site for anything unlawful": "বেআইনি কোনো কাজে সাইটটি ব্যবহার করা",
+    "No guarantee": "নিশ্চয়তা নেই",
+    "The site is provided as it is. We try to keep it correct and available, but we can't promise that it will always be free of mistakes or interruptions. Please also read the Disclaimer.":
+        "সাইটটি যেমন আছে তেমনই দেওয়া হচ্ছে। আমরা এটি নির্ভুল ও সচল রাখার চেষ্টা করি, তবে সবসময় ভুল বা বিঘ্ন ছাড়া চলবে এমন নিশ্চয়তা দিতে পারি না। দাবিত্যাগ পাতাটিও পড়ুন।",
+    Liability: "দায়",
+    "As far as the law allows, Salah Guide and its owner are not liable for any loss that comes from using the site or being unable to use it.":
+        "আইনে যতটুকু অনুমোদিত, সাইটটি ব্যবহার করা বা করতে না পারার কারণে হওয়া কোনো ক্ষতির জন্য সালাত গাইড ও এর মালিক দায়ী নন।",
+    "Other websites": "অন্য ওয়েবসাইট",
+    "The site links to other websites, such as quran.com and sunnah.com. They have their own terms, and we don't control their content.":
+        "সাইটটিতে quran.com ও sunnah.com-এর মতো অন্য ওয়েবসাইটের লিংক আছে। তাদের নিজস্ব শর্ত আছে এবং তাদের বিষয়বস্তু আমাদের নিয়ন্ত্রণে নেই।",
+    "Changes to these terms": "এই শর্তের পরিবর্তন",
+    "These terms may change. The new version and its date will be shown on this page, and it applies from that date.":
+        "এই শর্তগুলো বদলাতে পারে। নতুন সংস্করণ ও তার তারিখ এই পাতায় দেখানো হবে এবং সেই তারিখ থেকে তা কার্যকর হবে।",
+    "Do you have a question about these terms? Get in touch on GitHub.":
+        "এই শর্তগুলো নিয়ে প্রশ্ন আছে? GitHub-এ যোগাযোগ করুন।",
+    Disclaimer: "দাবিত্যাগ",
+    "What to keep in mind when you learn from Salah Guide.":
+        "সালাত গাইড থেকে শেখার সময় যা মনে রাখবেন।",
+    "Not a religious ruling": "এটি ফতোয়া নয়",
+    "Salah Guide is a learning aid. It is not a fatwa and doesn't replace a qualified scholar or teacher. For questions about your own situation, ask a scholar you trust.":
+        "সালাত গাইড শেখার একটি সহায়ক। এটি ফতোয়া নয় এবং যোগ্য আলেম বা শিক্ষকের বিকল্প নয়। নিজের কোনো মাসআলা জানতে আপনার আস্থাভাজন আলেমকে জিজ্ঞাসা করুন।",
+    "The method it follows": "যে পদ্ধতি অনুসরণ করা হয়েছে",
+    "How the content was checked": "বিষয়বস্তু যেভাবে যাচাই করা হয়েছে",
+    "The Quran and Hadith references were checked against quran.com and an open hadith dataset. A qualified scholar has not yet reviewed the notes on where scholars differ, or whether each hadith fits the Hanafi ruling.":
+        "কুরআন ও হাদিসের সূত্রগুলো quran.com ও একটি উন্মুক্ত হাদিস ডেটাসেটের সাথে মিলিয়ে দেখা হয়েছে। আলেমদের মতভেদের নোটগুলো এবং প্রতিটি হাদিস হানাফি মাসআলার সাথে মেলে কি না, তা এখনো কোনো যোগ্য আলেম যাচাই করেননি।",
+    "Pronunciation and meaning": "উচ্চারণ ও অর্থ",
+    "The Bangla and English meanings help you understand the recitations. They don't replace the Arabic text or a full tafsir.":
+        "বাংলা ও ইংরেজি অর্থ পাঠগুলো বুঝতে সাহায্য করে। এগুলো মূল আরবি বা পূর্ণ তাফসিরের বিকল্প নয়।",
+    "Prayer times are calculated with the Karachi method and Hanafi Asr. They can differ from your local mosque's timetable by a few minutes or more, so follow your mosque if they differ.":
+        "নামাজের সময় করাচি পদ্ধতি ও হানাফি আসর অনুযায়ী হিসাব করা হয়। স্থানীয় মসজিদের সময়সূচির সাথে কয়েক মিনিট বা তার বেশি পার্থক্য হতে পারে, তাই না মিললে মসজিদের সময় অনুসরণ করুন।",
+    "The Qibla direction depends on your device's location and compass. Metal, magnets and phone cases can make the compass wrong.":
+        "কিবলার দিক আপনার ডিভাইসের লোকেশন ও কম্পাসের ওপর নির্ভর করে। ধাতু, চুম্বক ও ফোনের কভারের কারণে কম্পাস ভুল দেখাতে পারে।",
+    "Did you find a mistake? Please report it on GitHub so it can be fixed.":
+        "কোনো ভুল পেয়েছেন? ঠিক করার জন্য অনুগ্রহ করে GitHub-এ জানান।",
+    Copyright: "কপিরাইট",
+    "Who owns the content of Salah Guide, and how you may use it.":
+        "সালাত গাইডের বিষয়বস্তুর মালিক কে এবং আপনি তা কীভাবে ব্যবহার করতে পারবেন।",
+    "What is covered": "যা কপিরাইটের আওতায়",
+    "Unless noted otherwise, the design, code, illustrations and original writing of Salah Guide belong to its owner. All rights are reserved, except for the uses allowed below.":
+        "অন্যভাবে উল্লেখ না থাকলে সালাত গাইডের ডিজাইন, কোড, ছবি ও মৌলিক লেখার স্বত্ব এর মালিকের। নিচে অনুমোদিত ব্যবহার ছাড়া সর্বস্বত্ব সংরক্ষিত।",
+    "Quran and Hadith": "কুরআন ও হাদিস",
+    "We claim no copyright over the Arabic text of the Quran, the Hadith or the duas.":
+        "কুরআন, হাদিস বা দোয়ার আরবি পাঠের ওপর আমরা কোনো কপিরাইট দাবি করি না।",
+    "Uses that are allowed": "যেসব ব্যবহার অনুমোদিত",
+    "You may print, copy and share parts of the guide for personal use or free teaching, if you name Salah Guide as the source and don't change the recitations or their meanings.":
+        "ব্যক্তিগত ব্যবহার বা বিনামূল্যে শেখানোর জন্য গাইডের অংশ প্রিন্ট, কপি ও শেয়ার করতে পারবেন, যদি সূত্র হিসেবে সালাত গাইডের নাম উল্লেখ করেন এবং পাঠ বা অর্থ না বদলান।",
+    "Ask for permission before you sell the content, republish large parts of it or reuse the code.":
+        "বিষয়বস্তু বিক্রি করা, বড় অংশ পুনঃপ্রকাশ করা বা কোড ব্যবহার করার আগে অনুমতি নিন।",
+    Fonts: "ফন্ট",
+    "The Inter, Noto Sans Bengali and Amiri fonts belong to their own authors and are used under the SIL Open Font License 1.1.":
+        "Inter, Noto Sans Bengali ও Amiri ফন্টের স্বত্ব সেগুলোর নির্মাতাদের। এগুলো SIL Open Font License 1.1-এর অধীনে ব্যবহার করা হয়েছে।",
+    "SIL Open Font License": "SIL Open Font License",
+    "To ask for permission, or if you believe something here uses your work without permission, get in touch on GitHub. Say which page and which content you mean.":
+        "অনুমতি চাইতে, অথবা এখানে আপনার কাজ অনুমতি ছাড়া ব্যবহার হয়েছে মনে হলে GitHub-এ যোগাযোগ করুন। কোন পাতা ও কোন বিষয়বস্তু, তা উল্লেখ করুন।",
+    "How to report a mistake, ask a question or suggest an improvement.":
+        "ভুল জানাতে, প্রশ্ন করতে বা পরামর্শ দিতে যেভাবে যোগাযোগ করবেন।",
+    "Mistakes, questions and ideas": "ভুল, প্রশ্ন ও পরামর্শ",
+    "Open an issue on GitHub. If you found a mistake, say which page and step it is on, and give a source for the correction if you can.":
+        "GitHub-এ ইস্যু খুলুন। ভুল পেলে কোন পাতার কোন ধাপে তা লিখুন এবং সম্ভব হলে সঠিক তথ্যের সূত্র দিন।",
+    "Who makes Salah Guide": "সালাত গাইড কে তৈরি করেন",
+    "Salah Guide is made by {owner}. You can find out more on their website.":
+        "সালাত গাইড তৈরি করেন {owner}। তাঁর ওয়েবসাইটে আরও জানতে পারবেন।",
+    "Religious questions": "ধর্মীয় প্রশ্ন",
+    "We can't give religious rulings. Please ask a qualified scholar you trust.":
+        "আমরা ফতোয়া দিতে পারি না। অনুগ্রহ করে আপনার আস্থাভাজন যোগ্য আলেমকে জিজ্ঞাসা করুন।",
 } satisfies Record<TKey, string>;

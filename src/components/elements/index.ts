@@ -3,6 +3,7 @@ export { default as CheckBox } from "./check-box.astro";
 export { default as Checklist } from "./checklist.astro";
 export { default as ConfirmDialog } from "./confirm-dialog.astro";
 export { default as Disclaimer } from "./disclaimer.astro";
+export { default as Footer } from "./footer.astro";
 export { default as GenderNotes } from "./gender-notes.astro";
 export { default as Header } from "./header.astro";
 export { default as HeroSurface } from "./hero-surface.astro";
