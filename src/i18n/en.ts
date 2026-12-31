@@ -344,6 +344,7 @@ export const en = [
     "**Joining late:** a rakat counts if you join the imam before he rises from Ruku. After he finishes both Salams, stand up and complete the rakats you missed.",
     "This is the Hanafi position. Some other schools say the follower also recites Al-Fatihah.",
     "Also intend to follow the imam.",
+    "Say this after the imam, never before him.",
     "If the imam has already started reciting, skip Sana and listen.",
     "Stay silent and listen. Do not recite Ta'awwudh, Bismillah, Al-Fatihah or the additional Surah in any rakat; the imam's recitation is enough for you.",
     "The imam says **Sami'allahu liman hamidah**. You say only **Rabbana lakal hamd**.",

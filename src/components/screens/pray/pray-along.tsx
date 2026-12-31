@@ -16,6 +16,7 @@ import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
 import { SlidersIcon } from "@/components/icons/sliders-icon";
 import { AnyCard } from "@/components/elements/any-card";
+import { Logo } from "@/components/elements/logo";
 import { SettingsButton } from "@/components/elements/settings-button";
 import { T } from "@/components/elements/t";
 import { ImamCard } from "@/components/screens/pray/imam-card";
@@ -181,28 +182,31 @@ export const PrayAlong = island(() => {
                         >
                             <CloseIcon size={22} />
                         </button>
-                        <p className="min-w-0 flex-1 truncate text-sm font-semibold">
-                            <T t={prayer.prayer.name} /> · <T t={prayer.part.label} />
-                            {prayer.behindImam && (
-                                <>
-                                    {" "}
-                                    · <T t={t("Behind an imam")} />
-                                </>
-                            )}
-                        </p>
-                        <p
-                            className="flex-none text-xs text-muted-foreground tabular-nums"
-                            aria-live="polite"
-                        >
-                            {slot && (
-                                <T
-                                    t={tf("Step {n} of {total}", {
-                                        n: index + 1,
-                                        total: slots.length,
-                                    })}
-                                />
-                            )}
-                        </p>
+                        <Logo size={30} />
+                        <div className="min-w-0 flex-1 leading-tight">
+                            <p className="truncate text-sm font-semibold max-[22rem]:text-xs">
+                                <T t={prayer.prayer.name} /> · <T t={prayer.part.label} />
+                                {prayer.behindImam && (
+                                    <>
+                                        {" "}
+                                        · <T t={t("Behind an imam")} />
+                                    </>
+                                )}
+                            </p>
+                            <p
+                                className="text-xs text-muted-foreground tabular-nums empty:hidden"
+                                aria-live="polite"
+                            >
+                                {slot && (
+                                    <T
+                                        t={tf("Step {n} of {total}", {
+                                            n: index + 1,
+                                            total: slots.length,
+                                        })}
+                                    />
+                                )}
+                            </p>
+                        </div>
                         <SettingsButton className={`${iconBtn} -mr-3`}>
                             <SlidersIcon size={20} />
                         </SettingsButton>

@@ -53,7 +53,7 @@ export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps
     };
 
     return (
-        <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-x-8">
+        <div className="grid gap-6">
             <div className="grid gap-6">
                 <section aria-labelledby="pray-which">
                     <h2 id="pray-which" className={groupTitle}>
@@ -134,7 +134,7 @@ export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps
                     })}
                 </ul>
             </section>
-            <p className="text-center text-sm text-muted-foreground lg:col-span-2">
+            <p className="text-center text-sm text-muted-foreground">
                 <T t={t("First time?")} />{" "}
                 <a
                     href={withLang(lang, "/salah?part=before")}

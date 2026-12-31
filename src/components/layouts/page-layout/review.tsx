@@ -12,6 +12,7 @@ import { useBackClose } from "@/lib/use-back-close";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
 import { AnyCard } from "@/components/elements/any-card";
+import { Logo } from "@/components/elements/logo";
 import { T } from "@/components/elements/t";
 
 type TSession = { queue: string[]; index: number; reviewed: boolean };
@@ -102,6 +103,7 @@ export const Review = island(() => {
                 >
                     <CloseIcon size={20} />
                 </button>
+                <Logo size={30} />
                 <h2 id="review-title" className="text-sm font-semibold">
                     <T t={t("Review")} />
                 </h2>

@@ -64,6 +64,7 @@ export const steps: TStep[] = [
     {
         id: "takbir",
         fard: t("Fard"),
+        imamNote: t("Say this after the imam, never before him."),
         genderNotes: [postures.takbir],
         posture: "takbir",
         num: 2,
@@ -454,6 +455,7 @@ export const steps: TStep[] = [
     },
     {
         id: "taslim",
+        imamNote: t("Say this after the imam, never before him."),
         posture: "salam",
         num: 23,
         section: "final",

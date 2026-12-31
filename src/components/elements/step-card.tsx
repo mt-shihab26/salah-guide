@@ -41,7 +41,7 @@ export const StepCard = island(
 
         return (
             <FollowerContext value={follower}>
-                <article className={sideBySide}>
+                <article className={cx(mode !== "pray" && sideBySide)}>
                     <div className="min-w-0">
                         <header className="flex items-center gap-4">
                             {step.posture && <Posture posture={step.posture} />}
@@ -145,7 +145,7 @@ export const StepCard = island(
                             </div>
                         )}
                     </div>
-                    <div className="mt-5 grid gap-2.5 lg:mt-0">
+                    <div className={cx("mt-5 grid gap-2.5", mode !== "pray" && "lg:mt-0")}>
                         {step.bismillahPeek && (
                             <Peek title={t("Show Bismillah")} flush>
                                 <Recitations recs={[bismillah]} plain />

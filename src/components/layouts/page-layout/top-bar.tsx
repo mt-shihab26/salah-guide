@@ -73,7 +73,7 @@ export const TopBar = island(({ path, heading, back }: TProps) => {
                         </p>
                     )}
                     {!back && heading && (
-                        <h1 className="truncate text-xl font-bold tracking-tight">
+                        <h1 className="truncate text-xl font-bold tracking-tight max-[22rem]:text-base">
                             <T t={heading} />
                         </h1>
                     )}

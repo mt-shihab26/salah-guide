@@ -420,6 +420,7 @@ export const bn = {
     "This is the Hanafi position. Some other schools say the follower also recites Al-Fatihah.":
         "এটি হানাফি মাজহাবের মত। অন্য কিছু মাজহাবে মুক্তাদিও আল-ফাতিহা পড়েন।",
     "Also intend to follow the imam.": "ইমামের অনুসরণের নিয়তও করুন।",
+    "Say this after the imam, never before him.": "ইমামের পরে বলুন, কখনো তাঁর আগে নয়।",
     "If the imam has already started reciting, skip Sana and listen.":
         "ইমাম কিরাত শুরু করে থাকলে ছানা না পড়ে শুনুন।",
     "Stay silent and listen. Do not recite Ta'awwudh, Bismillah, Al-Fatihah or the additional Surah in any rakat; the imam's recitation is enough for you.":
