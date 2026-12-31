@@ -365,6 +365,7 @@ export const en = [
     "Alone",
     "This applies to the Fard prayers. Jumu'ah Fard is always prayed behind an imam.",
     "Not Found",
+    "Go to the home page",
     "Raise your hands to the level of your ears.",
     "Raise your hands to the level of your shoulders.",
     "Fold your right hand over your left below the navel.",

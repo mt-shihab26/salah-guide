@@ -452,6 +452,7 @@ export const bn = {
     "This applies to the Fard prayers. Jumu'ah Fard is always prayed behind an imam.":
         "এটি ফরজ নামাজের জন্য। জুমার ফরজ সবসময় ইমামের পেছনে পড়া হয়।",
     "Not Found": "পাওয়া যায়নি",
+    "Go to the home page": "হোম পাতায় যান",
     "Raise your hands to the level of your ears.": "দুই হাত কান পর্যন্ত তুলুন।",
     "Raise your hands to the level of your shoulders.": "দুই হাত কাঁধ পর্যন্ত তুলুন।",
     "Fold your right hand over your left below the navel.":
