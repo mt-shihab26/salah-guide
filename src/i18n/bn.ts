@@ -617,6 +617,8 @@ export const bn = {
     "We can't give religious rulings. Please ask a qualified scholar you trust.":
         "আমরা ফতোয়া দিতে পারি না। অনুগ্রহ করে আপনার আস্থাভাজন যোগ্য আলেমকে জিজ্ঞাসা করুন।",
     "Main menu": "প্রধান মেনু",
+    Contents: "সূচিপত্র",
+    "On this page": "এই পাতায়",
     Home: "হোম",
     Learn: "শিখুন",
     Pray: "নামাজ",

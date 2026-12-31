@@ -32,8 +32,9 @@ const updated = new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-GB", {
     jsonLd={[breadcrumb(Astro.site!, lang, page.label, page.href)]}
     tab="more"
     back={{ href: "/more", label: t("More") }}
+    narrow
 >
-    <article class="mx-auto max-w-3xl pb-4">
+    <article class="pb-4">
         <header class="border-b pb-5">
             <h1 class="text-[1.65rem] sm:text-3xl leading-tight font-bold tracking-tight">
                 <T t={page.label} />
@@ -49,7 +50,7 @@ const updated = new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-GB", {
         </header>
         {page.sections.map((s) => (
             <section class="mt-8" aria-labelledby={`legal-${s.id}`}>
-                <h2 id={`legal-${s.id}`} class="text-xl font-semibold tracking-tight">
+                <h2 id={`legal-${s.id}`} class="scroll-mt-20 text-xl font-semibold tracking-tight">
                     <T t={s.title} />
                 </h2>
                 {s.body.map((x) => (

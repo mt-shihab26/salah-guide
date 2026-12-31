@@ -63,3 +63,15 @@ export const groupTitle = "mb-2 px-1 text-sm font-semibold text-muted-foreground
 export const listCols = `${list} lg:grid lg:grid-cols-2 lg:[&>li:nth-child(odd)]:border-r lg:[&>li:nth-last-child(2):nth-child(odd)]:border-b-0`;
 
 export const sideBySide = "lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-x-8";
+
+const drawer =
+    "m-0 h-dvh max-h-none w-[min(21rem,86vw)] max-w-none flex-col border-0 bg-popover p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-popover-foreground shadow-2xl open:flex backdrop:bg-black/50 not-open:backdrop:opacity-0 motion-safe:transition-[translate,overlay,display] motion-safe:transition-discrete motion-safe:duration-250 motion-safe:ease-out motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-200 starting:open:backdrop:opacity-0 print:hidden";
+
+export const drawerLeft = `${drawer} rounded-r-3xl pl-[env(safe-area-inset-left)] not-open:-translate-x-full starting:open:-translate-x-full`;
+
+export const drawerRight = `${drawer} ml-auto w-[min(25rem,92vw)]! rounded-l-3xl pr-[env(safe-area-inset-right)] not-open:translate-x-full starting:open:translate-x-full`;
+
+export const pageWidth = {
+    wide: "max-w-2xl lg:max-w-5xl xl:max-w-6xl",
+    narrow: "max-w-2xl lg:max-w-3xl",
+};

@@ -8,6 +8,8 @@ export const openSettings = (opener: HTMLElement) => settingsOpenStore.set({ ope
 
 export const reviewOpenStore = createStore(false);
 
+export const contentsOpenStore = createStore(false);
+
 export const closeOnBackdrop = (e: MouseEvent<HTMLDialogElement>) => {
     const dialog = e.currentTarget;
     if (e.target !== dialog) return;

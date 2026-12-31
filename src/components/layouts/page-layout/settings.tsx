@@ -29,7 +29,7 @@ import { practiceStore, togglePractice } from "@/lib/practice";
 
 import { useStore } from "@/lib/store";
 
-import { btnOutline, groupTitle, iconBtn, sheet } from "@/lib/ui";
+import { btnOutline, drawerRight, groupTitle, iconBtn } from "@/lib/ui";
 
 import { CloseIcon } from "@/components/icons/close-icon";
 
@@ -125,7 +125,7 @@ export const Settings = island(() => {
             id="settings"
             onClick={closeOnBackdrop}
             onClose={onClose}
-            className={sheet}
+            className={drawerRight}
             aria-labelledby="settings-title"
         >
             <form

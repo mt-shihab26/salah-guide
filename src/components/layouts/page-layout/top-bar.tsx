@@ -2,6 +2,10 @@ import type { MouseEvent } from "react";
 
 import type { TL } from "@/lib/i18n";
 
+import { cx } from "@/lib/cx";
+
+import { contentsOpenStore } from "@/lib/dialogs";
+
 import { goBack } from "@/lib/go-back";
 
 import { t, withLang } from "@/lib/i18n";
@@ -10,9 +14,11 @@ import { island, useLang, usePick } from "@/lib/island";
 
 import { setLang } from "@/lib/lang";
 
-import { iconBtn } from "@/lib/ui";
+import { iconBtn, pageWidth } from "@/lib/ui";
 
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
+
+import { MenuIcon } from "@/components/icons/menu-icon";
 
 import { SlidersIcon } from "@/components/icons/sliders-icon";
 
@@ -39,32 +45,54 @@ export const TopBar = island(({ path, heading, back }: TProps) => {
 
     return (
         <header className="sticky top-0 z-20 bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur-lg in-data-[bar=focus]:hidden print:hidden">
-            <div className="mx-auto flex h-14 max-w-2xl items-center gap-1 px-4 lg:max-w-5xl xl:max-w-6xl">
-                {back ? (
+            <div className={`mx-auto flex h-14 items-center gap-1 px-4 ${pageWidth.wide}`}>
+                <button
+                    type="button"
+                    onClick={() => contentsOpenStore.set(true)}
+                    aria-haspopup="dialog"
+                    aria-label={pick(t("Contents"))}
+                    className={`${iconBtn} -ml-2.5`}
+                >
+                    <MenuIcon size={22} />
+                </button>
+                {back && (
                     <a
                         href={withLang(lang, back.href)}
                         onClick={onBack}
                         aria-label={pick(t("Back"))}
-                        className={`${iconBtn} -ml-3`}
+                        className={`${iconBtn} -mx-1.5`}
                     >
                         <ChevronLeftIcon size={24} />
                     </a>
-                ) : (
-                    !heading && <Logo size={32} />
                 )}
-                <div className="min-w-0 flex-1">
+                <a
+                    href={withLang(lang, "/")}
+                    aria-label={pick(t("Salah Guide, home"))}
+                    className="flex-none rounded-lg"
+                >
+                    <Logo size={30} />
+                </a>
+                {(back || heading) && (
+                    <span
+                        className="flex-none pl-1.5 text-lg text-muted-foreground/60"
+                        aria-hidden="true"
+                    >
+                        /
+                    </span>
+                )}
+                <div className="min-w-0 flex-1 pl-1.5">
                     {back && (
                         <p className="truncate text-sm font-semibold text-muted-foreground">
                             <T t={back.label} />
                         </p>
                     )}
                     {!back && heading && (
-                        <h1 className="truncate text-2xl font-bold tracking-tight">
+                        <h1 className="truncate text-xl font-bold tracking-tight">
                             <T t={heading} />
                         </h1>
                     )}
                     {!back && !heading && (
-                        <p className="truncate pl-2 text-lg font-bold tracking-tight">
+                        <p className="truncate text-lg font-bold tracking-tight">
                             <T t={t("Salah Guide")} />
                         </p>
                     )}
@@ -78,7 +106,10 @@ export const TopBar = island(({ path, heading, back }: TProps) => {
                             e.preventDefault();
                             setLang(other);
                         }}
-                        className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-primary no-underline hover:bg-accent"
+                        className={cx(
+                            "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-primary no-underline hover:bg-accent",
+                            heading && "max-[24rem]:hidden",
+                        )}
                     >
                         {other === "bn" ? t("Bangla").bn : t("English").en}
                     </a>

@@ -475,6 +475,8 @@ export const en = [
     "Religious questions",
     "We can't give religious rulings. Please ask a qualified scholar you trust.",
     "Main menu",
+    "Contents",
+    "On this page",
     "Home",
     "Learn",
     "Pray",

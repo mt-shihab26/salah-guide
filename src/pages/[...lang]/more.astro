@@ -35,40 +35,40 @@ const name = t("More");
     jsonLd={[breadcrumb(Astro.site!, lang, name, "/more")]}
     tab="more"
     heading={name}
+    narrow
 >
-    <div class="grid gap-6 lg:grid-cols-2">
-        <div class="grid content-start gap-6">
-            <ul class={list}>
-                <li>
-                    <a href={withLang(lang, "/progress")} class={listRow}>
-                        <span class={rowIcon} aria-hidden="true">
-                            <CheckIcon size={20} strokeWidth={2.5} />
-                        </span>
-                        <span class="flex-1 font-semibold">
-                            <T t={t("Your progress")} />
-                        </span>
-                        <ChevronRightIcon size={18} className="flex-none text-muted-foreground" />
-                    </a>
-                </li>
-                <li>
-                    <SettingsButton
-                        client:load
-                        lang={lang}
-                        className={`${listRow} cursor-pointer font-semibold`}
-                        label={t("Settings")}
-                        row
-                    />
-                </li>
-            </ul>
-            <section aria-labelledby="more-offline">
-                <h2 id="more-offline" class={groupTitle}>
-                    <T t={t("App & offline")} />
-                </h2>
-                <div class={`${card} p-4`}>
-                    <AppSection client:load lang={lang} />
-                </div>
-            </section>
-        </div>
+    <div class="grid gap-6">
+        <ul class={list}>
+            <li>
+                <a href={withLang(lang, "/progress")} class={listRow}>
+                    <span class={rowIcon} aria-hidden="true">
+                        <CheckIcon size={20} strokeWidth={2.5} />
+                    </span>
+                    <span class="flex-1 font-semibold">
+                        <T t={t("Your progress")} />
+                    </span>
+                    <ChevronRightIcon size={18} className="flex-none text-muted-foreground" />
+                </a>
+            </li>
+            <li>
+                <SettingsButton
+                    client:load
+                    lang={lang}
+                    className={`${listRow} cursor-pointer font-semibold`}
+                    label={t("Settings")}
+                    row
+                />
+            </li>
+        </ul>
+        <section aria-labelledby="more-offline">
+            <h2 id="more-offline" class={groupTitle}>
+                <T t={t("App & offline")} />
+            </h2>
+            <div class={`${card} p-4`}>
+                <AppSection client:load lang={lang} />
+            </div>
+        </section>
+
         <section aria-labelledby="more-about">
             <h2 id="more-about" class={groupTitle}>
                 <T t={t("About")} />
@@ -89,14 +89,14 @@ const name = t("More");
                 ))}
             </ul>
         </section>
-        <p class="px-1 text-sm lg:col-span-2 text-muted-foreground">
+        <p class="px-1 text-sm text-muted-foreground">
             <T
                 t={t(
                     "Bangla and English transliteration cannot perfectly represent every Arabic sound. Use it as a memorization aid, but learn the correct Arabic pronunciation from a qualified Quran teacher or reliable recitation.",
                 )}
             />
         </p>
-        <p class="flex items-center justify-center gap-3 lg:col-span-2 text-sm text-muted-foreground">
+        <p class="flex items-center justify-center gap-3 text-sm text-muted-foreground">
             <a
                 href={ownerUrl}
                 target="_blank"
