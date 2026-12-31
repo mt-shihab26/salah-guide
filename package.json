@@ -12,12 +12,14 @@
     },
     "dependencies": {
         "@astrojs/react": "^7.1.11",
+        "@base-ui/react": "^1.10.0",
         "@fontsource-variable/inter": "^6.0.2",
         "@fontsource-variable/noto-sans-bengali": "^6.0.1",
         "@fontsource/amiri": "^6.0.1",
         "@tailwindcss/vite": "^4.3.5",
         "@vite-pwa/astro": "^2.0.5",
         "astro": "^7.5.5",
+        "cn": "^0.5.2",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "tailwindcss": "^4.3.5"
