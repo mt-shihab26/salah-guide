@@ -12,6 +12,7 @@ import { useBackClose } from "@/lib/use-back-close";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
 import { AnyCard } from "@/components/elements/any-card";
+import { LangSelect } from "@/components/elements/lang-select";
 import { Logo } from "@/components/elements/logo";
 import { T } from "@/components/elements/t";
 
@@ -43,7 +44,12 @@ export const Review = island(() => {
     useBackClose(open, () => getParam("review") !== null, close);
 
     const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
-        if (!open || e.key !== "Escape") return;
+        if (
+            !open ||
+            e.key !== "Escape" ||
+            document.querySelector("[role=combobox][aria-expanded=true]")
+        )
+            return;
         e.preventDefault();
         e.stopPropagation();
         close();
@@ -120,6 +126,7 @@ export const Review = island(() => {
                         />
                     )}
                 </p>
+                <LangSelect />
             </header>
 
             <div

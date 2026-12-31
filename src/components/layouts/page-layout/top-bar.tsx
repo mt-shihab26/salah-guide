@@ -1,29 +1,26 @@
 import type { MouseEvent } from "react";
 import type { TL } from "@/lib/i18n";
-import { cx } from "@/lib/cx";
 import { contentsOpenStore } from "@/lib/dialogs";
 import { goBack } from "@/lib/go-back";
 import { t, withLang } from "@/lib/i18n";
 import { island, useLang, usePick } from "@/lib/island";
-import { setLang } from "@/lib/lang";
 import { iconBtn, pageWidth } from "@/lib/ui";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { MenuIcon } from "@/components/icons/menu-icon";
 import { SlidersIcon } from "@/components/icons/sliders-icon";
+import { LangSelect } from "@/components/elements/lang-select";
 import { Logo } from "@/components/elements/logo";
 import { SettingsButton } from "@/components/elements/settings-button";
 import { T } from "@/components/elements/t";
 
 type TProps = {
-    path: string;
     heading?: TL;
     back?: { href: string; label: TL };
 };
 
-export const TopBar = island(({ path, heading, back }: TProps) => {
+export const TopBar = island(({ heading, back }: TProps) => {
     const lang = useLang();
     const pick = usePick();
-    const other = lang === "bn" ? "en" : "bn";
 
     const onBack = (e: MouseEvent<HTMLAnchorElement>) => {
         if (goBack(e.currentTarget.href)) e.preventDefault();
@@ -73,7 +70,7 @@ export const TopBar = island(({ path, heading, back }: TProps) => {
                         </p>
                     )}
                     {!back && heading && (
-                        <h1 className="truncate text-xl font-bold tracking-tight max-[22rem]:text-base">
+                        <h1 className="truncate text-xl font-bold tracking-tight max-[22rem]:text-sm max-[22rem]:leading-tight max-[22rem]:whitespace-normal">
                             <T t={heading} />
                         </h1>
                     )}
@@ -83,23 +80,7 @@ export const TopBar = island(({ path, heading, back }: TProps) => {
                         </p>
                     )}
                 </div>
-                {!back && (
-                    <a
-                        href={withLang(other, path)}
-                        hrefLang={other}
-                        lang={other}
-                        onClick={(e) => {
-                            e.preventDefault();
-                            setLang(other);
-                        }}
-                        className={cx(
-                            "inline-flex min-h-11 items-center px-3 text-sm font-semibold text-primary no-underline hover:bg-accent",
-                            heading && "max-[24rem]:hidden",
-                        )}
-                    >
-                        {other === "bn" ? t("Bangla").bn : t("English").en}
-                    </a>
-                )}
+                <LangSelect />
                 <SettingsButton className={`${iconBtn} -mr-2.5`}>
                     <SlidersIcon size={20} />
                 </SettingsButton>

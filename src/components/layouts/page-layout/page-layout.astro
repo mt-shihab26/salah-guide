@@ -56,7 +56,7 @@ const onPage =
     bar={actions ? "actions" : "tabs"}
 >
     {!actions && <TabBar tab={tab} />}
-    <TopBar client:load lang={lang} path={path} heading={heading} back={back} />
+    <TopBar client:load lang={lang} heading={heading} back={back} />
     <main
         id="main"
         tabindex="-1"

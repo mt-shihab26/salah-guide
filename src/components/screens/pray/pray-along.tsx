@@ -19,6 +19,7 @@ import { CloseIcon } from "@/components/icons/close-icon";
 import { MenuIcon } from "@/components/icons/menu-icon";
 import { SlidersIcon } from "@/components/icons/sliders-icon";
 import { AnyCard } from "@/components/elements/any-card";
+import { LangSelect } from "@/components/elements/lang-select";
 import { Logo } from "@/components/elements/logo";
 import { SettingsButton } from "@/components/elements/settings-button";
 import { T } from "@/components/elements/t";
@@ -214,7 +215,7 @@ export const PrayAlong = island(() => {
                             <CloseIcon size={22} />
                         </button>
                         <Logo size={30} />
-                        <div className="min-w-0 flex-1 pl-1.5 leading-tight">
+                        <div className="min-w-0 flex-1 pl-1.5 leading-tight max-[22rem]:pl-0.5">
                             <p className="truncate text-sm font-semibold max-[22rem]:text-xs">
                                 <T t={prayer.prayer.name} /> · <T t={prayer.part.label} />
                             </p>
@@ -238,6 +239,7 @@ export const PrayAlong = island(() => {
                                 )}
                             </p>
                         </div>
+                        <LangSelect />
                         <SettingsButton className={`${iconBtn} -mr-3`}>
                             <SlidersIcon size={20} />
                         </SettingsButton>
