@@ -1,6 +1,7 @@
 import { t } from "@/lib/i18n";
 import { tipStart } from "@/lib/ui";
 import { useFlash } from "@/lib/use-flash";
+import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { CopyIcon } from "@/components/icons/copy-icon";
 
@@ -24,7 +25,11 @@ export const CopyButton = ({ text }: TProps) => {
         <button
             type="button"
             onClick={copy}
-            className={`relative ${tipStart} grid size-11 cursor-pointer place-items-center text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-copied:text-primary print:hidden`}
+            className={cn(
+                "relative",
+                tipStart,
+                "grid size-11 cursor-pointer place-items-center text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-copied:text-primary print:hidden",
+            )}
 
             {...tipProps}
         >

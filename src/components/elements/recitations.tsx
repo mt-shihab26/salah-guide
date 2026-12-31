@@ -3,10 +3,10 @@ import type { TL } from "@/lib/i18n";
 import type { TRecitation } from "@/types/salah";
 import { useContext } from "react";
 import { FollowerContext } from "@/lib/cards";
-import { cx } from "@/lib/cx";
 import { t, tf } from "@/lib/i18n";
 import { card, hide, practice } from "@/lib/ui";
 import { useReveal } from "@/lib/use-reveal";
+import { cn } from "@/lib/utils";
 import { RepeatIcon } from "@/components/icons/repeat-icon";
 import { CopyButton } from "@/components/elements/copy-button";
 import { PlayButton } from "@/components/elements/play-button";
@@ -30,7 +30,7 @@ type TLayerProps = {
 
 const Layer = ({ label, hidden, children }: TLayerProps) => (
     <div className={hidden}>
-        <dt className={`mb-1 text-xs font-medium text-muted-foreground ${hide.labels}`}>
+        <dt className={cn("mb-1 text-xs font-medium text-muted-foreground", hide.labels)}>
             <T t={label} />
         </dt>
         {children}
@@ -43,14 +43,17 @@ const Item = ({ rec }: TItemProps) => {
         <li data-revealed={revealed ? "" : undefined} className="px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
             {rec.lead && (
                 <p
-                    className={`mb-2 text-sm font-medium text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`}
+                    className={cn(
+                        "mb-2 text-sm font-medium text-muted-foreground [&_strong]:text-foreground",
+                        hide.instructions,
+                    )}
                 >
                     <T t={rec.lead} md />
                 </p>
             )}
             <div className="relative">
                 <RevealButton revealed={revealed} onToggle={toggle} />
-                <dl inert={concealed} className={`m-0 grid gap-2.5 ${practice.body}`}>
+                <dl inert={concealed} className={cn("m-0 grid gap-2.5", practice.body)}>
                     <Layer label={t("Arabic")} hidden={hide.ar}>
                         <dd
                             className="m-0 text-right font-ar text-[calc(1.85rem*var(--ar-scale))] leading-[1.95]"
@@ -89,7 +92,7 @@ const Item = ({ rec }: TItemProps) => {
                 </dl>
             </div>
             <div className="mt-1 -ml-2.5 flex items-center print:hidden">
-                <div className={`flex ${hide.ar}`}>
+                <div className={cn("flex", hide.ar)}>
                     {rec.audio && <PlayButton audio={rec.audio} ar={rec.ar} />}
                     <CopyButton text={rec.ar} />
                 </div>
@@ -109,7 +112,7 @@ export const Recitations = ({ recs, plain = false }: TProps) => {
     const shown = recs.filter((rec) => !(follower && rec.followerSkips));
     if (!shown.length) return null;
     return (
-        <ol className={cx("m-0 list-none divide-y p-0", plain ? "border-t" : `${card} mt-5`)}>
+        <ol className={cn("m-0 list-none divide-y p-0", plain ? "border-t" : cn(card, "mt-5"))}>
             {shown.map((rec, i) => (
                 <Item key={i} rec={rec} />
             ))}

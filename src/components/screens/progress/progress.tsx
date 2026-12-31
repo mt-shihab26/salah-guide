@@ -9,6 +9,7 @@ import { memorizedStore, resetMemorized } from "@/lib/memorized";
 import { useDueIds } from "@/lib/review";
 import { useStore } from "@/lib/store";
 import { btnOutline, btnPrimary, card, list, listRow } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { ResetIcon } from "@/components/icons/reset-icon";
 import { T } from "@/components/elements/t";
@@ -56,7 +57,7 @@ export const Progress = island(() => {
     return (
         <div className="grid items-start gap-4 lg:grid-cols-2">
             <div className="grid gap-4">
-                <section className={`${card} p-5`}>
+                <section className={cn(card, "p-5")}>
                     <p className="mb-3 flex items-baseline gap-2">
                         <span className="text-4xl font-bold tracking-tight tabular-nums">
                             <T t={num(done)} />
@@ -78,7 +79,7 @@ export const Progress = island(() => {
                         )}
                     </p>
                 </section>
-                <section className={`${card} p-5`}>
+                <section className={cn(card, "p-5")}>
                     <h2 className="text-lg font-semibold">
                         <T
                             t={
@@ -98,7 +99,7 @@ export const Progress = island(() => {
                     {due.length > 0 && (
                         <button
                             type="button"
-                            className={`${btnPrimary} mt-4 min-h-12 w-full`}
+                            className={cn(btnPrimary, "mt-4 min-h-12 w-full")}
                             onClick={() => reviewOpenStore.set(true)}
                             aria-haspopup="dialog"
                         >
@@ -134,7 +135,7 @@ export const Progress = island(() => {
             {done > 0 && (
                 <button
                     type="button"
-                    className={`${btnOutline} justify-self-center lg:col-span-2`}
+                    className={cn(btnOutline, "justify-self-center lg:col-span-2")}
                     onClick={reset}
                 >
                     <ResetIcon />

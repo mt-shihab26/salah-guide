@@ -10,6 +10,7 @@ import { island, useLang, usePick } from "@/lib/island";
 import { memorizedStore } from "@/lib/memorized";
 import { useStore } from "@/lib/store";
 import { drawerLeft, groupTitle, iconBtn } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
@@ -47,7 +48,7 @@ const rows = "m-0 grid list-none gap-0.5 p-0";
 
 const Fold = ({ title, open, children }: TFoldProps) => (
     <details open={open} className="group/fold">
-        <summary className={`${row} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+        <summary className={cn(row, "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
             <span className="min-w-0 flex-1">
                 <T t={title} />
             </span>
@@ -56,7 +57,7 @@ const Fold = ({ title, open, children }: TFoldProps) => (
                 className="flex-none text-muted-foreground transition-transform group-open/fold:rotate-180"
             />
         </summary>
-        <ul className={`${rows} mb-2 ml-3 border-l pl-2`}>{children}</ul>
+        <ul className={cn(rows, "mb-2 ml-3 border-l pl-2")}>{children}</ul>
     </details>
 );
 
@@ -103,7 +104,7 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
                     close();
                     go();
                 }}
-                className={`${row} cursor-pointer`}
+                className={cn(row, "cursor-pointer")}
             >
                 <span className="w-6 flex-none text-xs text-muted-foreground tabular-nums">
                     <T t={num(n)} />
@@ -168,7 +169,7 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
             >
                 {page && (
                     <section>
-                        <h3 className={`${groupTitle} px-3!`}>
+                        <h3 className={cn(groupTitle, "px-3!")}>
                             <T t={page.title} />
                         </h3>
                         {groups.map((group) => (
@@ -184,7 +185,7 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
                 )}
                 {onPage.length > 0 && (
                     <section>
-                        <h3 className={`${groupTitle} px-3!`}>
+                        <h3 className={cn(groupTitle, "px-3!")}>
                             <T t={t("On this page")} />
                         </h3>
                         <ul className={rows}>{onPage.map(link)}</ul>
@@ -192,7 +193,7 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
                 )}
                 <ul className={rows}>{main.map(link)}</ul>
                 <section>
-                    <h3 className={`${groupTitle} px-3!`}>
+                    <h3 className={cn(groupTitle, "px-3!")}>
                         <T t={t("Learn")} />
                     </h3>
                     <ul className={rows}>
@@ -212,7 +213,7 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
                     </Fold>
                 </section>
                 <section>
-                    <h3 className={`${groupTitle} px-3!`}>
+                    <h3 className={cn(groupTitle, "px-3!")}>
                         <T t={t("About")} />
                     </h3>
                     <ul className={rows}>{about.map(link)}</ul>

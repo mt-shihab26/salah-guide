@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { salahGroups } from "@/data/lessons";
-import { cx } from "@/lib/cx";
 import { num, t, tf } from "@/lib/i18n";
 import { island } from "@/lib/island";
 import { memorizedStore } from "@/lib/memorized";
 import { useStore } from "@/lib/store";
 import { card } from "@/lib/ui";
 import { getParam, setParams } from "@/lib/url";
+import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
 import { LessonRow } from "@/components/elements/lesson-row";
@@ -32,7 +32,7 @@ export const LessonGroups = island(() => {
                 const done = checks.filter((id) => memorized.has(id)).length;
                 const complete = checks.length > 0 && done === checks.length;
                 return (
-                    <section key={g.id} className={`${card} overflow-hidden`}>
+                    <section key={g.id} className={cn(card, "overflow-hidden")}>
                         <h2>
                             <button
                                 type="button"
@@ -43,7 +43,7 @@ export const LessonGroups = island(() => {
                                 className="flex min-h-18 w-full cursor-pointer items-center gap-3.5 px-4 py-3 text-left transition-colors hover:bg-accent"
                             >
                                 <span
-                                    className={cx(
+                                    className={cn(
                                         "grid size-11 flex-none place-items-center font-bold tabular-nums",
                                         complete
                                             ? "bg-primary text-primary-foreground"
@@ -76,7 +76,7 @@ export const LessonGroups = island(() => {
                                 </span>
                                 <ChevronDownIcon
                                     size={20}
-                                    className={cx(
+                                    className={cn(
                                         "flex-none text-muted-foreground transition-transform",
                                         isOpen && "rotate-180",
                                     )}

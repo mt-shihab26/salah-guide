@@ -3,6 +3,7 @@ import { legalPages, owner, ownerUrl, repoUrl } from "@/data/legal";
 import { langOf, pageTitle, t, withLang } from "@/lib/i18n";
 import { breadcrumb, langPaths } from "@/lib/seo";
 import { card, groupTitle, list, listRow, rowIcon } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { GithubIcon } from "@/components/icons/github-icon";
@@ -44,7 +45,7 @@ const name = t("More");
                 <SettingsButton
                     client:load
                     lang={lang}
-                    className={`${listRow} cursor-pointer font-semibold`}
+                    className={cn(listRow, "cursor-pointer font-semibold")}
                     label={t("Settings")}
                     row
                 />
@@ -54,7 +55,7 @@ const name = t("More");
             <h2 id="more-offline" class={groupTitle}>
                 <T t={t("App & offline")} />
             </h2>
-            <div class={`${card} p-4`}>
+            <div class={cn(card, "p-4")}>
                 <AppSection client:load lang={lang} />
             </div>
         </section>

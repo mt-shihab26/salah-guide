@@ -4,6 +4,7 @@ import type { TL } from "@/lib/i18n";
 import { legalPages } from "@/data/legal";
 import { enPath, langOf } from "@/lib/i18n";
 import { pageWidth } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { BaseLayout } from "@/components/layouts/base-layout";
 import { ConfirmDialog } from "@/components/layouts/page-layout/confirm-dialog";
 import { Contents } from "@/components/layouts/page-layout/contents";
@@ -60,7 +61,10 @@ const onPage =
     <main
         id="main"
         tabindex="-1"
-        class={`mx-auto w-full px-4 pt-2 pb-8 outline-none ${pageWidth[narrow ? "narrow" : "wide"]}`}
+        class={cn(
+            "mx-auto w-full px-4 pt-2 pb-8 outline-none",
+            pageWidth[narrow ? "narrow" : "wide"],
+        )}
     >
         <slot />
     </main>

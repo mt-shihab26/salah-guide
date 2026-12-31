@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import type { TText } from "@/lib/i18n";
 import { T } from "@/components/elements/t";
 
@@ -10,7 +11,10 @@ type TProps<V extends string> = {
 
 export const Segmented = <V extends string>({ name, value, options, onChange }: TProps<V>) => (
     <div
-        className={`grid gap-1 bg-muted p-1 ${options.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}
+        className={cn(
+            "grid gap-1 bg-muted p-1",
+            options.length === 2 ? "grid-cols-2" : "grid-cols-3",
+        )}
     >
         {options.map((o) => (
             <label key={o.id} className="relative">

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { prayers } from "@/data/prayers";
-import { cx } from "@/lib/cx";
 import { dayTimes } from "@/lib/day-times";
 import { t, withLang } from "@/lib/i18n";
 import { useLang } from "@/lib/island";
 import { locationStore } from "@/lib/location";
 import { groupTitle, list, listRow } from "@/lib/ui";
 import { getParam, setParams } from "@/lib/url";
+import { cn } from "@/lib/utils";
 import { PlayIcon } from "@/components/icons/play-icon";
 import { Segmented } from "@/components/elements/segmented";
 import { T } from "@/components/elements/t";
@@ -106,11 +106,11 @@ export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps
                                 <button
                                     type="button"
                                     data-pray-start={part.id}
-                                    className={`${listRow} min-h-15 cursor-pointer`}
+                                    className={cn(listRow, "min-h-15 cursor-pointer")}
                                     onClick={() => onStart(part.id)}
                                 >
                                     <span
-                                        className={cx(
+                                        className={cn(
                                             "flex-1 text-lg font-semibold",
                                             isFard && "text-primary",
                                         )}
@@ -118,7 +118,7 @@ export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps
                                         <T t={part.label} />
                                     </span>
                                     <span
-                                        className={cx(
+                                        className={cn(
                                             "grid size-10 place-items-center",
                                             isFard
                                                 ? "bg-primary text-primary-foreground"

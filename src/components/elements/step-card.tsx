@@ -3,10 +3,10 @@ import { bismillah } from "@/data/recitations";
 import { stepImamRefs, stepRefs } from "@/data/refs";
 import { steps } from "@/data/steps";
 import { FollowerContext } from "@/lib/cards";
-import { cx } from "@/lib/cx";
 import { t, tf, withLang } from "@/lib/i18n";
 import { island, useLang } from "@/lib/island";
 import { hide, list, listRow } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { FardBadge } from "@/components/elements/fard-badge";
 import { GenderNotes } from "@/components/elements/gender-notes";
@@ -66,7 +66,7 @@ export const StepCard = island(
 
                         {step.intro && (
                             <div
-                                className={cx(
+                                className={cn(
                                     "mt-4",
                                     textBlock,
                                     step.recitations && hide.instructions,
@@ -96,7 +96,7 @@ export const StepCard = island(
                         )}
 
                         {follower && step.imamNote && (
-                            <div className={`mt-4 ${hide.instructions}`}>
+                            <div className={cn("mt-4", hide.instructions)}>
                                 <StepNote
                                     label={t("Behind an imam")}
                                     text={step.imamNote}
@@ -116,7 +116,7 @@ export const StepCard = island(
                         {step.table && <RukuTable />}
 
                         {step.outro && (
-                            <div className={`mt-5 ${textBlock} ${hide.instructions}`}>
+                            <div className={cn("mt-5", textBlock, hide.instructions)}>
                                 {step.outro.map((text) => (
                                     <p key={text.en}>
                                         <T t={text} md />
@@ -162,7 +162,7 @@ export const StepCard = island(
                             </Peek>
                         )}
                         {step.genderNotes && (
-                            <div className={`grid gap-2 ${hide.instructions}`}>
+                            <div className={cn("grid gap-2", hide.instructions)}>
                                 <GenderNotes notes={step.genderNotes} />
                             </div>
                         )}

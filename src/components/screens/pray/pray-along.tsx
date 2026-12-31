@@ -12,6 +12,7 @@ import { keepAwake } from "@/lib/overlay";
 import { actionBar, actionRow, btn, btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import { getParam, pushParams, setParams } from "@/lib/url";
 import { useSwipe } from "@/lib/use-swipe";
+import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
@@ -202,14 +203,14 @@ export const PrayAlong = island(() => {
                             onClick={() => contentsOpenStore.set(true)}
                             aria-haspopup="dialog"
                             aria-label={pick(t("Contents"))}
-                            className={`${iconBtn} -ml-2.5`}
+                            className={cn(iconBtn, "-ml-2.5")}
                         >
                             <MenuIcon size={22} />
                         </button>
                         <button
                             type="button"
                             onClick={leave}
-                            className={`${iconBtn} -mx-1.5`}
+                            className={cn(iconBtn, "-mx-1.5")}
                             aria-label={pick(t("Close"))}
                         >
                             <CloseIcon size={22} />
@@ -240,7 +241,7 @@ export const PrayAlong = island(() => {
                             </p>
                         </div>
                         <LangSelect />
-                        <SettingsButton className={`${iconBtn} -mr-3`}>
+                        <SettingsButton className={cn(iconBtn, "-mr-3")}>
                             <SlidersIcon size={20} />
                         </SettingsButton>
                     </div>
@@ -278,7 +279,7 @@ export const PrayAlong = island(() => {
                             <button
                                 ref={prev}
                                 type="button"
-                                className={`${btnOutline} min-h-12 flex-1`}
+                                className={cn(btnOutline, "min-h-12 flex-1")}
                                 onClick={() => go(-1)}
                                 disabled={!after && index === 0}
                             >
@@ -288,7 +289,10 @@ export const PrayAlong = island(() => {
                             <button
                                 ref={next}
                                 type="button"
-                                className={`${btn} min-h-12 flex-2 border-transparent bg-primary text-base text-primary-foreground hover:bg-primary/90`}
+                                className={cn(
+                                    btn,
+                                    "min-h-12 flex-2 border-transparent bg-primary text-base text-primary-foreground hover:bg-primary/90",
+                                )}
                                 onClick={() => go(1)}
                             >
                                 <T t={index === slots.length - 1 ? t("Finish") : t("Next")} />
@@ -318,7 +322,7 @@ export const PrayAlong = island(() => {
                             <button
                                 ref={finish}
                                 type="button"
-                                className={`${btnPrimary} min-h-11 px-6`}
+                                className={cn(btnPrimary, "min-h-11 px-6")}
                                 onClick={() =>
                                     setPlace({ partId, view: "step", after: true, index: 0 })
                                 }
@@ -329,7 +333,7 @@ export const PrayAlong = island(() => {
                         <button
                             ref={after ? finish : undefined}
                             type="button"
-                            className={`${btnOutline} min-h-11 px-6`}
+                            className={cn(btnOutline, "min-h-11 px-6")}
                             onClick={leave}
                         >
                             <T t={t("Pray another")} />

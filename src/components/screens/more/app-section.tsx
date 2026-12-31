@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
 import { island } from "@/lib/island";
 import { btnPrimary } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { DownloadIcon } from "@/components/icons/download-icon";
 import { T } from "@/components/elements/t";
 
@@ -48,7 +49,10 @@ export const AppSection = island(() => {
         <>
             <p className="flex items-center gap-2 text-sm" aria-live="polite">
                 <span
-                    className={`size-2 flex-none ${ready ? "bg-primary" : "bg-muted-foreground/40"}`}
+                    className={cn(
+                        "size-2 flex-none",
+                        ready ? "bg-primary" : "bg-muted-foreground/40",
+                    )}
                     aria-hidden="true"
                 />
                 <T
@@ -60,7 +64,7 @@ export const AppSection = island(() => {
                 />
             </p>
             {installPrompt && (
-                <button type="button" onClick={install} className={`${btnPrimary} mt-3 w-full`}>
+                <button type="button" onClick={install} className={cn(btnPrimary, "mt-3 w-full")}>
                     <DownloadIcon size={18} />
                     <T t={t("Install app")} />
                 </button>

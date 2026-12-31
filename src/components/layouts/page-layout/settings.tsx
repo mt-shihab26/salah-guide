@@ -19,6 +19,7 @@ import {
 import { practiceStore, togglePractice } from "@/lib/practice";
 import { useStore } from "@/lib/store";
 import { btnOutline, drawerRight, groupTitle, iconBtn } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { CloseIcon } from "@/components/icons/close-icon";
 import { T } from "@/components/elements/t";
 import { Peek } from "@/components/elements/peek";
@@ -226,7 +227,7 @@ export const Settings = island(() => {
                         </p>
                         <button
                             type="button"
-                            className={`${btnOutline} w-full`}
+                            className={cn(btnOutline, "w-full")}
                             onClick={resetSettings}
                         >
                             <T t={t("Reset to default")} />

@@ -5,6 +5,7 @@ import { t, tf, withLang } from "@/lib/i18n";
 import { island, useLang } from "@/lib/island";
 import { useNextLesson } from "@/lib/next-lesson";
 import { btn } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { ArrowRightIcon } from "@/components/icons/arrow-right-icon";
 import { T } from "@/components/elements/t";
 
@@ -64,7 +65,10 @@ export const ContinueCard = island(() => {
                 </div>
                 <a
                     href={withLang(lang, href)}
-                    className={`${btn} mt-5 min-h-12 w-full border-transparent bg-white text-base text-emerald-950 hover:bg-white/90`}
+                    className={cn(
+                        btn,
+                        "mt-5 min-h-12 w-full border-transparent bg-white text-base text-emerald-950 hover:bg-white/90",
+                    )}
                 >
                     <T t={done ? t("Continue") : t("Start learning")} />
                     <ArrowRightIcon size={18} />

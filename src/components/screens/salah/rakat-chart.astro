@@ -2,6 +2,7 @@
 import { rakatChart } from "@/data/tables";
 import { t, tf, langOf } from "@/lib/i18n";
 import { card } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { FardBadge } from "@/components/elements/fard-badge";
 import { Peek } from "@/components/elements/peek";
 import { RefLinks } from "@/components/elements/ref-links";
@@ -13,7 +14,7 @@ const lang = langOf(Astro.url);
 ---
 
 <div
-    class={`${card} overflow-x-auto`}
+    class={cn(card, "overflow-x-auto")}
     role="region"
     aria-label={t("Rakat chart")[lang]}
     tabindex="0"
@@ -21,16 +22,16 @@ const lang = langOf(Astro.url);
     <table class="w-full border-collapse text-sm">
         <thead class="bg-muted text-xs text-muted-foreground">
             <tr>
-                <th scope="col" class={`${cell} font-medium`}>
+                <th scope="col" class={cn(cell, "font-medium")}>
                     <T t={t("Prayer")} />
                 </th>
-                <th scope="col" class={`${cell} font-medium`}>
+                <th scope="col" class={cn(cell, "font-medium")}>
                     <T t={t("Before")} />
                 </th>
-                <th scope="col" class={`${cell} font-medium`}>
+                <th scope="col" class={cn(cell, "font-medium")}>
                     <T t={t("Fard")} />
                 </th>
-                <th scope="col" class={`${cell} font-medium`}>
+                <th scope="col" class={cn(cell, "font-medium")}>
                     <T t={t("After")} />
                 </th>
             </tr>
@@ -38,13 +39,13 @@ const lang = langOf(Astro.url);
         <tbody class="[&_tr:last-child>*]:border-b-0">
             {rakatChart.map((r) => (
                 <tr class="hover:bg-muted/60">
-                    <th scope="row" class={`${cell} font-semibold whitespace-nowrap`}>
+                    <th scope="row" class={cn(cell, "font-semibold whitespace-nowrap")}>
                         <T t={r.prayer} />
                     </th>
                     <td class={cell}>
                         <T t={r.before} />
                     </td>
-                    <td class={`${cell} font-semibold whitespace-nowrap text-primary`}>
+                    <td class={cn(cell, "font-semibold whitespace-nowrap text-primary")}>
                         <FardBadge lang={lang} label={tf("{n} Fard", { n: r.fard })} />
                     </td>
                     <td class={cell}>

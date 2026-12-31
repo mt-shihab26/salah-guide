@@ -1,9 +1,17 @@
+import { cn } from "@/lib/utils";
+
 export const btn =
     "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap  border px-5 text-sm font-semibold no-underline transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.97] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-40";
 
-export const btnPrimary = `${btn} border-transparent bg-primary text-primary-foreground hover:bg-primary/90`;
+export const btnPrimary = cn(
+    btn,
+    "border-transparent bg-primary text-primary-foreground hover:bg-primary/90",
+);
 
-export const btnOutline = `${btn} border-input bg-card text-foreground hover:bg-accent hover:text-accent-foreground`;
+export const btnOutline = cn(
+    btn,
+    "border-input bg-card text-foreground hover:bg-accent hover:text-accent-foreground",
+);
 
 export const iconBtn =
     "inline-grid size-11 flex-none cursor-pointer place-items-center  text-foreground transition-[color,background-color,scale] duration-150 hover:bg-accent hover:text-accent-foreground active:scale-90 aria-pressed:bg-primary/12 aria-pressed:text-primary motion-reduce:active:scale-100";
@@ -43,9 +51,9 @@ export const hide = {
 export const tip =
     "after:pointer-events-none after:invisible after:absolute after:top-[calc(100%+6px)] after:left-1/2 after:z-[2147483647] after:-translate-x-1/2  after:bg-foreground after:px-2.25 after:py-1.25 after:text-xs after:leading-tight after:font-medium after:whitespace-nowrap after:text-background after:opacity-0 after:content-[attr(data-tip)] hover:after:visible hover:after:opacity-100 focus-visible:after:visible focus-visible:after:opacity-100";
 
-export const tipEnd = `${tip} after:right-0! after:left-auto! after:translate-x-0!`;
+export const tipEnd = cn(tip, "after:right-0! after:left-auto! after:translate-x-0!");
 
-export const tipStart = `${tip} after:left-0! after:translate-x-0!`;
+export const tipStart = cn(tip, "after:left-0! after:translate-x-0!");
 
 export const practice = {
     btn: "hidden cursor-pointer items-center justify-center gap-2 text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring print:hidden [[data-practice]_&]:absolute [[data-practice]_&]:inset-0 [[data-practice]_&]:z-1 [[data-practice]_&]:flex [[data-practice]_[data-revealed]_&]:inset-auto [[data-practice]_[data-revealed]_&]:-top-2 [[data-practice]_[data-revealed]_&]:right-0 [[data-practice]_[data-revealed]_&]:border  [[data-practice]_[data-revealed]_&]:bg-card [[data-practice]_[data-revealed]_&]:px-2 [[data-practice]_[data-revealed]_&]:py-1 [[data-practice]_[data-revealed]_&]:text-xs [[data-practice]_[data-revealed]_&]:text-muted-foreground",
@@ -55,18 +63,27 @@ export const practice = {
     body: "transition-[filter] duration-200 [[data-practice]_&]:blur-[9px] [[data-practice]_&]:select-none [[data-practice]_[data-revealed]_&]:blur-none [[data-practice]_[data-revealed]_&]:select-auto [[data-practice]_[data-revealed]_&]:pt-6 print:blur-none!",
 };
 
-export const list = `${card} m-0 list-none divide-y overflow-hidden p-0`;
+export const list = cn(card, "m-0 list-none divide-y overflow-hidden p-0");
 
 export const groupTitle = "mb-2 px-1 text-sm font-semibold text-muted-foreground";
 
-export const listCols = `${list} lg:grid lg:grid-cols-2 lg:[&>li:nth-child(odd)]:border-r lg:[&>li:nth-last-child(2):nth-child(odd)]:border-b-0`;
+export const listCols = cn(
+    list,
+    "lg:grid lg:grid-cols-2 lg:[&>li:nth-child(odd)]:border-r lg:[&>li:nth-last-child(2):nth-child(odd)]:border-b-0",
+);
 
 const drawer =
     "m-0 h-dvh max-h-none w-[min(21rem,86vw)] max-w-none flex-col border-0 bg-popover p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-popover-foreground shadow-2xl open:flex backdrop:bg-black/50 not-open:backdrop:opacity-0 motion-safe:transition-[translate,overlay,display] motion-safe:transition-discrete motion-safe:duration-250 motion-safe:ease-out motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-200 starting:open:backdrop:opacity-0 print:hidden";
 
-export const drawerLeft = `${drawer}  pl-[env(safe-area-inset-left)] not-open:-translate-x-full starting:open:-translate-x-full`;
+export const drawerLeft = cn(
+    drawer,
+    "pl-[env(safe-area-inset-left)] not-open:-translate-x-full starting:open:-translate-x-full",
+);
 
-export const drawerRight = `${drawer} ml-auto w-[min(25rem,92vw)]!  pr-[env(safe-area-inset-right)] not-open:translate-x-full starting:open:translate-x-full`;
+export const drawerRight = cn(
+    drawer,
+    "ml-auto w-[min(25rem,92vw)]!  pr-[env(safe-area-inset-right)] not-open:translate-x-full starting:open:translate-x-full",
+);
 
 export const pageWidth = {
     wide: "max-w-2xl lg:max-w-5xl xl:max-w-6xl",

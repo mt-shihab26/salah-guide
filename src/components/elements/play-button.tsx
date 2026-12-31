@@ -4,6 +4,7 @@ import { t } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
 import { tipStart } from "@/lib/ui";
 import { useFlash } from "@/lib/use-flash";
+import { cn } from "@/lib/utils";
 import { PauseIcon } from "@/components/icons/pause-icon";
 import { PlayIcon } from "@/components/icons/play-icon";
 
@@ -33,7 +34,11 @@ export const PlayButton = ({ audio, ar }: TProps) => {
             data-audio={`/audio/${audio}.mp3`}
             data-ar={ar}
             data-playing={playing ? "" : undefined}
-            className={`relative ${tipStart} grid size-11 cursor-pointer place-items-center text-primary transition-colors hover:bg-accent hover:text-primary data-playing:text-primary print:hidden`}
+            className={cn(
+                "relative",
+                tipStart,
+                "grid size-11 cursor-pointer place-items-center text-primary transition-colors hover:bg-accent hover:text-primary data-playing:text-primary print:hidden",
+            )}
 
             {...tipProps}
         >

@@ -9,6 +9,7 @@ import { useStore } from "@/lib/store";
 import { btnOutline, btnPrimary, iconBtn, tipEnd } from "@/lib/ui";
 import { getParam, setParams } from "@/lib/url";
 import { useCompass } from "@/lib/use-compass";
+import { cn } from "@/lib/utils";
 import { InfoIcon } from "@/components/icons/info-icon";
 import { PinIcon } from "@/components/icons/pin-icon";
 import { T } from "@/components/elements/t";
@@ -124,7 +125,7 @@ export const PrayerTimes = island(() => {
                     <button
                         type="button"
                         onClick={openInfo}
-                        className={`relative ${tipEnd} ${iconBtn} border border-input bg-card`}
+                        className={cn("relative", tipEnd, iconBtn, "border border-input bg-card")}
                         aria-haspopup="dialog"
                         aria-label={pick(t("About these times"))}
                         data-tip={pick(t("About these times"))}
@@ -180,7 +181,7 @@ export const PrayerTimes = island(() => {
                                             type="button"
                                             onClick={locate}
                                             disabled={busy}
-                                            className={`${btnPrimary} px-3 whitespace-normal`}
+                                            className={cn(btnPrimary, "px-3 whitespace-normal")}
                                         >
                                             <PinIcon className="flex-none" />
                                             <T t={t("Use my location")} />
@@ -201,7 +202,7 @@ export const PrayerTimes = island(() => {
                                 <button
                                     type="button"
                                     onClick={compass.toggle}
-                                    className={`${btnOutline} px-3`}
+                                    className={cn(btnOutline, "px-3")}
                                 >
                                     <T t={compass.on ? t("Stop compass") : t("Use compass")} />
                                 </button>

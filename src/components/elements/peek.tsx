@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import type { TText } from "@/lib/i18n";
-import { cx } from "@/lib/cx";
 import { island } from "@/lib/island";
 import { card } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
 import { T } from "@/components/elements/t";
 
@@ -13,7 +13,7 @@ type TProps = {
 };
 
 export const Peek = island(({ title, flush = false, children }: TProps) => (
-    <details className={`group/peek ${card}`}>
+    <details className={cn("group/peek", card)}>
         <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[0.95rem] font-medium hover:bg-accent [&::-webkit-details-marker]:hidden">
             <T t={title} />
             <ChevronDownIcon
@@ -21,6 +21,6 @@ export const Peek = island(({ title, flush = false, children }: TProps) => (
                 className="flex-none text-muted-foreground transition-transform group-open/peek:rotate-180"
             />
         </summary>
-        <div className={cx(!flush && "grid gap-3 px-4 pb-4")}>{children}</div>
+        <div className={cn(!flush && "grid gap-3 px-4 pb-4")}>{children}</div>
     </details>
 ));

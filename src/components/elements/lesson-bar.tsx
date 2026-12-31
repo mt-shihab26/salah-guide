@@ -7,6 +7,7 @@ import { island, useLang, usePick } from "@/lib/island";
 import { keepAwake } from "@/lib/overlay";
 import { actionBar, actionRow, btnOutline, btnPrimary } from "@/lib/ui";
 import { useSwipe } from "@/lib/use-swipe";
+import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { CheckBox } from "@/components/elements/check-box";
@@ -72,14 +73,17 @@ export const LessonBar = island(({ id }: TProps) => {
                         href={withLang(lang, prev.href)}
                         onClick={onLink(-1)}
                         aria-label={pick(t("Previous"))}
-                        className={`${btnOutline} size-12 flex-none px-0!`}
+                        className={cn(btnOutline, "size-12 flex-none px-0!")}
                     >
                         <ChevronLeftIcon size={20} />
                     </a>
                 )}
                 {check && (
                     <label
-                        className={`${btnOutline} relative min-h-12 flex-1 px-3! has-checked:border-primary/40 has-checked:bg-primary/12 has-checked:text-primary`}
+                        className={cn(
+                            btnOutline,
+                            "relative min-h-12 flex-1 px-3! has-checked:border-primary/40 has-checked:bg-primary/12 has-checked:text-primary",
+                        )}
                     >
                         <CheckBox id={check} />
                         <T t={t("Memorized")} />
@@ -89,13 +93,13 @@ export const LessonBar = island(({ id }: TProps) => {
                     <a
                         href={withLang(lang, next.href)}
                         onClick={onLink(1)}
-                        className={`${btnPrimary} min-h-12 flex-1`}
+                        className={cn(btnPrimary, "min-h-12 flex-1")}
                     >
                         <T t={t("Next")} />
                         <ChevronRightIcon size={18} />
                     </a>
                 ) : (
-                    <a href={list} className={`${btnPrimary} min-h-12 flex-1`}>
+                    <a href={list} className={cn(btnPrimary, "min-h-12 flex-1")}>
                         <T t={t("Finish")} />
                     </a>
                 )}

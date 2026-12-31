@@ -9,6 +9,7 @@ import { useStore } from "@/lib/store";
 import { actionRow, btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import { getParam, setParams } from "@/lib/url";
 import { useBackClose } from "@/lib/use-back-close";
+import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
 import { AnyCard } from "@/components/elements/any-card";
@@ -173,7 +174,7 @@ export const Review = island(() => {
                             <div className="mt-7 grid gap-2.5 sm:flex sm:justify-center">
                                 <button
                                     type="button"
-                                    className={`${btnOutline} min-h-11 px-6`}
+                                    className={cn(btnOutline, "min-h-11 px-6")}
                                     onClick={close}
                                 >
                                     <T t={t("Close")} />
@@ -189,14 +190,14 @@ export const Review = island(() => {
                     <div className={actionRow}>
                         <button
                             type="button"
-                            className={`${btnOutline} min-h-12 flex-1`}
+                            className={cn(btnOutline, "min-h-12 flex-1")}
                             onClick={() => answer(false)}
                         >
                             <T t={t("I forgot")} />
                         </button>
                         <button
                             type="button"
-                            className={`${btnPrimary} min-h-12 flex-1`}
+                            className={cn(btnPrimary, "min-h-12 flex-1")}
                             onClick={() => answer(true)}
                         >
                             <T t={t("I remembered")} />

@@ -15,6 +15,7 @@ import { t, tf } from "@/lib/i18n";
 import { island, usePick } from "@/lib/island";
 import { useStore } from "@/lib/store";
 import { btnPrimary, iconBtn } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
@@ -25,7 +26,7 @@ import { T } from "@/components/elements/t";
 
 const option =
     "inline-flex min-h-10 min-w-12 cursor-pointer items-center justify-center gap-1  border border-input px-2 text-xs font-semibold tabular-nums hover:bg-accent data-on:border-primary data-on:bg-primary/10 data-on:text-primary";
-const move = `${iconBtn} disabled:pointer-events-none disabled:opacity-40`;
+const move = cn(iconBtn, "disabled:pointer-events-none disabled:opacity-40");
 
 const PlayedLine = () => (
     <div
@@ -111,7 +112,7 @@ export const Player = island(() => {
                         )}
                         <button
                             type="button"
-                            className={`${btnPrimary} size-11 px-0!`}
+                            className={cn(btnPrimary, "size-11 px-0!")}
                             onClick={toggleAudio}
                             aria-label={pick(playing ? t("Pause") : t("Play"))}
                         >

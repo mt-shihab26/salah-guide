@@ -2,6 +2,7 @@ import type { TPosture } from "@/types/salah";
 import { capPath, menFigures, scarfPath, womenFigures } from "@/data/figures";
 import { usePick } from "@/lib/island";
 import { genderOnly, hide } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 
 type TProps = {
     posture: TPosture;
@@ -20,7 +21,10 @@ export const Posture = ({ posture }: TProps) => {
 
     return (
         <div
-            className={`size-22 flex-none bg-primary/10 p-1.5 text-primary sm:size-24 ${hide.illustrations}`}
+            className={cn(
+                "size-22 flex-none bg-primary/10 p-1.5 text-primary sm:size-24",
+                hide.illustrations,
+            )}
         >
             {figures.map(({ fig, woman, show }) => {
                 const place = `translate(${fig.head.join(" ")}) rotate(${fig.tilt})`;
@@ -30,7 +34,7 @@ export const Posture = ({ posture }: TProps) => {
                         viewBox="0 0 100 100"
                         role="img"
                         aria-label={pick(fig.label)}
-                        className={`size-full ${show}`}
+                        className={cn("size-full", show)}
                     >
                         <path
                             d="M8 94H92"

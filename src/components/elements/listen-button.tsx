@@ -4,6 +4,7 @@ import { t } from "@/lib/i18n";
 import { usePick } from "@/lib/island";
 import { useStore } from "@/lib/store";
 import { btn, hide } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { PauseIcon } from "@/components/icons/pause-icon";
 import { VolumeIcon } from "@/components/icons/volume-icon";
 import { T } from "@/components/elements/t";
@@ -22,7 +23,11 @@ export const ListenButton = () => {
             onClick={(e) => playCard(e.currentTarget)}
             aria-label={label}
             data-playing={playing ? "" : undefined}
-            className={`${btn} ${hide.ar} border-transparent bg-primary/12 text-primary hover:bg-primary/20 print:hidden`}
+            className={cn(
+                btn,
+                hide.ar,
+                "border-transparent bg-primary/12 text-primary hover:bg-primary/20 print:hidden",
+            )}
         >
             {playing ? <PauseIcon size={18} /> : <VolumeIcon size={18} />}
             <T t={playing ? t("Pause") : t("Listen")} />

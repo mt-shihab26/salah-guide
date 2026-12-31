@@ -7,6 +7,7 @@ import { locationStore } from "@/lib/location";
 import { useDueIds } from "@/lib/review";
 import { useStore } from "@/lib/store";
 import { list, listRow, rowIcon } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { ClockIcon } from "@/components/icons/clock-icon";
 import { HistoryIcon } from "@/components/icons/history-icon";
@@ -85,12 +86,12 @@ export const Today = island(() => {
                 <li>
                     <button
                         type="button"
-                        className={`${listRow} cursor-pointer`}
+                        className={cn(listRow, "cursor-pointer")}
                         onClick={() => reviewOpenStore.set(true)}
                         aria-haspopup="dialog"
                     >
                         <span
-                            className={`${rowIcon} bg-gold/20! text-foreground!`}
+                            className={cn(rowIcon, "bg-gold/20! text-foreground!")}
                             aria-hidden="true"
                         >
                             <HistoryIcon size={20} />

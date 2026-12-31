@@ -1,6 +1,7 @@
 ---
 import { pageTitle, t } from "@/lib/i18n";
 import { btnPrimary } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { BaseLayout } from "@/components/layouts/base-layout";
 import T from "@/components/elements/t.astro";
 
@@ -22,7 +23,7 @@ const title = t("Not Found");
             <p class="mt-2 text-xl text-muted-foreground">
                 <T t={title} />
             </p>
-            <a href="/" class={`${btnPrimary} mt-6`}>
+            <a href="/" class={cn(btnPrimary, "mt-6")}>
                 <T t={t("Go to the home page")} />
             </a>
         </div>

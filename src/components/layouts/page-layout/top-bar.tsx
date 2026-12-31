@@ -5,6 +5,7 @@ import { goBack } from "@/lib/go-back";
 import { t, withLang } from "@/lib/i18n";
 import { island, useLang, usePick } from "@/lib/island";
 import { iconBtn, pageWidth } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { MenuIcon } from "@/components/icons/menu-icon";
 import { SlidersIcon } from "@/components/icons/sliders-icon";
@@ -28,13 +29,13 @@ export const TopBar = island(({ heading, back }: TProps) => {
 
     return (
         <header className="sticky top-0 z-20 bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur-lg in-data-[bar=focus]:hidden print:hidden">
-            <div className={`mx-auto flex h-14 items-center gap-1 px-4 ${pageWidth.wide}`}>
+            <div className={cn("mx-auto flex h-14 items-center gap-1 px-4", pageWidth.wide)}>
                 <button
                     type="button"
                     onClick={() => contentsOpenStore.set(true)}
                     aria-haspopup="dialog"
                     aria-label={pick(t("Contents"))}
-                    className={`${iconBtn} -ml-2.5`}
+                    className={cn(iconBtn, "-ml-2.5")}
                 >
                     <MenuIcon size={22} />
                 </button>
@@ -43,7 +44,7 @@ export const TopBar = island(({ heading, back }: TProps) => {
                         href={withLang(lang, back.href)}
                         onClick={onBack}
                         aria-label={pick(t("Back"))}
-                        className={`${iconBtn} -mx-1.5`}
+                        className={cn(iconBtn, "-mx-1.5")}
                     >
                         <ChevronLeftIcon size={24} />
                     </a>
@@ -81,7 +82,7 @@ export const TopBar = island(({ heading, back }: TProps) => {
                     )}
                 </div>
                 <LangSelect />
-                <SettingsButton className={`${iconBtn} -mr-2.5`}>
+                <SettingsButton className={cn(iconBtn, "-mr-2.5")}>
                     <SlidersIcon size={20} />
                 </SettingsButton>
             </div>

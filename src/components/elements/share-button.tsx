@@ -3,6 +3,7 @@ import { t } from "@/lib/i18n";
 import { usePick } from "@/lib/island";
 import { iconBtn, tipEnd } from "@/lib/ui";
 import { useFlash } from "@/lib/use-flash";
+import { cn } from "@/lib/utils";
 import { ShareIcon } from "@/components/icons/share-icon";
 
 type TProps = {
@@ -34,7 +35,12 @@ export const ShareButton = ({ title, label = t("Share this step") }: TProps) => 
         <button
             type="button"
             onClick={share}
-            className={`relative ${tipEnd} ${iconBtn} border border-input bg-card data-copied:text-primary print:hidden`}
+            className={cn(
+                "relative",
+                tipEnd,
+                iconBtn,
+                "border border-input bg-card data-copied:text-primary print:hidden",
+            )}
             {...tipProps}
         >
             <ShareIcon size={18} />
