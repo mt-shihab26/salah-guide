@@ -24,7 +24,7 @@ export const LessonBar = island(({ id }: TProps) => {
     const prev = lessons[index - 1];
     const next = lessons[index + 1];
     const { check } = lessons[index];
-    const list = withLang(lang, id.startsWith("surah-") ? "/surahs" : "/salah");
+    const list = withLang(lang, id.startsWith("surah-") ? "/learn/surahs" : "/learn/salah");
 
     const go = (delta: 1 | -1) => {
         const to = delta === 1 ? next : prev;

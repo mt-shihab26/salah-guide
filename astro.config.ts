@@ -41,8 +41,8 @@ export default defineConfig({
                     },
                 ],
                 shortcuts: [
-                    { name: "Salah Steps", url: "/salah" },
-                    { name: "Short Surahs", url: "/surahs" },
+                    { name: "Salah Steps", url: "/learn/salah" },
+                    { name: "Short Surahs", url: "/learn/surahs" },
                     { name: "Pray along", url: "/pray" },
                     { name: "Prayer times", url: "/times" },
                 ],

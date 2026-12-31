@@ -137,7 +137,7 @@ export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps
             <p className="text-center text-sm text-muted-foreground">
                 <T t={t("First time?")} />{" "}
                 <a
-                    href={withLang(lang, "/salah?part=before")}
+                    href={withLang(lang, "/learn/salah?part=before")}
                     className="font-semibold text-primary no-underline hover:underline"
                 >
                     <T t={t("See wudu and what to do before Salah")} />

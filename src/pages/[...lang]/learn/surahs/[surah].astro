@@ -29,7 +29,7 @@ const description = {
     description={description}
     image="surahs"
     jsonLd={[breadcrumb(Astro.site!, lang, lesson.title, lesson.href)]}
-    back={{ href: "/surahs", label: t("Short Surahs") }}
+    back={{ href: "/learn/surahs", label: t("Short Surahs") }}
     actions
 >
     <SurahCard client:load lang={lang} id={id} />

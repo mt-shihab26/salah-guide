@@ -1,10 +1,8 @@
 import type { TCardView } from "@/lib/cards";
 import { bismillah } from "@/data/recitations";
 import { surahs } from "@/data/surahs";
-import { cx } from "@/lib/cx";
 import { t, tf } from "@/lib/i18n";
 import { island } from "@/lib/island";
-import { sideBySide } from "@/lib/ui";
 import { ListenButton } from "@/components/elements/listen-button";
 import { Peek } from "@/components/elements/peek";
 import { Recitations } from "@/components/elements/recitations";
@@ -24,7 +22,7 @@ export const SurahCard = island(({ id, mode = "page" }: TProps) => {
     const Heading = onPage ? "h1" : "h2";
 
     return (
-        <article className={cx(mode !== "pray" && sideBySide)}>
+        <article>
             <div className="min-w-0">
                 <header>
                     <p className="text-sm font-medium text-muted-foreground">
@@ -44,7 +42,7 @@ export const SurahCard = island(({ id, mode = "page" }: TProps) => {
                     {onPage && <ShareButton title={surah.name} label={t("Share this Surah")} />}
                 </div>
             </div>
-            <div className={cx("mt-5", mode !== "pray" && "lg:mt-0")}>
+            <div className="mt-5">
                 <Peek title={t("Recite Bismillah first.")} flush>
                     <Recitations recs={[bismillah]} plain />
                 </Peek>

@@ -152,7 +152,9 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
                     <h3 className={`${groupTitle} px-3!`}>
                         <T t={t("Learn")} />
                     </h3>
-                    <ul className={rows}>{link({ href: "/salah", label: t("Salah Steps") })}</ul>
+                    <ul className={rows}>
+                        {link({ href: "/learn/salah", label: t("Salah Steps") })}
+                    </ul>
                     {salahGroups.map((g) => (
                         <Fold
                             key={g.id}
@@ -162,7 +164,7 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
                             {g.lessons.map(lessonLink)}
                         </Fold>
                     ))}
-                    <Fold title={t("Short Surahs")} open={path.startsWith("/surahs")}>
+                    <Fold title={t("Short Surahs")} open={path.startsWith("/learn/surahs")}>
                         {surahLessons.map(lessonLink)}
                     </Fold>
                 </section>

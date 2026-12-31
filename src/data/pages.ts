@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 
 export const tabs = [
     { id: "home", label: t("Home"), href: "/" },
-    { id: "learn", label: t("Learn"), href: "/salah" },
+    { id: "learn", label: t("Learn"), href: "/learn/salah" },
     { id: "pray", label: t("Pray"), href: "/pray" },
     { id: "times", label: t("Times"), href: "/times" },
     { id: "more", label: t("More"), href: "/more" },
@@ -14,8 +14,8 @@ export type TTabId = (typeof tabs)[number]["id"];
 
 export const sitePaths = [
     "/",
-    "/salah",
-    "/surahs",
+    "/learn/salah",
+    "/learn/surahs",
     "/pray",
     "/times",
     "/more",

@@ -8,8 +8,8 @@ const title = t("Page not found");
 const text = t("This link is wrong or the page has moved.");
 const home = t("Go to the home page");
 const links = [
-    { href: "/salah", label: t("Salah Steps") },
-    { href: "/surahs", label: t("Short Surahs") },
+    { href: "/learn/salah", label: t("Salah Steps") },
+    { href: "/learn/surahs", label: t("Short Surahs") },
     { href: "/pray", label: t("Pray along") },
     { href: "/times", label: t("Prayer times") },
 ];
@@ -17,6 +17,14 @@ const langs = ["en", "bn"] as const;
 ---
 
 <BaseLayout title={pageTitle(title)} description={text} image="home" notFound>
+    <script is:inline>
+        (function () {
+            const to = location.pathname
+                .replace(/^(\/(?:en|bn))?\/(salah|surahs)(?=\/|$)/, "$1/learn/$2")
+                .replace(/^(\/(?:en|bn))?\/learn\/?$/, "$1/learn/salah");
+            if (to !== location.pathname) location.replace(to + location.search + location.hash);
+        })();
+    </script>
     <main
         id="main"
         tabindex="-1"

@@ -159,7 +159,7 @@ export const steps: TStep[] = [
         bismillahPeek: true,
         recitations: kawthar,
         check: "c-s-kawthar-s",
-        branches: [{ label: t("More Surahs to choose from"), href: "/surahs" }],
+        branches: [{ label: t("More Surahs to choose from"), href: "/learn/surahs" }],
     },
     {
         id: "ruku",
@@ -255,7 +255,7 @@ export const steps: TStep[] = [
         bismillahPeek: true,
         recitations: ikhlas,
         check: "c-s-ikhlas-s",
-        branches: [{ label: t("More Surahs to choose from"), href: "/surahs" }],
+        branches: [{ label: t("More Surahs to choose from"), href: "/learn/surahs" }],
     },
     {
         id: "ruku-sujood-2",
@@ -277,11 +277,11 @@ export const steps: TStep[] = [
         branches: [
             {
                 label: t("2-rakat prayer → Final Sitting"),
-                href: "/salah/tashahhud",
+                href: "/learn/salah/tashahhud",
             },
             {
                 label: t("3 or 4 rakat → First Sitting"),
-                href: "/salah/qaida-ula",
+                href: "/learn/salah/qaida-ula",
             },
         ],
     },
@@ -325,7 +325,7 @@ export const steps: TStep[] = [
             ),
         },
         repeatFrom: ["tasmiyah", "fatiha"],
-        branches: [{ label: t("Choose a Surah"), href: "/surahs" }],
+        branches: [{ label: t("Choose a Surah"), href: "/learn/surahs" }],
     },
     {
         id: "qunut",
@@ -383,15 +383,15 @@ export const steps: TStep[] = [
         branches: [
             {
                 label: t("End of 3rd rakat (Maghrib, Witr) → Final Sitting"),
-                href: "/salah/tashahhud",
+                href: "/learn/salah/tashahhud",
             },
             {
                 label: t("End of 3rd rakat of 4 → stand, repeat steps 17 & 19"),
-                href: "/salah/fatiha-34",
+                href: "/learn/salah/fatiha-34",
             },
             {
                 label: t("End of 4th rakat → Final Sitting"),
-                href: "/salah/tashahhud",
+                href: "/learn/salah/tashahhud",
             },
         ],
     },

@@ -23,7 +23,7 @@ export type TLessonGroup = {
     lessons: TLesson[];
 };
 
-const guide = (id: TGuideId, title: TL): TLesson => ({ id, href: `/salah/${id}`, title });
+const guide = (id: TGuideId, title: TL): TLesson => ({ id, href: `/learn/salah/${id}`, title });
 
 export const salahGroups: TLessonGroup[] = [
     {
@@ -45,7 +45,7 @@ export const salahGroups: TLessonGroup[] = [
             .filter((s) => s.section === sec.id)
             .map((s) => ({
                 id: s.id,
-                href: `/salah/${s.id}`,
+                href: `/learn/salah/${s.id}`,
                 title: s.tocTitle ?? s.title,
                 num: s.num,
                 check: s.check ?? checkIdFor(s.id),
@@ -57,7 +57,7 @@ export const salahLessons = salahGroups.flatMap((g) => g.lessons);
 
 export const surahLessons: TLesson[] = surahs.map((s) => ({
     id: `surah-${s.id}`,
-    href: `/surahs/${s.id}`,
+    href: `/learn/surahs/${s.id}`,
     title: s.name,
     num: s.number,
     check: checkIdFor(`surah-${s.id}`),

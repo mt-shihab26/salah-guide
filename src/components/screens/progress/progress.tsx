@@ -17,13 +17,13 @@ const parts = [
     ...salahGroups.map((g) => ({
         id: g.id as string,
         title: g.title,
-        href: `/salah?part=${g.id}`,
+        href: `/learn/salah?part=${g.id}`,
         checks: g.lessons.flatMap((x) => x.check ?? []),
     })),
     {
         id: "surahs",
         title: t("Short Surahs"),
-        href: "/surahs",
+        href: "/learn/surahs",
         checks: surahLessons.flatMap((x) => x.check ?? []),
     },
 ].filter((p) => p.checks.length > 0);
