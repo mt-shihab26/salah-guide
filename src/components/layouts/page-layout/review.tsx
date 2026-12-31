@@ -1,29 +1,18 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-
-import { cardIdOf, PracticeContext } from "@/lib/cards";
-
+import { cardIdOf } from "@/lib/cards";
 import { reviewOpenStore } from "@/lib/dialogs";
-
 import { t, tf } from "@/lib/i18n";
-
 import { island, usePick } from "@/lib/island";
-
 import { keepAwake, lockPage } from "@/lib/overlay";
-
 import { dueIds, grade } from "@/lib/review";
-
 import { useStore } from "@/lib/store";
-
 import { actionRow, btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
-
 import { getParam, setParams } from "@/lib/url";
-
 import { useBackClose } from "@/lib/use-back-close";
 
 import { CheckIcon } from "@/components/icons/check-icon";
-
+import { PracticeContext } from "@/lib/cards";
 import { CloseIcon } from "@/components/icons/close-icon";
-
 import { AnyCard } from "@/components/elements/any-card";
 
 import { T } from "@/components/elements/t";
