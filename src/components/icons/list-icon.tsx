@@ -10,9 +10,9 @@ export const ListIcon: TIcon = ({ size = 16, class: cls, className = cls, stroke
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
-        <path d="M10 6h10M10 12h10M10 18h10M4 5h2v3M4 8h2.5M4.2 13.5a1.2 1.2 0 1 1 2 1L4 18h2.5" />
+        <path d="M10 6h10M10 12h10M10 18h10M4 6h1M4 12h1M4 18h1" />
     </svg>
 );

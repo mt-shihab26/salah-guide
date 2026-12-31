@@ -15,8 +15,8 @@ export const DownloadIcon: TIcon = ({
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
         <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
     </svg>

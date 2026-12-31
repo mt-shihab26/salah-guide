@@ -29,7 +29,7 @@ export const QiblaDial = ({ bearing, heading, facing, children }: TProps) => {
     return (
         <div
             data-facing={facing ? "" : undefined}
-            className="relative size-[min(100cqw,100cqh,28rem)] rounded-full border bg-card shadow-sm transition-colors data-facing:border-primary data-facing:bg-primary/5"
+            className="relative size-[min(100cqw,100cqh,28rem)] border bg-card shadow-sm transition-colors data-facing:border-primary data-facing:bg-primary/5"
         >
             <div className={layer} style={{ transform: `rotate(${dial}deg)` }} aria-hidden="true">
                 <svg viewBox="0 0 100 100" className="size-full text-muted-foreground">
@@ -62,7 +62,7 @@ export const QiblaDial = ({ bearing, heading, facing, children }: TProps) => {
                             opacity="0.12"
                         />
                     </svg>
-                    <span className="absolute top-[7%] left-1/2 grid size-[15%] -translate-1/2 place-items-center rounded-full bg-primary text-primary-foreground shadow-md ring-4 ring-background">
+                    <span className="absolute top-[7%] left-1/2 grid size-[15%] -translate-1/2 place-items-center bg-primary text-primary-foreground shadow-md ring-4 ring-background">
                         <span
                             className="grid size-3/5 place-items-center transition-transform duration-200 ease-linear motion-reduce:transition-none"
                             style={{ transform: `rotate(${-arrow}deg)` }}

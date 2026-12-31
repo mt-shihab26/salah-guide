@@ -66,7 +66,7 @@ export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps
                                 type="button"
                                 aria-pressed={p.id === chosen}
                                 onClick={() => choose(p.id)}
-                                className="min-h-13 cursor-pointer rounded-2xl border bg-card px-2 text-[0.95rem] font-semibold transition-[color,background-color,scale] duration-150 last:col-span-3 hover:bg-accent active:scale-[0.97] aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:last:col-span-2"
+                                className="min-h-13 cursor-pointer border bg-card px-2 text-[0.95rem] font-semibold transition-[color,background-color,scale] duration-150 last:col-span-3 hover:bg-accent active:scale-[0.97] aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:last:col-span-2"
                             >
                                 <T t={p.name} />
                             </button>
@@ -119,7 +119,7 @@ export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps
                                     </span>
                                     <span
                                         className={cx(
-                                            "grid size-10 place-items-center rounded-full",
+                                            "grid size-10 place-items-center",
                                             isFard
                                                 ? "bg-primary text-primary-foreground"
                                                 : "bg-primary/10 text-primary",

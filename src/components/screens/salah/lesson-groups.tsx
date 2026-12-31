@@ -50,7 +50,7 @@ export const LessonGroups = island(() => {
                                     >
                                         <span
                                             className={cx(
-                                                "grid size-11 flex-none place-items-center rounded-xl font-bold tabular-nums",
+                                                "grid size-11 flex-none place-items-center font-bold tabular-nums",
                                                 complete
                                                     ? "bg-primary text-primary-foreground"
                                                     : "bg-primary/10 text-primary",

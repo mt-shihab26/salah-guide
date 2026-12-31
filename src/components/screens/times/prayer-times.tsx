@@ -97,7 +97,7 @@ export const PrayerTimes = island(() => {
                                 type="button"
                                 onClick={locate}
                                 disabled={busy}
-                                className="relative -ml-2 flex max-w-full cursor-pointer items-center gap-1.5 rounded-full px-2 text-left text-base leading-7 font-bold tracking-tight after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent disabled:opacity-60 sm:text-lg"
+                                className="relative -ml-2 flex max-w-full cursor-pointer items-center gap-1.5 px-2 text-left text-base leading-7 font-bold tracking-tight after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent disabled:opacity-60 sm:text-lg"
                             >
                                 <PinIcon size={18} className="flex-none text-primary" />
                                 <span className="truncate">
@@ -242,7 +242,7 @@ export const PrayerTimes = island(() => {
                                     key={id}
                                     data-next={isNext ? "" : undefined}
                                     data-past={isPast ? "" : undefined}
-                                    className="group/row flex flex-col items-center rounded-2xl border bg-card px-1 py-2.5 text-center data-next:border-primary data-next:bg-primary data-next:text-primary-foreground sm:py-3.5"
+                                    className="group/row flex flex-col items-center border bg-card px-1 py-2.5 text-center data-next:border-primary data-next:bg-primary data-next:text-primary-foreground sm:py-3.5"
                                 >
                                     <span className="text-sm text-muted-foreground group-data-next/row:text-primary-foreground">
                                         <T t={label} />

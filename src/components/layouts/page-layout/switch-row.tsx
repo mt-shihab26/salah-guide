@@ -34,7 +34,7 @@ export const SwitchRow = ({ label, sub, checked, disabled, describedBy, onChange
             />
             <span
                 aria-hidden="true"
-                className="relative h-7 w-12 flex-none rounded-full bg-input transition-colors peer-checked:bg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:opacity-50 after:absolute after:top-0.5 after:left-0.5 after:size-6 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5"
+                className="relative h-7 w-12 flex-none bg-input transition-colors peer-checked:bg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:opacity-50 after:absolute after:top-0.5 after:left-0.5 after:size-6 after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5"
             />
         </label>
     </li>

@@ -20,7 +20,7 @@ export const Posture = ({ posture }: TProps) => {
 
     return (
         <div
-            className={`size-22 flex-none rounded-2xl bg-primary/10 p-1.5 text-primary sm:size-24 ${hide.illustrations}`}
+            className={`size-22 flex-none bg-primary/10 p-1.5 text-primary sm:size-24 ${hide.illustrations}`}
         >
             {figures.map(({ fig, woman, show }) => {
                 const place = `translate(${fig.head.join(" ")}) rotate(${fig.tilt})`;

@@ -58,7 +58,7 @@ const RefGroup = ({ title, refs }: TGroupProps) => (
                     </span>
                 </a>
                 {r.grade && (
-                    <span className="ml-1 rounded bg-primary/10 px-1 py-px text-[0.68rem] font-semibold text-primary">
+                    <span className="ml-1 bg-primary/10 px-1 py-px text-[0.68rem] font-semibold text-primary">
                         <T t={grades[r.grade]} />
                     </span>
                 )}

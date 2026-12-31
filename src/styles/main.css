@@ -7,11 +7,11 @@
     --font-sans: "Inter Variable", "Noto Sans Bengali Variable", system-ui, sans-serif;
     --font-bn: "Noto Sans Bengali Variable", "Inter Variable", system-ui, sans-serif;
     --font-ar: "Amiri", "Noto Naskh Arabic", "Scheherazade New", serif;
-    --radius-sm: calc(var(--radius) - 4px);
-    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: 0rem;
+    --radius-md: 0rem;
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) + 4px);
-    --radius-2xl: 1.25rem;
+    --radius-xl: 0rem;
+    --radius-2xl: 0rem;
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
@@ -88,4 +88,8 @@ body[data-bar="focus"] {
 
 body[data-overlay] {
     --bar-h: calc(4.5rem + env(safe-area-inset-bottom)) !important;
+}
+
+@utility range-square {
+    @apply appearance-none bg-transparent [&::-moz-range-progress]:h-1.5 [&::-moz-range-progress]:bg-primary [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-primary [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:bg-input [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-input [&::-webkit-slider-thumb]:-mt-1.75 [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-primary;
 }

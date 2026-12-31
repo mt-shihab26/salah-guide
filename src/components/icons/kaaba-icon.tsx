@@ -10,8 +10,8 @@ export const KaabaIcon: TIcon = ({ size = 16, class: cls, className = cls, strok
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
         <path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10M4 11l8 4 8-4" />
     </svg>

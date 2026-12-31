@@ -10,9 +10,9 @@ export const BookIcon: TIcon = ({ size = 16, class: cls, className = cls, stroke
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
-        <path d="M12 7c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V5c-3 0-6 .5-8 2zM12 7v13" />
+        <path d="M12 7L8 5H4v13h4l4 2 4-2h4V5h-4zM12 7v13" />
     </svg>
 );

@@ -54,7 +54,7 @@ export const TopBar = island(({ path, heading, back }: TProps) => {
                 <a
                     href={withLang(lang, "/")}
                     aria-label={pick(t("Salah Guide, home"))}
-                    className="flex-none rounded-lg"
+                    className="flex-none"
                 >
                     <Logo size={30} />
                 </a>
@@ -93,7 +93,7 @@ export const TopBar = island(({ path, heading, back }: TProps) => {
                             setLang(other);
                         }}
                         className={cx(
-                            "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-primary no-underline hover:bg-accent",
+                            "inline-flex min-h-11 items-center px-3 text-sm font-semibold text-primary no-underline hover:bg-accent",
                             heading && "max-[24rem]:hidden",
                         )}
                     >

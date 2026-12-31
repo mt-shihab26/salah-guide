@@ -48,7 +48,7 @@ export const AppSection = island(() => {
         <>
             <p className="flex items-center gap-2 text-sm" aria-live="polite">
                 <span
-                    className={`size-2 flex-none rounded-full ${ready ? "bg-primary" : "bg-muted-foreground/40"}`}
+                    className={`size-2 flex-none ${ready ? "bg-primary" : "bg-muted-foreground/40"}`}
                     aria-hidden="true"
                 />
                 <T

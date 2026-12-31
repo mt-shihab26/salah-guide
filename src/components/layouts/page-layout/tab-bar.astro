@@ -41,7 +41,7 @@ const icons: Record<TTabId, TIcon> = {
                         aria-current={x.id === tab ? "page" : undefined}
                         class="group/tab flex flex-1 flex-col items-center justify-center gap-1 text-[0.7rem] leading-none font-medium text-muted-foreground no-underline transition-colors hover:text-foreground aria-[current]:font-semibold aria-[current]:text-primary"
                     >
-                        <span class="grid h-8 w-14 place-items-center rounded-full transition-colors group-hover/tab:bg-accent group-aria-[current]/tab:bg-primary/12">
+                        <span class="grid h-8 w-14 place-items-center transition-colors group-hover/tab:bg-accent group-aria-[current]/tab:bg-primary/12">
                             <TabIcon size={22} strokeWidth={1.9} />
                         </span>
                         <T t={x.label} />

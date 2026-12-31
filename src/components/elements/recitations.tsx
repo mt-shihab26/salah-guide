@@ -94,7 +94,7 @@ const Item = ({ rec }: TItemProps) => {
                     <CopyButton text={rec.ar} />
                 </div>
                 {rec.repeat && (
-                    <p className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-black/80">
+                    <p className="ml-auto inline-flex items-center gap-1.5 bg-gold px-3 py-1 text-xs font-semibold text-black/80">
                         <RepeatIcon size={14} />
                         <T t={tf("Recite {n} times", { n: rec.repeat })} />
                     </p>

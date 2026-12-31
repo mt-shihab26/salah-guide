@@ -10,9 +10,9 @@ export const HomeIcon: TIcon = ({ size = 16, class: cls, className = cls, stroke
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
-        <path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" />
+        <path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" />
     </svg>
 );

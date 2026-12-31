@@ -10,8 +10,8 @@ export const MenuIcon: TIcon = ({ size = 16, class: cls, className = cls, stroke
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
         <path d="M4 6h16M4 12h16M4 18h16" />
     </svg>

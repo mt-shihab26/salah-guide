@@ -40,7 +40,7 @@ const main: TLink[] = [
 ];
 
 const row =
-    "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[0.95rem] font-medium text-foreground no-underline transition-colors hover:bg-accent aria-[current]:bg-primary/12 aria-[current]:font-semibold aria-[current]:text-primary";
+    "flex min-h-11 w-full items-center gap-3  px-3 py-2 text-left text-[0.95rem] font-medium text-foreground no-underline transition-colors hover:bg-accent aria-[current]:bg-primary/12 aria-[current]:font-semibold aria-[current]:text-primary";
 
 const rows = "m-0 grid list-none gap-0.5 p-0";
 

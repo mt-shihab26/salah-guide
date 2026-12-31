@@ -14,7 +14,7 @@ type TProps = {
 
 export const Peek = island(({ title, flush = false, children }: TProps) => (
     <details className={`group/peek ${card}`}>
-        <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 text-[0.95rem] font-medium hover:bg-accent [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[0.95rem] font-medium hover:bg-accent [&::-webkit-details-marker]:hidden">
             <T t={title} />
             <ChevronDownIcon
                 size={18}

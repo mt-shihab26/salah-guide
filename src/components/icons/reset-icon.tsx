@@ -10,9 +10,9 @@ export const ResetIcon: TIcon = ({ size = 16, class: cls, className = cls, strok
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
-        <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" />
+        <path d="M4 4v5h5M5 9l4-4h11v15H4v-6" />
     </svg>
 );

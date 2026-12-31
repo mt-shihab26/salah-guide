@@ -140,7 +140,7 @@ export const Review = island(() => {
                     {session && !current && (
                         <section className="py-10 text-center">
                             <span
-                                className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground"
+                                className="mx-auto grid size-16 place-items-center bg-primary text-primary-foreground"
                                 aria-hidden="true"
                             >
                                 <CheckIcon size={34} strokeWidth={2.5} />

@@ -10,8 +10,8 @@ export const ShareIcon: TIcon = ({ size = 16, class: cls, className = cls, strok
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
         <path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" />
     </svg>

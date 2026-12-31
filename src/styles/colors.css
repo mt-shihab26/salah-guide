@@ -1,5 +1,5 @@
 :root {
-    --radius: 0.75rem;
+    --radius: 0rem;
     --background: oklch(0.977 0.005 165);
     --foreground: oklch(0.2 0.015 170);
     --card: oklch(1 0 0);

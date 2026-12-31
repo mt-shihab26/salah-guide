@@ -19,11 +19,9 @@ const lang = langOf(Astro.url);
     image="home"
     tab="home"
 >
-    <div class="grid gap-4 lg:grid-cols-2">
+    <div class="grid gap-4">
         <ContinueCard client:load lang={lang} />
-        <div class="grid content-between gap-4">
-            <Today client:load lang={lang} />
-            <Shortcuts />
-        </div>
+        <Today client:load lang={lang} />
+        <Shortcuts />
     </div>
 </PageLayout>

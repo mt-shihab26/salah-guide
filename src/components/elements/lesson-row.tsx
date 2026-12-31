@@ -20,7 +20,7 @@ export const LessonRow = ({ lesson }: TProps) => {
             <a href={withLang(lang, lesson.href)} className={listRow}>
                 <span
                     data-done={done ? "" : undefined}
-                    className="grid size-8 flex-none place-items-center rounded-full bg-muted text-xs font-semibold text-muted-foreground tabular-nums data-done:bg-primary data-done:text-primary-foreground"
+                    className="grid size-8 flex-none place-items-center bg-muted text-xs font-semibold text-muted-foreground tabular-nums data-done:bg-primary data-done:text-primary-foreground"
                 >
                     {done && <CheckIcon size={16} strokeWidth={3} />}
                     {!done && lesson.num && <T t={num(lesson.num)} />}

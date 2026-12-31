@@ -10,10 +10,9 @@ export const EyeIcon: TIcon = ({ size = 16, class: cls, className = cls, strokeW
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-        <circle cx="12" cy="12" r="3" />
+        <path d="M2 12l6-6h8l6 6-6 6H8zM10 10h4v4h-4z" />
     </svg>
 );

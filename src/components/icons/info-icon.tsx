@@ -10,10 +10,9 @@ export const InfoIcon: TIcon = ({ size = 16, class: cls, className = cls, stroke
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 11v5M12 8v.01" />
+        <path d="M4 4h16v16H4zM12 12v4M12 8v.01" />
     </svg>
 );

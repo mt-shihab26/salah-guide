@@ -24,7 +24,7 @@ import { RepeatIcon } from "@/components/icons/repeat-icon";
 import { T } from "@/components/elements/t";
 
 const option =
-    "inline-flex min-h-10 min-w-12 cursor-pointer items-center justify-center gap-1 rounded-full border border-input px-2 text-xs font-semibold tabular-nums hover:bg-accent data-on:border-primary data-on:bg-primary/10 data-on:text-primary";
+    "inline-flex min-h-10 min-w-12 cursor-pointer items-center justify-center gap-1  border border-input px-2 text-xs font-semibold tabular-nums hover:bg-accent data-on:border-primary data-on:bg-primary/10 data-on:text-primary";
 const move = `${iconBtn} disabled:pointer-events-none disabled:opacity-40`;
 
 const PlayedLine = () => (
@@ -77,7 +77,7 @@ export const Player = island(() => {
             aria-label={pick(t("Audio player"))}
             className="pointer-events-none fixed inset-x-0 bottom-(--bar-h) z-70 px-2 pb-2 print:hidden"
         >
-            <div className="pointer-events-auto mx-auto max-w-2xl overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-xl lg:max-w-3xl">
+            <div className="pointer-events-auto mx-auto max-w-2xl overflow-hidden border bg-popover text-popover-foreground shadow-xl lg:max-w-3xl">
                 <PlayedLine />
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 sm:flex-nowrap sm:px-5">
                     <div className="flex min-w-0 flex-1 items-center justify-between gap-3 max-sm:basis-full sm:order-2">

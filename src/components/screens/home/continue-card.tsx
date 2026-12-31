@@ -14,7 +14,7 @@ export const ContinueCard = island(() => {
 
     return (
         <section
-            className="flex h-full flex-col rounded-3xl bg-[oklch(0.37_0.075_168)] p-5 text-white sm:p-6 dark:bg-[oklch(0.31_0.06_170)]"
+            className="flex h-full flex-col bg-[oklch(0.37_0.075_168)] p-5 text-white sm:p-6 dark:bg-[oklch(0.31_0.06_170)]"
             aria-labelledby="home-title"
         >
             <p lang="ar" dir="rtl" className="font-ar text-3xl leading-relaxed text-gold">
@@ -41,13 +41,10 @@ export const ContinueCard = island(() => {
                         <T t={tf("{n} of {total} memorized", { n: done, total })} />
                     </span>
                 </div>
-                <div
-                    className="mt-2 h-2 overflow-hidden rounded-full bg-white/20"
-                    aria-hidden="true"
-                >
+                <div className="mt-2 h-2 overflow-hidden bg-white/20" aria-hidden="true">
                     <span
                         style={{ "--p": done / total } as CSSProperties}
-                        className="block h-full w-[calc(var(--p)*100%)] rounded-full bg-gold transition-[width] duration-300"
+                        className="block h-full w-[calc(var(--p)*100%)] bg-gold transition-[width] duration-300"
                     />
                 </div>
                 <a

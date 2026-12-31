@@ -10,8 +10,8 @@ export const CopyIcon: TIcon = ({ size = 16, class: cls, className = cls, stroke
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
         <path d="M9 9h10v11H9zM5 15V4h10" />
     </svg>

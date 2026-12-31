@@ -71,7 +71,7 @@ const sizes = [
 ] as const;
 
 const choice =
-    "min-h-11 cursor-pointer rounded-xl border border-input bg-card px-3 text-sm font-medium transition-colors hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary/12 aria-pressed:text-primary";
+    "min-h-11 cursor-pointer  border border-input bg-card px-3 text-sm font-medium transition-colors hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary/12 aria-pressed:text-primary";
 
 const Group = ({ title, children }: TGroupProps) => (
     <fieldset className="m-0 min-w-0 border-0 p-0">
@@ -124,7 +124,7 @@ export const Settings = island(() => {
             </form>
             <div className="scrollbar-slim min-h-0 flex-1 overflow-y-auto overscroll-contain">
                 <div className="grid gap-6 px-5 pt-1 pb-6">
-                    <ul className="m-0 list-none overflow-hidden rounded-2xl border p-0">
+                    <ul className="m-0 list-none overflow-hidden border p-0">
                         <SwitchRow
                             label={t("Practice mode")}
                             sub={t("Hides the text until you tap it")}

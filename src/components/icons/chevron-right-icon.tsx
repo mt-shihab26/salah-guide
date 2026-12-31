@@ -15,8 +15,8 @@ export const ChevronRightIcon: TIcon = ({
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
         <path d="M9 6l6 6-6 6" />
     </svg>

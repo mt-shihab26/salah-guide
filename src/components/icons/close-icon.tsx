@@ -10,8 +10,8 @@ export const CloseIcon: TIcon = ({ size = 16, class: cls, className = cls, strok
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
         <path d="M6 6l12 12M18 6L6 18" />
     </svg>

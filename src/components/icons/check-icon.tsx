@@ -10,8 +10,8 @@ export const CheckIcon: TIcon = ({ size = 16, class: cls, className = cls, strok
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
         <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>

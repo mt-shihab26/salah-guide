@@ -10,9 +10,9 @@ export const DropletIcon: TIcon = ({ size = 16, class: cls, className = cls, str
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
     >
-        <path d="M12 3s6.5 6.6 6.5 11a6.5 6.5 0 0 1-13 0C5.500 9.600 12 3 12 3z" />
+        <path d="M12 3l6 8v6l-3 3H9l-3-3v-6z" />
     </svg>
 );

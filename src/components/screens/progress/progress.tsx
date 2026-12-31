@@ -35,10 +35,10 @@ type TBarProps = {
 };
 
 const Bar = ({ value }: TBarProps) => (
-    <span className="block h-2 overflow-hidden rounded-full bg-primary/15" aria-hidden="true">
+    <span className="block h-2 overflow-hidden bg-primary/15" aria-hidden="true">
         <span
             style={{ "--p": value } as CSSProperties}
-            className="block h-full w-[calc(var(--p)*100%)] rounded-full bg-primary transition-[width] duration-300"
+            className="block h-full w-[calc(var(--p)*100%)] bg-primary transition-[width] duration-300"
         />
     </span>
 );

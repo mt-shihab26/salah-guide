@@ -33,7 +33,7 @@ export const PlayButton = ({ audio, ar }: TProps) => {
             data-audio={`/audio/${audio}.mp3`}
             data-ar={ar}
             data-playing={playing ? "" : undefined}
-            className={`relative ${tipStart} grid size-11 cursor-pointer place-items-center rounded-full text-primary transition-colors hover:bg-accent hover:text-primary data-playing:text-primary print:hidden`}
+            className={`relative ${tipStart} grid size-11 cursor-pointer place-items-center text-primary transition-colors hover:bg-accent hover:text-primary data-playing:text-primary print:hidden`}
 
             {...tipProps}
         >

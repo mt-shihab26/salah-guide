@@ -24,7 +24,7 @@ export const CopyButton = ({ text }: TProps) => {
         <button
             type="button"
             onClick={copy}
-            className={`relative ${tipStart} grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-copied:text-primary print:hidden`}
+            className={`relative ${tipStart} grid size-11 cursor-pointer place-items-center text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-copied:text-primary print:hidden`}
 
             {...tipProps}
         >

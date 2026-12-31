@@ -31,7 +31,7 @@ export const SizeRange = ({ id, label, min, max, step, value, onChange }: TProps
             step={step}
             value={value}
             onChange={(e) => onChange(Number(e.currentTarget.value))}
-            className="h-9 w-full cursor-pointer accent-primary"
+            className="range-square h-9 w-full cursor-pointer"
         />
     </label>
 );

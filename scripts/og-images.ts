@@ -1,11 +1,7 @@
 import type { TKey } from "@/i18n/en";
-
 import { mkdirSync, writeFileSync } from "fs";
-
 import { tmpdir } from "os";
-
 import { join } from "path";
-
 import { bn } from "@/i18n/bn";
 
 const pages: { id: string; title: TKey; sub: TKey }[] = [
@@ -41,9 +37,7 @@ const svg = (title: string, sub: string, brand: string, font: string) => `
   <rect width="1200" height="630" fill="url(#grid)"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
   <g transform="translate(80 80)">
-    <rect width="72" height="72" fill="#009966"/>
-    <path d="M21.4 57.4V34.9C21.4 25.9 28.1 19.7 36 12.4C43.9 19.7 50.6 25.9 50.6 34.9V57.4Z" fill="none" stroke="#ecfdf5" stroke-width="3.4" stroke-linejoin="round"/>
-    <path d="M38.8 30.4a7.3 7.3 0 1 0 0 14.6a9 9 0 0 1 0-14.6Z" fill="#ecfdf5"/>
+    <g transform="scale(1.125)"><path d="M0 0h64v64H0z" fill="#00734f"/><path d="M32 10l19 10.5L32 31 13 20.5zM11.5 23.5l19 10.5v20l-19-10.5zM52.5 23.5L33.5 34v20l19-10.5z" fill="#fff"/><path d="M11.5 29l19 10.5v5l-19-10.5zM52.5 29l-19 10.5v5l19-10.5z" fill="#f5b820"/></g>
     <text x="96" y="48" font-family="${font}" font-size="34" font-weight="600" fill="#ffffff" fill-opacity="0.9">${esc(brand)}</text>
   </g>
   <rect x="80" y="300" width="96" height="6" fill="#f5c542"/>

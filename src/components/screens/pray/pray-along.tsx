@@ -207,13 +207,10 @@ export const PrayAlong = island(() => {
                             <SlidersIcon size={20} />
                         </SettingsButton>
                     </div>
-                    <div
-                        className="h-1.5 overflow-hidden rounded-full bg-primary/15"
-                        aria-hidden="true"
-                    >
+                    <div className="h-1.5 overflow-hidden bg-primary/15" aria-hidden="true">
                         <span
                             style={{ "--p": progress } as CSSProperties}
-                            className="block h-full w-[calc(var(--p,0)*100%)] rounded-full bg-primary transition-[width] duration-300"
+                            className="block h-full w-[calc(var(--p,0)*100%)] bg-primary transition-[width] duration-300"
                         />
                     </div>
                 </div>
@@ -268,7 +265,7 @@ export const PrayAlong = island(() => {
             {view === "done" && (
                 <section className="py-12 text-center">
                     <span
-                        className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground"
+                        className="mx-auto grid size-16 place-items-center bg-primary text-primary-foreground"
                         aria-hidden="true"
                     >
                         <CheckIcon size={34} strokeWidth={2.5} />

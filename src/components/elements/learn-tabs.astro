@@ -16,12 +16,12 @@ const items = [
 ];
 ---
 
-<nav aria-label={t("Learn")[lang]} class="mb-5 grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
+<nav aria-label={t("Learn")[lang]} class="mb-5 grid grid-cols-2 gap-1 bg-muted p-1">
     {items.map((x) => (
         <a
             href={withLang(lang, x.href)}
             aria-current={x.id === current ? "page" : undefined}
-            class="grid min-h-10 place-items-center rounded-full text-sm font-semibold text-muted-foreground no-underline aria-[current]:bg-card aria-[current]:text-foreground aria-[current]:shadow-sm"
+            class="grid min-h-10 place-items-center text-sm font-semibold text-muted-foreground no-underline aria-[current]:bg-card aria-[current]:text-foreground aria-[current]:shadow-sm"
         >
             <T t={x.label} />
         </a>
