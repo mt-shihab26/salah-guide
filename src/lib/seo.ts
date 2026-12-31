@@ -1,7 +1,5 @@
 import type { TL, TLang } from "@/lib/i18n";
-
 import type { TStep } from "@/types/salah";
-
 import { t, withLang } from "@/lib/i18n";
 
 export const langPaths = () => [undefined, "en", "bn"].map((lang) => ({ params: { lang } }));

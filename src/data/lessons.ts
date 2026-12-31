@@ -1,13 +1,8 @@
 import type { TL } from "@/lib/i18n";
-
 import type { TSectionId } from "@/types/salah";
-
 import { checkIdFor } from "@/data/checklist";
-
 import { sections, steps } from "@/data/steps";
-
 import { surahs } from "@/data/surahs";
-
 import { t } from "@/lib/i18n";
 
 export type TGuideId = "ready" | "wudu" | "rakats" | "imam" | "women" | "sahw";

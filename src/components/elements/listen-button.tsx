@@ -1,19 +1,11 @@
 import { useRef } from "react";
-
 import { playCard, playerStore } from "@/lib/audio";
-
 import { t } from "@/lib/i18n";
-
 import { usePick } from "@/lib/island";
-
 import { useStore } from "@/lib/store";
-
 import { btn, hide } from "@/lib/ui";
-
 import { PauseIcon } from "@/components/icons/pause-icon";
-
 import { VolumeIcon } from "@/components/icons/volume-icon";
-
 import { T } from "@/components/elements/t";
 
 export const ListenButton = () => {

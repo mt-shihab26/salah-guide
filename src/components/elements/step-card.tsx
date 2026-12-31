@@ -1,43 +1,23 @@
 import type { TCardView } from "@/lib/cards";
-
 import { bismillah } from "@/data/recitations";
-
 import { stepRefs } from "@/data/refs";
-
 import { steps } from "@/data/steps";
-
 import { FollowerContext } from "@/lib/cards";
-
 import { cx } from "@/lib/cx";
-
 import { t, tf, withLang } from "@/lib/i18n";
-
 import { island, useLang } from "@/lib/island";
-
 import { sideBySide, hide, list, listRow } from "@/lib/ui";
-
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
-
 import { FardBadge } from "@/components/elements/fard-badge";
-
 import { GenderNotes } from "@/components/elements/gender-notes";
-
 import { ListenButton } from "@/components/elements/listen-button";
-
 import { Peek } from "@/components/elements/peek";
-
 import { Posture } from "@/components/elements/posture";
-
 import { Recitations } from "@/components/elements/recitations";
-
 import { RukuTable } from "@/components/elements/ruku-table";
-
 import { ShareButton } from "@/components/elements/share-button";
-
 import { Sources } from "@/components/elements/sources";
-
 import { StepNote } from "@/components/elements/step-note";
-
 import { T } from "@/components/elements/t";
 
 type TProps = Partial<TCardView> & {

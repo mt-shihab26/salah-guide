@@ -1,7 +1,5 @@
 import type { ComponentType } from "react";
-
 import type { TLang, TText } from "@/lib/i18n";
-
 import { createContext, useContext } from "react";
 
 const LangContext = createContext<TLang>("en");

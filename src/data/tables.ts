@@ -1,7 +1,5 @@
 import { t } from "@/lib/i18n";
-
 import { rakatRefs } from "@/data/refs";
-
 import { jalsaDua, qawmaRecs, rukuTasbih, sujoodTasbih } from "@/data/recitations";
 
 export const rukuSujoodTable = [

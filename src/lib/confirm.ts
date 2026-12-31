@@ -1,5 +1,4 @@
 import type { TL } from "@/lib/i18n";
-
 import { createStore } from "@/lib/store";
 
 type TRequest = { title: TL; action: TL; resolve: (ok: boolean) => void };

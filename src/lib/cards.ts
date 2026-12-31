@@ -1,5 +1,4 @@
 import { createContext } from "react";
-
 import { checklist } from "@/data/checklist";
 
 export type TCardMode = "page" | "overlay" | "pray";

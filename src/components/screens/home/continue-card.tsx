@@ -1,17 +1,10 @@
 import type { CSSProperties } from "react";
-
 import { salahLessons } from "@/data/lessons";
-
 import { t, tf, withLang } from "@/lib/i18n";
-
 import { island, useLang } from "@/lib/island";
-
 import { useNextLesson } from "@/lib/next-lesson";
-
 import { btn } from "@/lib/ui";
-
 import { ArrowRightIcon } from "@/components/icons/arrow-right-icon";
-
 import { T } from "@/components/elements/t";
 
 export const ContinueCard = island(() => {

@@ -1,5 +1,4 @@
 import type { TL, TText } from "@/lib/i18n";
-
 import { t, tf } from "@/lib/i18n";
 
 export const owner = "Shihab Mahamud";

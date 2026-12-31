@@ -1,5 +1,4 @@
 import type { TLang } from "@/lib/i18n";
-
 import { enPath, withLang } from "@/lib/i18n";
 
 const KEY = "salah:lang";

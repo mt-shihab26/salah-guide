@@ -1,5 +1,4 @@
 import type { TL } from "@/lib/i18n";
-
 import { createSavedStore } from "@/lib/store";
 
 export type TPlaceFix = { lat: number; lng: number; acc?: number; name?: TL | null };

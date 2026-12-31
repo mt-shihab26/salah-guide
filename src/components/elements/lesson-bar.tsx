@@ -1,27 +1,15 @@
 import type { MouseEvent } from "react";
-
 import { useEffect, useEffectEvent } from "react";
-
 import { lessonsNear } from "@/data/lessons";
-
 import { hasModifier, isTyping } from "@/lib/hotkeys";
-
 import { t, withLang } from "@/lib/i18n";
-
 import { island, useLang, usePick } from "@/lib/island";
-
 import { keepAwake } from "@/lib/overlay";
-
 import { actionBar, actionRow, btnOutline, btnPrimary } from "@/lib/ui";
-
 import { useSwipe } from "@/lib/use-swipe";
-
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
-
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
-
 import { CheckBox } from "@/components/elements/check-box";
-
 import { T } from "@/components/elements/t";
 
 type TProps = {

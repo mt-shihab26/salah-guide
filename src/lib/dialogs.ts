@@ -1,5 +1,4 @@
 import type { MouseEvent } from "react";
-
 import { createStore } from "@/lib/store";
 
 export const settingsOpenStore = createStore<{ opener: HTMLElement } | null>(null);

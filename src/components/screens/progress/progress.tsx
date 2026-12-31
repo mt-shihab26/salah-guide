@@ -1,29 +1,16 @@
 import type { CSSProperties } from "react";
-
 import { salahGroups, surahLessons } from "@/data/lessons";
-
 import { checkIds } from "@/lib/cards";
-
 import { askConfirm } from "@/lib/confirm";
-
 import { reviewOpenStore } from "@/lib/dialogs";
-
 import { num, t, tf, withLang } from "@/lib/i18n";
-
 import { island, useLang } from "@/lib/island";
-
 import { memorizedStore, resetMemorized } from "@/lib/memorized";
-
 import { useDueIds } from "@/lib/review";
-
 import { useStore } from "@/lib/store";
-
 import { btnOutline, btnPrimary, card, list, listRow } from "@/lib/ui";
-
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
-
 import { ResetIcon } from "@/components/icons/reset-icon";
-
 import { T } from "@/components/elements/t";
 
 const parts = [

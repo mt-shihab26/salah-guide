@@ -1,5 +1,4 @@
 import { t } from "@/lib/i18n";
-
 import { T } from "@/components/elements/t";
 
 export const NotVerified = () => (

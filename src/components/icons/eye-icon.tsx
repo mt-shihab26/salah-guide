@@ -1,11 +1,6 @@
-import type { TIconProps } from "@/types/icon";
+import type { TIcon } from "@/types/utils";
 
-export const EyeIcon = ({
-    size = 16,
-    class: cls,
-    className = cls,
-    strokeWidth = 2,
-}: TIconProps) => (
+export const EyeIcon: TIcon = ({ size = 16, class: cls, className = cls, strokeWidth = 2 }) => (
     <svg
         aria-hidden="true"
         viewBox="0 0 24 24"

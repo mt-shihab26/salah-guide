@@ -1,19 +1,11 @@
 import type { ReactNode } from "react";
-
 import type { TL } from "@/lib/i18n";
-
 import { useEffect, useRef } from "react";
-
 import { layers } from "@/data/layers";
-
 import { closeOnBackdrop, settingsOpenStore } from "@/lib/dialogs";
-
 import { t } from "@/lib/i18n";
-
 import { island, useLang, usePick } from "@/lib/island";
-
 import { setLang } from "@/lib/lang";
-
 import {
     LAYER_KEYS,
     layersOf,
@@ -24,23 +16,14 @@ import {
     setTheme,
     updateSettings,
 } from "@/lib/settings";
-
 import { practiceStore, togglePractice } from "@/lib/practice";
-
 import { useStore } from "@/lib/store";
-
 import { btnOutline, drawerRight, groupTitle, iconBtn } from "@/lib/ui";
-
 import { CloseIcon } from "@/components/icons/close-icon";
-
 import { T } from "@/components/elements/t";
-
 import { Peek } from "@/components/elements/peek";
-
 import { Segmented } from "@/components/elements/segmented";
-
 import { SizeRange } from "@/components/layouts/page-layout/size-range";
-
 import { SwitchRow } from "@/components/layouts/page-layout/switch-row";
 
 type TGroupProps = {

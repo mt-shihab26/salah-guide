@@ -1,17 +1,10 @@
 import { useEffect, useRef } from "react";
-
 import { answerConfirm, confirmStore } from "@/lib/confirm";
-
 import { closeOnBackdrop } from "@/lib/dialogs";
-
 import { t } from "@/lib/i18n";
-
 import { island } from "@/lib/island";
-
 import { useStore } from "@/lib/store";
-
 import { btnOutline, btnPrimary, sheet } from "@/lib/ui";
-
 import { T } from "@/components/elements/t";
 
 export const ConfirmDialog = island(() => {

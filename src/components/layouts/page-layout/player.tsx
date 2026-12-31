@@ -1,7 +1,5 @@
 import type { CSSProperties } from "react";
-
 import { useEffect, useRef } from "react";
-
 import {
     audioPrefsStore,
     nextAudio,
@@ -13,27 +11,16 @@ import {
     stopAudio,
     toggleAudio,
 } from "@/lib/audio";
-
 import { t, tf } from "@/lib/i18n";
-
 import { island, usePick } from "@/lib/island";
-
 import { useStore } from "@/lib/store";
-
 import { btnPrimary, iconBtn } from "@/lib/ui";
-
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
-
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
-
 import { CloseIcon } from "@/components/icons/close-icon";
-
 import { PauseIcon } from "@/components/icons/pause-icon";
-
 import { PlayIcon } from "@/components/icons/play-icon";
-
 import { RepeatIcon } from "@/components/icons/repeat-icon";
-
 import { T } from "@/components/elements/t";
 
 const option =

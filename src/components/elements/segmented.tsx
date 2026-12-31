@@ -1,5 +1,4 @@
 import type { TText } from "@/lib/i18n";
-
 import { T } from "@/components/elements/t";
 
 type TProps<V extends string> = {

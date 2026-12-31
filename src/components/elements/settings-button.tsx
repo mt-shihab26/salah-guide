@@ -1,19 +1,11 @@
 import type { ReactNode } from "react";
-
 import type { TL } from "@/lib/i18n";
-
 import { openSettings } from "@/lib/dialogs";
-
 import { t } from "@/lib/i18n";
-
 import { island, usePick } from "@/lib/island";
-
-import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
-
-import { SlidersIcon } from "@/components/icons/sliders-icon";
-
 import { rowIcon } from "@/lib/ui";
-
+import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
+import { SlidersIcon } from "@/components/icons/sliders-icon";
 import { T } from "@/components/elements/t";
 
 type TProps = {

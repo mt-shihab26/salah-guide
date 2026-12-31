@@ -1,13 +1,8 @@
 import type { TRef, TRefNote } from "@/types/salah";
-
 import { t } from "@/lib/i18n";
-
 import { NotVerified } from "@/components/elements/not-verified";
-
 import { Peek } from "@/components/elements/peek";
-
 import { RefLinks } from "@/components/elements/ref-links";
-
 import { T } from "@/components/elements/t";
 
 type TProps = {

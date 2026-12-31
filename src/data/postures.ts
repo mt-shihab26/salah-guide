@@ -1,7 +1,5 @@
 import type { TGenderNote } from "@/types/salah";
-
 import { postureRefs } from "@/data/refs";
-
 import { t } from "@/lib/i18n";
 
 export const postures = {

@@ -1,9 +1,6 @@
 import { useContext, useEffect, useState } from "react";
-
 import { PracticeContext } from "@/lib/cards";
-
 import { practiceStore } from "@/lib/practice";
-
 import { useStore } from "@/lib/store";
 
 export const useReveal = () => {

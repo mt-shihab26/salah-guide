@@ -1,28 +1,16 @@
 ---
 import { groupOf, salahLessons } from "@/data/lessons";
-
 import { langOf, pageTitle, t } from "@/lib/i18n";
-
 import { breadcrumb, langPaths } from "@/lib/seo";
-
 import { PageLayout } from "@/components/layouts/page-layout";
-
 import BeReady from "@/components/screens/salah/be-ready.astro";
-
 import RakatChart from "@/components/screens/salah/rakat-chart.astro";
-
 import SajdahSahw from "@/components/screens/salah/sajdah-sahw.astro";
-
 import WithImam from "@/components/screens/salah/with-imam.astro";
-
 import WomenPosture from "@/components/screens/salah/women-posture.astro";
-
 import Wudu from "@/components/screens/salah/wudu.astro";
-
 import { LessonBar } from "@/components/elements/lesson-bar";
-
 import { StepCard } from "@/components/elements/step-card";
-
 import T from "@/components/elements/t.astro";
 
 export const getStaticPaths = () =>

@@ -1,7 +1,5 @@
 import type { TouchEvent as TReactTouch } from "react";
-
 import { useRef } from "react";
-
 import { inScrollX } from "@/lib/overlay";
 
 type TTouch = TouchEvent | TReactTouch<HTMLElement>;

@@ -1,9 +1,6 @@
 import type { TL } from "@/lib/i18n";
-
 import { t } from "@/lib/i18n";
-
 import { island } from "@/lib/island";
-
 import { T } from "@/components/elements/t";
 
 type TProps = {

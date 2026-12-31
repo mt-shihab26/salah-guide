@@ -1,5 +1,4 @@
 import type { TRecitation } from "@/types/salah";
-
 import { t } from "@/lib/i18n";
 
 export const bismillah: TRecitation = {

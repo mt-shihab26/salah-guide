@@ -1,11 +1,11 @@
-import type { TIconProps } from "@/types/icon";
+import type { TIcon } from "@/types/utils";
 
-export const ArrowRightIcon = ({
+export const ArrowRightIcon: TIcon = ({
     size = 16,
     class: cls,
     className = cls,
     strokeWidth = 2,
-}: TIconProps) => (
+}) => (
     <svg
         aria-hidden="true"
         viewBox="0 0 24 24"

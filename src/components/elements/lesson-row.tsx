@@ -1,19 +1,11 @@
 import type { TLesson } from "@/data/lessons";
-
 import { num, t, withLang } from "@/lib/i18n";
-
 import { useLang } from "@/lib/island";
-
 import { useMemorized } from "@/lib/memorized";
-
 import { listRow } from "@/lib/ui";
-
 import { CheckIcon } from "@/components/icons/check-icon";
-
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
-
 import { InfoIcon } from "@/components/icons/info-icon";
-
 import { T } from "@/components/elements/t";
 
 type TProps = {

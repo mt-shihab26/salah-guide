@@ -1,9 +1,6 @@
 import type { TL } from "@/lib/i18n";
-
 import type { TPrayerTimes } from "@/lib/prayer-times";
-
 import { t, tf } from "@/lib/i18n";
-
 import { prayerTimes } from "@/lib/prayer-times";
 
 export type TTimeId = keyof TPrayerTimes;

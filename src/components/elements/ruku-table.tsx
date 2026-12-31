@@ -1,21 +1,12 @@
 import { useContext } from "react";
-
 import { rukuSujoodTable } from "@/data/tables";
-
 import { FollowerContext } from "@/lib/cards";
-
 import { num, t } from "@/lib/i18n";
-
 import { usePick } from "@/lib/island";
-
 import { hide, practice } from "@/lib/ui";
-
 import { useReveal } from "@/lib/use-reveal";
-
 import { FardBadge } from "@/components/elements/fard-badge";
-
 import { RevealButton } from "@/components/elements/reveal-button";
-
 import { T } from "@/components/elements/t";
 
 export const RukuTable = () => {

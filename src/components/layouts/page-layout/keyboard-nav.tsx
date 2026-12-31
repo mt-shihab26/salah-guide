@@ -1,7 +1,5 @@
 import { useEffect } from "react";
-
 import { hasModifier, isTyping } from "@/lib/hotkeys";
-
 import { togglePractice } from "@/lib/practice";
 
 export const KeyboardNav = () => {

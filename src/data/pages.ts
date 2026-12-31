@@ -1,7 +1,5 @@
 import { legalPages } from "@/data/legal";
-
 import { salahLessons, surahLessons } from "@/data/lessons";
-
 import { t } from "@/lib/i18n";
 
 export const tabs = [

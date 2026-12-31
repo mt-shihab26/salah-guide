@@ -1,7 +1,5 @@
 import type { TLesson } from "@/data/lessons";
-
 import { memorizedStore } from "@/lib/memorized";
-
 import { useStore } from "@/lib/store";
 
 export const useNextLesson = (lessons: TLesson[]) => {

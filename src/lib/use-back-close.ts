@@ -1,5 +1,4 @@
 import { useEffect, useEffectEvent } from "react";
-
 import { isBrowser } from "@/lib/store";
 
 type TEntry = { close: () => void };

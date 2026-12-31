@@ -1,7 +1,5 @@
 import type { TL } from "@/lib/i18n";
-
 import { useEffect, useRef, useState } from "react";
-
 import { t } from "@/lib/i18n";
 
 type TOrientation = DeviceOrientationEvent & { webkitCompassHeading?: number };

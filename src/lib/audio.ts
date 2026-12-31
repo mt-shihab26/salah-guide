@@ -1,7 +1,5 @@
 import { t } from "@/lib/i18n";
-
 import { lang } from "@/lib/lang";
-
 import { createSavedStore, createStore, isBrowser } from "@/lib/store";
 
 type TPrefs = { rate: number; repeat: number };

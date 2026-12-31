@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-
 import { createSavedStore, createStore, isBrowser, useStore } from "@/lib/store";
 
 const INTERVALS = [1, 3, 7, 14, 30, 60];

@@ -1,29 +1,16 @@
 import type { ReactNode } from "react";
-
 import type { TL } from "@/lib/i18n";
-
 import type { TRecitation } from "@/types/salah";
-
 import { useContext } from "react";
-
 import { FollowerContext } from "@/lib/cards";
-
 import { cx } from "@/lib/cx";
-
 import { t, tf } from "@/lib/i18n";
-
 import { card, hide, practice } from "@/lib/ui";
-
 import { useReveal } from "@/lib/use-reveal";
-
 import { RepeatIcon } from "@/components/icons/repeat-icon";
-
 import { CopyButton } from "@/components/elements/copy-button";
-
 import { PlayButton } from "@/components/elements/play-button";
-
 import { RevealButton } from "@/components/elements/reveal-button";
-
 import { T } from "@/components/elements/t";
 
 type TProps = {

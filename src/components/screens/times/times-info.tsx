@@ -1,19 +1,11 @@
 import type { RefObject } from "react";
-
 import type { TPlaceFix } from "@/lib/location";
-
 import { closeOnBackdrop } from "@/lib/dialogs";
-
 import { num, t, tf } from "@/lib/i18n";
-
 import { usePick } from "@/lib/island";
-
 import { iconBtn, sheet } from "@/lib/ui";
-
 import { setParams } from "@/lib/url";
-
 import { CloseIcon } from "@/components/icons/close-icon";
-
 import { T } from "@/components/elements/t";
 
 type TProps = {

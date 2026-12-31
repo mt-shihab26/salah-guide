@@ -1,27 +1,15 @@
 import { useEffect, useState } from "react";
-
 import { salahGroups } from "@/data/lessons";
-
 import { cx } from "@/lib/cx";
-
 import { num, t, tf } from "@/lib/i18n";
-
 import { island } from "@/lib/island";
-
 import { memorizedStore } from "@/lib/memorized";
-
 import { useStore } from "@/lib/store";
-
 import { card } from "@/lib/ui";
-
 import { getParam, setParams } from "@/lib/url";
-
 import { CheckIcon } from "@/components/icons/check-icon";
-
 import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
-
 import { LessonRow } from "@/components/elements/lesson-row";
-
 import { T } from "@/components/elements/t";
 
 const half = Math.ceil(salahGroups.length / 2);

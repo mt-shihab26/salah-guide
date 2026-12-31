@@ -1,25 +1,14 @@
 import { useEffect, useState } from "react";
-
 import { prayers } from "@/data/prayers";
-
 import { cx } from "@/lib/cx";
-
 import { dayTimes } from "@/lib/day-times";
-
 import { t, withLang } from "@/lib/i18n";
-
 import { useLang } from "@/lib/island";
-
 import { locationStore } from "@/lib/location";
-
 import { groupTitle, list, listRow } from "@/lib/ui";
-
 import { getParam, setParams } from "@/lib/url";
-
 import { PlayIcon } from "@/components/icons/play-icon";
-
 import { Segmented } from "@/components/elements/segmented";
-
 import { T } from "@/components/elements/t";
 
 type TProps = {

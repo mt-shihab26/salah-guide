@@ -1,13 +1,8 @@
 import type { TGenderNote } from "@/types/salah";
-
 import { t } from "@/lib/i18n";
-
 import { settingsStore } from "@/lib/settings";
-
 import { useStore } from "@/lib/store";
-
 import { Peek } from "@/components/elements/peek";
-
 import { StepNote } from "@/components/elements/step-note";
 
 type TProps = {

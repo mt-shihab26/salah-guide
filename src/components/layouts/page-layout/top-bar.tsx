@@ -1,31 +1,17 @@
 import type { MouseEvent } from "react";
-
 import type { TL } from "@/lib/i18n";
-
 import { cx } from "@/lib/cx";
-
 import { contentsOpenStore } from "@/lib/dialogs";
-
 import { goBack } from "@/lib/go-back";
-
 import { t, withLang } from "@/lib/i18n";
-
 import { island, useLang, usePick } from "@/lib/island";
-
 import { setLang } from "@/lib/lang";
-
 import { iconBtn, pageWidth } from "@/lib/ui";
-
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
-
 import { MenuIcon } from "@/components/icons/menu-icon";
-
 import { SlidersIcon } from "@/components/icons/sliders-icon";
-
 import { Logo } from "@/components/elements/logo";
-
 import { SettingsButton } from "@/components/elements/settings-button";
-
 import { T } from "@/components/elements/t";
 
 type TProps = {

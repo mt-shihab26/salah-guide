@@ -1,11 +1,7 @@
 import { t } from "@/lib/i18n";
-
 import { tipStart } from "@/lib/ui";
-
 import { useFlash } from "@/lib/use-flash";
-
 import { CheckIcon } from "@/components/icons/check-icon";
-
 import { CopyIcon } from "@/components/icons/copy-icon";
 
 type TProps = {

@@ -1,17 +1,11 @@
 ---
 import { langOf, t, withLang } from "@/lib/i18n";
-
 import { readyRefs } from "@/data/refs";
-
 import { listCols } from "@/lib/ui";
-
-import { FardBadge } from "@/components/elements/fard-badge";
-
-import { RefLinks } from "@/components/elements/ref-links";
-
-import T from "@/components/elements/t.astro";
-
 import { CheckIcon } from "@/components/icons/check-icon";
+import { FardBadge } from "@/components/elements/fard-badge";
+import { RefLinks } from "@/components/elements/ref-links";
+import T from "@/components/elements/t.astro";
 
 const lang = langOf(Astro.url);
 const ready = [

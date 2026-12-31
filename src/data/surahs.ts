@@ -1,7 +1,5 @@
 import type { TSurah } from "@/types/salah";
-
 import { t } from "@/lib/i18n";
-
 import { ikhlas, kawthar } from "@/data/recitations";
 
 export const surahs: TSurah[] = [

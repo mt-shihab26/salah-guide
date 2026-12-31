@@ -1,32 +1,18 @@
 ---
 import type { TTabId } from "@/data/pages";
-
 import type { TL } from "@/lib/i18n";
-
 import { legalPages } from "@/data/legal";
-
 import { enPath, langOf } from "@/lib/i18n";
-
 import { pageWidth } from "@/lib/ui";
-
 import { BaseLayout } from "@/components/layouts/base-layout";
-
 import { ConfirmDialog } from "@/components/layouts/page-layout/confirm-dialog";
-
 import { Contents } from "@/components/layouts/page-layout/contents";
-
 import { KeyboardNav } from "@/components/layouts/page-layout/keyboard-nav";
-
 import { OfflineNotice } from "@/components/layouts/page-layout/offline-notice";
-
 import { Player } from "@/components/layouts/page-layout/player";
-
 import { Review } from "@/components/layouts/page-layout/review";
-
 import { Settings } from "@/components/layouts/page-layout/settings";
-
 import TabBar from "@/components/layouts/page-layout/tab-bar.astro";
-
 import { TopBar } from "@/components/layouts/page-layout/top-bar";
 
 type TProps = {

@@ -1,9 +1,6 @@
 import type { TGender, TLayerKey, TSettings, TTheme } from "@/types/settings";
-
 import type { TLang } from "@/lib/i18n";
-
 import { lang } from "@/lib/lang";
-
 import { createSavedStore, isBrowser } from "@/lib/store";
 
 export const LAYER_KEYS: TLayerKey[] = ["ar", "bnPron", "enPron", "bnMean", "enMean"];

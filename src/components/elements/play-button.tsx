@@ -1,17 +1,10 @@
 import { useEffect, useRef } from "react";
-
 import { audioErrorStore, playerStore, playRecitation } from "@/lib/audio";
-
 import { t } from "@/lib/i18n";
-
 import { useStore } from "@/lib/store";
-
 import { tipStart } from "@/lib/ui";
-
 import { useFlash } from "@/lib/use-flash";
-
 import { PauseIcon } from "@/components/icons/pause-icon";
-
 import { PlayIcon } from "@/components/icons/play-icon";
 
 type TProps = {

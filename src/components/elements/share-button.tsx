@@ -1,13 +1,8 @@
 import type { TL } from "@/lib/i18n";
-
 import { t } from "@/lib/i18n";
-
 import { usePick } from "@/lib/island";
-
 import { iconBtn, tipEnd } from "@/lib/ui";
-
 import { useFlash } from "@/lib/use-flash";
-
 import { ShareIcon } from "@/components/icons/share-icon";
 
 type TProps = {

@@ -1,33 +1,18 @@
 import type { TL } from "@/lib/i18n";
-
 import { useEffect, useRef, useState } from "react";
-
 import { dayTimes, labelOf, rows, timeLeft } from "@/lib/day-times";
-
 import { t, tf } from "@/lib/i18n";
-
 import { island, useLang, usePick } from "@/lib/island";
-
 import { knownNameNear, locationStore, lookupName } from "@/lib/location";
-
 import { qiblaBearing } from "@/lib/prayer-times";
-
 import { useStore } from "@/lib/store";
-
 import { btnOutline, btnPrimary, iconBtn, tipEnd } from "@/lib/ui";
-
 import { getParam, setParams } from "@/lib/url";
-
 import { useCompass } from "@/lib/use-compass";
-
 import { InfoIcon } from "@/components/icons/info-icon";
-
 import { PinIcon } from "@/components/icons/pin-icon";
-
 import { T } from "@/components/elements/t";
-
 import { QiblaDial } from "@/components/screens/times/qibla-dial";
-
 import { TimesInfo } from "@/components/screens/times/times-info";
 
 const locationError = (code?: number) => {

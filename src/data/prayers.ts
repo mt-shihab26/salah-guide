@@ -1,5 +1,4 @@
 import type { TL } from "@/lib/i18n";
-
 import { t, tf } from "@/lib/i18n";
 
 export type TPrayKind = "fard" | "sunnah" | "witr";
