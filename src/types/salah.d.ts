@@ -81,4 +81,5 @@ export type TRefNote = {
 export type TStepRefs = {
     refs: TRef[];
     notes?: TRefNote[];
+    about?: TL;
 };

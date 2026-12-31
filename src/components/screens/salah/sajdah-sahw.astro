@@ -1,7 +1,11 @@
 ---
+import { sahwRefs } from "@/data/refs";
 import { card } from "@/lib/ui";
-import { t } from "@/lib/i18n";
+import { langOf, t } from "@/lib/i18n";
+import { RefLinks } from "@/components/elements/ref-links";
 import T from "@/components/elements/t.astro";
+
+const lang = langOf(Astro.url);
 ---
 
 <div class={`${card} grid max-w-3xl gap-3 px-4 py-4`}>
@@ -13,6 +17,14 @@ import T from "@/components/elements/t.astro";
             )}
         />
     </p>
+    <p class="text-sm text-muted-foreground">
+        <T
+            t={t(
+                "Some hadiths describe the two Sujood before the Salam. The Hanafi method is to make them after one Salam.",
+            )}
+        />
+    </p>
+    <RefLinks lang={lang} refs={sahwRefs.missedWajib} />
     <p>
         <T
             t={t(
@@ -20,4 +32,5 @@ import T from "@/components/elements/t.astro";
             )}
         />
     </p>
+    <RefLinks lang={lang} refs={sahwRefs.missedFard} />
 </div>

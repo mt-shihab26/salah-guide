@@ -24,7 +24,7 @@ const lang = langOf(Astro.url);
 const lesson = salahLessons.find((x) => x.id === id)!;
 const group = groupOf(lesson.id);
 const about = t(
-    "How to do this part of Salah, with the Arabic, Bangla & English pronunciation, meaning and sources.",
+    "How to do this part of Salah, with the Arabic, Bangla & English pronunciation, meaning and references.",
 );
 const description = {
     en: `${lesson.title.en}: ${about.en}`,

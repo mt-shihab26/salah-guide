@@ -436,7 +436,7 @@ export const legalPages: TLegalPage[] = [
                 title: t("Mistakes, questions and ideas"),
                 body: [
                     t(
-                        "Open an issue on GitHub. If you found a mistake, say which page and step it is on, and give a source for the correction if you can.",
+                        "Open an issue on GitHub. If you found a mistake, say which page and step it is on, and give a reference for the correction if you can.",
                     ),
                     t("Issues on GitHub are public, so don't include private information."),
                 ],

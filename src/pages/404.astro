@@ -1,22 +1,12 @@
 ---
-import { pageTitle, t, withLang } from "@/lib/i18n";
-import { btnOutline, btnPrimary } from "@/lib/ui";
+import { pageTitle, t } from "@/lib/i18n";
 import { BaseLayout } from "@/components/layouts/base-layout";
-import { Logo } from "@/components/elements/logo";
+import T from "@/components/elements/t.astro";
 
-const title = t("Page not found");
-const text = t("This link is wrong or the page has moved.");
-const home = t("Go to the home page");
-const links = [
-    { href: "/learn/salah", label: t("Salah Steps") },
-    { href: "/learn/surahs", label: t("Short Surahs") },
-    { href: "/pray", label: t("Pray along") },
-    { href: "/times", label: t("Prayer times") },
-];
-const langs = ["en", "bn"] as const;
+const title = t("Not Found");
 ---
 
-<BaseLayout title={pageTitle(title)} description={text} image="home" notFound>
+<BaseLayout title={pageTitle(title)} description={title} image="home" notFound>
     <script is:inline>
         (function () {
             const to = location.pathname
@@ -25,33 +15,12 @@ const langs = ["en", "bn"] as const;
             if (to !== location.pathname) location.replace(to + location.search + location.hash);
         })();
     </script>
-    <main
-        id="main"
-        tabindex="-1"
-        class="mx-auto grid min-h-dvh max-w-4xl content-center gap-8 px-4 py-12 outline-none"
-    >
-        <Logo size={48} />
-        <div class="grid gap-10 sm:grid-cols-2">
-            {langs.map((l) => (
-                <section lang={l} aria-labelledby={`not-found-${l}`}>
-                    <h1 id={`not-found-${l}`} class="text-3xl font-bold tracking-tight">
-                        {title[l]}
-                    </h1>
-                    <p class="mt-2 text-muted-foreground">{text[l]}</p>
-                    <a href={withLang(l, "/")} class={`${btnPrimary} mt-5 min-h-11`}>
-                        {home[l]}
-                    </a>
-                    <ul class="mt-4 flex list-none flex-wrap gap-2 p-0">
-                        {links.map((x) => (
-                            <li>
-                                <a href={withLang(l, x.href)} class={btnOutline}>
-                                    {x.label[l]}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            ))}
+    <main id="main" tabindex="-1" class="grid min-h-dvh place-items-center outline-none">
+        <div class="text-center">
+            <h1 class="text-7xl font-bold tracking-tight">404</h1>
+            <p class="mt-2 text-xl text-muted-foreground">
+                <T t={title} />
+            </p>
         </div>
     </main>
 </BaseLayout>

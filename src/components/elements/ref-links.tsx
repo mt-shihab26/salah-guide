@@ -81,7 +81,7 @@ export const RefLinks = island(({ refs = [], open = false }: TProps) => {
 
     const groups = (
         <div className="grid gap-1">
-            {direct.length > 0 && <RefGroup title={t("Sources")} refs={direct} />}
+            {direct.length > 0 && <RefGroup title={t("References")} refs={direct} />}
             {related.length > 0 && <RefGroup title={t("Related")} refs={related} />}
         </div>
     );
@@ -89,7 +89,7 @@ export const RefLinks = island(({ refs = [], open = false }: TProps) => {
     return (
         <details className="group/refs">
             <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary [&::-webkit-details-marker]:hidden">
-                <T t={tf("Sources ({n})", { n: shown.length })} />
+                <T t={tf("References ({n})", { n: shown.length })} />
                 <ChevronDownIcon
                     size={14}
                     className="transition-transform group-open/refs:rotate-180"

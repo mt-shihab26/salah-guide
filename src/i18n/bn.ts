@@ -302,7 +302,7 @@ export const bn = {
         "জায়গার নাম আপনার আনুমানিক স্থানাঙ্ক থেকে অনলাইনে (BigDataCloud) খোঁজা হয়; আপনার সঠিক লোকেশন, সময় ও কিবলা এই ডিভাইসেই থাকে।",
     "in {h} h {m} min": "{h} ঘণ্টা {m} মিনিট পর",
     "in {m} min": "{m} মিনিট পর",
-    Sources: "সূত্র",
+    References: "রেফারেন্স",
     Related: "সম্পর্কিত",
     "Grading disputed": "মান নিয়ে মতভেদ",
     "The exception for a woman's feet is the Hanafi view; the hadiths here don't mention it.":
@@ -451,9 +451,7 @@ export const bn = {
     Alone: "একা",
     "This applies to the Fard prayers. Jumu'ah Fard is always prayed behind an imam.":
         "এটি ফরজ নামাজের জন্য। জুমার ফরজ সবসময় ইমামের পেছনে পড়া হয়।",
-    "Page not found": "পাতাটি পাওয়া যায়নি",
-    "This link is wrong or the page has moved.": "লিংকটি ভুল অথবা পাতাটি সরিয়ে নেওয়া হয়েছে।",
-    "Go to the home page": "হোম পাতায় যান",
+    "Not Found": "পাওয়া যায়নি",
     "Raise your hands to the level of your ears.": "দুই হাত কান পর্যন্ত তুলুন।",
     "Raise your hands to the level of your shoulders.": "দুই হাত কাঁধ পর্যন্ত তুলুন।",
     "Fold your right hand over your left below the navel.":
@@ -571,7 +569,7 @@ export const bn = {
     "The method it follows": "যে পদ্ধতি অনুসরণ করা হয়েছে",
     "How the content was checked": "বিষয়বস্তু যেভাবে যাচাই করা হয়েছে",
     "The Quran and Hadith references were checked against quran.com and an open hadith dataset. A qualified scholar has not yet reviewed the notes on where scholars differ, or whether each hadith fits the Hanafi ruling.":
-        "কুরআন ও হাদিসের সূত্রগুলো quran.com ও একটি উন্মুক্ত হাদিস ডেটাসেটের সাথে মিলিয়ে দেখা হয়েছে। আলেমদের মতভেদের নোটগুলো এবং প্রতিটি হাদিস হানাফি মাসআলার সাথে মেলে কি না, তা এখনো কোনো যোগ্য আলেম যাচাই করেননি।",
+        "কুরআন ও হাদিসের রেফারেন্সগুলো quran.com ও একটি উন্মুক্ত হাদিস ডেটাসেটের সাথে মিলিয়ে দেখা হয়েছে। আলেমদের মতভেদের নোটগুলো এবং প্রতিটি হাদিস হানাফি মাসআলার সাথে মেলে কি না, তা এখনো কোনো যোগ্য আলেম যাচাই করেননি।",
     "Pronunciation and meaning": "উচ্চারণ ও অর্থ",
     "The Bangla and English meanings help you understand the recitations. They don't replace the Arabic text or a full tafsir.":
         "বাংলা ও ইংরেজি অর্থ পাঠগুলো বুঝতে সাহায্য করে। এগুলো মূল আরবি বা পূর্ণ তাফসিরের বিকল্প নয়।",
@@ -609,8 +607,8 @@ export const bn = {
     "How to report a mistake, ask a question or suggest an improvement.":
         "ভুল জানাতে, প্রশ্ন করতে বা পরামর্শ দিতে যেভাবে যোগাযোগ করবেন।",
     "Mistakes, questions and ideas": "ভুল, প্রশ্ন ও পরামর্শ",
-    "Open an issue on GitHub. If you found a mistake, say which page and step it is on, and give a source for the correction if you can.":
-        "GitHub-এ ইস্যু খুলুন। ভুল পেলে কোন পাতার কোন ধাপে তা লিখুন এবং সম্ভব হলে সঠিক তথ্যের সূত্র দিন।",
+    "Open an issue on GitHub. If you found a mistake, say which page and step it is on, and give a reference for the correction if you can.":
+        "GitHub-এ ইস্যু খুলুন। ভুল পেলে কোন পাতার কোন ধাপে তা লিখুন এবং সম্ভব হলে সঠিক তথ্যের রেফারেন্স দিন।",
     "Who makes Salah Guide": "সালাত গাইড কে তৈরি করেন",
     "Salah Guide is made by {owner}. You can find out more on their website.":
         "সালাত গাইড তৈরি করেন {owner}। তাঁর ওয়েবসাইটে আরও জানতে পারবেন।",
@@ -627,8 +625,8 @@ export const bn = {
     More: "আরও",
     Lessons: "পাঠসমূহ",
     Listen: "শুনুন",
-    "Sources ({n})": "সূত্র ({n})",
-    "Sources and notes": "সূত্র ও টীকা",
+    "References ({n})": "রেফারেন্স ({n})",
+    "References and notes": "রেফারেন্স ও টীকা",
     "Posture for men and women": "পুরুষ ও নারীর ভঙ্গি",
     "Step {n}": "ধাপ {n}",
     "Practice mode": "অনুশীলন মোড",
@@ -649,8 +647,8 @@ export const bn = {
     About: "সম্পর্কে",
     Wudu: "অজু",
     Rakats: "রাকাত",
-    "How to do this part of Salah, with the Arabic, Bangla & English pronunciation, meaning and sources.":
-        "নামাজের এই অংশটি কীভাবে করবেন, আরবি, বাংলা ও ইংরেজি উচ্চারণ, অর্থ ও সূত্রসহ।",
+    "How to do this part of Salah, with the Arabic, Bangla & English pronunciation, meaning and references.":
+        "নামাজের এই অংশটি কীভাবে করবেন, আরবি, বাংলা ও ইংরেজি উচ্চারণ, অর্থ ও রেফারেন্সসহ।",
     "The Arabic with Bangla & English pronunciation and meaning, verse by verse.":
         "প্রতিটি আয়াতের আরবি, বাংলা ও ইংরেজি উচ্চারণ এবং অর্থ।",
     "The steps in Learn are for praying alone. In congregation, including every Jumu'ah, these things change:":
@@ -674,4 +672,10 @@ export const bn = {
     "Read it without internet after your first visit": "প্রথমবার দেখার পর ইন্টারনেট ছাড়াও পড়া",
     "Free for everyone": "সবার জন্য বিনামূল্যে",
     "Source code on GitHub": "GitHub-এ সোর্স কোড",
+    "These references are about when to recite Dua Qunut, not its wording.":
+        "এই রেফারেন্সগুলো দোয়া কুনুত কখন পড়তে হয় সে সম্পর্কে, দোয়াটির শব্দ সম্পর্কে নয়।",
+    "Some hadiths describe the two Sujood before the Salam. The Hanafi method is to make them after one Salam.":
+        "কিছু হাদিসে সালামের আগে দুই সিজদার কথা এসেছে। হানাফি পদ্ধতিতে এক সালামের পর সিজদা দুটি করা হয়।",
+    "The Quran says that prayer has set times. The hadiths describe when each one begins and ends.":
+        "কুরআনে বলা হয়েছে, নামাজের নির্ধারিত সময় আছে। প্রতিটি সময় কখন শুরু ও শেষ হয়, তা হাদিসে বর্ণিত হয়েছে।",
 } satisfies Record<TKey, string>;

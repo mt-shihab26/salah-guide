@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { salahLessons } from "@/data/lessons";
+import { homeRef, refUrl } from "@/data/refs";
 import { t, tf, withLang } from "@/lib/i18n";
 import { island, useLang } from "@/lib/island";
 import { useNextLesson } from "@/lib/next-lesson";
@@ -19,6 +20,20 @@ export const ContinueCard = island(() => {
         >
             <p lang="ar" dir="rtl" className="font-ar text-3xl leading-relaxed text-gold">
                 وَأَقِيمُوا الصَّلَاةَ
+            </p>
+            <p className="text-right text-xs">
+                <a
+                    href={refUrl(homeRef)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/85 underline decoration-dotted underline-offset-2 hover:text-white"
+                >
+                    <T t={tf("Quran {ref}", { ref: homeRef.ref })} />
+                    <span className="sr-only">
+                        {" "}
+                        (<T t={t("Opens in a new tab")} />)
+                    </span>
+                </a>
             </p>
             <h1
                 id="home-title"

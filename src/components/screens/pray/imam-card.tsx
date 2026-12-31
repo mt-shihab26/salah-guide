@@ -1,6 +1,8 @@
+import { imamRefs } from "@/data/refs";
 import { t } from "@/lib/i18n";
 import { island } from "@/lib/island";
 import { Posture } from "@/components/elements/posture";
+import { References } from "@/components/elements/references";
 import { T } from "@/components/elements/t";
 
 export const ImamCard = island(() => {
@@ -26,6 +28,9 @@ export const ImamCard = island(() => {
                         <T t={t("Follow him into Ruku. Move after the imam, never before him.")} />
                     </p>
                 </div>
+            </div>
+            <div className="mt-5">
+                <References refs={[...imamRefs.recitation, ...imamRefs.movement]} />
             </div>
         </article>
     );

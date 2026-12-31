@@ -7,7 +7,7 @@ import { ListenButton } from "@/components/elements/listen-button";
 import { Peek } from "@/components/elements/peek";
 import { Recitations } from "@/components/elements/recitations";
 import { ShareButton } from "@/components/elements/share-button";
-import { Sources } from "@/components/elements/sources";
+import { References } from "@/components/elements/references";
 import { T } from "@/components/elements/t";
 
 type TProps = Pick<Partial<TCardView>, "mode"> & {
@@ -51,7 +51,7 @@ export const SurahCard = island(({ id, mode = "page" }: TProps) => {
                 <Recitations recs={surah.recitations} />
             </div>
             <div className="mt-5">
-                <Sources
+                <References
                     refs={[
                         {
                             source: "quran",

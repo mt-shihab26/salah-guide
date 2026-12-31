@@ -1,11 +1,13 @@
 import type { RefObject } from "react";
 import type { TPlaceFix } from "@/lib/location";
+import { timesRefs } from "@/data/refs";
 import { closeOnBackdrop } from "@/lib/dialogs";
 import { num, t, tf } from "@/lib/i18n";
 import { usePick } from "@/lib/island";
 import { iconBtn, sheet } from "@/lib/ui";
 import { setParams } from "@/lib/url";
 import { CloseIcon } from "@/components/icons/close-icon";
+import { RefLinks } from "@/components/elements/ref-links";
 import { T } from "@/components/elements/t";
 
 type TProps = {
@@ -62,6 +64,16 @@ export const TimesInfo = ({ dialog, place }: TProps) => (
                     )}
                 />
             </p>
+            <div>
+                <p>
+                    <T
+                        t={t(
+                            "The Quran says that prayer has set times. The hadiths describe when each one begins and ends.",
+                        )}
+                    />
+                </p>
+                <RefLinks refs={timesRefs} />
+            </div>
         </div>
     </dialog>
 );

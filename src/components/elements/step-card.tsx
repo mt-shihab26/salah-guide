@@ -1,6 +1,6 @@
 import type { TCardView } from "@/lib/cards";
 import { bismillah } from "@/data/recitations";
-import { stepRefs } from "@/data/refs";
+import { stepImamRefs, stepRefs } from "@/data/refs";
 import { steps } from "@/data/steps";
 import { FollowerContext } from "@/lib/cards";
 import { cx } from "@/lib/cx";
@@ -14,9 +14,10 @@ import { ListenButton } from "@/components/elements/listen-button";
 import { Peek } from "@/components/elements/peek";
 import { Posture } from "@/components/elements/posture";
 import { Recitations } from "@/components/elements/recitations";
+import { RefLinks } from "@/components/elements/ref-links";
+import { References } from "@/components/elements/references";
 import { RukuTable } from "@/components/elements/ruku-table";
 import { ShareButton } from "@/components/elements/share-button";
-import { Sources } from "@/components/elements/sources";
 import { StepNote } from "@/components/elements/step-note";
 import { T } from "@/components/elements/t";
 
@@ -96,7 +97,11 @@ export const StepCard = island(
 
                         {follower && step.imamNote && (
                             <div className={`mt-4 ${hide.instructions}`}>
-                                <StepNote label={t("Behind an imam")} text={step.imamNote} />
+                                <StepNote
+                                    label={t("Behind an imam")}
+                                    text={step.imamNote}
+                                    refs={stepImamRefs[id]}
+                                />
                             </div>
                         )}
 
@@ -166,9 +171,10 @@ export const StepCard = island(
                                 <p className="text-[0.95rem]">
                                     <T t={step.imamNote} md />
                                 </p>
+                                <RefLinks refs={stepImamRefs[id]} />
                             </Peek>
                         )}
-                        <Sources refs={stepRefs[id]?.refs} notes={stepRefs[id]?.notes} />
+                        <References {...stepRefs[id]} />
                     </div>
                 </article>
             </FollowerContext>
