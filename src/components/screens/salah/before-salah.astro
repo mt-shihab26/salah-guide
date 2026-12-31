@@ -25,6 +25,9 @@ const ready = [
     },
     {
         refs: readyRefs.covering,
+        note: t(
+            "The exception for a woman's feet is the Hanafi view; the hadiths here don't mention it.",
+        ),
         text: t(
             "**Covering:** men cover at least from the navel to below the knees. Women cover the whole body, including the hair, except the face, hands and feet.",
         ),
@@ -61,6 +64,9 @@ const wudu = [
     },
     {
         refs: wuduRefs.head,
+        note: t(
+            "The hadith says the Prophet ﷺ wiped his forelock. A quarter of the head is the Hanafi reading of it.",
+        ),
         text: t("Wipe your head with wet hands, at least a quarter of it."),
         fard: true,
     },
@@ -73,8 +79,7 @@ const wudu = [
 ];
 const box = `${card} ${viewIn} mb-3.5 px-4 pt-4.5 pb-5 sm:px-7 sm:pt-6 sm:pb-6.5`;
 const title = "text-lg font-semibold tracking-tight sm:text-xl";
-const body =
-    "text-[0.95rem] text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground";
+const body = "text-[0.95rem] [&_strong]:font-semibold [&_strong]:text-foreground";
 ---
 
 <section id="before" class="mt-11" aria-labelledby="before-title" tabindex="-1">
@@ -102,6 +107,11 @@ const body =
                             </>
                         )}
                         <RefLinks lang={lang} refs={r.refs} />
+                        {r.note && (
+                            <p class="text-[0.82rem] text-muted-foreground">
+                                <T t={r.note} />
+                            </p>
+                        )}
                     </div>
                 </li>
             ))}
@@ -129,11 +139,16 @@ const body =
                             </span>
                         )}
                         <RefLinks lang={lang} refs={w.refs} />
+                        {w.note && (
+                            <p class="text-[0.82rem] text-muted-foreground">
+                                <T t={w.note} />
+                            </p>
+                        )}
                     </div>
                 </li>
             ))}
         </ol>
-        <p class="mt-4 border-t border-dashed pt-3.5 text-[0.9rem] text-muted-foreground">
+        <p class="mt-4 border-t border-dashed pt-3.5 text-[0.9rem]">
             <T
                 t={t(
                     "In the Hanafi school, wudu is not valid without the four parts marked Fard (Quran 5:6). Washing each part 3 times and the other steps are Sunnah.",

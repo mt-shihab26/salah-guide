@@ -67,7 +67,8 @@ export type TRefSource =
 export type TRef = {
     source: TRefSource;
     ref: string;
-    grade?: "sahih" | "hasan" | "daif";
+    grade?: "sahih" | "hasan" | "daif" | "disputed";
+    related?: boolean;
     verified: boolean;
 };
 

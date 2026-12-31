@@ -346,6 +346,14 @@ export const bn = {
     "in {h} h {m} min": "{h} ঘণ্টা {m} মিনিট পর",
     "in {m} min": "{m} মিনিট পর",
     Sources: "সূত্র",
+    Related: "সম্পর্কিত",
+    "Grading disputed": "মান নিয়ে মতভেদ",
+    "The exception for a woman's feet is the Hanafi view; the hadiths here don't mention it.":
+        "নারীর পায়ের পাতা খোলা রাখার অনুমতি হানাফি মত; এখানকার হাদিসগুলোতে এর উল্লেখ নেই।",
+    "The hadith says the Prophet ﷺ wiped his forelock. A quarter of the head is the Hanafi reading of it.":
+        "হাদিসে আছে, নবীজি ﷺ মাথার সামনের অংশ মাসেহ করেছেন। মাথার এক-চতুর্থাংশের হিসাব এর হানাফি ব্যাখ্যা।",
+    "We found no hadith that gives a number of rakats for the Sunnah before Isha.":
+        "ইশার আগের সুন্নাতের রাকাত সংখ্যা উল্লেখ আছে এমন কোনো হাদিস আমরা পাইনি।",
     "Quran {ref}": "কুরআন {ref}",
     "Sahih al-Bukhari {n}": "সহিহ বুখারি {n}",
     "Sahih Muslim {n}": "সহিহ মুসলিম {n}",

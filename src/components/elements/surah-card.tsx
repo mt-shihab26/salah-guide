@@ -84,7 +84,7 @@ export const SurahCard = island(({ id, mode = "page" }: TProps) => {
                     {onPage && <ZenButton id={id} />}
                 </div>
             </header>
-            <p className={`mt-3 text-[0.95rem] text-muted-foreground ${hide.instructions}`}>
+            <p className={`mt-3 text-[0.95rem] ${hide.instructions}`}>
                 <T t={t("Recite Bismillah first.")} />
             </p>
             <Peek title={t("Show Bismillah")}>

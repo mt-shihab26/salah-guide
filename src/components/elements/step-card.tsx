@@ -46,8 +46,7 @@ type TProps = Partial<TCardView> & {
     id: string;
 };
 
-const textBlock =
-    "grid gap-1.5 text-[0.95rem] text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground";
+const textBlock = "grid gap-1.5 text-[0.95rem] [&_strong]:font-semibold [&_strong]:text-foreground";
 
 export const StepCard = island(
     ({ id, mode = "page", kind, follower = false, nafl = false }: TProps) => {

@@ -10,6 +10,8 @@ const h = (source: Exclude<TRefSource, "quran">, ref: string, grade?: TRef["grad
     verified: true,
 });
 
+const related = (ref: TRef): TRef => ({ ...ref, related: true });
+
 export const stepRefs: Record<string, TStepRefs> = {
     niyyah: { refs: [h("bukhari", "1")] },
     takbir: {
@@ -76,7 +78,14 @@ export const stepRefs: Record<string, TStepRefs> = {
 export const readyRefs = {
     purity: [q("5:6"), h("bukhari", "135"), h("muslim", "224a")],
     cleanliness: [q("74:4"), h("bukhari", "220"), h("abudawud", "650")],
-    covering: [q("7:31"), q("24:31"), h("abudawud", "4114"), h("abudawud", "641")],
+    covering: [
+        q("7:31"),
+        q("24:31"),
+        h("abudawud", "641"),
+        h("abudawud", "4104", "disputed"),
+        h("abudawud", "4014"),
+        related(h("abudawud", "4114")),
+    ],
     time: [q("4:103"), h("tirmidhi", "149")],
     qibla: [q("2:144"), h("bukhari", "6251")],
     intention: [h("bukhari", "1")],
@@ -89,22 +98,17 @@ export const wuduRefs = {
     nose: [h("bukhari", "185")],
     face: [q("5:6"), h("bukhari", "164")],
     arms: [q("5:6"), h("abudawud", "106")],
-    head: [q("5:6"), h("abudawud", "150")],
+    head: [q("5:6"), related(h("abudawud", "150"))],
     ears: [h("tirmidhi", "36"), h("abudawud", "135")],
     feet: [q("5:6"), h("abudawud", "106")],
 } satisfies Record<string, TRef[]>;
 
 export const rakatRefs = {
-    fajr: [h("tirmidhi", "415"), h("bukhari", "1182"), h("bukhari", "350")],
-    dhuhr: [h("tirmidhi", "415"), h("bukhari", "1182"), h("bukhari", "3935")],
-    asr: [h("tirmidhi", "430", "hasan"), h("bukhari", "3935")],
+    fajr: [h("tirmidhi", "415"), h("bukhari", "1182"), h("abudawud", "1267")],
+    dhuhr: [h("tirmidhi", "415"), h("bukhari", "1182"), h("bukhari", "1089")],
+    asr: [h("tirmidhi", "430", "hasan"), h("muslim", "574a")],
     maghrib: [h("bukhari", "1092"), h("tirmidhi", "415")],
-    isha: [
-        h("bukhari", "627"),
-        h("bukhari", "3935"),
-        h("tirmidhi", "415"),
-        h("nasai", "1699", "sahih"),
-    ],
+    isha: [h("bukhari", "755"), h("tirmidhi", "415"), h("nasai", "1699", "sahih")],
     jumuah: [
         h("ibnmajah", "1129", "daif"),
         h("nasai", "1420", "sahih"),
@@ -115,26 +119,40 @@ export const rakatRefs = {
 
 export const imamRefs = {
     intention: [h("bukhari", "1")],
-    start: [h("bukhari", "734"), q("7:204")],
-    recitation: [q("7:204"), h("nasai", "921"), h("ibnmajah", "850"), h("bukhari", "782")],
+    start: [h("bukhari", "734"), q("7:204"), related(h("abudawud", "775"))],
+    recitation: [
+        q("7:204"),
+        h("nasai", "921"),
+        h("ibnmajah", "850", "disputed"),
+        h("bukhari", "782"),
+        related(h("muslim", "398b")),
+    ],
     rising: [h("bukhari", "796")],
-    rest: [h("bukhari", "631"), h("ibnmajah", "847", "sahih")],
+    rest: [
+        h("bukhari", "734"),
+        h("ibnmajah", "847", "sahih"),
+        h("bukhari", "838"),
+        related(h("bukhari", "631")),
+    ],
     movement: [h("bukhari", "690"), h("bukhari", "691"), h("muslim", "426a")],
-    late: [h("bukhari", "636"), h("bukhari", "783")],
+    late: [h("bukhari", "636"), h("muslim", "607b"), related(h("bukhari", "783"))],
     otherSchools: [h("bukhari", "756")],
 } satisfies Record<string, TRef[]>;
 
 export const postureRefs = {
-    takbir: { men: [h("muslim", "391b")], women: [h("bukhari", "735")] },
+    takbir: { men: [h("muslim", "391b")], women: [related(h("bukhari", "735"))] },
     standing: {
         men: [h("bukhari", "740"), h("abudawud", "756", "daif")],
-        women: [h("bukhari", "740"), h("abudawud", "759")],
+        women: [h("bukhari", "740"), related(h("abudawud", "759"))],
     },
     ruku: { men: [h("bukhari", "828"), h("abudawud", "731")], women: [] },
-    sujood: { men: [h("bukhari", "807"), h("bukhari", "822")], women: [] },
+    sujood: {
+        men: [h("bukhari", "807"), h("bukhari", "822"), h("abudawud", "735", "daif")],
+        women: [],
+    },
     sitting: {
         men: [h("bukhari", "827"), h("muslim", "498")],
-        women: [h("abudawud", "731")],
+        women: [related(h("abudawud", "731"))],
     },
 } satisfies Record<string, { men: TRef[]; women: TRef[] }>;
 

@@ -80,6 +80,9 @@ const lang = langOf(Astro.url);
             </li>
         ))}
     </ul>
+    <p class="mt-2 text-[0.82rem] text-muted-foreground">
+        <T t={t("We found no hadith that gives a number of rakats for the Sunnah before Isha.")} />
+    </p>
     <a class={`${btnPrimary} mt-4 min-h-11 px-6 print:hidden`} href={withLang(lang, "/pray")}>
         <PlayIcon />
         <T t={t("Pray along")} />
