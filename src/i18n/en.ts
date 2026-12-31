@@ -162,6 +162,8 @@ export const en = [
     "Prayer",
     "Before",
     "Fard",
+    "Fard: standing (in Fard and Witr prayers) and reciting from the Quran",
+    "Fard: sitting for the length of Tashahhud",
     "After",
     "* Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed after Isha. On Friday, Jumu'ah replaces Dhuhr.",
     "Memorization checklist",

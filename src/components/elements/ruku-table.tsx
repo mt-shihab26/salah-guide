@@ -12,6 +12,8 @@ import { hide, practice } from "@/lib/ui";
 
 import { useReveal } from "@/lib/use-reveal";
 
+import { FardBadge } from "@/components/elements/fard-badge";
+
 import { RevealButton } from "@/components/elements/reveal-button";
 
 import { T } from "@/components/elements/t";
@@ -35,8 +37,9 @@ export const RukuTable = () => {
                         key={i}
                         className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 px-3.5 py-3 sm:grid-cols-[10rem_1fr_auto] sm:items-start"
                     >
-                        <p className="font-semibold">
+                        <p className="flex flex-wrap items-center gap-1.5 font-semibold">
                             <T t={row.pos} />
+                            {row.fard && <FardBadge />}
                         </p>
                         <div className="col-span-full row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
                             <p

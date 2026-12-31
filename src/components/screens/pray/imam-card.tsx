@@ -20,7 +20,7 @@ export const ImamCard = island(() => {
             </h3>
             <div className="mt-3 flex items-start gap-4">
                 <Posture posture="standing" />
-                <div className="grid min-w-0 flex-1 gap-1.5 text-[0.95rem] text-muted-foreground">
+                <div className="grid min-w-0 flex-1 gap-1.5 text-[0.95rem]">
                     <p>
                         <T
                             t={t(

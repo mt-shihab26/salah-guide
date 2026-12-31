@@ -34,7 +34,8 @@ const daily = prayers.filter((p) => p.id !== "other");
                                 href={`${withLang(lang, "/pray")}?pray=${part.id}&step=1`}
                                 class:list={[
                                     btnOutline,
-                                    part.kind === "fard" && "border-primary/50! text-primary!",
+                                    part.kind === "fard" &&
+                                        "border-primary/50! bg-primary/10! text-primary!",
                                 ]}
                             >
                                 <T t={part.label} />

@@ -193,6 +193,9 @@ export const bn = {
     Prayer: "নামাজ",
     Before: "আগে",
     Fard: "ফরজ",
+    "Fard: standing (in Fard and Witr prayers) and reciting from the Quran":
+        "ফরজ: দাঁড়ানো (ফরজ ও বিতর নামাজে) এবং কুরআন থেকে তিলাওয়াত করা",
+    "Fard: sitting for the length of Tashahhud": "ফরজ: তাশাহহুদ পরিমাণ সময় বসা",
     After: "পরে",
     "* Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed after Isha. On Friday, Jumu'ah replaces Dhuhr.":
         "* সুন্নাতে গায়রে মুয়াক্কাদা (উত্তম, তবে জোরালো নয়)। বিতর (৩ রাকাত, ওয়াজিব) এশার পর পড়া হয়। শুক্রবারে যোহরের বদলে জুমা পড়া হয়।",

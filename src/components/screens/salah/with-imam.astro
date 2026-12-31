@@ -7,6 +7,8 @@ import { t, langOf } from "@/lib/i18n";
 
 import { CheckIcon } from "@/components/icons/check-icon";
 
+import { FardBadge } from "@/components/elements/fard-badge";
+
 import { RefLinks } from "@/components/elements/ref-links";
 
 import SectionHead from "@/components/elements/section-head.astro";
@@ -17,6 +19,7 @@ const lang = langOf(Astro.url);
 const points = [
     {
         refs: imamRefs.intention,
+        fard: true,
         text: t("**Intention:** intend in your heart to follow the imam."),
     },
     {
@@ -69,6 +72,12 @@ const points = [
                     <CheckIcon class="mt-1 flex-none text-primary" strokeWidth={2.5} />
                     <div>
                         <T t={p.text} md />
+                        {p.fard && (
+                            <>
+                                {" "}
+                                <FardBadge lang={lang} />
+                            </>
+                        )}
                         <RefLinks lang={lang} refs={p.refs} />
                     </div>
                 </li>

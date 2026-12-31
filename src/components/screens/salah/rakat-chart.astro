@@ -7,6 +7,8 @@ import { btnPrimary, viewIn } from "@/lib/ui";
 
 import { PlayIcon } from "@/components/icons/play-icon";
 
+import { FardBadge } from "@/components/elements/fard-badge";
+
 import { RefLinks } from "@/components/elements/ref-links";
 
 import SectionHead from "@/components/elements/section-head.astro";
@@ -53,7 +55,7 @@ const lang = langOf(Astro.url);
                             <T t={r.before} />
                         </td>
                         <td class={`${cell} font-semibold whitespace-nowrap text-primary`}>
-                            <T t={tf("{n} Fard", { n: r.fard })} />
+                            <FardBadge lang={lang} label={tf("{n} Fard", { n: r.fard })} />
                         </td>
                         <td class={cell}>
                             <T t={r.after} />

@@ -1,5 +1,7 @@
 import { prayers } from "@/data/prayers";
 
+import { cx } from "@/lib/cx";
+
 import { t, withLang } from "@/lib/i18n";
 
 import { useLang } from "@/lib/island";
@@ -100,7 +102,12 @@ export const PrayPicker = ({ withImam, onImamChange, onStart }: TProps) => {
                                     key={part.id}
                                     type="button"
                                     data-pray-start={part.id}
-                                    className={`${btnOutline} min-h-11 flex-1 basis-28 justify-center px-3 text-[0.95rem]`}
+                                    className={cx(
+                                        btnOutline,
+                                        "min-h-11 flex-1 basis-28 justify-center px-3 text-[0.95rem]",
+                                        part.kind === "fard" &&
+                                            "border-primary/50! bg-primary/10! text-primary!",
+                                    )}
                                     onClick={() => onStart(part.id)}
                                 >
                                     <T t={part.label} />

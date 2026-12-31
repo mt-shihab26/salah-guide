@@ -52,6 +52,7 @@ export const sections: TSection[] = [
 export const steps: TStep[] = [
     {
         id: "niyyah",
+        fard: t("Fard"),
         imamNote: t("Also intend to follow the imam."),
         posture: "standing-sides",
         num: 1,
@@ -65,6 +66,7 @@ export const steps: TStep[] = [
     },
     {
         id: "takbir",
+        fard: t("Fard"),
         genderNotes: [postures.takbir],
         posture: "takbir",
         num: 2,
@@ -133,6 +135,7 @@ export const steps: TStep[] = [
     },
     {
         id: "fatiha",
+        fard: t("Fard: standing (in Fard and Witr prayers) and reciting from the Quran"),
         imamNote: t(
             "Stay silent and listen. When the imam finishes Al-Fatihah aloud, say Ameen quietly. The hadith that there is no prayer without Al-Fatihah applies, in the Hanafi view, to the imam and to someone praying alone.",
         ),
@@ -162,6 +165,7 @@ export const steps: TStep[] = [
     },
     {
         id: "ruku",
+        fard: t("Fard"),
         genderNotes: [postures.ruku],
         posture: "ruku",
         num: 8,
@@ -185,6 +189,7 @@ export const steps: TStep[] = [
     },
     {
         id: "sujood-1",
+        fard: t("Fard"),
         genderNotes: [postures.sujood],
         posture: "sujood",
         num: 10,
@@ -210,6 +215,7 @@ export const steps: TStep[] = [
     },
     {
         id: "sujood-2",
+        fard: t("Fard"),
         genderNotes: [postures.sujood],
         posture: "sujood",
         num: 12,
@@ -221,6 +227,7 @@ export const steps: TStep[] = [
     },
     {
         id: "fatiha-2",
+        fard: t("Fard: standing (in Fard and Witr prayers) and reciting from the Quran"),
         posture: "standing",
         num: 13,
         section: "r2",
@@ -254,6 +261,7 @@ export const steps: TStep[] = [
     },
     {
         id: "ruku-sujood-2",
+        fard: t("Fard"),
         genderNotes: [postures.ruku, postures.sujood],
         imamNote: t(
             "The imam says **Sami'allahu liman hamidah**. You say only **Rabbana lakal hamd**.",
@@ -355,6 +363,7 @@ export const steps: TStep[] = [
     },
     {
         id: "ruku-sujood-34",
+        fard: t("Fard"),
         genderNotes: [postures.ruku, postures.sujood],
         imamNote: t(
             "The imam says **Sami'allahu liman hamidah**. You say only **Rabbana lakal hamd**.",
@@ -390,6 +399,7 @@ export const steps: TStep[] = [
     },
     {
         id: "tashahhud",
+        fard: t("Fard: sitting for the length of Tashahhud"),
         genderNotes: [postures.sitting],
         posture: "sitting",
         num: 20,

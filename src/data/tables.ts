@@ -5,12 +5,12 @@ import { rakatRefs } from "@/data/refs";
 import { jalsaDua, qawmaRecs, rukuTasbih, sujoodTasbih } from "@/data/recitations";
 
 export const rukuSujoodTable = [
-    { pos: t("Ruku"), rec: rukuTasbih },
-    { pos: t("Rising from Ruku"), rec: qawmaRecs[0] },
-    { pos: t("Standing"), rec: qawmaRecs[1] },
-    { pos: t("First Sujood"), rec: sujoodTasbih },
-    { pos: t("Sitting"), rec: jalsaDua },
-    { pos: t("Second Sujood"), rec: sujoodTasbih },
+    { pos: t("Ruku"), rec: rukuTasbih, fard: true },
+    { pos: t("Rising from Ruku"), rec: qawmaRecs[0], fard: false },
+    { pos: t("Standing"), rec: qawmaRecs[1], fard: false },
+    { pos: t("First Sujood"), rec: sujoodTasbih, fard: true },
+    { pos: t("Sitting"), rec: jalsaDua, fard: false },
+    { pos: t("Second Sujood"), rec: sujoodTasbih, fard: true },
 ];
 
 export const rakatChart = [

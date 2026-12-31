@@ -20,6 +20,8 @@ import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 
 import { CardCheck } from "@/components/elements/card-check";
 
+import { FardBadge } from "@/components/elements/fard-badge";
+
 import { GenderNotes } from "@/components/elements/gender-notes";
 
 import { ListenButton } from "@/components/elements/listen-button";
@@ -95,10 +97,15 @@ export const StepCard = island(
                                 )}
                                 <T t={step.title} />
                             </h3>
-                            {step.applies && (
-                                <p className="mt-1.5 inline-flex border border-primary/30 bg-primary/10 px-2 py-px text-xs font-semibold text-primary">
-                                    <T t={step.applies} />
-                                </p>
+                            {(step.applies || step.fard) && (
+                                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                                    {step.fard && <FardBadge label={step.fard} />}
+                                    {step.applies && (
+                                        <p className="inline-flex border border-primary/30 bg-primary/10 px-2 py-px text-xs font-semibold text-primary">
+                                            <T t={step.applies} />
+                                        </p>
+                                    )}
+                                </div>
                             )}
                         </div>
                         <div className="flex flex-none items-center gap-2 max-sm:w-full max-sm:justify-end">

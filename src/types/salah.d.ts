@@ -38,6 +38,7 @@ export type TStep = {
     title: TL;
     tocTitle?: TL;
     applies?: TL;
+    fard?: TL;
     intro?: TL[];
     recitations?: TRecitation[];
     outro?: TL[];
