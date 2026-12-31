@@ -1,4 +1,5 @@
 import type { MouseEvent } from "react";
+import type { TL } from "@/lib/i18n";
 import { createStore } from "@/lib/store";
 
 export const settingsOpenStore = createStore<{ opener: HTMLElement } | null>(null);
@@ -8,6 +9,10 @@ export const openSettings = (opener: HTMLElement) => settingsOpenStore.set({ ope
 export const reviewOpenStore = createStore(false);
 
 export const contentsOpenStore = createStore(false);
+
+export type TPageStep = { label: TL; group: TL; current: boolean; go: () => void };
+
+export const pageStepsStore = createStore<{ title: TL; steps: TPageStep[] } | null>(null);
 
 export const closeOnBackdrop = (e: MouseEvent<HTMLDialogElement>) => {
     const dialog = e.currentTarget;

@@ -2,6 +2,7 @@
 import { langOf, pageTitle, t } from "@/lib/i18n";
 import { langPaths } from "@/lib/seo";
 import { PageLayout } from "@/components/layouts/page-layout";
+import AboutLink from "@/components/screens/home/about-link.astro";
 import { ContinueCard } from "@/components/screens/home/continue-card";
 import Shortcuts from "@/components/screens/home/shortcuts.astro";
 import { Today } from "@/components/screens/home/today";
@@ -23,5 +24,6 @@ const lang = langOf(Astro.url);
         <ContinueCard client:load lang={lang} />
         <Today client:load lang={lang} />
         <Shortcuts />
+        <AboutLink />
     </div>
 </PageLayout>

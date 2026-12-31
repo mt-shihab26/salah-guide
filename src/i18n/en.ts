@@ -508,6 +508,19 @@ export const en = [
     "How to do this part of Salah, with the Arabic, Bangla & English pronunciation, meaning and sources.",
     "The Arabic with Bangla & English pronunciation and meaning, verse by verse.",
     "The steps in Learn are for praying alone. In congregation, including every Jumu'ah, these things change:",
+    "About Salah Guide",
+    "What Salah Guide is, what you can do with it and who makes it.",
+    "What it is",
+    "Salah Guide helps you learn to pray, one step at a time. Every recitation is in Arabic, with audio, and with pronunciation and meaning in Bangla and English.",
+    "What you can do with it",
+    "Learn each step of Salah and short Surahs",
+    "Listen to the audio of every recitation, slow it down or repeat it",
+    "Follow a whole prayer step by step, alone or behind an imam",
+    "Mark what you have memorized and review it before you forget",
+    "See prayer times and the Qibla for where you are",
+    "Read it without internet after your first visit",
+    "Free for everyone",
+    "Source code on GitHub",
 ] as const;
 
 export type TKey = (typeof en)[number];

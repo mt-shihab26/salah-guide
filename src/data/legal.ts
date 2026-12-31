@@ -20,7 +20,7 @@ type TLegalSection = {
 };
 
 type TLegalPage = {
-    id: "privacy" | "terms" | "disclaimer" | "copyright" | "contact";
+    id: "about" | "privacy" | "terms" | "disclaimer" | "copyright" | "contact";
     label: TL;
     footerLabel?: TL;
     desc: TL;
@@ -42,6 +42,75 @@ const contact = (body: TL): TLegalSection => ({
 });
 
 export const legalPages: TLegalPage[] = [
+    {
+        id: "about",
+        label: t("About Salah Guide"),
+        desc: t("What Salah Guide is, what you can do with it and who makes it."),
+        href: "/about",
+        sections: [
+            {
+                id: "what",
+                title: t("What it is"),
+                body: [
+                    t(
+                        "Salah Guide helps you learn to pray, one step at a time. Every recitation is in Arabic, with audio, and with pronunciation and meaning in Bangla and English.",
+                    ),
+                ],
+            },
+            {
+                id: "features",
+                title: t("What you can do with it"),
+                body: [],
+                list: [
+                    t("Learn each step of Salah and short Surahs"),
+                    t("Listen to the audio of every recitation, slow it down or repeat it"),
+                    t("Follow a whole prayer step by step, alone or behind an imam"),
+                    t("Mark what you have memorized and review it before you forget"),
+                    t("See prayer times and the Qibla for where you are"),
+                    t("Read it without internet after your first visit"),
+                ],
+            },
+            {
+                id: "madhhab",
+                title: t("The method it follows"),
+                body: [
+                    t(
+                        "Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may vary between madhhabs.",
+                    ),
+                ],
+            },
+            {
+                id: "review",
+                title: t("How the content was checked"),
+                body: [
+                    t(
+                        "The Quran and Hadith references were checked against quran.com and an open hadith dataset. A qualified scholar has not yet reviewed the notes on where scholars differ, or whether each hadith fits the Hanafi ruling.",
+                    ),
+                ],
+            },
+            {
+                id: "free",
+                title: t("Free for everyone"),
+                body: [
+                    t(
+                        "Salah Guide has no accounts, ads or analytics, and it doesn't sell your data. Your settings and progress stay in your browser.",
+                    ),
+                    t("Salah Guide is in the public domain. Anyone may use it freely."),
+                ],
+                links: [{ label: t("Source code on GitHub"), href: repoUrl }],
+            },
+            {
+                id: "owner",
+                title: t("Who makes Salah Guide"),
+                body: [
+                    tf("Salah Guide is made by {owner}. You can find out more on their website.", {
+                        owner,
+                    }),
+                ],
+                links: [{ label: t("Developer's website"), href: ownerUrl }],
+            },
+        ],
+    },
     {
         id: "privacy",
         label: t("Privacy Policy"),

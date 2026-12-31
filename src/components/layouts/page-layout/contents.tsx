@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import type { TLesson } from "@/data/lessons";
+import type { TPageStep } from "@/lib/dialogs";
 import type { TL } from "@/lib/i18n";
 import { useEffect, useRef } from "react";
 import { salahGroups, surahLessons } from "@/data/lessons";
-import { closeOnBackdrop, contentsOpenStore } from "@/lib/dialogs";
+import { closeOnBackdrop, contentsOpenStore, pageStepsStore } from "@/lib/dialogs";
 import { num, t, withLang } from "@/lib/i18n";
 import { island, useLang, usePick } from "@/lib/island";
 import { memorizedStore } from "@/lib/memorized";
@@ -63,6 +64,11 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
     const lang = useLang();
     const pick = usePick();
     const open = useStore(contentsOpenStore);
+    const page = useStore(pageStepsStore);
+    const steps = page?.steps.map((step, i) => ({ ...step, num: i + 1 })) ?? [];
+    const groups = [...new Set(steps.map((x) => x.group.en))].map((id) =>
+        steps.filter((x) => x.group.en === id),
+    );
     const memorized = useStore(memorizedStore);
     const dialog = useRef<HTMLDialogElement>(null);
 
@@ -85,6 +91,27 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
             >
                 <T t={label} />
             </a>
+        </li>
+    );
+
+    const stepButton = ({ label, current, go, num: n }: TPageStep & { num: number }) => (
+        <li key={n}>
+            <button
+                type="button"
+                aria-current={current ? "step" : undefined}
+                onClick={() => {
+                    close();
+                    go();
+                }}
+                className={`${row} cursor-pointer`}
+            >
+                <span className="w-6 flex-none text-xs text-muted-foreground tabular-nums">
+                    <T t={num(n)} />
+                </span>
+                <span className="min-w-0 flex-1">
+                    <T t={label} />
+                </span>
+            </button>
         </li>
     );
 
@@ -139,6 +166,22 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
                 aria-labelledby="contents-title"
                 className="scrollbar-slim grid min-h-0 flex-1 content-start gap-5 overflow-y-auto overscroll-contain px-3 pt-1 pb-6"
             >
+                {page && (
+                    <section>
+                        <h3 className={`${groupTitle} px-3!`}>
+                            <T t={page.title} />
+                        </h3>
+                        {groups.map((group) => (
+                            <Fold
+                                key={group[0].num}
+                                title={group[0].group}
+                                open={group.some((x) => x.current)}
+                            >
+                                {group.map(stepButton)}
+                            </Fold>
+                        ))}
+                    </section>
+                )}
                 {onPage.length > 0 && (
                     <section>
                         <h3 className={`${groupTitle} px-3!`}>

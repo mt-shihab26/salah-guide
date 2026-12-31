@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
 import type { TPraySlot } from "@/data/prayers";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { salahLessons, surahLessons } from "@/data/lessons";
 import { afterSalah, prayers, sequenceFor } from "@/data/prayers";
 import { askConfirm } from "@/lib/confirm";
+import { contentsOpenStore, pageStepsStore } from "@/lib/dialogs";
 import { hasModifier, isTyping } from "@/lib/hotkeys";
 import { t, tf } from "@/lib/i18n";
 import { island, usePick } from "@/lib/island";
@@ -14,6 +16,7 @@ import { CheckIcon } from "@/components/icons/check-icon";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
+import { MenuIcon } from "@/components/icons/menu-icon";
 import { SlidersIcon } from "@/components/icons/sliders-icon";
 import { AnyCard } from "@/components/elements/any-card";
 import { Logo } from "@/components/elements/logo";
@@ -32,6 +35,11 @@ type TPlace = {
 const picker: TPlace = { partId: null, view: "pick", after: false, index: 0 };
 
 const parts = prayers.flatMap((prayer) => prayer.parts.map((part) => ({ prayer, part })));
+
+const lessons = [...salahLessons, ...surahLessons];
+
+const titleOf = (step: string) =>
+    lessons.find((x) => x.id === step)?.title ?? t("Stay silent and listen to the imam");
 
 const prayerOf = (partId: string | null, withImam: boolean) => {
     const found = parts.find(({ part }) => part.id === partId);
@@ -156,6 +164,20 @@ export const PrayAlong = island(() => {
                 ?.focus({ preventScroll: true });
     }, [view, !saved]);
 
+    useEffect(() => {
+        if (!prayer || view === "pick") return;
+        pageStepsStore.set({
+            title: after ? t("After Salah") : prayer.prayer.name,
+            steps: slots.map((x, i) => ({
+                label: titleOf(x.step),
+                group: phaseOf(x, prayer.part.rakats),
+                current: view === "step" && i === index,
+                go: () => setPlace({ partId, view: "step", after, index: i }),
+            })),
+        });
+        return () => pageStepsStore.set(null);
+    }, [saved, withImam]);
+
     const progress = view === "done" ? 1 : slot ? (index + 1) / slots.length : 0;
 
     return (
@@ -173,28 +195,31 @@ export const PrayAlong = island(() => {
 
             {prayer && view !== "pick" && (
                 <div className="sticky top-0 z-20 -mx-4 -mt-2 bg-background/90 px-4 pt-[env(safe-area-inset-top)] pb-2 backdrop-blur-lg">
-                    <div className="flex h-14 items-center gap-2">
+                    <div className="flex h-14 items-center gap-1">
+                        <button
+                            type="button"
+                            onClick={() => contentsOpenStore.set(true)}
+                            aria-haspopup="dialog"
+                            aria-label={pick(t("Contents"))}
+                            className={`${iconBtn} -ml-2.5`}
+                        >
+                            <MenuIcon size={22} />
+                        </button>
                         <button
                             type="button"
                             onClick={leave}
-                            className={`${iconBtn} -ml-3`}
+                            className={`${iconBtn} -mx-1.5`}
                             aria-label={pick(t("Close"))}
                         >
                             <CloseIcon size={22} />
                         </button>
                         <Logo size={30} />
-                        <div className="min-w-0 flex-1 leading-tight">
+                        <div className="min-w-0 flex-1 pl-1.5 leading-tight">
                             <p className="truncate text-sm font-semibold max-[22rem]:text-xs">
                                 <T t={prayer.prayer.name} /> · <T t={prayer.part.label} />
-                                {prayer.behindImam && (
-                                    <>
-                                        {" "}
-                                        · <T t={t("Behind an imam")} />
-                                    </>
-                                )}
                             </p>
                             <p
-                                className="text-xs text-muted-foreground tabular-nums empty:hidden"
+                                className="truncate text-xs text-muted-foreground tabular-nums empty:hidden"
                                 aria-live="polite"
                             >
                                 {slot && (
@@ -204,6 +229,12 @@ export const PrayAlong = island(() => {
                                             total: slots.length,
                                         })}
                                     />
+                                )}
+                                {slot && prayer.behindImam && (
+                                    <>
+                                        {" "}
+                                        · <T t={t("Behind an imam")} />
+                                    </>
                                 )}
                             </p>
                         </div>

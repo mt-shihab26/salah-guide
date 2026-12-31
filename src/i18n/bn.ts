@@ -655,4 +655,23 @@ export const bn = {
         "প্রতিটি আয়াতের আরবি, বাংলা ও ইংরেজি উচ্চারণ এবং অর্থ।",
     "The steps in Learn are for praying alone. In congregation, including every Jumu'ah, these things change:":
         "শেখার ধাপগুলো একা নামাজ পড়ার জন্য। জামাতে, প্রতিটি জুমাসহ, এই বিষয়গুলো বদলে যায়:",
+    "About Salah Guide": "সালাত গাইড সম্পর্কে",
+    "What Salah Guide is, what you can do with it and who makes it.":
+        "সালাত গাইড কী, এটি দিয়ে কী কী করা যায় এবং কে এটি তৈরি করেন।",
+    "What it is": "এটি কী",
+    "Salah Guide helps you learn to pray, one step at a time. Every recitation is in Arabic, with audio, and with pronunciation and meaning in Bangla and English.":
+        "সালাত গাইড আপনাকে ধাপে ধাপে নামাজ শিখতে সাহায্য করে। নামাজে যা যা পড়তে হয় সবই আরবিতে আছে, সাথে অডিও, বাংলা ও ইংরেজি উচ্চারণ এবং অর্থ।",
+    "What you can do with it": "এটি দিয়ে যা যা করতে পারেন",
+    "Learn each step of Salah and short Surahs": "নামাজের প্রতিটি ধাপ ও ছোট সূরা শেখা",
+    "Listen to the audio of every recitation, slow it down or repeat it":
+        "প্রতিটি তিলাওয়াত ও দোয়ার অডিও শোনা, ধীরে চালানো বা বারবার শোনা",
+    "Follow a whole prayer step by step, alone or behind an imam":
+        "একা বা ইমামের পেছনে পুরো নামাজ ধাপে ধাপে অনুসরণ করা",
+    "Mark what you have memorized and review it before you forget":
+        "যা মুখস্থ হয়েছে তা চিহ্নিত করা এবং ভুলে যাওয়ার আগে ঝালিয়ে নেওয়া",
+    "See prayer times and the Qibla for where you are":
+        "আপনার অবস্থান অনুযায়ী নামাজের সময় ও কিবলা দেখা",
+    "Read it without internet after your first visit": "প্রথমবার দেখার পর ইন্টারনেট ছাড়াও পড়া",
+    "Free for everyone": "সবার জন্য বিনামূল্যে",
+    "Source code on GitHub": "GitHub-এ সোর্স কোড",
 } satisfies Record<TKey, string>;

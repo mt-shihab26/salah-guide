@@ -1,0 +1,21 @@
+---
+import { langOf, t, withLang } from "@/lib/i18n";
+import { list, listRow, rowIcon } from "@/lib/ui";
+import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
+import { InfoIcon } from "@/components/icons/info-icon";
+import T from "@/components/elements/t.astro";
+
+const lang = langOf(Astro.url);
+---
+
+<div class={list}>
+    <a href={withLang(lang, "/about")} class={listRow}>
+        <span class={rowIcon} aria-hidden="true">
+            <InfoIcon size={20} />
+        </span>
+        <span class="flex-1 font-semibold">
+            <T t={t("About Salah Guide")} />
+        </span>
+        <ChevronRightIcon size={18} className="flex-none text-muted-foreground" />
+    </a>
+</div>
