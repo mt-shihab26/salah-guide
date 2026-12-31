@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+
 import { sitePaths } from "@/data/pages";
 import { withLang } from "@/lib/i18n";
 
@@ -15,6 +16,15 @@ export const GET: APIRoute = ({ site }) => {
             (loc) => `<url><loc>${url(loc)}</loc>${links(p)}</url>`,
         ),
     );
-    const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries.join("")}</urlset>`;
+    const xml = [
+        `<?xml version="1.0" encoding="UTF-8"?>`,
+        `<urlset`,
+        ` xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"`,
+        ` xmlns:xhtml="http://www.w3.org/1999/xhtml"`,
+        `>`,
+        ...entries,
+        `</urlset>`,
+    ].join("");
+
     return new Response(xml, { headers: { "Content-Type": "application/xml" } });
 };
