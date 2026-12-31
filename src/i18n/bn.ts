@@ -504,6 +504,8 @@ export const bn = {
         "মাসিক বা নিফাসের সময় নারীরা নামাজ পড়েন না এবং সেই নামাজগুলোর কাজাও করতে হয় না।",
     "These differences are recommended, and the prayer is valid without them. Some scholars say men and women pray in the same posture.":
         "এই পার্থক্যগুলো উত্তম; এগুলো ছাড়াও নামাজ হয়ে যায়। কোনো কোনো আলেমের মতে নারী ও পুরুষের নামাজের ভঙ্গি একই।",
+    "The linked hadiths describe how the Prophet ﷺ prayed. They do not set separate postures for women; that distinction comes from Hanafi scholars.":
+        "লিংক করা হাদিসগুলোতে নবীজি ﷺ কীভাবে নামাজ পড়তেন তা বর্ণিত হয়েছে। সেগুলোতে নারীদের জন্য আলাদা ভঙ্গি নির্ধারণ করা হয়নি; এই পার্থক্য হানাফি আলেমদের থেকে এসেছে।",
     "First time?": "প্রথমবার পড়ছেন?",
     "See wudu and what to do before Salah": "ওজু ও নামাজের আগের করণীয় দেখুন",
     "How are you praying?": "কীভাবে নামাজ পড়ছেন?",

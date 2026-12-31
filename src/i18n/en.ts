@@ -413,6 +413,7 @@ export const en = [
     "The recitations and the number of rakats are the same for everyone. In the Hanafi school, these postures differ:",
     "Women do not pray during menstruation or postnatal bleeding, and do not make up those prayers.",
     "These differences are recommended, and the prayer is valid without them. Some scholars say men and women pray in the same posture.",
+    "The linked hadiths describe how the Prophet ﷺ prayed. They do not set separate postures for women; that distinction comes from Hanafi scholars.",
     "First time?",
     "See wudu and what to do before Salah",
     "How are you praying?",

@@ -7,6 +7,8 @@ import { btnPrimary, viewIn } from "@/lib/ui";
 
 import { PlayIcon } from "@/components/icons/play-icon";
 
+import { RefLinks } from "@/components/elements/ref-links";
+
 import SectionHead from "@/components/elements/section-head.astro";
 
 import T from "@/components/elements/t.astro";
@@ -68,6 +70,16 @@ const lang = langOf(Astro.url);
             )}
         />
     </p>
+    <ul class="mt-3 grid list-none gap-1.5 p-0 text-[0.82rem]">
+        {rakatChart.map((r) => (
+            <li class="flex gap-3">
+                <span class="w-16 flex-none font-semibold">
+                    <T t={r.prayer} />
+                </span>
+                <RefLinks lang={lang} refs={r.refs} />
+            </li>
+        ))}
+    </ul>
     <a class={`${btnPrimary} mt-4 min-h-11 px-6 print:hidden`} href={withLang(lang, "/pray")}>
         <PlayIcon />
         <T t={t("Pray along")} />

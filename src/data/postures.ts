@@ -1,5 +1,7 @@
 import type { TGenderNote } from "@/types/salah";
 
+import { postureRefs } from "@/data/refs";
+
 import { t } from "@/lib/i18n";
 
 export const postures = {
@@ -32,9 +34,9 @@ export const postures = {
 } satisfies Record<string, TGenderNote>;
 
 export const postureList = [
-    { pos: t("Takbir"), note: postures.takbir },
-    { pos: t("Standing"), note: postures.standing },
-    { pos: t("Ruku"), note: postures.ruku },
-    { pos: t("Sujood"), note: postures.sujood },
-    { pos: t("Sitting"), note: postures.sitting },
+    { pos: t("Takbir"), note: postures.takbir, refs: postureRefs.takbir },
+    { pos: t("Standing"), note: postures.standing, refs: postureRefs.standing },
+    { pos: t("Ruku"), note: postures.ruku, refs: postureRefs.ruku },
+    { pos: t("Sujood"), note: postures.sujood, refs: postureRefs.sujood },
+    { pos: t("Sitting"), note: postures.sitting, refs: postureRefs.sitting },
 ];

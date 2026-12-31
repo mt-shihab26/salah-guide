@@ -1,32 +1,55 @@
 ---
+import { imamRefs } from "@/data/refs";
+
 import { card, viewIn } from "@/lib/ui";
 
-import { t } from "@/lib/i18n";
+import { t, langOf } from "@/lib/i18n";
 
 import { CheckIcon } from "@/components/icons/check-icon";
+
+import { RefLinks } from "@/components/elements/ref-links";
 
 import SectionHead from "@/components/elements/section-head.astro";
 
 import T from "@/components/elements/t.astro";
 
+const lang = langOf(Astro.url);
 const points = [
-    t("**Intention:** intend in your heart to follow the imam."),
-    t(
-        "**Start:** say the opening Takbir after the imam, then recite Sana quietly. If he has already started reciting, skip Sana and listen.",
-    ),
-    t(
-        "**Recitation:** stay silent in every rakat, whether the imam recites aloud or quietly. Do not recite Ta'awwudh, Bismillah, Al-Fatihah or another Surah. When he finishes Al-Fatihah aloud, say Ameen quietly.",
-    ),
-    t(
-        "**Rising from Ruku:** the imam says Sami'allahu liman hamidah. You say only Rabbana lakal hamd.",
-    ),
-    t(
-        "**Everything else:** recite it yourself, quietly: every Takbir, the tasbih in Ruku and Sujood, the dua between Sujood, Tashahhud, Durood Ibrahim, Dua Masura and the Salam.",
-    ),
-    t("**Movement:** move after the imam, never before him."),
-    t(
-        "**Joining late:** a rakat counts if you join the imam before he rises from Ruku. After he finishes both Salams, stand up and complete the rakats you missed.",
-    ),
+    {
+        refs: imamRefs.intention,
+        text: t("**Intention:** intend in your heart to follow the imam."),
+    },
+    {
+        refs: imamRefs.start,
+        text: t(
+            "**Start:** say the opening Takbir after the imam, then recite Sana quietly. If he has already started reciting, skip Sana and listen.",
+        ),
+    },
+    {
+        refs: imamRefs.recitation,
+        text: t(
+            "**Recitation:** stay silent in every rakat, whether the imam recites aloud or quietly. Do not recite Ta'awwudh, Bismillah, Al-Fatihah or another Surah. When he finishes Al-Fatihah aloud, say Ameen quietly.",
+        ),
+    },
+    {
+        refs: imamRefs.rising,
+        text: t(
+            "**Rising from Ruku:** the imam says Sami'allahu liman hamidah. You say only Rabbana lakal hamd.",
+        ),
+    },
+    {
+        refs: imamRefs.rest,
+        text: t(
+            "**Everything else:** recite it yourself, quietly: every Takbir, the tasbih in Ruku and Sujood, the dua between Sujood, Tashahhud, Durood Ibrahim, Dua Masura and the Salam.",
+        ),
+    },
+    { refs: imamRefs.movement, text: t("**Movement:** move after the imam, never before him.") },
+    {
+        refs: imamRefs.late,
+        text: t(
+            "**Joining late:** a rakat counts if you join the imam before he rises from Ruku. After he finishes both Salams, stand up and complete the rakats you missed.",
+        ),
+    },
 ];
 ---
 
@@ -44,9 +67,10 @@ const points = [
             {points.map((p) => (
                 <li class="flex gap-2.5">
                     <CheckIcon class="mt-1 flex-none text-primary" strokeWidth={2.5} />
-                    <span>
-                        <T t={p} md />
-                    </span>
+                    <div>
+                        <T t={p.text} md />
+                        <RefLinks lang={lang} refs={p.refs} />
+                    </div>
                 </li>
             ))}
         </ul>
@@ -57,5 +81,6 @@ const points = [
                 )}
             />
         </p>
+        <RefLinks lang={lang} refs={imamRefs.otherSchools} />
     </div>
 </section>

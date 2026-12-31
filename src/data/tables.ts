@@ -1,5 +1,7 @@
 import { t } from "@/lib/i18n";
 
+import { rakatRefs } from "@/data/refs";
+
 import { jalsaDua, qawmaRecs, rukuTasbih, sujoodTasbih } from "@/data/recitations";
 
 export const rukuSujoodTable = [
@@ -12,27 +14,31 @@ export const rukuSujoodTable = [
 ];
 
 export const rakatChart = [
-    { prayer: t("Fajr"), before: t("2 Sunnah"), fard: 2, after: t("—") },
+    { refs: rakatRefs.fajr, prayer: t("Fajr"), before: t("2 Sunnah"), fard: 2, after: t("—") },
     {
+        refs: rakatRefs.dhuhr,
         prayer: t("Dhuhr"),
         before: t("4 Sunnah"),
         fard: 4,
         after: t("2 Sunnah"),
     },
-    { prayer: t("Asr"), before: t("4 Sunnah*"), fard: 4, after: t("—") },
+    { refs: rakatRefs.asr, prayer: t("Asr"), before: t("4 Sunnah*"), fard: 4, after: t("—") },
     {
+        refs: rakatRefs.maghrib,
         prayer: t("Maghrib"),
         before: t("—"),
         fard: 3,
         after: t("2 Sunnah"),
     },
     {
+        refs: rakatRefs.isha,
         prayer: t("Isha"),
         before: t("4 Sunnah*"),
         fard: 4,
         after: t("2 Sunnah + 3 Witr"),
     },
     {
+        refs: rakatRefs.jumuah,
         prayer: t("Jumu'ah"),
         before: t("4 Sunnah"),
         fard: 2,

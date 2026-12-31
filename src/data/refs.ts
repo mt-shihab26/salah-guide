@@ -3,7 +3,8 @@ import type { TRef, TRefSource, TStepRefs } from "@/types/salah";
 import { t } from "@/lib/i18n";
 
 const q = (ref: string): TRef => ({ source: "quran", ref, verified: true });
-const h = (source: Exclude<TRefSource, "quran">, ref: string): TRef => ({
+const h = (source: Exclude<TRefSource, "quran">, ref: string, grade?: TRef["grade"]): TRef => ({
+    grade,
     source,
     ref,
     verified: true,
@@ -50,7 +51,7 @@ export const stepRefs: Record<string, TStepRefs> = {
     "sujood-2": { refs: [h("muslim", "772")] },
     "fatiha-2": { refs: [q("1:1-7")] },
     ikhlas: { refs: [q("112:1-4")] },
-    "qaida-ula": { refs: [h("bukhari", "831"), h("muslim", "402")] },
+    "qaida-ula": { refs: [h("bukhari", "831"), h("muslim", "402a")] },
     "fatiha-34": { refs: [q("1:1-7")] },
     qunut: {
         refs: [],
@@ -63,17 +64,17 @@ export const stepRefs: Record<string, TStepRefs> = {
             },
         ],
     },
-    tashahhud: { refs: [h("bukhari", "831"), h("muslim", "402")] },
-    durood: { refs: [h("bukhari", "3370"), h("muslim", "406")] },
-    "dua-masura": { refs: [h("bukhari", "834"), h("muslim", "2705")] },
+    tashahhud: { refs: [h("bukhari", "831"), h("muslim", "402a")] },
+    durood: { refs: [h("bukhari", "3370"), h("muslim", "406a")] },
+    "dua-masura": { refs: [h("bukhari", "834"), h("muslim", "2705a")] },
     taslim: { refs: [h("abudawud", "996"), h("tirmidhi", "295")] },
-    istighfar: { refs: [h("muslim", "591"), h("muslim", "592")] },
+    istighfar: { refs: [h("muslim", "591"), h("muslim", "592a")] },
     tasbih: { refs: [h("tirmidhi", "3412")] },
     "ayatul-kursi": { refs: [q("2:255")] },
 };
 
 export const readyRefs = {
-    purity: [q("5:6"), h("bukhari", "135"), h("muslim", "224")],
+    purity: [q("5:6"), h("bukhari", "135"), h("muslim", "224a")],
     cleanliness: [q("74:4"), h("bukhari", "220"), h("abudawud", "650")],
     covering: [q("7:31"), q("24:31"), h("abudawud", "4114"), h("abudawud", "641")],
     time: [q("4:103"), h("tirmidhi", "149")],
@@ -91,6 +92,55 @@ export const wuduRefs = {
     head: [q("5:6"), h("abudawud", "150")],
     ears: [h("tirmidhi", "36"), h("abudawud", "135")],
     feet: [q("5:6"), h("abudawud", "106")],
+} satisfies Record<string, TRef[]>;
+
+export const rakatRefs = {
+    fajr: [h("tirmidhi", "415"), h("bukhari", "1182"), h("bukhari", "350")],
+    dhuhr: [h("tirmidhi", "415"), h("bukhari", "1182"), h("bukhari", "3935")],
+    asr: [h("tirmidhi", "430", "hasan"), h("bukhari", "3935")],
+    maghrib: [h("bukhari", "1092"), h("tirmidhi", "415")],
+    isha: [
+        h("bukhari", "627"),
+        h("bukhari", "3935"),
+        h("tirmidhi", "415"),
+        h("nasai", "1699", "sahih"),
+    ],
+    jumuah: [
+        h("ibnmajah", "1129", "daif"),
+        h("nasai", "1420", "sahih"),
+        h("muslim", "881a"),
+        h("abudawud", "1130", "sahih"),
+    ],
+} satisfies Record<string, TRef[]>;
+
+export const imamRefs = {
+    intention: [h("bukhari", "1")],
+    start: [h("bukhari", "734"), q("7:204")],
+    recitation: [q("7:204"), h("nasai", "921"), h("ibnmajah", "850"), h("bukhari", "782")],
+    rising: [h("bukhari", "796")],
+    rest: [h("bukhari", "631"), h("ibnmajah", "847", "sahih")],
+    movement: [h("bukhari", "690"), h("bukhari", "691"), h("muslim", "426a")],
+    late: [h("bukhari", "636"), h("bukhari", "783")],
+    otherSchools: [h("bukhari", "756")],
+} satisfies Record<string, TRef[]>;
+
+export const postureRefs = {
+    takbir: { men: [h("muslim", "391b")], women: [h("bukhari", "735")] },
+    standing: {
+        men: [h("bukhari", "740"), h("abudawud", "756", "daif")],
+        women: [h("bukhari", "740"), h("abudawud", "759")],
+    },
+    ruku: { men: [h("bukhari", "828"), h("abudawud", "731")], women: [] },
+    sujood: { men: [h("bukhari", "807"), h("bukhari", "822")], women: [] },
+    sitting: {
+        men: [h("bukhari", "827"), h("muslim", "498")],
+        women: [h("abudawud", "731")],
+    },
+} satisfies Record<string, { men: TRef[]; women: TRef[] }>;
+
+export const womenRefs = {
+    menstruation: [h("bukhari", "321"), h("muslim", "335c"), h("abudawud", "312")],
+    samePosture: [h("bukhari", "631")],
 } satisfies Record<string, TRef[]>;
 
 export const refUrl = (r: TRef) => {
