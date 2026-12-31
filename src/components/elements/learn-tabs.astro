@@ -1,0 +1,30 @@
+---
+import { langOf, t, withLang } from "@/lib/i18n";
+
+import T from "@/components/elements/t.astro";
+
+type TProps = {
+    current: "salah" | "surahs";
+};
+
+const { current } = Astro.props as TProps;
+
+const lang = langOf(Astro.url);
+
+const items = [
+    { id: "salah", label: t("Salah Steps"), href: "/salah" },
+    { id: "surahs", label: t("Short Surahs"), href: "/surahs" },
+];
+---
+
+<nav aria-label={t("Learn")[lang]} class="mb-5 grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
+    {items.map((x) => (
+        <a
+            href={withLang(lang, x.href)}
+            aria-current={x.id === current ? "page" : undefined}
+            class="grid min-h-10 place-items-center rounded-full text-sm font-semibold text-muted-foreground no-underline aria-[current]:bg-card aria-[current]:text-foreground aria-[current]:shadow-sm"
+        >
+            <T t={x.label} />
+        </a>
+    ))}
+</nav>

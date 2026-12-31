@@ -52,6 +52,9 @@ export const createSavedStore = <T>({
         }
     };
     store.set(load());
+    window.addEventListener("pageshow", (e) => {
+        if (e.persisted) store.set(load());
+    });
     window.addEventListener("storage", (e) => {
         if (e.key === key) store.set(load());
     });

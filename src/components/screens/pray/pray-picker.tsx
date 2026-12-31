@@ -1,122 +1,159 @@
+import { useEffect, useState } from "react";
+
 import { prayers } from "@/data/prayers";
 
 import { cx } from "@/lib/cx";
+
+import { dayTimes } from "@/lib/day-times";
 
 import { t, withLang } from "@/lib/i18n";
 
 import { useLang } from "@/lib/island";
 
-import { btnOutline } from "@/lib/ui";
+import { locationStore } from "@/lib/location";
 
-import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
+import { groupTitle, list, listRow } from "@/lib/ui";
+
+import { getParam, setParams } from "@/lib/url";
+
+import { PlayIcon } from "@/components/icons/play-icon";
+
+import { Segmented } from "@/components/elements/segmented";
 
 import { T } from "@/components/elements/t";
 
-import { PrayTools } from "@/components/screens/pray/pray-tools";
-
 type TProps = {
     withImam: boolean;
+    lastPart: string | null;
     onImamChange: (withImam: boolean) => void;
     onStart: (partId: string) => void;
 };
 
 const modes = [
-    { imam: false, label: t("Alone") },
-    { imam: true, label: t("Behind an imam") },
-];
+    { id: "alone", label: t("Alone") },
+    { id: "imam", label: t("Behind an imam") },
+] as const;
 
-export const PrayPicker = ({ withImam, onImamChange, onStart }: TProps) => {
+const prayerNow = () => {
+    const now = new Date();
+    const place = locationStore.get();
+    if (!place) return "fajr";
+    const { times } = dayTimes(now, place.lat, place.lng);
+    const started = (["fajr", "dhuhr", "asr", "maghrib", "isha"] as const).filter(
+        (id) => times[id] <= now,
+    );
+    return started.at(-1) ?? "isha";
+};
+
+const firstChoice = (lastPart: string | null) => {
+    const last = prayers.find((p) => p.parts.some((part) => part.id === lastPart));
+    const fromUrl = prayers.find((p) => p.id === getParam("prayer"));
+    return last?.id ?? fromUrl?.id ?? prayerNow();
+};
+
+export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps) => {
     const lang = useLang();
+    const [chosen, setChosen] = useState("fajr");
+    const prayer = prayers.find((p) => p.id === chosen)!;
+
+    useEffect(() => setChosen(firstChoice(lastPart)), []);
+
+    const choose = (id: string) => {
+        setChosen(id);
+        setParams({ prayer: id });
+    };
+
     return (
-        <section className="pt-[max(1.5rem,env(safe-area-inset-top))] sm:pt-8">
-            <div className="mb-5 flex items-center justify-between gap-3">
-                <a
-                    href={withLang(lang, "/")}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground no-underline hover:text-foreground"
-                >
-                    <ChevronLeftIcon />
-                    <T t={t("Salah Guide")} />
-                </a>
-                <PrayTools />
-            </div>
-            <h1 className="text-[clamp(1.9rem,6vw,2.6rem)] leading-tight font-bold tracking-tight">
-                <T t={t("Pray along")} />
-            </h1>
-            <p className="mt-1.5 text-lg font-semibold">
-                <T t={t("Which prayer are you praying?")} />
-            </p>
-            <p className="mt-1 text-muted-foreground">
-                <T
-                    t={t(
-                        "Follow each step full screen, one at a time. Steps that don't apply to your prayer are skipped.",
+        <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-x-8">
+            <div className="grid gap-6">
+                <section aria-labelledby="pray-which">
+                    <h2 id="pray-which" className={groupTitle}>
+                        <T t={t("Which prayer are you praying?")} />
+                    </h2>
+                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                        {prayers.map((p) => (
+                            <button
+                                key={p.id}
+                                type="button"
+                                aria-pressed={p.id === chosen}
+                                onClick={() => choose(p.id)}
+                                className="min-h-13 cursor-pointer rounded-2xl border bg-card px-2 text-[0.95rem] font-semibold transition-[color,background-color,scale] duration-150 last:col-span-3 hover:bg-accent active:scale-[0.97] aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:last:col-span-2"
+                            >
+                                <T t={p.name} />
+                            </button>
+                        ))}
+                    </div>
+                </section>
+                <section aria-labelledby="pray-mode">
+                    <h2 id="pray-mode" className={groupTitle}>
+                        <T t={t("How are you praying?")} />
+                    </h2>
+                    <Segmented
+                        name="pray-mode"
+                        value={withImam ? "imam" : "alone"}
+                        options={modes}
+                        onChange={(id) => onImamChange(id === "imam")}
+                    />
+                    {(withImam || chosen === "jumuah") && (
+                        <p className="mt-2 px-1 text-sm text-muted-foreground">
+                            <T
+                                t={t(
+                                    "This applies to the Fard prayers. Jumu'ah Fard is always prayed behind an imam.",
+                                )}
+                            />
+                        </p>
                     )}
-                />
-            </p>
-            <p className="mt-3 text-sm text-muted-foreground">
+                </section>
+            </div>
+            <section aria-labelledby="pray-start">
+                <h2 id="pray-start" className={groupTitle}>
+                    <T t={t("Tap to start")} />
+                </h2>
+                <ul className={list}>
+                    {prayer.parts.map((part) => {
+                        const isFard = part.kind === "fard";
+                        return (
+                            <li key={part.id}>
+                                <button
+                                    type="button"
+                                    data-pray-start={part.id}
+                                    className={`${listRow} min-h-15 cursor-pointer`}
+                                    onClick={() => onStart(part.id)}
+                                >
+                                    <span
+                                        className={cx(
+                                            "flex-1 text-lg font-semibold",
+                                            isFard && "text-primary",
+                                        )}
+                                    >
+                                        <T t={part.label} />
+                                    </span>
+                                    <span
+                                        className={cx(
+                                            "grid size-10 place-items-center rounded-full",
+                                            isFard
+                                                ? "bg-primary text-primary-foreground"
+                                                : "bg-primary/10 text-primary",
+                                        )}
+                                        aria-hidden="true"
+                                    >
+                                        <PlayIcon size={18} />
+                                    </span>
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </section>
+            <p className="text-center text-sm text-muted-foreground lg:col-span-2">
                 <T t={t("First time?")} />{" "}
                 <a
-                    href={`${withLang(lang, "/salah")}#before`}
-                    className="font-medium text-primary no-underline hover:underline"
+                    href={withLang(lang, "/salah?part=before")}
+                    className="font-semibold text-primary no-underline hover:underline"
                 >
                     <T t={t("See wudu and what to do before Salah")} />
                 </a>
             </p>
-            <div className="mt-6">
-                <p id="pray-mode" className="text-sm font-semibold">
-                    <T t={t("How are you praying?")} />
-                </p>
-                <div
-                    className="mt-2 grid grid-cols-2 gap-2"
-                    role="group"
-                    aria-labelledby="pray-mode"
-                >
-                    {modes.map((m) => (
-                        <button
-                            key={String(m.imam)}
-                            type="button"
-                            className={`${btnOutline} min-h-11 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary`}
-                            aria-pressed={m.imam === withImam}
-                            onClick={() => onImamChange(m.imam)}
-                        >
-                            <T t={m.label} />
-                        </button>
-                    ))}
-                </div>
-                <p className="mt-2 text-[0.82rem] text-muted-foreground">
-                    <T
-                        t={t(
-                            "This applies to the Fard prayers. Jumu'ah Fard is always prayed behind an imam.",
-                        )}
-                    />
-                </p>
-            </div>
-            <div className="mt-6 grid gap-3">
-                {prayers.map((p) => (
-                    <div key={p.id} className="border bg-card p-3.5 sm:p-4">
-                        <p className="mb-2.5 font-semibold">
-                            <T t={p.name} />
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                            {p.parts.map((part) => (
-                                <button
-                                    key={part.id}
-                                    type="button"
-                                    data-pray-start={part.id}
-                                    className={cx(
-                                        btnOutline,
-                                        "min-h-11 flex-1 basis-28 justify-center px-3 text-[0.95rem]",
-                                        part.kind === "fard" &&
-                                            "border-primary/50! bg-primary/10! text-primary!",
-                                    )}
-                                    onClick={() => onStart(part.id)}
-                                >
-                                    <T t={part.label} />
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </section>
+        </div>
     );
 };

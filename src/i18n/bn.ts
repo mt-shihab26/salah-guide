@@ -42,13 +42,6 @@ export const bn = {
     "Al-Ikhlas": "আল-ইখলাস",
     "Al-Falaq": "আল-ফালাক",
     "An-Nas": "আন-নাস",
-    Steps: "ধাপ",
-    "To memorize": "মুখস্থ করার",
-    "Step-by-step guide": "ধাপে ধাপে গাইড",
-    "Every recitation of Salah — 2, 3 and 4 rakat prayers, Witr, and the adhkar after Salah — with the original Arabic, pronunciation and meaning.":
-        "নামাজের প্রতিটি পাঠ — ২, ৩ ও ৪ রাকাতের নামাজ, বিতর এবং নামাজের পরের জিকির — মূল আরবি, উচ্চারণ ও অর্থসহ।",
-    "Included on every recitation": "প্রতিটি পাঠে যা থাকে",
-    "Customize display": "দেখার ধরন বদলান",
     "Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may vary between madhhabs.":
         "বাংলাদেশে প্রচলিত সুন্নি হানাফি পদ্ধতি অনুসরণ করা হয়েছে। কিছু বিষয় মাজহাব ভেদে ভিন্ন হতে পারে।",
     Memorized: "মুখস্থ",
@@ -58,19 +51,12 @@ export const bn = {
         "আল-ফাতিহার পর এগুলোর যেকোনোটি পড়ুন। ফরজ নামাজে শুধু প্রথম দুই রাকাতে, আর সুন্নাত, নফল ও বিতরে প্রতি রাকাতে একটি করে সূরা পড়ুন। প্রতিবার ভিন্ন সূরা পড়ুন, কুরআনে যে ক্রমে আছে সেই ক্রমে, এবং প্রতিটির আগে বিসমিল্লাহ পড়ুন।",
     "Tap to reveal": "দেখতে ট্যাপ করুন",
     Hide: "লুকান",
-    "Toggle sidebar": "সাইডবার দেখান বা লুকান",
     "Salah Guide, home": "সালাত গাইড, হোম",
     "Salah Guide": "সালাত গাইড",
-    Pages: "পাতা",
-    Practice: "অনুশীলন",
     Settings: "সেটিংস",
     "Rakat chart": "রাকাতের তালিকা",
     Surahs: "সূরা",
-    "Collapse all sections": "সব অংশ গুটিয়ে নিন",
-    "Collapse sidebar": "সাইডবার ছোট করুন",
-    memorized: "মুখস্থ",
     "(memorized)": "(মুখস্থ)",
-    "Expand sidebar": "সাইডবার বড় করুন",
     "First Rakat": "প্রথম রাকাত",
     "Second Rakat": "দ্বিতীয় রাকাত",
     "Then say **Allahu Akbar** and stand up for the second rakat.":
@@ -184,11 +170,7 @@ export const bn = {
     "Offline — showing the saved copy": "অফলাইন — সংরক্ষিত কপি দেখানো হচ্ছে",
     "Bangla and English transliteration cannot perfectly represent every Arabic sound. Use it as a memorization aid, but learn the correct Arabic pronunciation from a qualified Quran teacher or reliable recitation.":
         "বাংলা ও ইংরেজি উচ্চারণ দিয়ে আরবির প্রতিটি ধ্বনি নিখুঁতভাবে প্রকাশ করা যায় না। মুখস্থের সহায়ক হিসেবে এটি ব্যবহার করুন, তবে সঠিক আরবি উচ্চারণ একজন যোগ্য কুরআন শিক্ষক বা নির্ভরযোগ্য তিলাওয়াত থেকে শিখুন।",
-    Important: "গুরুত্বপূর্ণ",
     "Ruku and Sujood summary": "রুকু ও সিজদার সারসংক্ষেপ",
-    "Recite after Al-Fatihah": "আল-ফাতিহার পর পড়ুন",
-    "Salah steps": "নামাজের ধাপ",
-    Verses: "আয়াত",
     "Rakats of each prayer": "প্রতি ওয়াক্তের রাকাত",
     Prayer: "নামাজ",
     Before: "আগে",
@@ -199,14 +181,9 @@ export const bn = {
     After: "পরে",
     "* Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed after Isha. On Friday, Jumu'ah replaces Dhuhr.":
         "* সুন্নাতে গায়রে মুয়াক্কাদা (উত্তম, তবে জোরালো নয়)। বিতর (৩ রাকাত, ওয়াজিব) এশার পর পড়া হয়। শুক্রবারে যোহরের বদলে জুমা পড়া হয়।",
-    "Memorization checklist": "মুখস্থের তালিকা",
-    "Close checklist": "তালিকা বন্ধ করুন",
     "Tick each part once you can recite it from memory. Saved on this device.":
         "যে অংশ মুখস্থ বলতে পারেন, সেটিতে টিক দিন। এই ডিভাইসেই সংরক্ষিত থাকে।",
-    Progress: "অগ্রগতি",
-    "items memorized": "টি মুখস্থ",
     "**Masha’Allah!** You have memorized every part.": "**মাশাআল্লাহ!** আপনি সব অংশ মুখস্থ করেছেন।",
-    "Go to ": "যান: ",
     "Reset checklist": "তালিকা রিসেট করুন",
     "Show all": "সব দেখান",
     "Arabic only": "শুধু আরবি",
@@ -219,11 +196,9 @@ export const bn = {
     System: "সিস্টেম",
     Light: "হালকা",
     Dark: "গাঢ়",
-    "Display settings": "দেখার সেটিংস",
     "Close settings": "সেটিংস বন্ধ করুন",
     "Show on each recitation": "প্রতিটি পাঠে দেখান",
     "Quick presets": "দ্রুত বাছাই",
-    Extras: "অতিরিক্ত",
     "Text size": "লেখার আকার",
     "Arabic size": "আরবির আকার",
     "Reading text size": "পড়ার লেখার আকার",
@@ -236,29 +211,15 @@ export const bn = {
     "To install on iPhone or iPad: tap **Share**, then **Add to Home Screen**.":
         "iPhone বা iPad-এ ইনস্টল করতে: **Share** চাপুন, তারপর **Add to Home Screen**।",
     "Reset to default": "ডিফল্টে ফিরুন",
-    Done: "ঠিক আছে",
-    "Step {n}: ": "ধাপ {n}: ",
     "Recite {n} times": "{n} বার পড়ুন",
     "{n} Fard": "{n} ফরজ",
     "Surah {number} · {verses} verses": "সূরা {number} · {verses} আয়াত",
-    "{n} short Surahs from the end of the Quran to recite in Salah — each with the Arabic, pronunciation and meaning.":
-        "নামাজে পড়ার জন্য কুরআনের শেষ দিকের {n}টি ছোট সূরা — প্রতিটি আরবি, উচ্চারণ ও অর্থসহ।",
     "Reset your memorization checklist?": "মুখস্থের তালিকা রিসেট করবেন?",
-    "Expand all sections": "সব অংশ খুলুন",
     Continue: "চালিয়ে যান",
-    "Review from the start": "শুরু থেকে আবার দেখুন",
     "Start learning": "শেখা শুরু করুন",
     "At least one layer must stay visible.": "অন্তত একটি স্তর দেখাতে হবে।",
-    Salah: "সালাত",
-    Guide: "গাইড",
-    Short: "ছোট",
-    "Shortcuts:": "শর্টকাট:",
-    "next / previous step ·": "পরের / আগের ধাপ ·",
-    "practice mode": "অনুশীলন মোড",
     "Pray along": "দেখে দেখে নামাজ পড়ুন",
     "Which prayer are you praying?": "কোন নামাজ পড়ছেন?",
-    "Follow each step full screen, one at a time. Steps that don't apply to your prayer are skipped.":
-        "প্রতিটি ধাপ পুরো স্ক্রিনে, একটি একটি করে অনুসরণ করুন। আপনার নামাজে যে ধাপ প্রযোজ্য নয়, তা বাদ যাবে।",
     "{n} Sunnah": "{n} সুন্নাত",
     "{n} Witr": "{n} বিতর",
     "{n} Sunnah or Nafl": "{n} সুন্নাত বা নফল",
@@ -272,11 +233,7 @@ export const bn = {
     "After-Salah adhkar": "নামাজের পরের জিকির",
     "Pray another": "আরেকটি নামাজ",
     "Interface language": "ইন্টারফেসের ভাষা",
-    "Zen mode": "মনোযোগ মোড",
-    "Open in zen mode (Z)": "মনোযোগ মোডে খুলুন (Z)",
-    "Close zen mode": "মনোযোগ মোড বন্ধ করুন",
     "{n} of {total}": "{n} / {total}",
-    "Press Esc to close.": "বন্ধ করতে Esc চাপুন।",
     Review: "রিভিশন",
     "{n} to review today": "আজ {n}টি রিভিশন বাকি",
     "Nothing to review today — come back tomorrow.": "আজ রিভিশনের কিছু নেই — কাল আবার আসুন।",
@@ -290,9 +247,6 @@ export const bn = {
     "Review complete": "রিভিশন শেষ",
     "Each item's next review is scheduled automatically.":
         "প্রতিটির পরের রিভিশন নিজে থেকেই ঠিক হয়ে যাবে।",
-    "{n} more to review on the Short Surahs page": "ছোট সূরা পাতায় আরও {n}টি রিভিশন বাকি",
-    "{n} more to review on the Salah Steps page": "নামাজের ধাপ পাতায় আরও {n}টি রিভিশন বাকি",
-    "Items due for review": "রিভিশন বাকি",
     Illustrations: "ছবি",
     "A drawing of the posture on each step": "প্রতিটি ধাপে ভঙ্গির ছবি",
     "Standing with hands folded": "হাত বেঁধে দাঁড়ানো",
@@ -378,7 +332,6 @@ export const bn = {
         "হানাফি মাজহাবে আল-ফাতিহার পর আমীন আস্তে বলা হয়; অন্য কিছু মাজহাবে জোরে পড়া নামাজে তা জোরে বলা হয়।",
     "Hanafis recite Dua Qunut in the 3rd rakat of Witr, before Ruku; some other schools recite it after Ruku, or also in Fajr.":
         "হানাফি মাজহাবে বিতরের ৩য় রাকাতে রুকুর আগে দোয়া কুনুত পড়া হয়; অন্য কিছু মাজহাবে রুকুর পরে, বা ফজরেও পড়া হয়।",
-    "Nothing to review on this page": "এই পাতায় রিভিশনের কিছু নেই",
     "Your device's time zone doesn't seem to match this location. Times are shown in your device's time zone.":
         "আপনার ডিভাইসের টাইম জোন এই জায়গার সঙ্গে মিলছে না বলে মনে হচ্ছে। সময়গুলো ডিভাইসের টাইম জোন অনুযায়ী দেখানো হয়েছে।",
     N: "উত্তর",
@@ -401,7 +354,6 @@ export const bn = {
     "Compass permission was denied.": "কম্পাসের অনুমতি দেওয়া হয়নি।",
     "No compass reading. This device may not have a compass.":
         "কম্পাসের কোনো তথ্য পাওয়া যাচ্ছে না। এই ডিভাইসে হয়তো কম্পাস নেই।",
-    "zen mode": "মনোযোগ মোড",
     "How to Pray Salah Step by Step in Bangla & English": "নামাজ শিক্ষা: ধাপে ধাপে নামাজ পড়ার নিয়ম",
     "Short Surahs for Salah with Meaning": "নামাজের ছোট সূরা — বাংলা উচ্চারণ ও অর্থসহ",
     "Prayer Times Today & Qibla Direction": "আজকের নামাজের সময়সূচি ও কিবলার দিক",
@@ -415,29 +367,6 @@ export const bn = {
     "Pick your prayer and follow every step of Salah one at a time, skipping the steps that don't apply.":
         "আপনার নামাজ বেছে নিন এবং নামাজের প্রতিটি ধাপ একটি একটি করে অনুসরণ করুন; যে ধাপগুলো প্রযোজ্য নয় সেগুলো বাদ যাবে।",
     "Learn to pray, one step at a time": "ধাপে ধাপে নামাজ শিখুন",
-    "Everything you recite in Salah, in Arabic, with pronunciation and meaning in Bangla and English. Free, with no account needed.":
-        "নামাজে যা যা পড়তে হয় তার সবই আরবিতে, সাথে বাংলা ও ইংরেজি উচ্চারণ ও অর্থ। বিনামূল্যে, কোনো অ্যাকাউন্ট লাগবে না।",
-    "“And establish the prayer”": "“আর তোমরা নামাজ কায়েম করো”",
-    "{n} steps": "{n}টি ধাপ",
-    "{n} Surahs": "{n}টি সূরা",
-    "What would you like to do?": "আপনি কী করতে চান?",
-    "Tap a prayer to follow it step by step, from Niyyah to Salam.":
-        "যে নামাজ পড়বেন সেটিতে ট্যাপ করুন, নিয়ত থেকে সালাম পর্যন্ত ধাপে ধাপে অনুসরণ করুন।",
-    "Know what you are saying": "কী পড়ছেন, তা বুঝে পড়ুন",
-    "Every recitation looks like this one, from the opening of Al-Fatihah. Show only the lines you need, and change the text size, in the settings.":
-        "প্রতিটি পাঠ এভাবেই দেখানো হয়; এটি আল-ফাতিহার শুরুর অংশ। সেটিংস থেকে শুধু প্রয়োজনীয় লাইনগুলো দেখাতে এবং লেখার আকার বদলাতে পারবেন।",
-    "Read all of Al-Fatihah": "পুরো আল-ফাতিহা পড়ুন",
-    "Memorize it and keep it": "মুখস্থ করুন, মনে রাখুন",
-    "Tick what you know": "যা মুখস্থ, তাতে টিক দিন",
-    "Mark each part once you can recite it from memory and see how far you have come.":
-        "কোনো অংশ মুখস্থ হলে টিক দিন এবং কতটুকু এগোলেন তা দেখুন।",
-    "Review before you forget": "ভুলে যাওয়ার আগেই রিভিশন",
-    "Test yourself": "নিজেকে যাচাই করুন",
-    "Practice mode hides the text until you tap, so you can recite first and check after.":
-        "অনুশীলন মোডে ট্যাপ না করা পর্যন্ত লেখা লুকানো থাকে, তাই আগে পড়ে পরে মিলিয়ে নিতে পারবেন।",
-    "Use it offline": "অফলাইনেও চলবে",
-    "Open the site once and the text is saved on your device. Audio works offline once you have played it. You can install it as an app too.":
-        "সাইটটি একবার খুললেই লেখাগুলো আপনার ডিভাইসে সংরক্ষিত হয়। অডিও একবার শুনলে তা অফলাইনেও চলে। চাইলে অ্যাপ হিসেবেও ইনস্টল করতে পারবেন।",
     "Learn Salah in Bangla & English": "বাংলায় নামাজ শিক্ষা",
     "Learn to pray step by step: every recitation of Salah in Arabic with Bangla & English pronunciation and meaning, short Surahs, prayer times and the Qibla.":
         "ধাপে ধাপে নামাজ শিখুন: নামাজের প্রতিটি পাঠ আরবি, বাংলা ও ইংরেজি উচ্চারণ ও অর্থসহ, সাথে ছোট সূরা, নামাজের সময় ও কিবলা।",
@@ -474,8 +403,6 @@ export const bn = {
         "হানাফি মাজহাবে ফরজ চিহ্নিত চারটি কাজ ছাড়া ওজু হয় না (কুরআন ৫:৬)। প্রতিটি অঙ্গ ৩ বার ধোয়া এবং বাকি কাজগুলো সুন্নাত।",
     "Praying behind an imam": "ইমামের পেছনে নামাজ",
     "Behind an imam": "ইমামের পেছনে",
-    "The steps on this page are for praying alone. In congregation, including every Jumu'ah, these things change:":
-        "এই পাতার ধাপগুলো একা নামাজ পড়ার জন্য। জামাতে, প্রতিটি জুমাসহ, এই বিষয়গুলো বদলে যায়:",
     "**Intention:** intend in your heart to follow the imam.":
         "**নিয়ত:** মনে মনে ইমামের অনুসরণের নিয়ত করুন।",
     "**Start:** say the opening Takbir after the imam, then recite Sana quietly. If he has already started reciting, skip Sana and listen.":
@@ -545,10 +472,7 @@ export const bn = {
         "দুই পা ডান দিকে বের করে বাম নিতম্বের ওপর বসুন।",
     Men: "পুরুষ",
     Both: "উভয়",
-    "Posture for": "কার ভঙ্গি",
     "Show posture for": "কার নামাজের ভঙ্গি দেখাবে",
-    "Some postures differ for men and women. You can also change this on a card.":
-        "নারী ও পুরুষের কিছু ভঙ্গি আলাদা। এটি কার্ড থেকেও বদলানো যায়।",
     "Standing with hands on the chest": "বুকের ওপর হাত রেখে দাঁড়ানো",
     "Sitting with both feet out to the right": "দুই পা ডান দিকে বের করে বসা",
     "Stay silent and listen. When the imam finishes Al-Fatihah aloud, say Ameen quietly. The hadith that there is no prayer without Al-Fatihah applies, in the Hanafi view, to the imam and to someone praying alone.":
@@ -565,8 +489,6 @@ export const bn = {
         "রুকু বা সিজদার মতো কোনো ফরজ বাদ পড়লে সাহু সিজদায় তা পূরণ হয় না। কোনো ফরজ একেবারে বাদ পড়ে গেলে নামাজ আবার পড়ুন।",
     "Taslim (Salam)": "সালাম ফেরানো",
     "Wipe your ears with wet hands.": "ভেজা হাতে দুই কান মাসেহ করুন।",
-    Legal: "আইনি তথ্য",
-    "No rights reserved.": "কোনো স্বত্ব সংরক্ষিত নয়।",
     "Developer's website": "ডেভেলপারের ওয়েবসাইট",
     "Last updated: {date}": "সর্বশেষ হালনাগাদ: {date}",
     Contact: "যোগাযোগ",
@@ -585,7 +507,6 @@ export const bn = {
     "Your language, theme, display and posture settings":
         "আপনার ভাষা, থিম, দেখার ধরন ও ভঙ্গির সেটিংস",
     "What you have memorized and when to review it": "কী মুখস্থ করেছেন এবং কবে রিভিশন করতে হবে",
-    "Practice mode and the sidebar layout": "অনুশীলন মোড ও সাইডবারের অবস্থা",
     "Audio speed and repeat": "অডিওর গতি ও পুনরাবৃত্তি",
     "Your last location and its place name, if you use prayer times":
         "নামাজের সময় ব্যবহার করলে আপনার সর্বশেষ লোকেশন ও জায়গার নাম",
@@ -695,4 +616,40 @@ export const bn = {
     "Religious questions": "ধর্মীয় প্রশ্ন",
     "We can't give religious rulings. Please ask a qualified scholar you trust.":
         "আমরা ফতোয়া দিতে পারি না। অনুগ্রহ করে আপনার আস্থাভাজন যোগ্য আলেমকে জিজ্ঞাসা করুন।",
+    "Main menu": "প্রধান মেনু",
+    Home: "হোম",
+    Learn: "শিখুন",
+    Pray: "নামাজ",
+    Times: "সময়",
+    More: "আরও",
+    Lessons: "পাঠসমূহ",
+    Listen: "শুনুন",
+    "Sources ({n})": "সূত্র ({n})",
+    "Sources and notes": "সূত্র ও টীকা",
+    "Posture for men and women": "পুরুষ ও নারীর ভঙ্গি",
+    "Step {n}": "ধাপ {n}",
+    "Practice mode": "অনুশীলন মোড",
+    "Hides the text until you tap it": "চাপ না দেওয়া পর্যন্ত লেখা ঢাকা থাকে",
+    "More options": "আরও অপশন",
+    "{n} of {total} memorized": "{total}টির মধ্যে {n}টি মুখস্থ",
+    "of {total} memorized": "/ {total}টি মুখস্থ",
+    "For where you are": "আপনার অবস্থান অনুযায়ী",
+    "Follow it step by step": "ধাপে ধাপে নামাজ অনুসরণ করুন",
+    "Tap to start": "শুরু করতে চাপুন",
+    "What to know first": "আগে যা জানা দরকার",
+    "When to recite these": "এগুলো কখন পড়বেন",
+    "Your progress": "আপনার অগ্রগতি",
+    "See what you have memorized and review it before you forget.":
+        "কী কী মুখস্থ হয়েছে দেখুন এবং ভুলে যাওয়ার আগে ঝালিয়ে নিন।",
+    "Your progress, settings, offline use and information about Salah Guide.":
+        "আপনার অগ্রগতি, সেটিংস, অফলাইন ব্যবহার এবং সালাত গাইড সম্পর্কে তথ্য।",
+    About: "সম্পর্কে",
+    Wudu: "অজু",
+    Rakats: "রাকাত",
+    "How to do this part of Salah, with the Arabic, Bangla & English pronunciation, meaning and sources.":
+        "নামাজের এই অংশটি কীভাবে করবেন, আরবি, বাংলা ও ইংরেজি উচ্চারণ, অর্থ ও সূত্রসহ।",
+    "The Arabic with Bangla & English pronunciation and meaning, verse by verse.":
+        "প্রতিটি আয়াতের আরবি, বাংলা ও ইংরেজি উচ্চারণ এবং অর্থ।",
+    "The steps in Learn are for praying alone. In congregation, including every Jumu'ah, these things change:":
+        "শেখার ধাপগুলো একা নামাজ পড়ার জন্য। জামাতে, প্রতিটি জুমাসহ, এই বিষয়গুলো বদলে যায়:",
 } satisfies Record<TKey, string>;

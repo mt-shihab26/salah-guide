@@ -8,12 +8,15 @@ import { t, tf } from "@/lib/i18n";
 
 import { island } from "@/lib/island";
 
+import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
+
 import { NotVerified } from "@/components/elements/not-verified";
 
 import { T } from "@/components/elements/t";
 
 type TProps = {
     refs?: TRef[];
+    open?: boolean;
 };
 
 const collection: Record<Exclude<TRefSource, "quran">, TKey> = {
@@ -43,7 +46,7 @@ type TGroupProps = {
 };
 
 const RefGroup = ({ title, refs }: TGroupProps) => (
-    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.82rem] text-muted-foreground">
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-muted-foreground">
         <span>
             <T t={title} />:
         </span>
@@ -62,7 +65,7 @@ const RefGroup = ({ title, refs }: TGroupProps) => (
                     </span>
                 </a>
                 {r.grade && (
-                    <span className="ml-1 bg-primary/10 px-1 py-px text-[0.68rem] font-semibold text-primary">
+                    <span className="ml-1 rounded bg-primary/10 px-1 py-px text-[0.68rem] font-semibold text-primary">
                         <T t={grades[r.grade]} />
                     </span>
                 )}
@@ -77,16 +80,29 @@ const RefGroup = ({ title, refs }: TGroupProps) => (
     </p>
 );
 
-export const RefLinks = island(({ refs = [] }: TProps) => {
+export const RefLinks = island(({ refs = [], open = false }: TProps) => {
     const shown = refs.filter((r) => r.verified || import.meta.env.DEV);
     const direct = shown.filter((r) => !r.related);
     const related = shown.filter((r) => r.related);
     if (!shown.length) return null;
 
-    return (
+    const groups = (
         <div className="grid gap-1">
             {direct.length > 0 && <RefGroup title={t("Sources")} refs={direct} />}
             {related.length > 0 && <RefGroup title={t("Related")} refs={related} />}
         </div>
+    );
+    if (open) return groups;
+    return (
+        <details className="group/refs">
+            <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary [&::-webkit-details-marker]:hidden">
+                <T t={tf("Sources ({n})", { n: shown.length })} />
+                <ChevronDownIcon
+                    size={14}
+                    className="transition-transform group-open/refs:rotate-180"
+                />
+            </summary>
+            {groups}
+        </details>
     );
 });

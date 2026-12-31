@@ -1,0 +1,81 @@
+---
+import { wuduRefs } from "@/data/refs";
+
+import { listCols } from "@/lib/ui";
+
+import { langOf, num, t } from "@/lib/i18n";
+
+import { FardBadge } from "@/components/elements/fard-badge";
+
+import { RefLinks } from "@/components/elements/ref-links";
+
+import T from "@/components/elements/t.astro";
+
+const lang = langOf(Astro.url);
+
+const wudu = [
+    { refs: wuduRefs.bismillah, text: t("Make the intention and say Bismillah.") },
+    { refs: wuduRefs.hands, text: t("Wash both hands up to the wrists, 3 times.") },
+    { refs: wuduRefs.mouth, text: t("Rinse your mouth 3 times.") },
+    { refs: wuduRefs.nose, text: t("Rinse your nose 3 times.") },
+    {
+        refs: wuduRefs.face,
+        text: t("Wash your whole face 3 times, from hairline to chin and from ear to ear."),
+        fard: true,
+    },
+    {
+        refs: wuduRefs.arms,
+        text: t("Wash your right arm, then your left, including the elbows, 3 times."),
+        fard: true,
+    },
+    {
+        refs: wuduRefs.head,
+        note: t(
+            "The hadith says the Prophet ﷺ wiped his forelock. A quarter of the head is the Hanafi reading of it.",
+        ),
+        text: t("Wipe your head with wet hands, at least a quarter of it."),
+        fard: true,
+    },
+    { refs: wuduRefs.ears, text: t("Wipe your ears with wet hands.") },
+    {
+        refs: wuduRefs.feet,
+        text: t("Wash your right foot, then your left, including the ankles, 3 times."),
+        fard: true,
+    },
+];
+---
+
+<ol class={listCols}>
+    {wudu.map((w, i) => (
+        <li class="flex gap-3 px-4 py-3.5">
+            <span
+                class="grid size-7 flex-none place-items-center rounded-full bg-primary/10 text-sm font-semibold text-primary tabular-nums"
+                aria-hidden="true"
+            >
+                <T t={num(i + 1)} />
+            </span>
+            <div>
+                <T t={w.text} />
+                {w.fard && (
+                    <>
+                        {" "}
+                        <FardBadge lang={lang} />
+                    </>
+                )}
+                <RefLinks lang={lang} refs={w.refs} />
+                {w.note && (
+                    <p class="text-sm text-muted-foreground">
+                        <T t={w.note} />
+                    </p>
+                )}
+            </div>
+        </li>
+    ))}
+</ol>
+<p class="mt-4 px-1 text-sm text-muted-foreground">
+    <T
+        t={t(
+            "In the Hanafi school, wudu is not valid without the four parts marked Fard (Quran 5:6). Washing each part 3 times and the other steps are Sunnah.",
+        )}
+    />
+</p>

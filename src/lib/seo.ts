@@ -35,6 +35,6 @@ export const howTo = (site: URL, lang: TLang, name: TL, description: TL, steps: 
         position: i + 1,
         name: s.title[lang],
         text: plain(s.intro?.map((x) => x[lang]).join(" ") ?? s.title[lang]),
-        url: `${abs(site, lang, "/salah")}#${s.id}`,
+        url: abs(site, lang, `/salah/${s.id}`),
     })),
 });

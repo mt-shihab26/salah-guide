@@ -4,17 +4,17 @@ import { cardIdOf, PracticeContext } from "@/lib/cards";
 
 import { reviewOpenStore } from "@/lib/dialogs";
 
-import { t, tf, withLang } from "@/lib/i18n";
+import { t, tf } from "@/lib/i18n";
 
-import { island, useLang, usePick } from "@/lib/island";
+import { island, usePick } from "@/lib/island";
 
 import { keepAwake, lockPage } from "@/lib/overlay";
 
-import { dueIds, grade, useDueIds } from "@/lib/review";
+import { dueIds, grade } from "@/lib/review";
 
 import { useStore } from "@/lib/store";
 
-import { btnOutline, btnPrimary, iconBtn, zenCard } from "@/lib/ui";
+import { actionRow, btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 
 import { getParam, setParams } from "@/lib/url";
 
@@ -30,22 +30,15 @@ import { T } from "@/components/elements/t";
 
 type TSession = { queue: string[]; index: number; reviewed: boolean };
 
-const isOnPage = (id: string) => {
-    const cardId = cardIdOf(id);
-    return !!cardId && !!document.querySelector(`main article[id="${cardId}"]`);
-};
-
 const newSession = (startAt: string | null): TSession => {
-    const queue = dueIds().filter(isOnPage);
+    const queue = dueIds().filter((id) => cardIdOf(id));
     if (startAt === "done") return { queue, index: queue.length, reviewed: true };
     return { queue, index: Math.max(0, startAt ? queue.indexOf(startAt) : 0), reviewed: false };
 };
 
 export const Review = island(() => {
-    const lang = useLang();
     const pick = usePick();
     const open = useStore(reviewOpenStore);
-    const due = useDueIds();
     const [session, setSession] = useState<TSession | null>(null);
     const root = useRef<HTMLDivElement>(null);
     const startAt = useRef<string | null>(null);
@@ -87,10 +80,12 @@ export const Review = island(() => {
         setSession(newSession(startAt.current));
         startAt.current = null;
         lockPage(el, true);
+        document.body.dataset.overlay = "";
         keepAwake(true);
         el.querySelector<HTMLElement>("button")?.focus();
         return () => {
             lockPage(el, false);
+            delete document.body.dataset.overlay;
             keepAwake(false);
             setSession(null);
             setParams({ review: null });
@@ -104,17 +99,13 @@ export const Review = island(() => {
 
     if (!open) return null;
 
-    const missing = session && !current ? due.filter((id) => !isOnPage(id)) : [];
-    const surahsLeft = missing.filter((id) => id.startsWith("c-s-")).length;
-    const salahLeft = missing.length - surahsLeft;
-
     return (
         <div
             ref={root}
             role="dialog"
             aria-modal="true"
             aria-labelledby="review-title"
-            className="fixed inset-0 z-60 flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[max(env(safe-area-inset-bottom),var(--player-h,0px))] text-foreground print:hidden"
+            className="fixed inset-0 z-60 flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-(--bar-h) text-foreground print:hidden"
         >
             <header className="flex min-h-14 flex-none items-center gap-2 px-3 sm:px-5">
                 <button
@@ -145,15 +136,15 @@ export const Review = island(() => {
 
             <div
                 key={current ?? "done"}
-                className="scrollbar-slim flex-1 overflow-y-auto overscroll-contain"
+                className="scrollbar-slim flex-1 overflow-y-auto overscroll-contain pb-(--player-h,0px)"
             >
-                <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center px-4 py-6 sm:px-8 sm:py-10">
+                <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col justify-center px-4 py-6 sm:px-8 sm:py-10 lg:max-w-5xl xl:max-w-6xl">
                     {cardId && (
                         <section>
                             <p className="mb-5 text-center text-sm text-muted-foreground">
                                 <T t={t("Recite it from memory, then tap to check.")} />
                             </p>
-                            <div data-practice data-zen-card data-review-card className={zenCard}>
+                            <div data-practice data-review-card>
                                 <PracticeContext value>
                                     <AnyCard id={cardId} mode="overlay" />
                                 </PracticeContext>
@@ -163,7 +154,7 @@ export const Review = island(() => {
                     {session && !current && (
                         <section className="py-10 text-center">
                             <span
-                                className="mx-auto grid size-16 place-items-center bg-primary text-primary-foreground"
+                                className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground"
                                 aria-hidden="true"
                             >
                                 <CheckIcon size={34} strokeWidth={2.5} />
@@ -173,7 +164,7 @@ export const Review = island(() => {
                                     t={
                                         session.reviewed
                                             ? t("Review complete")
-                                            : t("Nothing to review on this page")
+                                            : t("Nothing to review today — come back tomorrow.")
                                     }
                                 />
                             </h2>
@@ -185,30 +176,6 @@ export const Review = island(() => {
                                 </p>
                             )}
                             <div className="mt-7 grid gap-2.5 sm:flex sm:justify-center">
-                                {salahLeft > 0 && (
-                                    <a
-                                        href={withLang(lang, "/salah?review")}
-                                        className={`${btnPrimary} min-h-11 px-6`}
-                                    >
-                                        <T
-                                            t={tf("{n} more to review on the Salah Steps page", {
-                                                n: salahLeft,
-                                            })}
-                                        />
-                                    </a>
-                                )}
-                                {surahsLeft > 0 && (
-                                    <a
-                                        href={withLang(lang, "/surahs?review")}
-                                        className={`${btnPrimary} min-h-11 px-6`}
-                                    >
-                                        <T
-                                            t={tf("{n} more to review on the Short Surahs page", {
-                                                n: surahsLeft,
-                                            })}
-                                        />
-                                    </a>
-                                )}
                                 <button
                                     type="button"
                                     className={`${btnOutline} min-h-11 px-6`}
@@ -223,21 +190,23 @@ export const Review = island(() => {
             </div>
 
             {current && (
-                <footer className="flex flex-none gap-2.5 px-3 py-3 sm:justify-center sm:px-5">
-                    <button
-                        type="button"
-                        className={`${btnOutline} min-h-12 flex-1 sm:flex-none sm:px-8`}
-                        onClick={() => answer(false)}
-                    >
-                        <T t={t("I forgot")} />
-                    </button>
-                    <button
-                        type="button"
-                        className={`${btnPrimary} min-h-12 flex-1 sm:flex-none sm:px-8`}
-                        onClick={() => answer(true)}
-                    >
-                        <T t={t("I remembered")} />
-                    </button>
+                <footer className="fixed inset-x-0 bottom-0 h-(--bar-h) border-t bg-background pb-[env(safe-area-inset-bottom)]">
+                    <div className={actionRow}>
+                        <button
+                            type="button"
+                            className={`${btnOutline} min-h-12 flex-1`}
+                            onClick={() => answer(false)}
+                        >
+                            <T t={t("I forgot")} />
+                        </button>
+                        <button
+                            type="button"
+                            className={`${btnPrimary} min-h-12 flex-1`}
+                            onClick={() => answer(true)}
+                        >
+                            <T t={t("I remembered")} />
+                        </button>
+                    </div>
                 </footer>
             )}
         </div>

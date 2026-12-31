@@ -8,7 +8,9 @@ import { PageLayout } from "@/components/layouts/page-layout";
 import { PrayAlong } from "@/components/screens/pray/pray-along";
 
 export const getStaticPaths = langPaths;
+
 const lang = langOf(Astro.url);
+
 const name = t("Pray along");
 ---
 
@@ -19,13 +21,14 @@ const name = t("Pray along");
     )}
     image="pray"
     jsonLd={[breadcrumb(Astro.site!, lang, name, "/pray")]}
-    current="pray"
-    sidebar={false}
-    chrome={false}
+    tab="pray"
+    heading={name}
 >
     <script is:inline>
-        if (new URLSearchParams(location.search).has("pray"))
+        if (new URLSearchParams(location.search).has("pray")) {
             document.documentElement.setAttribute("data-pray-open", "");
+            document.body.dataset.bar = "focus";
+        }
     </script>
     <PrayAlong client:load lang={lang} />
 </PageLayout>

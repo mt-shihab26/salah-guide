@@ -279,11 +279,11 @@ export const steps: TStep[] = [
         branches: [
             {
                 label: t("2-rakat prayer → Final Sitting"),
-                href: "#tashahhud",
+                href: "/salah/tashahhud",
             },
             {
                 label: t("3 or 4 rakat → First Sitting"),
-                href: "#qaida-ula",
+                href: "/salah/qaida-ula",
             },
         ],
     },
@@ -385,15 +385,15 @@ export const steps: TStep[] = [
         branches: [
             {
                 label: t("End of 3rd rakat (Maghrib, Witr) → Final Sitting"),
-                href: "#tashahhud",
+                href: "/salah/tashahhud",
             },
             {
                 label: t("End of 3rd rakat of 4 → stand, repeat steps 17 & 19"),
-                href: "#fatiha-34",
+                href: "/salah/fatiha-34",
             },
             {
                 label: t("End of 4th rakat → Final Sitting"),
-                href: "#tashahhud",
+                href: "/salah/tashahhud",
             },
         ],
     },

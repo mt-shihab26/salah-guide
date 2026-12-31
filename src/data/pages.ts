@@ -1,31 +1,28 @@
-import { t } from "@/lib/i18n";
-
 import { legalPages } from "@/data/legal";
 
-export const pages = [
-    {
-        id: "salah",
-        label: t("Salah Steps"),
-        desc: t("Every recitation of Salah, step by step"),
-        href: "/salah",
-    },
-    {
-        id: "surahs",
-        label: t("Short Surahs"),
-        desc: t("Surahs to recite after Al-Fatihah"),
-        href: "/surahs",
-    },
-    {
-        id: "times",
-        label: t("Prayer times"),
-        desc: t("Today's times and the Qibla, for where you are"),
-        href: "/times",
-    },
-];
+import { salahLessons, surahLessons } from "@/data/lessons";
+
+import { t } from "@/lib/i18n";
+
+export const tabs = [
+    { id: "home", label: t("Home"), href: "/" },
+    { id: "learn", label: t("Learn"), href: "/salah" },
+    { id: "pray", label: t("Pray"), href: "/pray" },
+    { id: "times", label: t("Times"), href: "/times" },
+    { id: "more", label: t("More"), href: "/more" },
+] as const;
+
+export type TTabId = (typeof tabs)[number]["id"];
 
 export const sitePaths = [
     "/",
-    ...pages.map((p) => p.href),
+    "/salah",
+    "/surahs",
     "/pray",
+    "/times",
+    "/more",
+    "/progress",
+    ...salahLessons.map((x) => x.href),
+    ...surahLessons.map((x) => x.href),
     ...legalPages.map((p) => p.href),
 ];

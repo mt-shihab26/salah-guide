@@ -16,7 +16,7 @@ import { island, usePick } from "@/lib/island";
 
 import { keepAwake } from "@/lib/overlay";
 
-import { btn, btnOutline, btnPrimary } from "@/lib/ui";
+import { actionBar, actionRow, btn, btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 
 import { getParam, pushParams, setParams } from "@/lib/url";
 
@@ -30,15 +30,17 @@ import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 
 import { CloseIcon } from "@/components/icons/close-icon";
 
+import { SlidersIcon } from "@/components/icons/sliders-icon";
+
 import { AnyCard } from "@/components/elements/any-card";
+
+import { SettingsButton } from "@/components/elements/settings-button";
 
 import { T } from "@/components/elements/t";
 
 import { ImamCard } from "@/components/screens/pray/imam-card";
 
 import { PrayPicker } from "@/components/screens/pray/pray-picker";
-
-import { PrayTools } from "@/components/screens/pray/pray-tools";
 
 type TPlace = {
     partId: string | null;
@@ -165,34 +167,40 @@ export const PrayAlong = island(() => {
 
     useEffect(() => {
         keepAwake(view === "step");
+        if (saved) document.body.dataset.bar = view === "pick" ? "tabs" : "focus";
         if (view === "step") next.current?.focus({ preventScroll: true });
         if (view === "done") finish.current?.focus({ preventScroll: true });
         if (view === "pick" && left.current)
             document
                 .querySelector<HTMLElement>(`[data-pray-start="${left.current}"]`)
                 ?.focus({ preventScroll: true });
-    }, [view]);
+    }, [view, !saved]);
 
     const progress = view === "done" ? 1 : slot ? (index + 1) / slots.length : 0;
 
     return (
-        <div className="mx-auto w-full max-w-3xl">
+        <>
             {view === "pick" && (
                 <div className="in-data-pray-open:invisible">
-                    <PrayPicker withImam={withImam} onImamChange={setWithImam} onStart={start} />
+                    <PrayPicker
+                        withImam={withImam}
+                        lastPart={left.current}
+                        onImamChange={setWithImam}
+                        onStart={start}
+                    />
                 </div>
             )}
 
             {prayer && view !== "pick" && (
-                <div className="sticky top-0 z-20 -mx-4 border-b bg-background/90 px-4 py-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] backdrop-blur-md sm:mx-0 sm:px-0">
-                    <div className="flex items-center justify-between gap-3">
+                <div className="sticky top-0 z-20 -mx-4 -mt-2 bg-background/90 px-4 pt-[env(safe-area-inset-top)] pb-2 backdrop-blur-lg">
+                    <div className="flex h-14 items-center gap-2">
                         <button
                             type="button"
                             onClick={leave}
-                            className="-ml-2 grid size-8 flex-none cursor-pointer place-items-center text-muted-foreground hover:bg-accent hover:text-foreground"
+                            className={`${iconBtn} -ml-3`}
                             aria-label={pick(t("Close"))}
                         >
-                            <CloseIcon size={18} />
+                            <CloseIcon size={22} />
                         </button>
                         <p className="min-w-0 flex-1 truncate text-sm font-semibold">
                             <T t={prayer.prayer.name} /> · <T t={prayer.part.label} />
@@ -216,12 +224,17 @@ export const PrayAlong = island(() => {
                                 />
                             )}
                         </p>
-                        <PrayTools />
+                        <SettingsButton className={`${iconBtn} -mr-3`}>
+                            <SlidersIcon size={20} />
+                        </SettingsButton>
                     </div>
-                    <div className="mt-2 h-1 bg-primary/15" aria-hidden="true">
+                    <div
+                        className="h-1.5 overflow-hidden rounded-full bg-primary/15"
+                        aria-hidden="true"
+                    >
                         <span
                             style={{ "--p": progress } as CSSProperties}
-                            className="block h-full w-[calc(var(--p,0)*100%)] bg-primary transition-[width] duration-300"
+                            className="block h-full w-[calc(var(--p,0)*100%)] rounded-full bg-primary transition-[width] duration-300"
                         />
                     </div>
                 </div>
@@ -229,8 +242,8 @@ export const PrayAlong = island(() => {
 
             {prayer && slot && (
                 <>
-                    <section className="pt-5 pb-28" {...swipe}>
-                        <p className="mb-3 inline-flex bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary ring-1 ring-primary/20">
+                    <section className="min-h-[60dvh] pt-4" {...swipe}>
+                        <p className="mb-3 text-sm font-semibold text-primary">
                             <T t={phaseOf(slot, prayer.part.rakats)} />
                         </p>
                         <div key={`${after}-${index}`}>
@@ -247,26 +260,28 @@ export const PrayAlong = island(() => {
                             )}
                         </div>
                     </section>
-                    <div className="fixed inset-x-0 bottom-[var(--player-h,0px)] z-20 flex gap-2.5 border-t bg-background/95 px-[max(1rem,calc((100%-48rem)/2))] py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md">
-                        <button
-                            ref={prev}
-                            type="button"
-                            className={`${btnOutline} min-h-12 flex-1 sm:flex-none sm:px-6`}
-                            onClick={() => go(-1)}
-                            disabled={!after && index === 0}
-                        >
-                            <ChevronLeftIcon size={18} />
-                            <T t={t("Back")} />
-                        </button>
-                        <button
-                            ref={next}
-                            type="button"
-                            className={`${btn} min-h-12 flex-2 border-transparent bg-primary text-base text-primary-foreground hover:bg-primary/90 sm:ml-auto sm:flex-none sm:px-10`}
-                            onClick={() => go(1)}
-                        >
-                            <T t={index === slots.length - 1 ? t("Finish") : t("Next")} />
-                            <ChevronRightIcon size={18} />
-                        </button>
+                    <div className={actionBar}>
+                        <div className={actionRow}>
+                            <button
+                                ref={prev}
+                                type="button"
+                                className={`${btnOutline} min-h-12 flex-1`}
+                                onClick={() => go(-1)}
+                                disabled={!after && index === 0}
+                            >
+                                <ChevronLeftIcon size={18} />
+                                <T t={t("Back")} />
+                            </button>
+                            <button
+                                ref={next}
+                                type="button"
+                                className={`${btn} min-h-12 flex-2 border-transparent bg-primary text-base text-primary-foreground hover:bg-primary/90`}
+                                onClick={() => go(1)}
+                            >
+                                <T t={index === slots.length - 1 ? t("Finish") : t("Next")} />
+                                <ChevronRightIcon size={18} />
+                            </button>
+                        </div>
                     </div>
                 </>
             )}
@@ -274,7 +289,7 @@ export const PrayAlong = island(() => {
             {view === "done" && (
                 <section className="py-12 text-center">
                     <span
-                        className="mx-auto grid size-16 place-items-center bg-primary text-primary-foreground"
+                        className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground"
                         aria-hidden="true"
                     >
                         <CheckIcon size={34} strokeWidth={2.5} />
@@ -309,6 +324,6 @@ export const PrayAlong = island(() => {
                     </div>
                 </section>
             )}
-        </div>
+        </>
     );
 });

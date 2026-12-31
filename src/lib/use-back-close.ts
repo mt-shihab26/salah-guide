@@ -6,12 +6,6 @@ type TEntry = { close: () => void };
 
 const stack: TEntry[] = [];
 let ignored = 0;
-let leaving = false;
-
-export const leaveByLink = () => {
-    leaving = true;
-    setTimeout(() => (leaving = false));
-};
 
 export const useBackClose = (open: boolean, fromUrl: () => boolean, close: () => void) => {
     const onBack = useEffectEvent(close);
@@ -27,10 +21,6 @@ export const useBackClose = (open: boolean, fromUrl: () => boolean, close: () =>
             const i = stack.indexOf(entry);
             if (i < 0) return;
             stack.splice(i, 1);
-            if (leaving) {
-                history.scrollRestoration = "auto";
-                return;
-            }
             ignored += 1;
             history.back();
         };

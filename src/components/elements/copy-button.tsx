@@ -28,12 +28,12 @@ export const CopyButton = ({ text }: TProps) => {
         <button
             type="button"
             onClick={copy}
-            className={`${tipStart} absolute top-1.5 left-1.5 grid size-8 place-items-center font-sans text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-copied:text-primary print:hidden`}
-            dir="ltr"
+            className={`relative ${tipStart} grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-primary data-copied:text-primary print:hidden`}
+
             {...tipProps}
         >
-            <CopyIcon className="in-data-copied:hidden" />
-            <CheckIcon className="hidden in-data-copied:block" strokeWidth={2.5} />
+            <CopyIcon size={18} className="in-data-copied:hidden" />
+            <CheckIcon size={18} className="hidden in-data-copied:block" strokeWidth={2.5} />
         </button>
     );
 };

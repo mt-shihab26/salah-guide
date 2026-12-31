@@ -1,8 +1,8 @@
 import type { TL } from "@/lib/i18n";
 
-import type { TPrayerTimes } from "@/lib/prayer-times";
-
 import { useEffect, useRef, useState } from "react";
+
+import { dayTimes, labelOf, rows, timeLeft } from "@/lib/day-times";
 
 import { t, tf } from "@/lib/i18n";
 
@@ -10,7 +10,7 @@ import { island, useLang, usePick } from "@/lib/island";
 
 import { knownNameNear, locationStore, lookupName } from "@/lib/location";
 
-import { prayerTimes, qiblaBearing } from "@/lib/prayer-times";
+import { qiblaBearing } from "@/lib/prayer-times";
 
 import { useStore } from "@/lib/store";
 
@@ -29,37 +29,6 @@ import { T } from "@/components/elements/t";
 import { QiblaDial } from "@/components/screens/times/qibla-dial";
 
 import { TimesInfo } from "@/components/screens/times/times-info";
-
-type TTimeId = keyof TPrayerTimes;
-
-type TNext = { id: TTimeId; tomorrow: boolean };
-
-const rows: { id: TTimeId; label: TL }[] = [
-    { id: "fajr", label: t("Fajr") },
-    { id: "sunrise", label: t("Sunrise") },
-    { id: "dhuhr", label: t("Dhuhr") },
-    { id: "asr", label: t("Asr") },
-    { id: "maghrib", label: t("Maghrib") },
-    { id: "isha", label: t("Isha") },
-];
-
-const labelOf = (id: TTimeId) => rows.find((r) => r.id === id)!.label;
-
-const dayTimes = (now: Date, lat: number, lng: number) => {
-    const times = prayerTimes(now, lat, lng);
-    const upcoming = rows.find((r) => r.id !== "sunrise" && times[r.id] > now);
-    if (upcoming) return { times, next: { id: upcoming.id, tomorrow: false } as TNext };
-    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12);
-    const { fajr } = prayerTimes(tomorrow, lat, lng);
-    if (Number.isNaN(fajr.getTime())) return { times, next: null };
-    return { times: { ...times, fajr }, next: { id: "fajr", tomorrow: true } as TNext };
-};
-
-const timeLeft = (time: Date, now: Date) => {
-    const mins = Math.max(0, Math.round((time.getTime() - now.getTime()) / 60000));
-    const h = Math.floor(mins / 60);
-    return h ? tf("in {h} h {m} min", { h, m: mins % 60 }) : tf("in {m} min", { m: mins });
-};
 
 const locationError = (code?: number) => {
     if (code === 1)
@@ -135,18 +104,15 @@ export const PrayerTimes = island(() => {
 
     return (
         <>
-            <div className="mx-auto flex min-h-[calc(100dvh-3.75rem)] max-w-3xl flex-col pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pt-5">
+            <div className="mx-auto flex min-h-[calc(100dvh-6rem-var(--bar-h)-env(safe-area-inset-top))] flex-col">
                 <header className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                        <h1 className="sr-only">
-                            <T t={t("Prayer times & Qibla")} />
-                        </h1>
                         {place ? (
                             <button
                                 type="button"
                                 onClick={locate}
                                 disabled={busy}
-                                className="relative -ml-1 flex max-w-full cursor-pointer items-center gap-1.5 px-1 text-left text-base leading-7 font-bold tracking-tight after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent disabled:opacity-60 sm:text-lg"
+                                className="relative -ml-2 flex max-w-full cursor-pointer items-center gap-1.5 rounded-full px-2 text-left text-base leading-7 font-bold tracking-tight after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent disabled:opacity-60 sm:text-lg"
                             >
                                 <PinIcon size={18} className="flex-none text-primary" />
                                 <span className="truncate">
@@ -160,14 +126,7 @@ export const PrayerTimes = island(() => {
                                     <T t={t("Update location")} />
                                 </span>
                             </button>
-                        ) : (
-                            <p
-                                className="text-lg leading-7 font-bold tracking-tight"
-                                aria-hidden="true"
-                            >
-                                <T t={t("Prayer times & Qibla")} />
-                            </p>
-                        )}
+                        ) : null}
                         <p className="mt-0.5 min-h-5 text-sm font-medium text-primary">
                             {now?.toLocaleDateString(locale, {
                                 weekday: "long",
@@ -180,7 +139,7 @@ export const PrayerTimes = island(() => {
                     <button
                         type="button"
                         onClick={openInfo}
-                        className={`relative ${tipEnd} ${iconBtn} flex-none border border-input bg-background shadow-xs`}
+                        className={`relative ${tipEnd} ${iconBtn} border border-input bg-card`}
                         aria-haspopup="dialog"
                         aria-label={pick(t("About these times"))}
                         data-tip={pick(t("About these times"))}
@@ -191,11 +150,11 @@ export const PrayerTimes = island(() => {
 
                 <section
                     id="qibla"
-                    className="flex flex-1 flex-col items-center outline-none"
+                    className="-mx-4 flex flex-1 flex-col items-center overflow-x-clip px-4 outline-none"
                     aria-label={pick(t("Qibla"))}
                     tabIndex={-1}
                 >
-                    <div className="relative my-3 min-h-40 w-full flex-1">
+                    <div className="relative my-3 min-h-72 w-full flex-1">
                         <div className="@container-size absolute inset-0 grid place-items-center">
                             <QiblaDial bearing={bearing} heading={compass.heading} facing={facing}>
                                 {place ? (
@@ -288,7 +247,7 @@ export const PrayerTimes = island(() => {
                     aria-label={pick(t("Prayer times"))}
                     tabIndex={-1}
                 >
-                    <ul className="m-0 grid list-none grid-cols-3 gap-px border bg-border p-0 shadow-xs sm:grid-cols-6">
+                    <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 sm:grid-cols-6">
                         {rows.map(({ id, label }) => {
                             const time = day?.times[id];
                             const isNext = next?.id === id;
@@ -298,7 +257,7 @@ export const PrayerTimes = island(() => {
                                     key={id}
                                     data-next={isNext ? "" : undefined}
                                     data-past={isPast ? "" : undefined}
-                                    className="group/row flex flex-col items-center bg-card px-1 py-2.5 text-center data-next:bg-primary data-next:text-primary-foreground sm:py-3.5"
+                                    className="group/row flex flex-col items-center rounded-2xl border bg-card px-1 py-2.5 text-center data-next:border-primary data-next:bg-primary data-next:text-primary-foreground sm:py-3.5"
                                 >
                                     <span className="text-sm text-muted-foreground group-data-next/row:text-primary-foreground">
                                         <T t={label} />

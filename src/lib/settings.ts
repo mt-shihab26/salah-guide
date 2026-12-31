@@ -1,5 +1,9 @@
 import type { TGender, TLayerKey, TSettings, TTheme } from "@/types/settings";
 
+import type { TLang } from "@/lib/i18n";
+
+import { lang } from "@/lib/lang";
+
 import { createSavedStore, isBrowser } from "@/lib/store";
 
 export const LAYER_KEYS: TLayerKey[] = ["ar", "bnPron", "enPron", "bnMean", "enMean"];
@@ -12,8 +16,9 @@ export const PRESETS: Record<string, Record<TLayerKey, boolean>> = {
 };
 
 const defaults: TSettings = {
-    layers: PRESETS.all,
-    labels: true,
+    v: 2,
+    layers: null,
+    labels: false,
     instructions: true,
     illustrations: true,
     ar: 100,
@@ -29,20 +34,31 @@ const themeOf = (theme: unknown): TTheme =>
 const genderOf = (gender: unknown): TGender =>
     gender === "men" || gender === "women" ? gender : "both";
 
+type TSaved = Partial<TSettings> & { v?: number };
+
+const withoutOldDefaults = (saved: TSaved): TSaved => {
+    const { layers } = saved;
+    if (saved.v || !layers || !LAYER_KEYS.every((k) => layers[k] !== false)) return saved;
+    return { ...saved, layers: null, labels: false };
+};
+
 export const settingsStore = createSavedStore<TSettings>({
     key: "salah:settings",
     initial: defaults,
     parse: (raw) => {
-        const saved = JSON.parse(raw) ?? {};
+        const saved = withoutOldDefaults(JSON.parse(raw) ?? {});
         return {
             ...defaults,
             ...saved,
-            layers: { ...defaults.layers, ...saved.layers },
+            v: 2,
+            layers: saved.layers ? { ...PRESETS.all, ...saved.layers } : null,
             theme: themeOf(saved.theme),
             gender: genderOf(saved.gender),
         };
     },
 });
+
+export const layersOf = (settings: TSettings, lang: TLang) => settings.layers ?? PRESETS[lang];
 
 export const updateSettings = (patch: Partial<TSettings>) =>
     settingsStore.set({ ...settingsStore.get(), ...patch });
@@ -59,7 +75,7 @@ if (isBrowser) {
 
     const apply = () => {
         const s = settingsStore.get();
-        const hidden: string[] = LAYER_KEYS.filter((k) => !s.layers[k]);
+        const hidden: string[] = LAYER_KEYS.filter((k) => !layersOf(s, lang())[k]);
         if (!s.labels) hidden.push("labels");
         if (!s.instructions) hidden.push("instructions");
         if (!s.illustrations) hidden.push("illustrations");
@@ -73,7 +89,7 @@ if (isBrowser) {
         root.classList.toggle("dark", dark);
         document
             .querySelectorAll('meta[name="theme-color"]')
-            .forEach((m) => m.setAttribute("content", dark ? "#09090b" : "#ffffff"));
+            .forEach((m) => m.setAttribute("content", dark ? "#0a100e" : "#f5f9f7"));
     };
 
     apply();

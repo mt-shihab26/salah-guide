@@ -8,7 +8,7 @@ import { num, t, tf } from "@/lib/i18n";
 
 import { usePick } from "@/lib/island";
 
-import { iconBtn } from "@/lib/ui";
+import { iconBtn, sheet } from "@/lib/ui";
 
 import { setParams } from "@/lib/url";
 
@@ -27,7 +27,7 @@ export const TimesInfo = ({ dialog, place }: TProps) => (
         onClick={closeOnBackdrop}
         onClose={() => setParams({ panel: null })}
         aria-labelledby="times-info-title"
-        className="m-auto w-[min(28rem,100vw)] max-w-none border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-black/50 max-sm:mb-0 max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        className={`${sheet} p-5`}
     >
         <form method="dialog" className="flex items-center justify-between gap-3">
             <h2 id="times-info-title" className="text-lg font-semibold tracking-tight">

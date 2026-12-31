@@ -8,15 +8,22 @@ import { t } from "@/lib/i18n";
 
 import { island, usePick } from "@/lib/island";
 
+import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
+
+import { SlidersIcon } from "@/components/icons/sliders-icon";
+
+import { rowIcon } from "@/lib/ui";
+
 import { T } from "@/components/elements/t";
 
 type TProps = {
     className: string;
     label?: TL;
+    row?: boolean;
     children?: ReactNode;
 };
 
-export const SettingsButton = island(({ className, label, children }: TProps) => {
+export const SettingsButton = island(({ className, label, row, children }: TProps) => {
     const name = usePick()(t("Settings"));
     return (
         <button
@@ -28,7 +35,17 @@ export const SettingsButton = island(({ className, label, children }: TProps) =>
             className={className}
         >
             {children}
-            {label && <T t={label} />}
+            {row && (
+                <span className={rowIcon} aria-hidden="true">
+                    <SlidersIcon size={20} />
+                </span>
+            )}
+            {label && (
+                <span className="flex-1">
+                    <T t={label} />
+                </span>
+            )}
+            {row && <ChevronRightIcon size={18} className="flex-none text-muted-foreground" />}
         </button>
     );
 });

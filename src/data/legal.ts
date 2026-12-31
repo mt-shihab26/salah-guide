@@ -69,7 +69,7 @@ export const legalPages: TLegalPage[] = [
                 list: [
                     t("Your language, theme, display and posture settings"),
                     t("What you have memorized and when to review it"),
-                    t("Practice mode and the sidebar layout"),
+                    t("Practice mode"),
                     t("Audio speed and repeat"),
                     t("Your last location and its place name, if you use prayer times"),
                 ],

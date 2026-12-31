@@ -1,0 +1,78 @@
+---
+import { langOf, t, withLang } from "@/lib/i18n";
+
+import { readyRefs } from "@/data/refs";
+
+import { listCols } from "@/lib/ui";
+
+import { FardBadge } from "@/components/elements/fard-badge";
+
+import { RefLinks } from "@/components/elements/ref-links";
+
+import T from "@/components/elements/t.astro";
+
+import { CheckIcon } from "@/components/icons/check-icon";
+
+const lang = langOf(Astro.url);
+const ready = [
+    {
+        refs: readyRefs.purity,
+        text: t("**Purity:** be in wudu. If ghusl is required, do that first."),
+    },
+    {
+        refs: readyRefs.cleanliness,
+        text: t("**Cleanliness:** your body, your clothes and the place where you pray are clean."),
+    },
+    {
+        refs: readyRefs.covering,
+        note: t(
+            "The exception for a woman's feet is the Hanafi view; the hadiths here don't mention it.",
+        ),
+        text: t(
+            "**Covering:** men cover at least from the navel to below the knees. Women cover the whole body, including the hair, except the face, hands and feet.",
+        ),
+    },
+    {
+        refs: readyRefs.time,
+        text: t("**Time:** the time for this prayer has started."),
+        link: { href: "/times", label: t("Prayer times") },
+    },
+    {
+        refs: readyRefs.qibla,
+        text: t("**Qibla:** you are facing the Kaaba in Makkah."),
+        link: { href: "/times#qibla", label: t("Qibla") },
+    },
+    {
+        refs: readyRefs.intention,
+        text: t("**Intention:** you know in your heart which prayer you are about to pray."),
+    },
+];
+---
+
+<ul class={listCols}>
+    {ready.map((r) => (
+        <li class="flex gap-3 px-4 py-3.5">
+            <CheckIcon className="mt-1 flex-none text-primary" strokeWidth={2.5} />
+            <div>
+                <T t={r.text} md /> <FardBadge lang={lang} />
+                {r.link && (
+                    <>
+                        {" "}
+                        <a
+                            href={withLang(lang, r.link.href)}
+                            class="font-medium text-primary no-underline hover:underline"
+                        >
+                            <T t={r.link.label} />
+                        </a>
+                    </>
+                )}
+                <RefLinks lang={lang} refs={r.refs} />
+                {r.note && (
+                    <p class="text-sm text-muted-foreground">
+                        <T t={r.note} />
+                    </p>
+                )}
+            </div>
+        </li>
+    ))}
+</ul>

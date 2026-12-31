@@ -1,0 +1,117 @@
+import type { MouseEvent } from "react";
+
+import { useEffect, useEffectEvent } from "react";
+
+import { lessonsNear } from "@/data/lessons";
+
+import { hasModifier, isTyping } from "@/lib/hotkeys";
+
+import { t, withLang } from "@/lib/i18n";
+
+import { island, useLang, usePick } from "@/lib/island";
+
+import { keepAwake } from "@/lib/overlay";
+
+import { actionBar, actionRow, btnOutline, btnPrimary } from "@/lib/ui";
+
+import { useSwipe } from "@/lib/use-swipe";
+
+import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
+
+import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
+
+import { CheckBox } from "@/components/elements/check-box";
+
+import { T } from "@/components/elements/t";
+
+type TProps = {
+    id: string;
+};
+
+export const LessonBar = island(({ id }: TProps) => {
+    const lang = useLang();
+    const pick = usePick();
+    const lessons = lessonsNear(id);
+    const index = lessons.findIndex((x) => x.id === id);
+    const prev = lessons[index - 1];
+    const next = lessons[index + 1];
+    const { check } = lessons[index];
+    const list = withLang(lang, id.startsWith("surah-") ? "/surahs" : "/salah");
+
+    const go = (delta: 1 | -1) => {
+        const to = delta === 1 ? next : prev;
+        if (to) location.replace(withLang(lang, to.href));
+    };
+
+    const swipe = useSwipe(go);
+    const onTouchStart = useEffectEvent((e: TouchEvent) => swipe.onTouchStart(e));
+    const onTouchEnd = useEffectEvent((e: TouchEvent) => swipe.onTouchEnd(e));
+    const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
+        if (hasModifier(e) || isTyping(e)) return;
+        if (document.querySelector("dialog[open], [role=dialog]")) return;
+        if (["ArrowRight", "j"].includes(e.key)) go(1);
+        if (["ArrowLeft", "k"].includes(e.key)) go(-1);
+    });
+
+    useEffect(() => {
+        const main = document.getElementById("main")!;
+        const start = (e: TouchEvent) => onTouchStart(e);
+        const end = (e: TouchEvent) => onTouchEnd(e);
+        const key = (e: KeyboardEvent) => onKeyDown(e);
+        main.addEventListener("touchstart", start, { passive: true });
+        main.addEventListener("touchend", end, { passive: true });
+        document.addEventListener("keydown", key);
+        keepAwake(true);
+        return () => {
+            main.removeEventListener("touchstart", start);
+            main.removeEventListener("touchend", end);
+            document.removeEventListener("keydown", key);
+            keepAwake(false);
+        };
+    }, []);
+
+    const onLink = (delta: 1 | -1) => (e: MouseEvent) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        go(delta);
+    };
+
+    return (
+        <nav className={actionBar} aria-label={pick(t("Lessons"))}>
+            <div className={actionRow}>
+                {prev && (
+                    <a
+                        href={withLang(lang, prev.href)}
+                        onClick={onLink(-1)}
+                        aria-label={pick(t("Previous"))}
+                        className={`${btnOutline} size-12 flex-none px-0!`}
+                    >
+                        <ChevronLeftIcon size={20} />
+                    </a>
+                )}
+                {check && (
+                    <label
+                        className={`${btnOutline} relative min-h-12 flex-1 px-3! has-checked:border-primary/40 has-checked:bg-primary/12 has-checked:text-primary`}
+                    >
+                        <CheckBox id={check} />
+                        <T t={t("Memorized")} />
+                    </label>
+                )}
+                {next ? (
+                    <a
+                        href={withLang(lang, next.href)}
+                        onClick={onLink(1)}
+                        className={`${btnPrimary} min-h-12 flex-1`}
+                    >
+                        <T t={t("Next")} />
+                        <ChevronRightIcon size={18} />
+                    </a>
+                ) : (
+                    <a href={list} className={`${btnPrimary} min-h-12 flex-1`}>
+                        <T t={t("Finish")} />
+                    </a>
+                )}
+            </div>
+        </nav>
+    );
+});

@@ -4,6 +4,8 @@ import { t } from "@/lib/i18n";
 
 import { NotVerified } from "@/components/elements/not-verified";
 
+import { Peek } from "@/components/elements/peek";
+
 import { RefLinks } from "@/components/elements/ref-links";
 
 import { T } from "@/components/elements/t";
@@ -18,9 +20,9 @@ export const Sources = ({ refs = [], notes = [] }: TProps) => {
     if (!shown.length && !notes.length) return null;
 
     return (
-        <div className="mt-4 grid gap-2 border-t border-dashed pt-3 text-[0.82rem] text-muted-foreground">
+        <Peek title={notes.length ? t("Sources and notes") : t("Sources")}>
             {notes.map((n, i) => (
-                <p key={i} className="border-l-2 border-gold pl-2.5">
+                <p key={i} className="border-l-2 border-gold pl-2.5 text-sm text-muted-foreground">
                     <strong className="font-semibold text-foreground">
                         <T t={t("Scholars differ")} />:
                     </strong>{" "}
@@ -28,7 +30,7 @@ export const Sources = ({ refs = [], notes = [] }: TProps) => {
                     {!n.verified && <NotVerified />}
                 </p>
             ))}
-            <RefLinks refs={shown} />
-        </div>
+            <RefLinks refs={shown} open />
+        </Peek>
     );
 };

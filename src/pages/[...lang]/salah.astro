@@ -1,101 +1,53 @@
 ---
-import { sections, steps } from "@/data/steps";
+import { salahLessons } from "@/data/lessons";
+
+import { steps } from "@/data/steps";
 
 import { langOf, pageTitle, t } from "@/lib/i18n";
 
 import { howTo, langPaths } from "@/lib/seo";
 
-import { hide, viewIn } from "@/lib/ui";
-
-import { CheckIcon } from "@/components/icons/check-icon";
-
 import { PageLayout } from "@/components/layouts/page-layout";
 
-import BeforeSalah from "@/components/screens/salah/before-salah.astro";
+import { LessonGroups } from "@/components/screens/salah/lesson-groups";
 
-import Hero from "@/components/screens/salah/hero.astro";
-
-import RakatChart from "@/components/screens/salah/rakat-chart.astro";
-
-import SajdahSahw from "@/components/screens/salah/sajdah-sahw.astro";
-
-import WithImam from "@/components/screens/salah/with-imam.astro";
-
-import WomenPosture from "@/components/screens/salah/women-posture.astro";
-
-import Disclaimer from "@/components/elements/disclaimer.astro";
-
-import SectionHead from "@/components/elements/section-head.astro";
-
-import { StepCard } from "@/components/elements/step-card";
+import LearnTabs from "@/components/elements/learn-tabs.astro";
 
 import T from "@/components/elements/t.astro";
 
 export const getStaticPaths = langPaths;
+
 const lang = langOf(Astro.url);
+
 const title = t("How to Pray Salah Step by Step in Bangla & English");
 const description = t(
     "Every recitation of Salah — 2, 3 and 4 rakat, Witr and after-prayer adhkar — with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist.",
 );
+const ids = salahLessons.map((x) => x.id);
 ---
 
 <PageLayout
-    current="salah"
+    tab="learn"
+    heading={t("Learn")}
     title={pageTitle(title)}
     description={description}
     image="salah"
     jsonLd={[howTo(Astro.site!, lang, title, description, steps)]}
 >
-    <Hero />
-
-    <BeforeSalah />
-
-    <RakatChart />
-
-    <WithImam />
-
-    <WomenPosture />
-
-    {sections.map((sec) => (
-        <section class="mt-11" aria-labelledby={`sec-${sec.id}`}>
-            <SectionHead id={`sec-${sec.id}`} badge={sec.badge} title={sec.title} />
-            {sec.intro && (
-                <p
-                    class={`mb-3.5 border border-l-3 border-l-primary bg-card px-4 py-3 text-[0.93rem] text-muted-foreground [&_strong]:text-foreground ${hide.instructions}`}
-                >
-                    <T t={sec.intro} md />
-                </p>
+    <script is:inline define:vars={{ ids }}>
+        (function () {
+            const id =
+                location.hash.slice(1) || new URLSearchParams(location.search).get("zen") || "";
+            if (ids.includes(id)) location.replace(`${location.pathname.replace(/\/$/, "")}/${id}`);
+        })();
+    </script>
+    <LearnTabs current="salah" />
+    <LessonGroups client:load lang={lang} />
+    <p class="mt-5 px-1 text-sm text-muted-foreground">
+        <T
+            t={t(
+                "Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may vary between madhhabs.",
             )}
-            {steps
-                .filter((s) => s.section === sec.id)
-                .map((s) => (
-                    <>
-                        {s.id === "taslim" && <SajdahSahw />}
-                        <StepCard client:visible={{ rootMargin: "600px" }} lang={lang} id={s.id} />
-                    </>
-                ))}
-            {sec.id === "final" && (
-                <div
-                    class={`${viewIn} mt-5 flex items-center gap-3.5 border border-primary/30 bg-primary/10 px-4.5 py-4`}
-                    role="note"
-                >
-                    <span
-                        class="grid size-11 flex-none place-items-center bg-primary text-primary-foreground"
-                        aria-hidden="true"
-                    >
-                        <CheckIcon size={24} strokeWidth={2.5} />
-                    </span>
-                    <p class="font-semibold">
-                        <T t={t("Your Salah is now complete.")} />
-                    </p>
-                </div>
-            )}
-        </section>
-    ))}
-
-    <Disclaimer
-        note={t(
-            "The additional Surahs shown in the steps are examples, not mandatory specific Surahs.",
-        )}
-    />
+        />
+    </p>
 </PageLayout>

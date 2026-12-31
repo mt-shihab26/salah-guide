@@ -56,7 +56,7 @@ const after = (list: number[], value: number) => list[(list.indexOf(value) + 1) 
 const visible = (button: HTMLElement) => button.getClientRects().length > 0;
 
 const titleOf = (button: HTMLElement) => {
-    const heading = button.closest("article")?.querySelector("h3")?.cloneNode(true) as
+    const heading = button.closest("article")?.querySelector("h1, h2")?.cloneNode(true) as
         HTMLElement | undefined;
     heading?.querySelectorAll(".sr-only").forEach((el) => el.remove());
     return heading?.textContent?.trim().replace(/\s+/g, " ") || t("Arabic")[lang()];
@@ -142,7 +142,7 @@ const playable = (scope: ParentNode) =>
 
 export const playRecitation = (button: HTMLElement) => {
     if (button === playerStore.get().button) return toggleAudio();
-    const scope = button.closest("[data-zen-card], [data-review-card], main") ?? document;
+    const scope = button.closest("[data-review-card], main") ?? document;
     const list = playable(scope);
     start(list, list.indexOf(button), null);
 };

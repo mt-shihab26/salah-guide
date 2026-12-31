@@ -1,19 +1,22 @@
 ---
+import { surahs } from "@/data/surahs";
+
 import { langOf, pageTitle, t } from "@/lib/i18n";
 
 import { breadcrumb, langPaths } from "@/lib/seo";
 
 import { PageLayout } from "@/components/layouts/page-layout";
 
-import Surahs from "@/components/screens/surahs/surahs.astro";
+import { SurahList } from "@/components/screens/surahs/surah-list";
 
-import SurahsHero from "@/components/screens/surahs/surahs-hero.astro";
-
-import Disclaimer from "@/components/elements/disclaimer.astro";
+import LearnTabs from "@/components/elements/learn-tabs.astro";
 
 export const getStaticPaths = langPaths;
+
 const lang = langOf(Astro.url);
+
 const name = t("Short Surahs");
+const ids = surahs.map((s) => s.id);
 ---
 
 <PageLayout
@@ -23,9 +26,17 @@ const name = t("Short Surahs");
     )}
     image="surahs"
     jsonLd={[breadcrumb(Astro.site!, lang, name, "/surahs")]}
-    current="surahs"
+    tab="learn"
+    heading={t("Learn")}
 >
-    <SurahsHero />
-    <Surahs />
-    <Disclaimer />
+    <script is:inline define:vars={{ ids }}>
+        (function () {
+            const from =
+                location.hash.slice(1) || new URLSearchParams(location.search).get("zen") || "";
+            const id = from.replace(/^surah-/, "");
+            if (ids.includes(id)) location.replace(`${location.pathname.replace(/\/$/, "")}/${id}`);
+        })();
+    </script>
+    <LearnTabs current="surahs" />
+    <SurahList client:load lang={lang} />
 </PageLayout>

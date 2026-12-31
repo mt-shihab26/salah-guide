@@ -5,7 +5,8 @@ export type TTheme = "system" | "light" | "dark";
 export type TGender = "both" | "men" | "women";
 
 export type TSettings = {
-    layers: Record<TLayerKey, boolean>;
+    v: 2;
+    layers: Record<TLayerKey, boolean> | null;
     labels: boolean;
     instructions: boolean;
     illustrations: boolean;

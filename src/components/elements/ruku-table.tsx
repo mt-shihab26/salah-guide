@@ -25,11 +25,11 @@ export const RukuTable = () => {
     const rows = rukuSujoodTable.filter((row) => !(follower && row.rec.followerSkips));
 
     return (
-        <div data-revealed={revealed ? "" : undefined} className="relative mt-3.5">
+        <div data-revealed={revealed ? "" : undefined} className="relative mt-5">
             <RevealButton revealed={revealed} onToggle={toggle} />
             <ul
                 inert={concealed}
-                className={`list-none divide-y overflow-hidden border bg-card p-0 ${practice.body}`}
+                className={`list-none divide-y overflow-hidden rounded-2xl border bg-card p-0 ${practice.body}`}
                 aria-label={pick(t("Ruku and Sujood summary"))}
             >
                 {rows.map((row, i) => (

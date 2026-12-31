@@ -1,0 +1,43 @@
+---
+import { surahLessons } from "@/data/lessons";
+
+import { surahs } from "@/data/surahs";
+
+import { langOf, pageTitle, t } from "@/lib/i18n";
+
+import { breadcrumb, langPaths } from "@/lib/seo";
+
+import { PageLayout } from "@/components/layouts/page-layout";
+
+import { LessonBar } from "@/components/elements/lesson-bar";
+
+import { SurahCard } from "@/components/elements/surah-card";
+
+export const getStaticPaths = () =>
+    langPaths().flatMap(({ params }) =>
+        surahs.map((s) => ({ params: { ...params, surah: s.id } })),
+    );
+
+const id = `surah-${Astro.params.surah}`;
+
+const lang = langOf(Astro.url);
+const lesson = surahLessons.find((x) => x.id === id)!;
+const about = t("The Arabic with Bangla & English pronunciation and meaning, verse by verse.");
+const description = {
+    en: `${lesson.title.en}: ${about.en}`,
+    bn: `${lesson.title.bn}: ${about.bn}`,
+};
+---
+
+<PageLayout
+    tab="learn"
+    title={pageTitle(lesson.title)}
+    description={description}
+    image="surahs"
+    jsonLd={[breadcrumb(Astro.site!, lang, lesson.title, lesson.href)]}
+    back={{ href: "/surahs", label: t("Short Surahs") }}
+    actions
+>
+    <SurahCard client:load lang={lang} id={id} />
+    <LessonBar slot="actions" client:load lang={lang} id={id} />
+</PageLayout>

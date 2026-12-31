@@ -8,7 +8,7 @@ type TProps = {
 };
 
 export const StepNote = ({ label, text }: TProps) => (
-    <p className="border-l-2 border-primary/50 bg-primary/5 px-3 py-2 text-[0.9rem] text-muted-foreground [&_strong]:text-foreground">
+    <p className="rounded-xl bg-primary/8 px-3.5 py-2.5 text-[0.92rem] text-foreground [&_strong]:text-foreground">
         <strong className="font-semibold">
             <T t={label} />:
         </strong>{" "}

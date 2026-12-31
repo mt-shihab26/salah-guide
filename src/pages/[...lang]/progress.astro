@@ -1,0 +1,29 @@
+---
+import { langOf, pageTitle, t } from "@/lib/i18n";
+
+import { breadcrumb, langPaths } from "@/lib/seo";
+
+import { PageLayout } from "@/components/layouts/page-layout";
+
+import { Progress } from "@/components/screens/progress/progress";
+
+export const getStaticPaths = langPaths;
+
+const lang = langOf(Astro.url);
+
+const name = t("Your progress");
+---
+
+<PageLayout
+    title={pageTitle(name)}
+    description={t("See what you have memorized and review it before you forget.")}
+    image="home"
+    jsonLd={[breadcrumb(Astro.site!, lang, name, "/progress")]}
+    tab="more"
+    back={{ href: "/more", label: t("More") }}
+>
+    <h1 class="mb-4 text-[1.65rem] leading-tight font-bold tracking-tight sm:text-3xl">
+        {name[lang]}
+    </h1>
+    <Progress client:load lang={lang} />
+</PageLayout>

@@ -1,18 +1,22 @@
-import type { TouchEvent } from "react";
+import type { TouchEvent as TReactTouch } from "react";
 
 import { useRef } from "react";
 
 import { inScrollX } from "@/lib/overlay";
 
+type TTouch = TouchEvent | TReactTouch<HTMLElement>;
+
 export const useSwipe = (onSwipe: (delta: 1 | -1) => void) => {
     const start = useRef<{ x: number; y: number } | null>(null);
 
     return {
-        onTouchStart: (e: TouchEvent<HTMLElement>) => {
+        onTouchStart: (e: TTouch) => {
             const { clientX: x, clientY: y } = e.touches[0];
-            start.current = inScrollX(e.target as Element, e.currentTarget) ? null : { x, y };
+            start.current = inScrollX(e.target as Element, e.currentTarget as Element)
+                ? null
+                : { x, y };
         },
-        onTouchEnd: (e: TouchEvent<HTMLElement>) => {
+        onTouchEnd: (e: TTouch) => {
             if (!start.current) return;
             const dx = e.changedTouches[0].clientX - start.current.x;
             const dy = e.changedTouches[0].clientY - start.current.y;

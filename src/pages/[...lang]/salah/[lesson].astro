@@ -1,0 +1,72 @@
+---
+import { groupOf, salahLessons } from "@/data/lessons";
+
+import { langOf, pageTitle, t } from "@/lib/i18n";
+
+import { breadcrumb, langPaths } from "@/lib/seo";
+
+import { PageLayout } from "@/components/layouts/page-layout";
+
+import BeReady from "@/components/screens/salah/be-ready.astro";
+
+import RakatChart from "@/components/screens/salah/rakat-chart.astro";
+
+import SajdahSahw from "@/components/screens/salah/sajdah-sahw.astro";
+
+import WithImam from "@/components/screens/salah/with-imam.astro";
+
+import WomenPosture from "@/components/screens/salah/women-posture.astro";
+
+import Wudu from "@/components/screens/salah/wudu.astro";
+
+import { LessonBar } from "@/components/elements/lesson-bar";
+
+import { StepCard } from "@/components/elements/step-card";
+
+import T from "@/components/elements/t.astro";
+
+export const getStaticPaths = () =>
+    langPaths().flatMap(({ params }) =>
+        salahLessons.map((x) => ({ params: { ...params, lesson: x.id } })),
+    );
+
+const { lesson: id } = Astro.params;
+
+const lang = langOf(Astro.url);
+const lesson = salahLessons.find((x) => x.id === id)!;
+const group = groupOf(lesson.id);
+const about = t(
+    "How to do this part of Salah, with the Arabic, Bangla & English pronunciation, meaning and sources.",
+);
+const description = {
+    en: `${lesson.title.en}: ${about.en}`,
+    bn: `${lesson.title.bn}: ${about.bn}`,
+};
+---
+
+<PageLayout
+    tab="learn"
+    title={pageTitle(lesson.title)}
+    description={description}
+    image="salah"
+    jsonLd={[breadcrumb(Astro.site!, lang, lesson.title, lesson.href)]}
+    back={{ href: `/salah?part=${group.id}`, label: group.title }}
+    actions
+>
+    {group.id === "before" ? (
+        <>
+            <h1 class="mb-4 text-[1.65rem] leading-tight font-bold tracking-tight text-balance sm:text-3xl">
+                <T t={lesson.title} />
+            </h1>
+            {id === "ready" && <BeReady />}
+            {id === "wudu" && <Wudu />}
+            {id === "rakats" && <RakatChart />}
+            {id === "imam" && <WithImam />}
+            {id === "women" && <WomenPosture />}
+            {id === "sahw" && <SajdahSahw />}
+        </>
+    ) : (
+        <StepCard client:load lang={lang} id={lesson.id} />
+    )}
+    <LessonBar slot="actions" client:load lang={lang} id={lesson.id} />
+</PageLayout>

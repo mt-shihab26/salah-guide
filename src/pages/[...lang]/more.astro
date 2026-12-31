@@ -1,0 +1,119 @@
+---
+import { legalPages, owner, ownerUrl, repoUrl } from "@/data/legal";
+
+import { langOf, pageTitle, t, withLang } from "@/lib/i18n";
+
+import { breadcrumb, langPaths } from "@/lib/seo";
+
+import { card, groupTitle, list, listRow, rowIcon } from "@/lib/ui";
+
+import { PageLayout } from "@/components/layouts/page-layout";
+
+import { AppSection } from "@/components/screens/more/app-section";
+
+import { SettingsButton } from "@/components/elements/settings-button";
+
+import T from "@/components/elements/t.astro";
+
+import { CheckIcon } from "@/components/icons/check-icon";
+
+import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
+
+import { GithubIcon } from "@/components/icons/github-icon";
+
+export const getStaticPaths = langPaths;
+
+const lang = langOf(Astro.url);
+
+const name = t("More");
+---
+
+<PageLayout
+    title={pageTitle(name)}
+    description={t("Your progress, settings, offline use and information about Salah Guide.")}
+    image="home"
+    jsonLd={[breadcrumb(Astro.site!, lang, name, "/more")]}
+    tab="more"
+    heading={name}
+>
+    <div class="grid gap-6 lg:grid-cols-2">
+        <div class="grid content-start gap-6">
+            <ul class={list}>
+                <li>
+                    <a href={withLang(lang, "/progress")} class={listRow}>
+                        <span class={rowIcon} aria-hidden="true">
+                            <CheckIcon size={20} strokeWidth={2.5} />
+                        </span>
+                        <span class="flex-1 font-semibold">
+                            <T t={t("Your progress")} />
+                        </span>
+                        <ChevronRightIcon size={18} className="flex-none text-muted-foreground" />
+                    </a>
+                </li>
+                <li>
+                    <SettingsButton
+                        client:load
+                        lang={lang}
+                        className={`${listRow} cursor-pointer font-semibold`}
+                        label={t("Settings")}
+                        row
+                    />
+                </li>
+            </ul>
+            <section aria-labelledby="more-offline">
+                <h2 id="more-offline" class={groupTitle}>
+                    <T t={t("App & offline")} />
+                </h2>
+                <div class={`${card} p-4`}>
+                    <AppSection client:load lang={lang} />
+                </div>
+            </section>
+        </div>
+        <section aria-labelledby="more-about">
+            <h2 id="more-about" class={groupTitle}>
+                <T t={t("About")} />
+            </h2>
+            <ul class={list}>
+                {legalPages.map((p) => (
+                    <li>
+                        <a href={withLang(lang, p.href)} class={listRow}>
+                            <span class="flex-1 text-[0.95rem] font-medium">
+                                <T t={p.label} />
+                            </span>
+                            <ChevronRightIcon
+                                size={18}
+                                className="flex-none text-muted-foreground"
+                            />
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+        <p class="px-1 text-sm lg:col-span-2 text-muted-foreground">
+            <T
+                t={t(
+                    "Bangla and English transliteration cannot perfectly represent every Arabic sound. Use it as a memorization aid, but learn the correct Arabic pronunciation from a qualified Quran teacher or reliable recitation.",
+                )}
+            />
+        </p>
+        <p class="flex items-center justify-center gap-3 lg:col-span-2 text-sm text-muted-foreground">
+            <a
+                href={ownerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center font-medium text-foreground no-underline hover:underline"
+            >
+                {owner}
+            </a>
+            <a
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="grid size-11 place-items-center rounded-full text-foreground hover:bg-accent"
+            >
+                <GithubIcon size={20} />
+            </a>
+        </p>
+    </div>
+</PageLayout>

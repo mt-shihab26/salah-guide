@@ -7,8 +7,9 @@ import { AstroPWAIntegration } from "@vite-pwa/astro";
 
 export default defineConfig({
     site: "https://salah-guide.developershihab.com",
+    prefetch: { prefetchAll: true },
     build: {
-        inlineStylesheets: "always",
+        inlineStylesheets: "auto",
     },
     integrations: [
         react(),
@@ -19,11 +20,12 @@ export default defineConfig({
                 short_name: "Salah Guide",
                 description:
                     "Every recitation of Salah step by step — Arabic, Bangla & English pronunciation and meaning.",
-                start_url: "/salah",
+                id: "/salah",
+                start_url: "/",
                 scope: "/",
                 display: "standalone",
-                background_color: "#ffffff",
-                theme_color: "#009966",
+                background_color: "#f5f9f7",
+                theme_color: "#f5f9f7",
                 icons: [
                     { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
                     { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

@@ -1,23 +1,19 @@
 ---
-import { pageTitle, t } from "@/lib/i18n";
+import { langOf, pageTitle, t } from "@/lib/i18n";
 
 import { langPaths } from "@/lib/seo";
 
 import { PageLayout } from "@/components/layouts/page-layout";
 
-import Features from "@/components/screens/home/features.astro";
+import { ContinueCard } from "@/components/screens/home/continue-card";
 
-import Hero from "@/components/screens/home/hero.astro";
+import Shortcuts from "@/components/screens/home/shortcuts.astro";
 
-import Pages from "@/components/screens/home/pages.astro";
-
-import Prayers from "@/components/screens/home/prayers.astro";
-
-import Sample from "@/components/screens/home/sample.astro";
-
-import Disclaimer from "@/components/elements/disclaimer.astro";
+import { Today } from "@/components/screens/home/today";
 
 export const getStaticPaths = langPaths;
+
+const lang = langOf(Astro.url);
 ---
 
 <PageLayout
@@ -26,13 +22,13 @@ export const getStaticPaths = langPaths;
         "Learn to pray step by step: every recitation of Salah in Arabic with Bangla & English pronunciation and meaning, short Surahs, prayer times and the Qibla.",
     )}
     image="home"
-    current="home"
-    sidebar={false}
+    tab="home"
 >
-    <Hero />
-    <Pages />
-    <Prayers />
-    <Sample />
-    <Features />
-    <Disclaimer />
+    <div class="grid gap-4 lg:grid-cols-2">
+        <ContinueCard client:load lang={lang} />
+        <div class="grid content-between gap-4">
+            <Today client:load lang={lang} />
+            <Shortcuts />
+        </div>
+    </div>
 </PageLayout>

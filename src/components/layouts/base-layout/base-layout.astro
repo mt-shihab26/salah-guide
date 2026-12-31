@@ -27,9 +27,10 @@ type TProps = {
     image: string;
     jsonLd?: Record<string, unknown>[];
     notFound?: boolean;
+    bar?: "tabs" | "actions";
 };
 
-const { title, description, image, jsonLd = [], notFound = false } = Astro.props as TProps;
+const { title, description, image, jsonLd = [], notFound = false, bar } = Astro.props as TProps;
 
 const lang = langOf(Astro.url);
 const path = enPath(Astro.url.pathname.replace(/(.)\/$/, "$1"));
@@ -62,7 +63,7 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
     data-fixed-lang={notFound ? "" : undefined}
     data-theme="system"
     dir="ltr"
-    class="scrollbar-slim scroll-pt-20 scroll-smooth motion-reduce:scroll-auto"
+    class="scrollbar-slim scroll-pt-20"
 >
     <head>
         <meta charset="utf-8" />
@@ -77,8 +78,8 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
         {(notFound ? [] : alternates).map((a) => (
             <link rel="alternate" hreflang={a.hreflang} href={a.href} />
         ))}
-        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#f5f9f7" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0a100e" media="(prefers-color-scheme: dark)" />
         <meta name="color-scheme" content="light dark" />
         <meta property="og:site_name" content={siteName} />
         <meta property="og:title" content={title[lang]} />
@@ -124,9 +125,11 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
                     var s = JSON.parse(localStorage.getItem("salah:settings") || "{}");
                     var d = document.documentElement;
                     var hide = [];
-                    var l = s.layers || {};
-                    for (var k in l) if (l[k] === false) hide.push(k);
-                    if (s.labels === false) hide.push("labels");
+                    var other = d.getAttribute("data-ui-lang") === "bn" ? "en" : "bn";
+                    for (var k in s.layers || {}) if (s.layers[k] === false) hide.push(k);
+                    var old = !s.v && !hide.length;
+                    if (!s.layers || old) hide.push(other + "Pron", other + "Mean");
+                    if (old || s.labels !== true) hide.push("labels");
                     if (s.instructions === false) hide.push("instructions");
                     if (s.illustrations === false) hide.push("illustrations");
                     d.setAttribute("data-hide", hide.join(" "));
@@ -165,19 +168,16 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
                     }
                     if (localStorage.getItem("salah:practice") === "1")
                         d.setAttribute("data-practice", "");
-                    var c = JSON.parse(localStorage.getItem("salah:layout") || "{}");
-                    if (c.toc === true) d.setAttribute("data-toc-collapsed", "");
                 } catch (e) {}
             })();
         </script>
     </head>
-    <body class="relative isolate bg-background pb-[var(--player-h,0px)] font-sans text-[calc(1rem*var(--tx-scale))] leading-relaxed text-foreground antialiased">
-        <div
-            aria-hidden="true"
-            class="bg-pattern pointer-events-none fixed inset-0 -z-10 bg-foreground/5 print:hidden"
-        ></div>
+    <body
+        data-bar={bar}
+        class="bg-background pb-[calc(var(--bar-h)+var(--player-h,0px))] font-sans text-[calc(1rem*var(--tx-scale))] leading-relaxed text-foreground antialiased"
+    >
         <a
-            class="fixed -top-16 left-4 z-100 bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
+            class="fixed -top-16 left-4 z-100 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
             href="#main"
         >
             <T t={t("Skip to content")} />

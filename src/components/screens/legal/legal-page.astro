@@ -30,12 +30,12 @@ const updated = new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-GB", {
     description={page.desc}
     image="home"
     jsonLd={[breadcrumb(Astro.site!, lang, page.label, page.href)]}
-    current={page.id}
-    sidebar={false}
+    tab="more"
+    back={{ href: "/more", label: t("More") }}
 >
-    <article class="mx-auto max-w-3xl pt-8 lg:pt-12">
-        <header class="border-b pb-6">
-            <h1 class="text-[clamp(1.9rem,6vw,2.75rem)] leading-tight font-bold tracking-tight">
+    <article class="mx-auto max-w-3xl pb-4">
+        <header class="border-b pb-5">
+            <h1 class="text-[1.65rem] sm:text-3xl leading-tight font-bold tracking-tight">
                 <T t={page.label} />
             </h1>
             <p class="mt-2 text-muted-foreground">

@@ -1,21 +1,13 @@
 ---
+import type { TTabId } from "@/data/pages";
+
 import type { TL } from "@/lib/i18n";
 
-import { cx } from "@/lib/cx";
-
-import { enPath, langOf, withLang } from "@/lib/i18n";
+import { enPath, langOf } from "@/lib/i18n";
 
 import { BaseLayout } from "@/components/layouts/base-layout";
 
-import { Checklist } from "@/components/layouts/page-layout/checklist";
-
 import { ConfirmDialog } from "@/components/layouts/page-layout/confirm-dialog";
-
-import { DrawerBackdrop } from "@/components/layouts/page-layout/drawer-backdrop";
-
-import Footer from "@/components/layouts/page-layout/footer.astro";
-
-import { Header } from "@/components/layouts/page-layout/header";
 
 import { KeyboardNav } from "@/components/layouts/page-layout/keyboard-nav";
 
@@ -27,18 +19,19 @@ import { Review } from "@/components/layouts/page-layout/review";
 
 import { Settings } from "@/components/layouts/page-layout/settings";
 
-import { Sidebar } from "@/components/layouts/page-layout/sidebar";
+import TabBar from "@/components/layouts/page-layout/tab-bar.astro";
 
-import { Zen } from "@/components/layouts/page-layout/zen";
+import { TopBar } from "@/components/layouts/page-layout/top-bar";
 
 type TProps = {
     title: TL;
     description: TL;
     image: string;
     jsonLd?: Record<string, unknown>[];
-    current: string;
-    sidebar?: boolean;
-    chrome?: boolean;
+    tab: TTabId;
+    heading?: TL;
+    back?: { href: string; label: TL };
+    actions?: boolean;
 };
 
 const {
@@ -46,52 +39,36 @@ const {
     description,
     image,
     jsonLd,
-    current,
-    sidebar = true,
-    chrome = true,
+    tab,
+    heading,
+    back,
+    actions = false,
 } = Astro.props as TProps;
 
 const lang = langOf(Astro.url);
 const path = enPath(Astro.url.pathname.replace(/(.)\/$/, "$1"));
-const hasCards = current === "salah" || current === "surahs";
 ---
 
-<BaseLayout title={title} description={description} image={image} jsonLd={jsonLd}>
-    {chrome && <Header client:load lang={lang} current={current} path={path} sidebar={sidebar} />}
-
-    <div
-        class={cx(
-            "mx-auto max-w-7xl px-4 lg:px-6",
-            sidebar &&
-                "motion-reduce:transition-none lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8 lg:px-6 lg:transition-[grid-template-columns] lg:duration-300 lg:in-data-toc-collapsed:grid-cols-[3.25rem_minmax(0,1fr)]",
-        )}
-        id="top"
+<BaseLayout
+    title={title}
+    description={description}
+    image={image}
+    jsonLd={jsonLd}
+    bar={actions ? "actions" : "tabs"}
+>
+    {!actions && <TabBar tab={tab} />}
+    <TopBar client:load lang={lang} path={path} heading={heading} back={back} />
+    <main
+        id="main"
+        tabindex="-1"
+        class="mx-auto w-full max-w-2xl lg:max-w-5xl xl:max-w-6xl px-4 pt-2 pb-8 outline-none"
     >
-        {sidebar && <Sidebar client:load lang={lang} current={current} path={path} />}
-
-        <main id="main" tabindex="-1" class="min-w-0 pb-12 outline-none lg:pb-16">
-            <slot />
-        </main>
-    </div>
-
-    {chrome && <Footer current={current} />}
-
-    {chrome && (
-        <Checklist
-            client:idle
-            lang={lang}
-            home={current === "salah" ? "" : withLang(lang, "/salah")}
-        />
-    )}
-
-    <Settings client:idle lang={lang} cardKeys={hasCards} />
-
-    {hasCards && <Zen client:idle lang={lang} />}
-
-    {chrome && <Review client:idle lang={lang} />}
-
+        <slot />
+    </main>
+    <slot name="actions" />
+    <Settings client:idle lang={lang} />
+    <Review client:idle lang={lang} />
     <div data-lock-keep class="contents">
-        <DrawerBackdrop client:idle />
         <ConfirmDialog client:idle lang={lang} />
         <Player client:idle lang={lang} />
         <OfflineNotice client:idle lang={lang} />
