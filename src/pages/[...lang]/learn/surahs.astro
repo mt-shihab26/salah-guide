@@ -1,5 +1,4 @@
 ---
-import { surahs } from "@/data/surahs";
 import { langOf, pageTitle, t } from "@/lib/i18n";
 import { breadcrumb, langPaths } from "@/lib/seo";
 import { PageLayout } from "@/components/layouts/page-layout";
@@ -11,7 +10,6 @@ export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
 
 const name = t("Short Surahs");
-const ids = surahs.map((s) => s.id);
 ---
 
 <PageLayout
@@ -24,14 +22,6 @@ const ids = surahs.map((s) => s.id);
     tab="learn"
     heading={t("Learn")}
 >
-    <script is:inline data-first-load define:vars={{ ids }}>
-        (function () {
-            const from =
-                location.hash.slice(1) || new URLSearchParams(location.search).get("zen") || "";
-            const id = from.replace(/^surah-/, "");
-            if (ids.includes(id)) location.replace(`${location.pathname.replace(/\/$/, "")}/${id}`);
-        })();
-    </script>
     <LearnTabs current="surahs" />
     <SurahList client:load lang={lang} />
 </PageLayout>

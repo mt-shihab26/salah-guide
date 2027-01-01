@@ -10,14 +10,6 @@ const title = t("Not Found");
 ---
 
 <BaseLayout title={pageTitle(title)} description={title} image="home" notFound>
-    <script is:inline data-first-load>
-        (function () {
-            const to = location.pathname
-                .replace(/^(\/(?:en|bn))?\/(salah|surahs)(?=\/|$)/, "$1/learn/$2")
-                .replace(/^(\/(?:en|bn))?\/learn\/?$/, "$1/learn/salah");
-            if (to !== location.pathname) location.replace(to + location.search + location.hash);
-        })();
-    </script>
     <main id="main" tabindex="-1" class="grid min-h-dvh place-items-center outline-none">
         <div class="text-center">
             <h1 class="text-7xl font-bold tracking-tight">404</h1>
