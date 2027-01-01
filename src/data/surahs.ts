@@ -1,5 +1,5 @@
 import type { TL } from "@/lib/i18n";
-import type { TRecitation } from "@/types/salah";
+import type { TRecitation } from "@/types/content";
 import { t } from "@/lib/i18n";
 import { ikhlas, kawthar } from "@/data/recitations";
 

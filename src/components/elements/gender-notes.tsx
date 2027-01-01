@@ -1,4 +1,4 @@
-import type { TGenderNote } from "@/types/salah";
+import type { TGenderNote } from "@/types/content";
 import { postureList } from "@/data/postures";
 import { t } from "@/lib/i18n";
 import { settingsStore } from "@/lib/settings";

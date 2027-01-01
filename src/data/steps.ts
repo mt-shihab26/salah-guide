@@ -1,5 +1,5 @@
 import type { TL } from "@/lib/i18n";
-import type { TSectionId, TStep } from "@/types/salah";
+import type { TSectionId, TStep } from "@/types/content";
 import {
     bismillah,
     fatiha,

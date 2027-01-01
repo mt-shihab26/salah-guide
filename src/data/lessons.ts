@@ -1,5 +1,5 @@
 import type { TL } from "@/lib/i18n";
-import type { TSectionId } from "@/types/salah";
+import type { TSectionId } from "@/types/content";
 import { checkIdFor } from "@/data/checklist";
 import { sections, steps } from "@/data/steps";
 import { surahs } from "@/data/surahs";

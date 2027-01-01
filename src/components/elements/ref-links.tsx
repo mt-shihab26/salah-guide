@@ -1,5 +1,5 @@
 import type { TKey, TL } from "@/lib/i18n";
-import type { TRef, TRefSource } from "@/types/salah";
+import type { TRef, TRefSource } from "@/types/content";
 import { refUrl } from "@/data/refs";
 import { t, tf } from "@/lib/i18n";
 import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";

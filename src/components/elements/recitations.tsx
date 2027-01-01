@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { TL } from "@/lib/i18n";
-import type { TRecitation } from "@/types/salah";
+import type { TRecitation } from "@/types/content";
 import { useContext } from "react";
 import { FollowerContext } from "@/lib/cards";
 import { t, tf } from "@/lib/i18n";

@@ -1,4 +1,4 @@
-import type { TPosture } from "@/types/salah";
+import type { TPosture } from "@/types/content";
 import { capPath, menFigures, scarfPath, womenFigures } from "@/data/figures";
 import { genderOnly, hide } from "@/lib/ui";
 import { usePick } from "@/lib/use-lang";

@@ -1,5 +1,5 @@
 import type { TL } from "@/lib/i18n";
-import type { TRef, TRefNote, TRefSource } from "@/types/salah";
+import type { TRef, TRefNote, TRefSource } from "@/types/content";
 import { t } from "@/lib/i18n";
 
 type TStepRefs = {

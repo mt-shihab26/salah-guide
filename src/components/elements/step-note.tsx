@@ -1,5 +1,5 @@
 import type { TL } from "@/lib/i18n";
-import type { TRef } from "@/types/salah";
+import type { TRef } from "@/types/content";
 import { RefLinks } from "@/components/elements/ref-links";
 import { T } from "@/components/elements/t";
 
