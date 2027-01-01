@@ -5,15 +5,14 @@ import { lessonsNear } from "@/data/lessons";
 import { hasModifier, isTyping } from "@/lib/hotkeys";
 import { t, withLang } from "@/lib/i18n";
 import { keepAwake } from "@/lib/overlay";
-import { actionBar, actionRow, btnOutline, btnPrimary } from "@/lib/ui";
 import { useLang, usePick } from "@/lib/use-lang";
 import { useSwipe } from "@/lib/use-swipe";
-import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { CheckBox } from "@/components/elements/check-box";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
+import { buttonVariants } from "@/components/ui/button";
 
 type TProps = {
     id: string;
@@ -68,24 +67,31 @@ export const LessonBar = island(({ id }: TProps) => {
     };
 
     return (
-        <nav className={actionBar} aria-label={pick(t("Lessons"))}>
-            <div className={actionRow}>
+        <nav
+            className="fixed inset-x-0 bottom-0 z-30 h-(--bar-h) border-t bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg print:hidden"
+            aria-label={pick(t("Lessons"))}
+        >
+            <div className="mx-auto flex h-full max-w-2xl items-center gap-2 px-4 lg:max-w-5xl xl:max-w-6xl">
                 {prev && (
                     <a
                         href={withLang(lang, prev.href)}
                         onClick={onLink(-1)}
                         aria-label={pick(t("Previous"))}
-                        className={cn(btnOutline, "size-12 flex-none px-0!")}
+                        className={buttonVariants({
+                            variant: "outline",
+                            className: "size-12 flex-none px-0!",
+                        })}
                     >
                         <ChevronLeftIcon size={20} />
                     </a>
                 )}
                 {check && (
                     <label
-                        className={cn(
-                            btnOutline,
-                            "relative min-h-12 flex-1 px-3! has-checked:border-primary/40 has-checked:bg-primary/12 has-checked:text-primary",
-                        )}
+                        className={buttonVariants({
+                            variant: "outline",
+                            className:
+                                "relative min-h-12 flex-1 px-3! has-checked:border-primary/40 has-checked:bg-primary/12 has-checked:text-primary",
+                        })}
                     >
                         <CheckBox id={check} />
                         <T t={t("Memorized")} />
@@ -95,13 +101,13 @@ export const LessonBar = island(({ id }: TProps) => {
                     <a
                         href={withLang(lang, next.href)}
                         onClick={onLink(1)}
-                        className={cn(btnPrimary, "min-h-12 flex-1")}
+                        className={buttonVariants({ className: "min-h-12 flex-1" })}
                     >
                         <T t={t("Next")} />
                         <ChevronRightIcon size={18} />
                     </a>
                 ) : (
-                    <a href={list} className={cn(btnPrimary, "min-h-12 flex-1")}>
+                    <a href={list} className={buttonVariants({ className: "min-h-12 flex-1" })}>
                         <T t={t("Finish")} />
                     </a>
                 )}

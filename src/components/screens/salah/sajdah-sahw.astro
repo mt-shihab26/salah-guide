@@ -1,15 +1,13 @@
 ---
 import { sahwRefs } from "@/data/refs";
-import { card } from "@/lib/ui";
 import { langOf, t } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
 import { RefLinks } from "@/components/elements/ref-links";
 import { T } from "@/components/elements/t";
 
 const lang = langOf(Astro.url);
 ---
 
-<div class={cn(card, "grid max-w-3xl gap-3 px-4 py-4")}>
+<div class="border bg-card text-card-foreground grid max-w-3xl gap-3 px-4 py-4">
     <p>
         <T
             lang={lang}

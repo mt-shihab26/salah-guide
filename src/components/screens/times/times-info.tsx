@@ -3,13 +3,12 @@ import type { TPlaceFix } from "@/lib/location";
 import { timesRefs } from "@/data/refs";
 import { closeOnBackdrop } from "@/lib/dialogs";
 import { num, t, tf } from "@/lib/i18n";
-import { iconBtn, sheet } from "@/lib/ui";
 import { setParams } from "@/lib/url";
 import { usePick } from "@/lib/use-lang";
-import { cn } from "@/lib/utils";
 import { CloseIcon } from "@/components/icons/close-icon";
 import { RefLinks } from "@/components/elements/ref-links";
 import { T } from "@/components/elements/t";
+import { Button } from "@/components/ui/button";
 
 type TProps = {
     dialog: RefObject<HTMLDialogElement | null>;
@@ -22,15 +21,15 @@ export const TimesInfo = ({ dialog, place }: TProps) => (
         onClick={closeOnBackdrop}
         onClose={() => setParams({ panel: null })}
         aria-labelledby="times-info-title"
-        className={cn(sheet, "p-5")}
+        className="m-auto max-h-[88dvh] w-[min(28rem,calc(100vw-2rem))] max-w-none flex-col border-0 bg-popover p-5 text-popover-foreground shadow-2xl not-open:opacity-0 backdrop:bg-black/50 not-open:backdrop:opacity-0 open:flex motion-safe:transition-[opacity,translate,overlay,display] motion-safe:transition-discrete motion-safe:duration-250 motion-safe:ease-out motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-200 max-sm:mb-0 max-sm:w-full max-sm:pb-[env(safe-area-inset-bottom)] max-sm:not-open:translate-y-full starting:open:opacity-0 starting:open:backdrop:opacity-0 max-sm:starting:open:translate-y-full print:hidden"
     >
         <form method="dialog" className="flex items-center justify-between gap-3">
             <h2 id="times-info-title" className="text-lg font-semibold tracking-tight">
                 <T t={t("About these times")} />
             </h2>
-            <button className={iconBtn} aria-label={usePick()(t("Close"))}>
+            <Button variant="icon" aria-label={usePick()(t("Close"))}>
                 <CloseIcon size={20} />
-            </button>
+            </Button>
         </form>
         <div className="mt-3 grid gap-3 text-sm text-muted-foreground">
             {place && (

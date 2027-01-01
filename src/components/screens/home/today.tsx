@@ -5,7 +5,6 @@ import { t, tf, withLang } from "@/lib/i18n";
 import { locationStore } from "@/lib/location";
 import { useDueIds } from "@/lib/review";
 import { useStore } from "@/lib/store";
-import { list, listRow, rowIcon } from "@/lib/ui";
 import { useLang } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
@@ -14,6 +13,11 @@ import { HistoryIcon } from "@/components/icons/history-icon";
 import { KaabaIcon } from "@/components/icons/kaaba-icon";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
+
+const listRow =
+    "flex min-h-14 w-full items-center gap-3.5 px-4 py-2.5 text-left text-foreground no-underline transition-colors hover:bg-accent active:bg-accent";
+
+const rowIcon = "grid size-10 flex-none place-items-center bg-primary/10 text-primary";
 
 const chevron = <ChevronRightIcon size={18} className="flex-none text-muted-foreground" />;
 
@@ -40,7 +44,7 @@ export const Today = island(() => {
     });
 
     return (
-        <ul className={list}>
+        <ul className="m-0 list-none divide-y overflow-hidden border bg-card p-0 text-card-foreground">
             <li>
                 <a href={withLang(lang, "/times")} className={listRow}>
                     <span className={rowIcon} aria-hidden="true">

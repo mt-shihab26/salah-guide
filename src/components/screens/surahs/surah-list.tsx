@@ -1,7 +1,6 @@
 import { surahLessons } from "@/data/lessons";
 import { t, tf } from "@/lib/i18n";
 import { useNextLesson } from "@/lib/next-lesson";
-import { listCols } from "@/lib/ui";
 import { island } from "@/components/elements/island";
 import { LessonRow } from "@/components/elements/lesson-row";
 import { Peek } from "@/components/elements/peek";
@@ -31,7 +30,7 @@ export const SurahList = island(() => {
                 <p className="mb-2 px-1 text-sm text-muted-foreground tabular-nums">
                     <T t={tf("{n} of {total} memorized", { n: done, total })} />
                 </p>
-                <ul className={listCols}>
+                <ul className="m-0 list-none divide-y overflow-hidden border bg-card p-0 text-card-foreground lg:grid lg:grid-cols-2 lg:[&>li:nth-child(odd)]:border-r lg:[&>li:nth-last-child(2):nth-child(odd)]:border-b-0">
                     {surahLessons.map((x) => (
                         <LessonRow key={x.id} lesson={x} />
                     ))}

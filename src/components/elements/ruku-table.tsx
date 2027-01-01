@@ -2,10 +2,8 @@ import { useContext } from "react";
 import { rukuSujoodTable } from "@/data/tables";
 import { FollowerContext } from "@/lib/cards";
 import { num, t } from "@/lib/i18n";
-import { hide, practice } from "@/lib/ui";
 import { usePick } from "@/lib/use-lang";
 import { useReveal } from "@/lib/use-reveal";
-import { cn } from "@/lib/utils";
 import { FardBadge } from "@/components/elements/fard-badge";
 import { RevealButton } from "@/components/elements/reveal-button";
 import { T } from "@/components/elements/t";
@@ -21,10 +19,7 @@ export const RukuTable = () => {
             <RevealButton revealed={revealed} onToggle={toggle} />
             <ul
                 inert={concealed}
-                className={cn(
-                    "list-none divide-y overflow-hidden border bg-card p-0",
-                    practice.body,
-                )}
+                className="list-none divide-y overflow-hidden border bg-card p-0 transition-[filter] duration-200 print:blur-none! [[data-practice]_&]:blur-[9px] [[data-practice]_&]:select-none [[data-practice]_[data-revealed]_&]:pt-6 [[data-practice]_[data-revealed]_&]:blur-none [[data-practice]_[data-revealed]_&]:select-auto"
                 aria-label={pick(t("Ruku and Sujood summary"))}
             >
                 {rows.map((row, i) => (
@@ -38,30 +33,21 @@ export const RukuTable = () => {
                         </p>
                         <div className="col-span-full row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
                             <p
-                                className={cn(
-                                    "text-right font-ar text-[calc(1.3rem*var(--ar-scale))] leading-loose",
-                                    hide.ar,
-                                )}
+                                className="text-right font-ar text-[calc(1.3rem*var(--ar-scale))] leading-loose [[data-hide~=ar]_&]:hidden"
                                 lang="ar"
                                 dir="rtl"
                             >
                                 {row.rec.ar}
                             </p>
                             <p
-                                className={cn(
-                                    "text-[calc(1em*var(--pr-scale))] font-semibold text-primary",
-                                    hide.bnPron,
-                                )}
+                                className="text-[calc(1em*var(--pr-scale))] font-semibold text-primary [[data-hide~=bnPron]_&]:hidden"
                                 lang="bn"
                             >
                                 {row.rec.bnPron}
                             </p>
                             <p
                                 lang="en"
-                                className={cn(
-                                    "text-[calc(1em*var(--pr-scale))] italic",
-                                    hide.enPron,
-                                )}
+                                className="text-[calc(1em*var(--pr-scale))] italic [[data-hide~=enPron]_&]:hidden"
                             >
                                 {row.rec.enPron}
                             </p>

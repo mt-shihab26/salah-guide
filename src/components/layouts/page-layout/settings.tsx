@@ -17,9 +17,7 @@ import {
 } from "@/lib/settings";
 import { practiceStore, togglePractice } from "@/lib/practice";
 import { useStore } from "@/lib/store";
-import { btnOutline, drawerRight, groupTitle, iconBtn } from "@/lib/ui";
 import { useLang, usePick } from "@/lib/use-lang";
-import { cn } from "@/lib/utils";
 import { CloseIcon } from "@/components/icons/close-icon";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
@@ -27,6 +25,7 @@ import { Peek } from "@/components/elements/peek";
 import { Segmented } from "@/components/elements/segmented";
 import { SizeRange } from "@/components/layouts/page-layout/size-range";
 import { SwitchRow } from "@/components/layouts/page-layout/switch-row";
+import { Button } from "@/components/ui/button";
 
 type TGroupProps = {
     title: TL;
@@ -77,7 +76,7 @@ const choice =
 
 const Group = ({ title, children }: TGroupProps) => (
     <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className={groupTitle}>
+        <legend className="mb-2 px-1 text-sm font-semibold text-muted-foreground">
             <T t={title} />
         </legend>
         {children}
@@ -110,7 +109,7 @@ export const Settings = island(() => {
             id="settings"
             onClick={closeOnBackdrop}
             onClose={onClose}
-            className={drawerRight}
+            className="m-0 ml-auto h-dvh max-h-none w-[min(25rem,92vw)] max-w-none flex-col border-0 bg-popover p-0 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] text-popover-foreground shadow-2xl not-open:translate-x-full backdrop:bg-black/50 not-open:backdrop:opacity-0 open:flex motion-safe:transition-[translate,overlay,display] motion-safe:transition-discrete motion-safe:duration-250 motion-safe:ease-out motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-200 starting:open:translate-x-full starting:open:backdrop:opacity-0 print:hidden"
             aria-labelledby="settings-title"
         >
             <form
@@ -120,9 +119,9 @@ export const Settings = island(() => {
                 <h2 id="settings-title" className="text-xl font-bold tracking-tight">
                     <T t={t("Settings")} />
                 </h2>
-                <button className={iconBtn} value="close" aria-label={pick(t("Close settings"))}>
+                <Button variant="icon" value="close" aria-label={pick(t("Close settings"))}>
                     <CloseIcon size={22} />
-                </button>
+                </Button>
             </form>
             <div className="scrollbar-slim min-h-0 flex-1 overflow-y-auto overscroll-contain">
                 <div className="grid gap-6 px-5 pt-1 pb-6">
@@ -226,13 +225,14 @@ export const Settings = island(() => {
                         >
                             {oneLayer && <T t={t("At least one layer must stay visible.")} />}
                         </p>
-                        <button
+                        <Button
                             type="button"
-                            className={cn(btnOutline, "w-full")}
+                            variant="outline"
+                            className="w-full"
                             onClick={resetSettings}
                         >
                             <T t={t("Reset to default")} />
-                        </button>
+                        </Button>
                     </Peek>
                 </div>
             </div>

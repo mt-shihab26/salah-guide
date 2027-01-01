@@ -2,9 +2,7 @@ import { useEffect, useRef } from "react";
 import { audioErrorStore, playerStore, playRecitation } from "@/lib/audio";
 import { t } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
-import { tipStart } from "@/lib/ui";
 import { useFlash } from "@/lib/use-flash";
-import { cn } from "@/lib/utils";
 import { PauseIcon } from "@/components/icons/pause-icon";
 import { PlayIcon } from "@/components/icons/play-icon";
 
@@ -34,11 +32,7 @@ export const PlayButton = ({ audio, ar }: TProps) => {
             data-audio={`/audio/${audio}.mp3`}
             data-ar={ar}
             data-playing={playing ? "" : undefined}
-            className={cn(
-                "relative",
-                tipStart,
-                "grid size-11 cursor-pointer place-items-center text-primary transition-colors hover:bg-accent hover:text-primary data-playing:text-primary print:hidden",
-            )}
+            className="relative grid size-11 cursor-pointer place-items-center text-primary transition-colors after:pointer-events-none after:invisible after:absolute after:top-[calc(100%+6px)] after:left-0 after:z-[2147483647] after:bg-foreground after:px-2.25 after:py-1.25 after:text-xs after:leading-tight after:font-medium after:whitespace-nowrap after:text-background after:opacity-0 after:content-[attr(data-tip)] hover:bg-accent hover:text-primary hover:after:visible hover:after:opacity-100 focus-visible:after:visible focus-visible:after:opacity-100 data-playing:text-primary print:hidden"
 
             {...tipProps}
         >

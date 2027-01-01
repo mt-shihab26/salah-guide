@@ -3,9 +3,7 @@ import type { TL } from "@/lib/i18n";
 import { contentsOpenStore } from "@/lib/dialogs";
 import { goBack } from "@/lib/go-back";
 import { t, withLang } from "@/lib/i18n";
-import { iconBtn, pageWidth } from "@/lib/ui";
 import { useLang, usePick } from "@/lib/use-lang";
-import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { MenuIcon } from "@/components/icons/menu-icon";
 import { SlidersIcon } from "@/components/icons/sliders-icon";
@@ -14,6 +12,7 @@ import { LangSelect } from "@/components/elements/lang-select";
 import { Logo } from "@/components/elements/logo";
 import { SettingsButton } from "@/components/elements/settings-button";
 import { T } from "@/components/elements/t";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 type TProps = {
     heading?: TL;
@@ -30,22 +29,23 @@ export const TopBar = island(({ heading, back }: TProps) => {
 
     return (
         <header className="sticky top-0 z-20 bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur-lg in-data-[bar=focus]:hidden print:hidden">
-            <div className={cn("mx-auto flex h-14 items-center gap-1 px-4", pageWidth.wide)}>
-                <button
+            <div className="mx-auto flex h-14 max-w-2xl items-center gap-1 px-4 lg:max-w-5xl xl:max-w-6xl">
+                <Button
                     type="button"
                     onClick={() => contentsOpenStore.set(true)}
                     aria-haspopup="dialog"
                     aria-label={pick(t("Contents"))}
-                    className={cn(iconBtn, "-ml-2.5")}
+                    variant="icon"
+                    className="-ml-2.5"
                 >
                     <MenuIcon size={22} />
-                </button>
+                </Button>
                 {back && (
                     <a
                         href={withLang(lang, back.href)}
                         onClick={onBack}
                         aria-label={pick(t("Back"))}
-                        className={cn(iconBtn, "-mx-1.5")}
+                        className={buttonVariants({ variant: "icon", className: "-mx-1.5" })}
                     >
                         <ChevronLeftIcon size={24} />
                     </a>
@@ -83,7 +83,9 @@ export const TopBar = island(({ heading, back }: TProps) => {
                     )}
                 </div>
                 <LangSelect />
-                <SettingsButton className={cn(iconBtn, "-mr-2.5")}>
+                <SettingsButton
+                    className={buttonVariants({ variant: "icon", className: "-mr-2.5" })}
+                >
                     <SlidersIcon size={20} />
                 </SettingsButton>
             </div>

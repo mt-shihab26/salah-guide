@@ -8,7 +8,6 @@ import { closeOnBackdrop, contentsOpenStore, pageStepsStore } from "@/lib/dialog
 import { num, t, withLang } from "@/lib/i18n";
 import { memorizedStore } from "@/lib/memorized";
 import { useStore } from "@/lib/store";
-import { drawerLeft, groupTitle, iconBtn } from "@/lib/ui";
 import { useLang, usePick } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
@@ -16,6 +15,9 @@ import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
+import { Button } from "@/components/ui/button";
+
+const groupTitle = "mb-2 px-1 text-sm font-semibold text-muted-foreground";
 
 type TLink = {
     href: string;
@@ -151,7 +153,7 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
             onClick={closeOnBackdrop}
             onClose={() => contentsOpenStore.set(false)}
             aria-labelledby="contents-title"
-            className={drawerLeft}
+            className="m-0 h-dvh max-h-none w-[min(21rem,86vw)] max-w-none flex-col border-0 bg-popover p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] text-popover-foreground shadow-2xl not-open:-translate-x-full backdrop:bg-black/50 not-open:backdrop:opacity-0 open:flex motion-safe:transition-[translate,overlay,display] motion-safe:transition-discrete motion-safe:duration-250 motion-safe:ease-out motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-200 starting:open:-translate-x-full starting:open:backdrop:opacity-0 print:hidden"
         >
             <form
                 method="dialog"
@@ -160,9 +162,9 @@ export const Contents = island(({ path, about, onPage }: TProps) => {
                 <h2 id="contents-title" className="text-xl font-bold tracking-tight">
                     <T t={t("Contents")} />
                 </h2>
-                <button className={iconBtn} aria-label={pick(t("Close"))}>
+                <Button variant="icon" aria-label={pick(t("Close"))}>
                     <CloseIcon size={22} />
-                </button>
+                </Button>
             </form>
             <nav
                 aria-labelledby="contents-title"

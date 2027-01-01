@@ -1,10 +1,9 @@
 import type { TL } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
-import { iconBtn, tipEnd } from "@/lib/ui";
 import { useFlash } from "@/lib/use-flash";
 import { usePick } from "@/lib/use-lang";
-import { cn } from "@/lib/utils";
 import { ShareIcon } from "@/components/icons/share-icon";
+import { Button } from "@/components/ui/button";
 
 type TProps = {
     title: TL;
@@ -32,18 +31,14 @@ export const ShareButton = ({ title, label = t("Share this step") }: TProps) => 
     };
 
     return (
-        <button
+        <Button
             type="button"
             onClick={share}
-            className={cn(
-                "relative",
-                tipEnd,
-                iconBtn,
-                "border border-input bg-card data-copied:text-primary print:hidden",
-            )}
+            variant="icon"
+            className="relative border border-input bg-card after:pointer-events-none after:invisible after:absolute after:top-[calc(100%+6px)] after:right-0 after:z-[2147483647] after:bg-foreground after:px-2.25 after:py-1.25 after:text-xs after:leading-tight after:font-medium after:whitespace-nowrap after:text-background after:opacity-0 after:content-[attr(data-tip)] hover:after:visible hover:after:opacity-100 focus-visible:after:visible focus-visible:after:opacity-100 data-copied:text-primary print:hidden"
             {...tipProps}
         >
             <ShareIcon size={18} />
-        </button>
+        </Button>
     );
 };

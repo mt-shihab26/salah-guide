@@ -1,6 +1,5 @@
 ---
 import { imamRefs } from "@/data/refs";
-import { list } from "@/lib/ui";
 import { t, langOf } from "@/lib/i18n";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { FardBadge } from "@/components/elements/fard-badge";
@@ -56,7 +55,7 @@ const points = [
         )}
     />
 </p>
-<ul class={list}>
+<ul class="border bg-card text-card-foreground m-0 list-none divide-y overflow-hidden p-0">
     {points.map((p) => (
         <li class="flex gap-3 px-4 py-3.5">
             <CheckIcon className="mt-1 flex-none text-primary" strokeWidth={2.5} />

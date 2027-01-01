@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
-import { btnPrimary } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { DownloadIcon } from "@/components/icons/download-icon";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
+import { Button } from "@/components/ui/button";
 
 type TInstallPrompt = Event & { prompt: () => Promise<void> };
 
@@ -64,10 +64,10 @@ export const AppSection = island(() => {
                 />
             </p>
             {installPrompt && (
-                <button type="button" onClick={install} className={cn(btnPrimary, "mt-3 w-full")}>
+                <Button type="button" onClick={install} className="mt-3 w-full">
                     <DownloadIcon size={18} />
                     <T t={t("Install app")} />
-                </button>
+                </Button>
             )}
             {iosHint && (
                 <p className="mt-3 text-[0.82rem] text-muted-foreground">

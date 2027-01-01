@@ -4,7 +4,6 @@ import type { TRecitation } from "@/types/content";
 import { useContext } from "react";
 import { FollowerContext } from "@/lib/cards";
 import { t, tf } from "@/lib/i18n";
-import { card, hide, practice } from "@/lib/ui";
 import { useReveal } from "@/lib/use-reveal";
 import { cn } from "@/lib/utils";
 import { RepeatIcon } from "@/components/icons/repeat-icon";
@@ -30,7 +29,7 @@ type TLayerProps = {
 
 const Layer = ({ label, hidden, children }: TLayerProps) => (
     <div className={hidden}>
-        <dt className={cn("mb-1 text-xs font-medium text-muted-foreground", hide.labels)}>
+        <dt className="mb-1 text-xs font-medium text-muted-foreground [[data-hide~=labels]_&]:hidden">
             <T t={label} />
         </dt>
         {children}
@@ -42,19 +41,17 @@ const Item = ({ rec }: TItemProps) => {
     return (
         <li data-revealed={revealed ? "" : undefined} className="px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
             {rec.lead && (
-                <p
-                    className={cn(
-                        "mb-2 text-sm font-medium text-muted-foreground [&_strong]:text-foreground",
-                        hide.instructions,
-                    )}
-                >
+                <p className="mb-2 text-sm font-medium text-muted-foreground [&_strong]:text-foreground [[data-hide~=instructions]_&]:hidden">
                     <T t={rec.lead} md />
                 </p>
             )}
             <div className="relative">
                 <RevealButton revealed={revealed} onToggle={toggle} />
-                <dl inert={concealed} className={cn("m-0 grid gap-2.5", practice.body)}>
-                    <Layer label={t("Arabic")} hidden={hide.ar}>
+                <dl
+                    inert={concealed}
+                    className="m-0 grid gap-2.5 transition-[filter] duration-200 print:blur-none! [[data-practice]_&]:blur-[9px] [[data-practice]_&]:select-none [[data-practice]_[data-revealed]_&]:pt-6 [[data-practice]_[data-revealed]_&]:blur-none [[data-practice]_[data-revealed]_&]:select-auto"
+                >
+                    <Layer label={t("Arabic")} hidden="[[data-hide~=ar]_&]:hidden">
                         <dd
                             className="m-0 text-right font-ar text-[calc(1.85rem*var(--ar-scale))] leading-[1.95]"
                             lang="ar"
@@ -63,7 +60,10 @@ const Item = ({ rec }: TItemProps) => {
                             {rec.ar}
                         </dd>
                     </Layer>
-                    <Layer label={t("Bangla pronunciation")} hidden={hide.bnPron}>
+                    <Layer
+                        label={t("Bangla pronunciation")}
+                        hidden="[[data-hide~=bnPron]_&]:hidden"
+                    >
                         <dd
                             className="m-0 text-[calc(1.05rem*var(--pr-scale))] font-semibold whitespace-pre-line text-primary"
                             lang="bn"
@@ -71,7 +71,10 @@ const Item = ({ rec }: TItemProps) => {
                             {rec.bnPron}
                         </dd>
                     </Layer>
-                    <Layer label={t("English pronunciation")} hidden={hide.enPron}>
+                    <Layer
+                        label={t("English pronunciation")}
+                        hidden="[[data-hide~=enPron]_&]:hidden"
+                    >
                         <dd
                             lang="en"
                             className="m-0 text-[calc(1.05rem*var(--pr-scale))] font-semibold whitespace-pre-line text-primary"
@@ -79,12 +82,12 @@ const Item = ({ rec }: TItemProps) => {
                             {rec.enPron}
                         </dd>
                     </Layer>
-                    <Layer label={t("Bangla meaning")} hidden={hide.bnMean}>
+                    <Layer label={t("Bangla meaning")} hidden="[[data-hide~=bnMean]_&]:hidden">
                         <dd className="m-0 text-[0.95rem] text-muted-foreground" lang="bn">
                             {rec.bnMean}
                         </dd>
                     </Layer>
-                    <Layer label={t("English meaning")} hidden={hide.enMean}>
+                    <Layer label={t("English meaning")} hidden="[[data-hide~=enMean]_&]:hidden">
                         <dd lang="en" className="m-0 text-[0.95rem] text-muted-foreground">
                             {rec.enMean}
                         </dd>
@@ -92,7 +95,7 @@ const Item = ({ rec }: TItemProps) => {
                 </dl>
             </div>
             <div className="mt-1 -ml-2.5 flex items-center print:hidden">
-                <div className={cn("flex", hide.ar)}>
+                <div className="flex [[data-hide~=ar]_&]:hidden">
                     {rec.audio && <PlayButton audio={rec.audio} ar={rec.ar} />}
                     <CopyButton text={rec.ar} />
                 </div>
@@ -112,7 +115,12 @@ export const Recitations = ({ recs, plain = false }: TProps) => {
     const shown = recs.filter((rec) => !(follower && rec.followerSkips));
     if (!shown.length) return null;
     return (
-        <ol className={cn("m-0 list-none divide-y p-0", plain ? "border-t" : cn(card, "mt-5"))}>
+        <ol
+            className={cn(
+                "m-0 list-none divide-y p-0",
+                plain ? "border-t" : cn("border bg-card text-card-foreground", "mt-5"),
+            )}
+        >
             {shown.map((rec, i) => (
                 <Item key={i} rec={rec} />
             ))}

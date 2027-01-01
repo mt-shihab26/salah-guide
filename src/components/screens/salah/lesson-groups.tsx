@@ -3,7 +3,6 @@ import { salahGroups } from "@/data/lessons";
 import { num, t, tf } from "@/lib/i18n";
 import { memorizedStore } from "@/lib/memorized";
 import { useStore } from "@/lib/store";
-import { card } from "@/lib/ui";
 import { getParam, setParams } from "@/lib/url";
 import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
@@ -32,7 +31,10 @@ export const LessonGroups = island(() => {
                 const done = checks.filter((id) => memorized.has(id)).length;
                 const complete = checks.length > 0 && done === checks.length;
                 return (
-                    <section key={g.id} className={cn(card, "overflow-hidden")}>
+                    <section
+                        key={g.id}
+                        className="overflow-hidden border bg-card text-card-foreground"
+                    >
                         <h2>
                             <button
                                 type="button"

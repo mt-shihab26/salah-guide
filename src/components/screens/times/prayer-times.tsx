@@ -5,17 +5,16 @@ import { t, tf } from "@/lib/i18n";
 import { knownNameNear, locationStore, lookupName } from "@/lib/location";
 import { qiblaBearing } from "@/lib/prayer-times";
 import { useStore } from "@/lib/store";
-import { btnOutline, btnPrimary, iconBtn, tipEnd } from "@/lib/ui";
 import { getParam, setParams } from "@/lib/url";
 import { useCompass } from "@/lib/use-compass";
 import { useLang, usePick } from "@/lib/use-lang";
-import { cn } from "@/lib/utils";
 import { InfoIcon } from "@/components/icons/info-icon";
 import { PinIcon } from "@/components/icons/pin-icon";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
 import { QiblaDial } from "@/components/screens/times/qibla-dial";
 import { TimesInfo } from "@/components/screens/times/times-info";
+import { Button } from "@/components/ui/button";
 
 const locationError = (code?: number) => {
     if (code === 1)
@@ -123,16 +122,17 @@ export const PrayerTimes = island(() => {
                             })}
                         </p>
                     </div>
-                    <button
+                    <Button
                         type="button"
                         onClick={openInfo}
-                        className={cn("relative", tipEnd, iconBtn, "border border-input bg-card")}
+                        variant="icon"
+                        className="relative border border-input bg-card after:pointer-events-none after:invisible after:absolute after:top-[calc(100%+6px)] after:right-0 after:z-[2147483647] after:bg-foreground after:px-2.25 after:py-1.25 after:text-xs after:leading-tight after:font-medium after:whitespace-nowrap after:text-background after:opacity-0 after:content-[attr(data-tip)] hover:after:visible hover:after:opacity-100 focus-visible:after:visible focus-visible:after:opacity-100"
                         aria-haspopup="dialog"
                         aria-label={pick(t("About these times"))}
                         data-tip={pick(t("About these times"))}
                     >
                         <InfoIcon size={18} />
-                    </button>
+                    </Button>
                 </header>
 
                 <section
@@ -178,15 +178,15 @@ export const PrayerTimes = island(() => {
                                                 )}
                                             />
                                         </p>
-                                        <button
+                                        <Button
                                             type="button"
                                             onClick={locate}
                                             disabled={busy}
-                                            className={cn(btnPrimary, "px-3 whitespace-normal")}
+                                            className="px-3 whitespace-normal"
                                         >
                                             <PinIcon className="flex-none" />
                                             <T t={t("Use my location")} />
-                                        </button>
+                                        </Button>
                                     </>
                                 )}
                             </QiblaDial>
@@ -200,13 +200,14 @@ export const PrayerTimes = island(() => {
                                 <T t={tf("{deg}° from North", { deg: Math.round(bearing) })} />
                             </p>
                             {compass.available && (
-                                <button
+                                <Button
                                     type="button"
                                     onClick={compass.toggle}
-                                    className={cn(btnOutline, "px-3")}
+                                    variant="outline"
+                                    className="px-3"
                                 >
                                     <T t={compass.on ? t("Stop compass") : t("Use compass")} />
-                                </button>
+                                </Button>
                             )}
                         </div>
                     )}

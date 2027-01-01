@@ -3,12 +3,11 @@ import { salahLessons } from "@/data/lessons";
 import { homeRef, refUrl } from "@/data/refs";
 import { t, tf, withLang } from "@/lib/i18n";
 import { useNextLesson } from "@/lib/next-lesson";
-import { btn } from "@/lib/ui";
 import { useLang } from "@/lib/use-lang";
-import { cn } from "@/lib/utils";
 import { ArrowRightIcon } from "@/components/icons/arrow-right-icon";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
+import { buttonVariants } from "@/components/ui/button";
 
 export const ContinueCard = island(() => {
     const lang = useLang();
@@ -66,10 +65,11 @@ export const ContinueCard = island(() => {
                 </div>
                 <a
                     href={withLang(lang, href)}
-                    className={cn(
-                        btn,
-                        "mt-5 min-h-12 w-full border-transparent bg-white text-base text-emerald-950 hover:bg-white/90",
-                    )}
+                    className={buttonVariants({
+                        variant: "plain",
+                        className:
+                            "mt-5 min-h-12 w-full border-transparent bg-white text-base text-emerald-950 hover:bg-white/90",
+                    })}
                 >
                     <T t={done ? t("Continue") : t("Start learning")} />
                     <ArrowRightIcon size={18} />

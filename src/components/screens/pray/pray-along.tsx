@@ -8,11 +8,9 @@ import { contentsOpenStore, pageStepsStore } from "@/lib/dialogs";
 import { hasModifier, isTyping } from "@/lib/hotkeys";
 import { t, tf } from "@/lib/i18n";
 import { keepAwake } from "@/lib/overlay";
-import { actionBar, actionRow, btn, btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import { getParam, IN_PAGE_BACK, pushParams, setParams } from "@/lib/url";
 import { usePick } from "@/lib/use-lang";
 import { useSwipe } from "@/lib/use-swipe";
-import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
@@ -27,6 +25,7 @@ import { SettingsButton } from "@/components/elements/settings-button";
 import { T } from "@/components/elements/t";
 import { ImamCard } from "@/components/screens/pray/imam-card";
 import { PrayPicker } from "@/components/screens/pray/pray-picker";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 type TPlace = {
     partId: string | null;
@@ -199,23 +198,25 @@ export const PrayAlong = island(() => {
             {prayer && view !== "pick" && (
                 <div className="sticky top-0 z-20 -mx-4 -mt-2 bg-background/90 px-4 pt-[env(safe-area-inset-top)] pb-2 backdrop-blur-lg">
                     <div className="flex h-14 items-center gap-1">
-                        <button
+                        <Button
                             type="button"
                             onClick={() => contentsOpenStore.set(true)}
                             aria-haspopup="dialog"
                             aria-label={pick(t("Contents"))}
-                            className={cn(iconBtn, "-ml-2.5")}
+                            variant="icon"
+                            className="-ml-2.5"
                         >
                             <MenuIcon size={22} />
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="button"
                             onClick={leave}
-                            className={cn(iconBtn, "-mx-1.5")}
+                            variant="icon"
+                            className="-mx-1.5"
                             aria-label={pick(t("Close"))}
                         >
                             <CloseIcon size={22} />
-                        </button>
+                        </Button>
                         <Logo size={30} />
                         <div className="min-w-0 flex-1 pl-1.5 leading-tight max-[22rem]:pl-0.5">
                             <p className="truncate text-sm font-semibold max-[22rem]:text-xs">
@@ -242,7 +243,9 @@ export const PrayAlong = island(() => {
                             </p>
                         </div>
                         <LangSelect />
-                        <SettingsButton className={cn(iconBtn, "-mr-3")}>
+                        <SettingsButton
+                            className={buttonVariants({ variant: "icon", className: "-mr-3" })}
+                        >
                             <SlidersIcon size={20} />
                         </SettingsButton>
                     </div>
@@ -275,30 +278,28 @@ export const PrayAlong = island(() => {
                             )}
                         </div>
                     </section>
-                    <div className={actionBar}>
-                        <div className={actionRow}>
-                            <button
+                    <div className="fixed inset-x-0 bottom-0 z-30 h-(--bar-h) border-t bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg print:hidden">
+                        <div className="mx-auto flex h-full max-w-2xl items-center gap-2 px-4 lg:max-w-5xl xl:max-w-6xl">
+                            <Button
                                 ref={prev}
                                 type="button"
-                                className={cn(btnOutline, "min-h-12 flex-1")}
+                                variant="outline"
+                                className="min-h-12 flex-1"
                                 onClick={() => go(-1)}
                                 disabled={!after && index === 0}
                             >
                                 <ChevronLeftIcon size={18} />
                                 <T t={t("Back")} />
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                                 ref={next}
                                 type="button"
-                                className={cn(
-                                    btn,
-                                    "min-h-12 flex-2 border-transparent bg-primary text-base text-primary-foreground hover:bg-primary/90",
-                                )}
+                                className="min-h-12 flex-2 text-base"
                                 onClick={() => go(1)}
                             >
                                 <T t={index === slots.length - 1 ? t("Finish") : t("Next")} />
                                 <ChevronRightIcon size={18} />
-                            </button>
+                            </Button>
                         </div>
                     </div>
                 </>
@@ -320,25 +321,26 @@ export const PrayAlong = island(() => {
                     </p>
                     <div className="mt-7 grid gap-2.5 sm:flex sm:justify-center">
                         {!after && (
-                            <button
+                            <Button
                                 ref={finish}
                                 type="button"
-                                className={cn(btnPrimary, "min-h-11 px-6")}
+                                className="min-h-11 px-6"
                                 onClick={() =>
                                     setPlace({ partId, view: "step", after: true, index: 0 })
                                 }
                             >
                                 <T t={t("After-Salah adhkar")} />
-                            </button>
+                            </Button>
                         )}
-                        <button
+                        <Button
                             ref={after ? finish : undefined}
                             type="button"
-                            className={cn(btnOutline, "min-h-11 px-6")}
+                            variant="outline"
+                            className="min-h-11 px-6"
                             onClick={leave}
                         >
                             <T t={t("Pray another")} />
-                        </button>
+                        </Button>
                     </div>
                 </section>
             )}

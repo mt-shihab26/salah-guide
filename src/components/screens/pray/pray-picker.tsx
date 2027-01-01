@@ -3,13 +3,14 @@ import { prayers } from "@/data/prayers";
 import { dayTimes } from "@/lib/day-times";
 import { t, withLang } from "@/lib/i18n";
 import { locationStore } from "@/lib/location";
-import { groupTitle, list, listRow } from "@/lib/ui";
 import { getParam, setParams } from "@/lib/url";
 import { useLang } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 import { PlayIcon } from "@/components/icons/play-icon";
 import { Segmented } from "@/components/elements/segmented";
 import { T } from "@/components/elements/t";
+
+const groupTitle = "mb-2 px-1 text-sm font-semibold text-muted-foreground";
 
 type TProps = {
     withImam: boolean;
@@ -98,7 +99,7 @@ export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps
                 <h2 id="pray-start" className={groupTitle}>
                     <T t={t("Tap to start")} />
                 </h2>
-                <ul className={list}>
+                <ul className="m-0 list-none divide-y overflow-hidden border bg-card p-0 text-card-foreground">
                     {prayer.parts.map((part) => {
                         const isFard = part.kind === "fard";
                         return (
@@ -106,7 +107,7 @@ export const PrayPicker = ({ withImam, lastPart, onImamChange, onStart }: TProps
                                 <button
                                     type="button"
                                     data-pray-start={part.id}
-                                    className={cn(listRow, "min-h-15 cursor-pointer")}
+                                    className="flex min-h-15 w-full cursor-pointer items-center gap-3.5 px-4 py-2.5 text-left text-foreground no-underline transition-colors hover:bg-accent active:bg-accent"
                                     onClick={() => onStart(part.id)}
                                 >
                                     <span

@@ -4,7 +4,6 @@ import { stepImamRefs, stepRefs } from "@/data/refs";
 import { steps } from "@/data/steps";
 import { FollowerContext } from "@/lib/cards";
 import { t, tf, withLang } from "@/lib/i18n";
-import { hide, list, listRow } from "@/lib/ui";
 import { useLang } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
@@ -70,7 +69,7 @@ export const StepCard = island(
                                 className={cn(
                                     "mt-4",
                                     textBlock,
-                                    step.recitations && hide.instructions,
+                                    step.recitations && "[[data-hide~=instructions]_&]:hidden",
                                 )}
                             >
                                 {step.intro.map((text) => (
@@ -97,7 +96,7 @@ export const StepCard = island(
                         )}
 
                         {follower && step.imamNote && (
-                            <div className={cn("mt-4", hide.instructions)}>
+                            <div className="mt-4 [[data-hide~=instructions]_&]:hidden">
                                 <StepNote
                                     label={t("Behind an imam")}
                                     text={step.imamNote}
@@ -117,7 +116,13 @@ export const StepCard = island(
                         {step.table && <RukuTable />}
 
                         {step.outro && (
-                            <div className={cn("mt-5", textBlock, hide.instructions)}>
+                            <div
+                                className={cn(
+                                    "mt-5",
+                                    textBlock,
+                                    "[[data-hide~=instructions]_&]:hidden",
+                                )}
+                            >
                                 {step.outro.map((text) => (
                                     <p key={text.en}>
                                         <T t={text} md />
@@ -133,10 +138,13 @@ export const StepCard = island(
                                         <T t={step.branchesIntro} md />
                                     </p>
                                 )}
-                                <ul className={list}>
+                                <ul className="m-0 list-none divide-y overflow-hidden border bg-card p-0 text-card-foreground">
                                     {step.branches.map((b, i) => (
                                         <li key={i}>
-                                            <a className={listRow} href={withLang(lang, b.href)}>
+                                            <a
+                                                className="flex min-h-14 w-full items-center gap-3.5 px-4 py-2.5 text-left text-foreground no-underline transition-colors hover:bg-accent active:bg-accent"
+                                                href={withLang(lang, b.href)}
+                                            >
                                                 <span className="flex-1 text-[0.95rem] font-medium">
                                                     <T t={b.label} />
                                                 </span>
@@ -163,7 +171,7 @@ export const StepCard = island(
                             </Peek>
                         )}
                         {step.genderNotes && (
-                            <div className={cn("grid gap-2", hide.instructions)}>
+                            <div className="grid gap-2 [[data-hide~=instructions]_&]:hidden">
                                 <GenderNotes notes={step.genderNotes} />
                             </div>
                         )}

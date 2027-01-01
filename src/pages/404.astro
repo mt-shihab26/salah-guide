@@ -1,10 +1,9 @@
 ---
 import { langOf, pageTitle, t } from "@/lib/i18n";
-import { btnPrimary } from "@/lib/ui";
-import { cn } from "@/lib/utils";
 
 import { T } from "@/components/elements/t";
 import { BaseLayout } from "@/components/layouts/base-layout";
+import { buttonVariants } from "@/components/ui/button";
 
 const lang = langOf(Astro.url);
 const title = t("Not Found");
@@ -25,7 +24,7 @@ const title = t("Not Found");
             <p class="mt-2 text-xl text-muted-foreground">
                 <T lang={lang} t={title} />
             </p>
-            <a href="/" data-astro-reload class={cn(btnPrimary, "mt-6")}>
+            <a href="/" data-astro-reload class={buttonVariants({ className: "mt-6" })}>
                 <T lang={lang} t={t("Go to the home page")} />
             </a>
         </div>

@@ -2,7 +2,6 @@
 import { legalPages, owner, ownerUrl, repoUrl } from "@/data/legal";
 import { langOf, pageTitle, t, withLang } from "@/lib/i18n";
 import { breadcrumb, langPaths } from "@/lib/seo";
-import { card, groupTitle, list, listRow, rowIcon } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
@@ -11,6 +10,13 @@ import { PageLayout } from "@/components/layouts/page-layout";
 import { AppSection } from "@/components/screens/more/app-section";
 import { SettingsButton } from "@/components/elements/settings-button";
 import { T } from "@/components/elements/t";
+
+const groupTitle = "mb-2 px-1 text-sm font-semibold text-muted-foreground";
+
+const list = "border bg-card text-card-foreground m-0 list-none divide-y overflow-hidden p-0";
+
+const listRow =
+    "flex min-h-14 w-full items-center gap-3.5 px-4 py-2.5 text-left text-foreground no-underline transition-colors hover:bg-accent active:bg-accent";
 
 export const getStaticPaths = langPaths;
 
@@ -32,7 +38,10 @@ const name = t("More");
         <ul class={list}>
             <li>
                 <a href={withLang(lang, "/progress")} class={listRow}>
-                    <span class={rowIcon} aria-hidden="true">
+                    <span
+                        class="grid size-10 flex-none place-items-center bg-primary/10 text-primary"
+                        aria-hidden="true"
+                    >
                         <CheckIcon size={20} strokeWidth={2.5} />
                     </span>
                     <span class="flex-1 font-semibold">
@@ -55,7 +64,7 @@ const name = t("More");
             <h2 id="more-offline" class={groupTitle}>
                 <T lang={lang} t={t("App & offline")} />
             </h2>
-            <div class={cn(card, "p-4")}>
+            <div class="border bg-card text-card-foreground p-4">
                 <AppSection client:load lang={lang} />
             </div>
         </section>

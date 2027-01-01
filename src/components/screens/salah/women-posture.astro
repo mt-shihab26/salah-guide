@@ -1,7 +1,6 @@
 ---
 import { postureList } from "@/data/postures";
 import { womenRefs } from "@/data/refs";
-import { list } from "@/lib/ui";
 import { t, langOf } from "@/lib/i18n";
 import { RefLinks } from "@/components/elements/ref-links";
 import { T } from "@/components/elements/t";
@@ -17,7 +16,7 @@ const lang = langOf(Astro.url);
         )}
     />
 </p>
-<dl class={list}>
+<dl class="border bg-card text-card-foreground m-0 list-none divide-y overflow-hidden p-0">
     {postureList.map((p) => (
         <div class="grid gap-1 px-4 py-3.5 sm:grid-cols-[8rem_1fr] sm:gap-4">
             <dt class="font-semibold">

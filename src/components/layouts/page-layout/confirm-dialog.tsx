@@ -3,10 +3,9 @@ import { answerConfirm, confirmStore } from "@/lib/confirm";
 import { closeOnBackdrop } from "@/lib/dialogs";
 import { t } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
-import { btnOutline, btnPrimary, sheet } from "@/lib/ui";
-import { cn } from "@/lib/utils";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
+import { Button } from "@/components/ui/button";
 
 export const ConfirmDialog = island(() => {
     const request = useStore(confirmStore);
@@ -31,7 +30,7 @@ export const ConfirmDialog = island(() => {
             onKeyDown={(e) => e.stopPropagation()}
             onClick={closeOnBackdrop}
             onClose={(e) => answerConfirm(e.currentTarget.returnValue === "ok")}
-            className={cn(sheet, "p-6")}
+            className="m-auto max-h-[88dvh] w-[min(28rem,calc(100vw-2rem))] max-w-none flex-col border-0 bg-popover p-6 text-popover-foreground shadow-2xl not-open:opacity-0 backdrop:bg-black/50 not-open:backdrop:opacity-0 open:flex motion-safe:transition-[opacity,translate,overlay,display] motion-safe:transition-discrete motion-safe:duration-250 motion-safe:ease-out motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-200 max-sm:mb-0 max-sm:w-full max-sm:pb-[env(safe-area-inset-bottom)] max-sm:not-open:translate-y-full starting:open:opacity-0 starting:open:backdrop:opacity-0 max-sm:starting:open:translate-y-full print:hidden"
         >
             <form method="dialog">
                 <h2
@@ -41,12 +40,12 @@ export const ConfirmDialog = island(() => {
                     {shown && <T t={shown.title} />}
                 </h2>
                 <div className="mt-5 grid grid-cols-2 gap-2.5">
-                    <button value="cancel" className={cn(btnOutline, "min-h-11")}>
+                    <Button value="cancel" variant="outline" className="min-h-11">
                         <T t={t("Cancel")} />
-                    </button>
-                    <button value="ok" className={cn(btnPrimary, "min-h-11")}>
+                    </Button>
+                    <Button value="ok" className="min-h-11">
                         {shown && <T t={shown.action} />}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </dialog>

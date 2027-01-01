@@ -1,7 +1,6 @@
 ---
 import { langOf, t, withLang } from "@/lib/i18n";
 import { readyRefs } from "@/data/refs";
-import { list } from "@/lib/ui";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { FardBadge } from "@/components/elements/fard-badge";
 import { RefLinks } from "@/components/elements/ref-links";
@@ -43,7 +42,7 @@ const ready = [
 ];
 ---
 
-<ul class={list}>
+<ul class="border bg-card text-card-foreground m-0 list-none divide-y overflow-hidden p-0">
     {ready.map((r) => (
         <li class="flex gap-3 px-4 py-3.5">
             <CheckIcon className="mt-1 flex-none text-primary" strokeWidth={2.5} />

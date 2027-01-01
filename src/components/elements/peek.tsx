@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { TText } from "@/lib/i18n";
-import { card } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
 import { island } from "@/components/elements/island";
@@ -13,7 +12,7 @@ type TProps = {
 };
 
 export const Peek = island(({ title, flush = false, children }: TProps) => (
-    <details className={cn("group/peek", card)}>
+    <details className="group/peek border bg-card text-card-foreground">
         <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[0.95rem] font-medium hover:bg-accent [&::-webkit-details-marker]:hidden">
             <T t={title} />
             <ChevronDownIcon

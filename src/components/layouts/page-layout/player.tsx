@@ -13,9 +13,7 @@ import {
 } from "@/lib/audio";
 import { t, tf } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
-import { btnPrimary, iconBtn } from "@/lib/ui";
 import { usePick } from "@/lib/use-lang";
-import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
@@ -24,10 +22,10 @@ import { PlayIcon } from "@/components/icons/play-icon";
 import { RepeatIcon } from "@/components/icons/repeat-icon";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
+import { Button } from "@/components/ui/button";
 
 const option =
     "inline-flex min-h-10 min-w-12 cursor-pointer items-center justify-center gap-1  border border-input px-2 text-xs font-semibold tabular-nums hover:bg-accent data-on:border-primary data-on:bg-primary/10 data-on:text-primary";
-const move = cn(iconBtn, "disabled:pointer-events-none disabled:opacity-40");
 
 const PlayedLine = () => (
     <div
@@ -101,34 +99,36 @@ export const Player = island(() => {
                     </div>
                     <div className="flex items-center gap-1 sm:order-1">
                         {total > 1 && (
-                            <button
+                            <Button
                                 type="button"
-                                className={move}
+                                variant="icon"
+                                className="disabled:pointer-events-none disabled:opacity-40"
                                 onClick={previousAudio}
                                 disabled={index === 0}
                                 aria-label={pick(t("Previous recitation"))}
                             >
                                 <ChevronLeftIcon size={20} />
-                            </button>
+                            </Button>
                         )}
-                        <button
+                        <Button
                             type="button"
-                            className={cn(btnPrimary, "size-11 px-0!")}
+                            className="size-11 px-0!"
                             onClick={toggleAudio}
                             aria-label={pick(playing ? t("Pause") : t("Play"))}
                         >
                             {playing ? <PauseIcon size={20} /> : <PlayIcon size={20} />}
-                        </button>
+                        </Button>
                         {total > 1 && (
-                            <button
+                            <Button
                                 type="button"
-                                className={move}
+                                variant="icon"
+                                className="disabled:pointer-events-none disabled:opacity-40"
                                 onClick={nextAudio}
                                 disabled={index === total - 1}
                                 aria-label={pick(t("Next recitation"))}
                             >
                                 <ChevronRightIcon size={20} />
-                            </button>
+                            </Button>
                         )}
                     </div>
                     <div className="flex items-center gap-1.5 max-sm:ml-auto sm:order-3">
@@ -151,14 +151,14 @@ export const Player = island(() => {
                             <RepeatIcon size={14} />
                             {repeat ? <T t={tf("{n}×", { n: repeat })} /> : "∞"}
                         </button>
-                        <button
+                        <Button
                             type="button"
-                            className={iconBtn}
+                            variant="icon"
                             onClick={close}
                             aria-label={pick(t("Close audio player"))}
                         >
                             <CloseIcon size={20} />
-                        </button>
+                        </Button>
                     </div>
                 </div>
             </div>

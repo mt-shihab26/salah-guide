@@ -1,6 +1,5 @@
 import type { TPosture } from "@/types/content";
 import { capPath, menFigures, scarfPath, womenFigures } from "@/data/figures";
-import { genderOnly, hide } from "@/lib/ui";
 import { usePick } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +10,7 @@ type TProps = {
 export const Posture = ({ posture }: TProps) => {
     const pick = usePick();
     const figures = [
-        { fig: menFigures[posture], woman: false, show: genderOnly.men },
+        { fig: menFigures[posture], woman: false, show: "[[data-gender=women]_&]:hidden" },
         {
             fig: womenFigures[posture],
             woman: true,
@@ -20,12 +19,7 @@ export const Posture = ({ posture }: TProps) => {
     ];
 
     return (
-        <div
-            className={cn(
-                "size-22 flex-none bg-primary/10 p-1.5 text-primary sm:size-24",
-                hide.illustrations,
-            )}
-        >
+        <div className="size-22 flex-none bg-primary/10 p-1.5 text-primary sm:size-24 [[data-hide~=illustrations]_&]:hidden">
             {figures.map(({ fig, woman, show }) => {
                 const place = `translate(${fig.head.join(" ")}) rotate(${fig.tilt})`;
                 return (

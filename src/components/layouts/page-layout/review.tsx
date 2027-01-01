@@ -5,11 +5,9 @@ import { t, tf } from "@/lib/i18n";
 import { keepAwake, lockPage } from "@/lib/overlay";
 import { dueIds, grade } from "@/lib/review";
 import { useStore } from "@/lib/store";
-import { actionRow, btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
 import { getParam, setParams } from "@/lib/url";
 import { useBackClose } from "@/lib/use-back-close";
 import { usePick } from "@/lib/use-lang";
-import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
 import { AnyCard } from "@/components/elements/any-card";
@@ -17,6 +15,7 @@ import { island } from "@/components/elements/island";
 import { LangSelect } from "@/components/elements/lang-select";
 import { Logo } from "@/components/elements/logo";
 import { T } from "@/components/elements/t";
+import { Button } from "@/components/ui/button";
 
 type TSession = { queue: string[]; index: number; reviewed: boolean };
 
@@ -103,14 +102,14 @@ export const Review = island(() => {
             className="fixed inset-0 z-60 flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-(--bar-h) text-foreground print:hidden"
         >
             <header className="flex min-h-14 flex-none items-center gap-2 px-3 sm:px-5">
-                <button
+                <Button
                     type="button"
-                    className={iconBtn}
+                    variant="icon"
                     onClick={close}
                     aria-label={pick(t("Close review"))}
                 >
                     <CloseIcon size={20} />
-                </button>
+                </Button>
                 <Logo size={30} />
                 <h2 id="review-title" className="text-sm font-semibold">
                     <T t={t("Review")} />
@@ -173,13 +172,14 @@ export const Review = island(() => {
                                 </p>
                             )}
                             <div className="mt-7 grid gap-2.5 sm:flex sm:justify-center">
-                                <button
+                                <Button
                                     type="button"
-                                    className={cn(btnOutline, "min-h-11 px-6")}
+                                    variant="outline"
+                                    className="min-h-11 px-6"
                                     onClick={close}
                                 >
                                     <T t={t("Close")} />
-                                </button>
+                                </Button>
                             </div>
                         </section>
                     )}
@@ -188,21 +188,22 @@ export const Review = island(() => {
 
             {current && (
                 <footer className="fixed inset-x-0 bottom-0 h-(--bar-h) border-t bg-background pb-[env(safe-area-inset-bottom)]">
-                    <div className={actionRow}>
-                        <button
+                    <div className="mx-auto flex h-full max-w-2xl items-center gap-2 px-4 lg:max-w-5xl xl:max-w-6xl">
+                        <Button
                             type="button"
-                            className={cn(btnOutline, "min-h-12 flex-1")}
+                            variant="outline"
+                            className="min-h-12 flex-1"
                             onClick={() => answer(false)}
                         >
                             <T t={t("I forgot")} />
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="button"
-                            className={cn(btnPrimary, "min-h-12 flex-1")}
+                            className="min-h-12 flex-1"
                             onClick={() => answer(true)}
                         >
                             <T t={t("I remembered")} />
-                        </button>
+                        </Button>
                     </div>
                 </footer>
             )}

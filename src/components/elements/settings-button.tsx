@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import type { TL } from "@/lib/i18n";
 import { openSettings } from "@/lib/dialogs";
 import { t } from "@/lib/i18n";
-import { rowIcon } from "@/lib/ui";
 import { usePick } from "@/lib/use-lang";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { SlidersIcon } from "@/components/icons/sliders-icon";
@@ -29,7 +28,10 @@ export const SettingsButton = island(({ className, label, row, children }: TProp
         >
             {children}
             {row && (
-                <span className={rowIcon} aria-hidden="true">
+                <span
+                    className="grid size-10 flex-none place-items-center bg-primary/10 text-primary"
+                    aria-hidden="true"
+                >
                     <SlidersIcon size={20} />
                 </span>
             )}

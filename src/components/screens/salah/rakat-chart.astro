@@ -1,7 +1,6 @@
 ---
 import { rakatChart } from "@/data/tables";
 import { t, tf, langOf } from "@/lib/i18n";
-import { card } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { FardBadge } from "@/components/elements/fard-badge";
 import { Peek } from "@/components/elements/peek";
@@ -14,7 +13,7 @@ const lang = langOf(Astro.url);
 ---
 
 <div
-    class={cn(card, "overflow-x-auto")}
+    class="border bg-card text-card-foreground overflow-x-auto"
     role="region"
     aria-label={t("Rakat chart")[lang]}
     tabindex="0"
