@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { layers } from "@/data/layers";
 import { closeOnBackdrop, settingsOpenStore } from "@/lib/dialogs";
 import { t } from "@/lib/i18n";
-import { island, useLang, usePick } from "@/lib/island";
 import { setLang } from "@/lib/lang";
 import {
     LAYER_KEYS,
@@ -19,8 +18,10 @@ import {
 import { practiceStore, togglePractice } from "@/lib/practice";
 import { useStore } from "@/lib/store";
 import { btnOutline, drawerRight, groupTitle, iconBtn } from "@/lib/ui";
+import { useLang, usePick } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 import { CloseIcon } from "@/components/icons/close-icon";
+import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
 import { Peek } from "@/components/elements/peek";
 import { Segmented } from "@/components/elements/segmented";

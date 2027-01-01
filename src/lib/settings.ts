@@ -1,5 +1,6 @@
-import type { TGender, TLayerKey, TSettings, TTheme } from "@/types/settings";
+import type { TGender, TLayerKey, TTheme } from "@/types/settings";
 import type { TLang } from "@/lib/i18n";
+
 import { lang } from "@/lib/lang";
 import { createSavedStore, isBrowser } from "@/lib/store";
 
@@ -10,6 +11,19 @@ export const PRESETS: Record<string, Record<TLayerKey, boolean>> = {
     ar: { ar: true, bnPron: false, enPron: false, bnMean: false, enMean: false },
     bn: { ar: true, bnPron: true, enPron: false, bnMean: true, enMean: false },
     en: { ar: true, bnPron: false, enPron: true, bnMean: false, enMean: true },
+};
+
+export type TSettings = {
+    v: 2;
+    layers: Record<TLayerKey, boolean> | null;
+    labels: boolean;
+    instructions: boolean;
+    illustrations: boolean;
+    ar: number;
+    tx: number;
+    pr: number;
+    theme: TTheme;
+    gender: TGender;
 };
 
 const defaults: TSettings = {

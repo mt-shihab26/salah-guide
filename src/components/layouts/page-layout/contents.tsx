@@ -6,14 +6,15 @@ import { useEffect, useRef } from "react";
 import { salahGroups, surahLessons } from "@/data/lessons";
 import { closeOnBackdrop, contentsOpenStore, pageStepsStore } from "@/lib/dialogs";
 import { num, t, withLang } from "@/lib/i18n";
-import { island, useLang, usePick } from "@/lib/island";
 import { memorizedStore } from "@/lib/memorized";
 import { useStore } from "@/lib/store";
 import { drawerLeft, groupTitle, iconBtn } from "@/lib/ui";
+import { useLang, usePick } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
 import { CloseIcon } from "@/components/icons/close-icon";
+import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
 
 type TLink = {

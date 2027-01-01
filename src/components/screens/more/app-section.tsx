@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
-import { island } from "@/lib/island";
 import { btnPrimary } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { DownloadIcon } from "@/components/icons/download-icon";
+import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
 
 type TInstallPrompt = Event & { prompt: () => Promise<void> };

@@ -1,8 +1,8 @@
 import type { TL } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
-import { usePick } from "@/lib/island";
 import { iconBtn, tipEnd } from "@/lib/ui";
 import { useFlash } from "@/lib/use-flash";
+import { usePick } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 import { ShareIcon } from "@/components/icons/share-icon";
 

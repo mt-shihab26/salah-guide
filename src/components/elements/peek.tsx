@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import type { TText } from "@/lib/i18n";
-import { island } from "@/lib/island";
 import { card } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
+import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
 
 type TProps = {

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { t } from "@/lib/i18n";
-import { island } from "@/lib/island";
+import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
 
 const subscribe = (listener: () => void) => {

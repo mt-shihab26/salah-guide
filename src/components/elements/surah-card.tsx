@@ -2,7 +2,7 @@ import type { TCardView } from "@/lib/cards";
 import { bismillah } from "@/data/recitations";
 import { surahs } from "@/data/surahs";
 import { t, tf } from "@/lib/i18n";
-import { island } from "@/lib/island";
+import { island } from "@/components/elements/island";
 import { ListenButton } from "@/components/elements/listen-button";
 import { Peek } from "@/components/elements/peek";
 import { Recitations } from "@/components/elements/recitations";

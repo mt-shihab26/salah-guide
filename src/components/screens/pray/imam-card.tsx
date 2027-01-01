@@ -1,6 +1,6 @@
 import { imamRefs } from "@/data/refs";
 import { t } from "@/lib/i18n";
-import { island } from "@/lib/island";
+import { island } from "@/components/elements/island";
 import { Posture } from "@/components/elements/posture";
 import { References } from "@/components/elements/references";
 import { T } from "@/components/elements/t";

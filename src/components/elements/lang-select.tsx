@@ -1,7 +1,8 @@
 import type { TLang } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
-import { island, useLang, usePick } from "@/lib/island";
 import { setLang } from "@/lib/lang";
+import { useLang, usePick } from "@/lib/use-lang";
+import { island } from "@/components/elements/island";
 import {
     Select,
     SelectContent,

@@ -2,16 +2,17 @@ import { useEffect, useState } from "react";
 import { dayTimes, labelOf, timeLeft } from "@/lib/day-times";
 import { reviewOpenStore } from "@/lib/dialogs";
 import { t, tf, withLang } from "@/lib/i18n";
-import { island, useLang } from "@/lib/island";
 import { locationStore } from "@/lib/location";
 import { useDueIds } from "@/lib/review";
 import { useStore } from "@/lib/store";
 import { list, listRow, rowIcon } from "@/lib/ui";
+import { useLang } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { ClockIcon } from "@/components/icons/clock-icon";
 import { HistoryIcon } from "@/components/icons/history-icon";
 import { KaabaIcon } from "@/components/icons/kaaba-icon";
+import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
 
 const chevron = <ChevronRightIcon size={18} className="flex-none text-muted-foreground" />;

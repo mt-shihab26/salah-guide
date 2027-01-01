@@ -1,6 +1,6 @@
 import type { TL } from "@/lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { usePick } from "@/lib/island";
+import { usePick } from "@/lib/use-lang";
 
 type TFlash = { text: TL; ok: boolean };
 

@@ -1,9 +1,9 @@
 import { useRef } from "react";
 import { playCard, playerStore } from "@/lib/audio";
 import { t } from "@/lib/i18n";
-import { usePick } from "@/lib/island";
 import { useStore } from "@/lib/store";
 import { btn, hide } from "@/lib/ui";
+import { usePick } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 import { PauseIcon } from "@/components/icons/pause-icon";
 import { VolumeIcon } from "@/components/icons/volume-icon";

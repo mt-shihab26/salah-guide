@@ -3,14 +3,15 @@ import { useEffect, useEffectEvent } from "react";
 import { lessonsNear } from "@/data/lessons";
 import { hasModifier, isTyping } from "@/lib/hotkeys";
 import { t, withLang } from "@/lib/i18n";
-import { island, useLang, usePick } from "@/lib/island";
 import { keepAwake } from "@/lib/overlay";
 import { actionBar, actionRow, btnOutline, btnPrimary } from "@/lib/ui";
+import { useLang, usePick } from "@/lib/use-lang";
 import { useSwipe } from "@/lib/use-swipe";
 import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { CheckBox } from "@/components/elements/check-box";
+import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
 
 type TProps = {

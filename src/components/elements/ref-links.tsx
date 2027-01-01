@@ -2,8 +2,8 @@ import type { TKey, TL } from "@/lib/i18n";
 import type { TRef, TRefSource } from "@/types/salah";
 import { refUrl } from "@/data/refs";
 import { t, tf } from "@/lib/i18n";
-import { island } from "@/lib/island";
 import { ChevronDownIcon } from "@/components/icons/chevron-down-icon";
+import { island } from "@/components/elements/island";
 import { NotVerified } from "@/components/elements/not-verified";
 import { T } from "@/components/elements/t";
 

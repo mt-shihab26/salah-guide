@@ -6,7 +6,8 @@
 - Use the `type` keyword for TypeScript types, never `interface` (e.g. `type TProps = { … };`).
 - Don't add comments to code. Only write one when the user asks for it.
 - Name every file in kebab-case (e.g. `step-card.tsx`, `prayer-times.ts`).
-- Keep a component in `.astro` unless it has client-side code; write interactive ones in React (`.tsx`, named exports, props typed as `TProps`). Wrap a React component that Astro renders in `island()` from `@/lib/island` and pass it `lang` plus a `client:*` directive. Shared state lives in stores (`src/lib/store.ts`) read with `useStore`, never in DOM attributes or custom events.
+- Keep a component in `.astro` unless it has client-side code; write interactive ones in React (`.tsx`, named exports, props typed as `TProps`). Wrap a React component that Astro renders in `island()` from `@/components/elements/island` and pass it `lang` plus a `client:*` directive. Shared state lives in stores (`src/lib/store.ts`) read with `useStore`, never in DOM attributes or custom events.
+- No JSX in `src/lib/`: it holds only `.ts` files. Anything that renders goes in `src/components/`.
 - Components used by one page go in `src/components/screens/<page>/`, without the page name as a prefix (`home/today.tsx`, not `home/home-today.tsx`); shared ones, and the parts only a shared one uses, go in `src/components/elements/`. Files in `elements/` never import from `screens/`. Neither has an `index.ts`: import each file directly, e.g. `import { StepCard } from "@/components/elements/step-card";` or `import T from "@/components/elements/t.astro";` (in React files, `import { T } from "@/components/elements/t";`).
 - shadcn/ui components go in `src/components/ui/`, in their Base UI version (`@base-ui/react`, never Radix). Adapt each one to these rules: square corners, icons from `src/components/icons/`, no comments.
 - Join class names with `cn()` from `@/lib/utils`, never with template literals.

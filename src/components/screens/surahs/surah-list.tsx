@@ -1,8 +1,8 @@
 import { surahLessons } from "@/data/lessons";
 import { t, tf } from "@/lib/i18n";
-import { island } from "@/lib/island";
 import { useNextLesson } from "@/lib/next-lesson";
 import { listCols } from "@/lib/ui";
+import { island } from "@/components/elements/island";
 import { LessonRow } from "@/components/elements/lesson-row";
 import { Peek } from "@/components/elements/peek";
 import { T } from "@/components/elements/t";

@@ -1,8 +1,8 @@
 import type { TLesson } from "@/data/lessons";
 import { num, t, withLang } from "@/lib/i18n";
-import { useLang } from "@/lib/island";
 import { useMemorized } from "@/lib/memorized";
 import { listRow } from "@/lib/ui";
+import { useLang } from "@/lib/use-lang";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { InfoIcon } from "@/components/icons/info-icon";

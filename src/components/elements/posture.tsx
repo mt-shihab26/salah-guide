@@ -1,7 +1,7 @@
 import type { TPosture } from "@/types/salah";
 import { capPath, menFigures, scarfPath, womenFigures } from "@/data/figures";
-import { usePick } from "@/lib/island";
 import { genderOnly, hide } from "@/lib/ui";
+import { usePick } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
 
 type TProps = {
