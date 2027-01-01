@@ -1,6 +1,14 @@
 import type { TouchEvent as TReactTouch } from "react";
 import { useRef } from "react";
-import { inScrollX } from "@/lib/overlay";
+
+const inScrollX = (el: Element | null, stop: Element) => {
+    for (let node = el; node && node !== stop; node = node.parentElement) {
+        const { overflowX } = getComputedStyle(node);
+        if ((overflowX === "auto" || overflowX === "scroll") && node.scrollWidth > node.clientWidth)
+            return true;
+    }
+    return false;
+};
 
 type TTouch = TouchEvent | TReactTouch<HTMLElement>;
 

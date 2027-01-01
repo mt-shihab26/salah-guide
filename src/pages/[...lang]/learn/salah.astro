@@ -1,7 +1,7 @@
 ---
 import { steps } from "@/data/steps";
-import { langOf, pageTitle, t } from "@/lib/i18n";
-import { howTo, langPaths } from "@/lib/seo";
+import { langOf, pageTitle, t, withLang } from "@/lib/i18n";
+import { langPaths } from "@/lib/seo";
 import { PageLayout } from "@/components/layouts/page-layout";
 import { LessonGroups } from "@/components/screens/salah/lesson-groups";
 import LearnTabs from "@/components/elements/learn-tabs.astro";
@@ -15,6 +15,23 @@ const title = t("How to Pray Salah Step by Step in Bangla & English");
 const description = t(
     "Every recitation of Salah — 2, 3 and 4 rakat, Witr and after-prayer adhkar — with Arabic, Bangla & English pronunciation, Bangla & English meaning, and a memorization checklist.",
 );
+
+const plain = (s: string) => s.replace(/\*\*(.+?)\*\*/g, "$1");
+
+const howTo = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: title[lang],
+    description: description[lang],
+    inLanguage: lang,
+    step: steps.map((s, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name: s.title[lang],
+        text: plain(s.intro?.map((x) => x[lang]).join(" ") ?? s.title[lang]),
+        url: new URL(withLang(lang, `/learn/salah/${s.id}`), Astro.site).href,
+    })),
+};
 ---
 
 <PageLayout
@@ -23,7 +40,7 @@ const description = t(
     title={pageTitle(title)}
     description={description}
     image="salah"
-    jsonLd={[howTo(Astro.site!, lang, title, description, steps)]}
+    jsonLd={[howTo]}
 >
     <LearnTabs current="salah" />
     <LessonGroups client:load lang={lang} />

@@ -1,5 +1,19 @@
-import { setMemorized, useMemorized, usePop } from "@/lib/memorized";
+import { memorizedStore, poppedStore, useMemorized } from "@/lib/memorized";
+import { useStore } from "@/lib/store";
 import { CheckIcon } from "@/components/icons/check-icon";
+
+const setMemorized = (id: string, on: boolean) => {
+    const next = new Set(memorizedStore.get());
+    if (on) next.add(id);
+    else next.delete(id);
+    memorizedStore.set(next);
+    poppedStore.set(on ? id : null);
+};
+
+const usePop = (id: string) => ({
+    "data-pop": useStore(poppedStore, (popped) => popped === id) ? "" : undefined,
+    onAnimationEnd: () => poppedStore.set(null),
+});
 
 type TProps = {
     id: string;

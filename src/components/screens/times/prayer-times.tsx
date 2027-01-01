@@ -2,11 +2,9 @@ import type { TL } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { dayTimes, labelOf, rows, timeLeft } from "@/lib/day-times";
 import { t, tf } from "@/lib/i18n";
-import { knownNameNear, locationStore, lookupName } from "@/lib/location";
-import { qiblaBearing } from "@/lib/prayer-times";
+import { locationStore } from "@/lib/location";
 import { useStore } from "@/lib/store";
 import { getParam, setParams } from "@/lib/url";
-import { useCompass } from "@/lib/use-compass";
 import { useLang, usePick } from "@/lib/use-lang";
 import { InfoIcon } from "@/components/icons/info-icon";
 import { PinIcon } from "@/components/icons/pin-icon";
@@ -15,6 +13,109 @@ import { T } from "@/components/elements/t";
 import { QiblaDial } from "@/components/screens/times/qibla-dial";
 import { TimesInfo } from "@/components/screens/times/times-info";
 import { Button } from "@/components/ui/button";
+
+const RAD = Math.PI / 180;
+
+const qiblaBearing = (lat: number, lng: number) => {
+    const dLng = (39.8262 - lng) * RAD;
+    const y = Math.sin(dLng);
+    const x = Math.cos(lat * RAD) * Math.tan(21.4225 * RAD) - Math.sin(lat * RAD) * Math.cos(dLng);
+    return (Math.atan2(y, x) / RAD + 360) % 360;
+};
+
+const rounded = (n: number) => Math.round(n * 100) / 100;
+
+const lookupIn = async (lat: number, lng: number, language: "en" | "bn") => {
+    const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=${language}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(String(res.status));
+    const j = await res.json();
+    const parts = [j.locality || j.city, j.city, j.principalSubdivision, j.countryName];
+    return [...new Set(parts.filter(Boolean))].join(", ");
+};
+
+const lookupName = async (lat: number, lng: number): Promise<TL | null> => {
+    try {
+        const [en, bn] = await Promise.all([
+            lookupIn(rounded(lat), rounded(lng), "en"),
+            lookupIn(rounded(lat), rounded(lng), "bn"),
+        ]);
+        return en ? { en, bn: bn || en } : null;
+    } catch {
+        return null;
+    }
+};
+
+const knownNameNear = (lat: number, lng: number) => {
+    const saved = locationStore.get();
+    const near = saved && Math.abs(saved.lat - lat) < 0.05 && Math.abs(saved.lng - lng) < 0.05;
+    return near ? (saved.name ?? null) : null;
+};
+
+type TOrientation = DeviceOrientationEvent & { webkitCompassHeading?: number };
+
+const EVENTS = ["deviceorientationabsolute", "deviceorientation"];
+
+const headingOf = (e: TOrientation) => {
+    let raw: number;
+    if (typeof e.webkitCompassHeading === "number") raw = e.webkitCompassHeading;
+    else if (e.absolute && e.alpha !== null) raw = 360 - e.alpha;
+    else return null;
+    return (raw + (screen.orientation?.angle ?? 0)) % 360;
+};
+
+const askPermission = async () => {
+    const api = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+    if (!api.requestPermission) return true;
+    try {
+        return (await api.requestPermission()) === "granted";
+    } catch {
+        return false;
+    }
+};
+
+const useCompass = () => {
+    const [available, setAvailable] = useState(false);
+    const [on, setOn] = useState(false);
+    const [heading, setHeading] = useState<number | null>(null);
+    const [status, setStatus] = useState<TL | null>(null);
+    const hasReading = useRef(false);
+
+    useEffect(() => {
+        setAvailable("DeviceOrientationEvent" in window && matchMedia("(pointer: coarse)").matches);
+    }, []);
+
+    useEffect(() => {
+        if (!on) return;
+        hasReading.current = false;
+        const onOrient = (e: Event) => {
+            const next = headingOf(e as TOrientation);
+            if (next === null) return;
+            hasReading.current = true;
+            setHeading(next);
+        };
+        const timer = setTimeout(() => {
+            if (hasReading.current) return;
+            setOn(false);
+            setStatus(t("No compass reading. This device may not have a compass."));
+        }, 3000);
+        EVENTS.forEach((type) => addEventListener(type, onOrient));
+        return () => {
+            clearTimeout(timer);
+            EVENTS.forEach((type) => removeEventListener(type, onOrient));
+            setHeading(null);
+        };
+    }, [on]);
+
+    const toggle = async () => {
+        if (on) return setOn(false);
+        setStatus(null);
+        if (await askPermission()) setOn(true);
+        else setStatus(t("Compass permission was denied."));
+    };
+
+    return { available, on, heading, status, toggle };
+};
 
 const locationError = (code?: number) => {
     if (code === 1)

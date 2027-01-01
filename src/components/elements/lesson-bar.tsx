@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent } from "react";
 import { lessonsNear } from "@/data/lessons";
 import { hasModifier, isTyping } from "@/lib/hotkeys";
 import { t, withLang } from "@/lib/i18n";
-import { keepAwake } from "@/lib/overlay";
+import { keepAwake } from "@/lib/keep-awake";
 import { useLang, usePick } from "@/lib/use-lang";
 import { useSwipe } from "@/lib/use-swipe";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";

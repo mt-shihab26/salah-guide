@@ -7,7 +7,7 @@ import { askConfirm } from "@/lib/confirm";
 import { contentsOpenStore, pageStepsStore } from "@/lib/dialogs";
 import { hasModifier, isTyping } from "@/lib/hotkeys";
 import { t, tf } from "@/lib/i18n";
-import { keepAwake } from "@/lib/overlay";
+import { keepAwake } from "@/lib/keep-awake";
 import { getParam, IN_PAGE_BACK, pushParams, setParams } from "@/lib/url";
 import { usePick } from "@/lib/use-lang";
 import { useSwipe } from "@/lib/use-swipe";

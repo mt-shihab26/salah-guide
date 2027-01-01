@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-export type TStore<T> = {
+type TStore<T> = {
     initial: T;
     get: () => T;
     set: (value: T) => void;

@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import type { TL } from "@/lib/i18n";
-import { openSettings } from "@/lib/dialogs";
+import { settingsOpenStore } from "@/lib/dialogs";
 import { t } from "@/lib/i18n";
 import { usePick } from "@/lib/use-lang";
 import { ChevronRightIcon } from "@/components/icons/chevron-right-icon";
 import { SlidersIcon } from "@/components/icons/sliders-icon";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
+
+const openSettings = (opener: HTMLElement) => settingsOpenStore.set({ opener });
 
 type TProps = {
     className: string;

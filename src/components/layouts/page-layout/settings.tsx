@@ -1,20 +1,12 @@
 import type { ReactNode } from "react";
 import type { TL } from "@/lib/i18n";
+import type { TSettings } from "@/lib/settings";
 import { useEffect, useRef } from "react";
 import { layers } from "@/data/layers";
 import { closeOnBackdrop, settingsOpenStore } from "@/lib/dialogs";
 import { t } from "@/lib/i18n";
 import { setLang } from "@/lib/lang";
-import {
-    LAYER_KEYS,
-    layersOf,
-    PRESETS,
-    resetSettings,
-    setGender,
-    settingsStore,
-    setTheme,
-    updateSettings,
-} from "@/lib/settings";
+import { LAYER_KEYS, layersOf, PRESETS, settingsStore } from "@/lib/settings";
 import { practiceStore, togglePractice } from "@/lib/practice";
 import { useStore } from "@/lib/store";
 import { useLang, usePick } from "@/lib/use-lang";
@@ -26,6 +18,15 @@ import { Segmented } from "@/components/elements/segmented";
 import { SizeRange } from "@/components/layouts/page-layout/size-range";
 import { SwitchRow } from "@/components/layouts/page-layout/switch-row";
 import { Button } from "@/components/ui/button";
+
+const updateSettings = (patch: Partial<TSettings>) =>
+    settingsStore.set({ ...settingsStore.get(), ...patch });
+
+const resetSettings = () => settingsStore.set(settingsStore.initial);
+
+const setTheme = (theme: TSettings["theme"]) => updateSettings({ theme });
+
+const setGender = (gender: TSettings["gender"]) => updateSettings({ gender });
 
 type TGroupProps = {
     title: TL;

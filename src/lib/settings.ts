@@ -75,15 +75,6 @@ export const settingsStore = createSavedStore<TSettings>({
 
 export const layersOf = (settings: TSettings, lang: TLang) => settings.layers ?? PRESETS[lang];
 
-export const updateSettings = (patch: Partial<TSettings>) =>
-    settingsStore.set({ ...settingsStore.get(), ...patch });
-
-export const resetSettings = () => settingsStore.set(defaults);
-
-export const setTheme = (theme: TTheme) => updateSettings({ theme });
-
-export const setGender = (gender: TGender) => updateSettings({ gender });
-
 if (isBrowser) {
     const root = document.documentElement;
     const systemDark = matchMedia("(prefers-color-scheme: dark)");

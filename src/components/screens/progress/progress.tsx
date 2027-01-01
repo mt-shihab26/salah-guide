@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
+import { checklist } from "@/data/checklist";
 import { salahGroups, surahLessons } from "@/data/lessons";
-import { checkIds } from "@/lib/cards";
 import { askConfirm } from "@/lib/confirm";
 import { reviewOpenStore } from "@/lib/dialogs";
 import { num, t, tf, withLang } from "@/lib/i18n";
-import { memorizedStore, resetMemorized } from "@/lib/memorized";
+import { memorizedStore, poppedStore } from "@/lib/memorized";
 import { useDueIds } from "@/lib/review";
 import { useStore } from "@/lib/store";
 import { useLang } from "@/lib/use-lang";
@@ -14,6 +14,13 @@ import { ResetIcon } from "@/components/icons/reset-icon";
 import { island } from "@/components/elements/island";
 import { T } from "@/components/elements/t";
 import { Button } from "@/components/ui/button";
+
+const checkIds = checklist.flatMap((g) => g.items.map((it) => it.id));
+
+const resetMemorized = () => {
+    poppedStore.set(null);
+    memorizedStore.set(new Set());
+};
 
 const card = "border bg-card text-card-foreground";
 

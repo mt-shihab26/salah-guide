@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { cardIdOf, PracticeContext } from "@/lib/cards";
+import { checklist } from "@/data/checklist";
+import { PracticeContext } from "@/lib/cards";
 import { reviewOpenStore } from "@/lib/dialogs";
 import { t, tf } from "@/lib/i18n";
-import { keepAwake, lockPage } from "@/lib/overlay";
+import { keepAwake } from "@/lib/keep-awake";
 import { dueIds, grade } from "@/lib/review";
 import { useStore } from "@/lib/store";
 import { getParam, setParams } from "@/lib/url";
@@ -16,6 +17,38 @@ import { LangSelect } from "@/components/elements/lang-select";
 import { Logo } from "@/components/elements/logo";
 import { T } from "@/components/elements/t";
 import { Button } from "@/components/ui/button";
+
+const locks: HTMLElement[] = [];
+let blocked: [HTMLElement, boolean][] = [];
+
+const blockAround = (panel: HTMLElement) => {
+    let node: HTMLElement = panel;
+    while (node !== document.body && node.parentElement) {
+        const parent: HTMLElement = node.parentElement;
+        for (const el of parent.children) {
+            if (el === node || !(el instanceof HTMLElement) || el.tagName === "SCRIPT") continue;
+            if (el.hasAttribute("data-lock-keep")) continue;
+            blocked.push([el, el.inert]);
+            el.inert = true;
+        }
+        node = parent;
+    }
+};
+
+const lockPage = (panel: HTMLElement, on: boolean) => {
+    const i = locks.indexOf(panel);
+    if (on === i >= 0) return;
+    if (on) locks.push(panel);
+    else locks.splice(i, 1);
+    blocked.forEach(([el, inert]) => (el.inert = inert));
+    blocked = [];
+    const top = locks.at(-1);
+    if (top) blockAround(top);
+    document.body.style.overflow = top ? "hidden" : "";
+};
+
+const cardIdOf = (checkId: string) =>
+    checklist.flatMap((g) => g.items).find((it) => it.id === checkId)?.step;
 
 type TSession = { queue: string[]; index: number; reviewed: boolean };
 

@@ -4,8 +4,6 @@ import { createStore } from "@/lib/store";
 
 export const settingsOpenStore = createStore<{ opener: HTMLElement } | null>(null);
 
-export const openSettings = (opener: HTMLElement) => settingsOpenStore.set({ opener });
-
 export const reviewOpenStore = createStore(false);
 
 export const contentsOpenStore = createStore(false);

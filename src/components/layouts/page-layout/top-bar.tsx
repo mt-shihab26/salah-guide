@@ -1,7 +1,6 @@
 import type { MouseEvent } from "react";
 import type { TL } from "@/lib/i18n";
 import { contentsOpenStore } from "@/lib/dialogs";
-import { goBack } from "@/lib/go-back";
 import { t, withLang } from "@/lib/i18n";
 import { useLang, usePick } from "@/lib/use-lang";
 import { ChevronLeftIcon } from "@/components/icons/chevron-left-icon";
@@ -13,6 +12,20 @@ import { Logo } from "@/components/elements/logo";
 import { SettingsButton } from "@/components/elements/settings-button";
 import { T } from "@/components/elements/t";
 import { Button, buttonVariants } from "@/components/ui/button";
+
+type TNavigation = {
+    currentEntry: { index: number } | null;
+    entries: () => { url: string | null }[];
+};
+
+const goBack = (href: string) => {
+    const { navigation } = window as Window & { navigation?: TNavigation };
+    const index = navigation?.currentEntry?.index ?? 0;
+    const url = navigation?.entries()[index - 1]?.url;
+    if (!url || new URL(url).pathname !== new URL(href).pathname) return false;
+    history.back();
+    return true;
+};
 
 type TProps = {
     heading?: TL;

@@ -6,8 +6,7 @@ export type { TKey };
 export type TL = { en: string; bn: string };
 export type TText = string | TL;
 
-export const bnNum = (n: number | string) =>
-    String(n).replace(/[0-9]/g, (d) => bnDigits[Number(d)]);
+const bnNum = (n: number | string) => String(n).replace(/[0-9]/g, (d) => bnDigits[Number(d)]);
 
 export const t = (key: TKey): TL => ({ en: key, bn: bn[key] });
 
