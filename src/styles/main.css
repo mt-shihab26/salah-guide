@@ -55,5 +55,32 @@
 }
 
 @utility scrollbar-slim {
-    @apply supports-[not_selector(::-webkit-scrollbar)]:scrollbar-thin supports-[not_selector(::-webkit-scrollbar)]:[scrollbar-color:transparent_transparent] supports-[not_selector(::-webkit-scrollbar)]:hover:[scrollbar-color:var(--muted-foreground)_transparent] [&::-webkit-scrollbar]:size-2 [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-corner]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-transparent hover:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/60 [&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground [&::-webkit-scrollbar-track]:bg-transparent;
+    @supports not selector(::-webkit-scrollbar) {
+        @apply scrollbar-thin [scrollbar-color:transparent_transparent];
+        @apply hover:[scrollbar-color:var(--muted-foreground)_transparent];
+    }
+
+    &::-webkit-scrollbar {
+        @apply size-2;
+    }
+
+    &::-webkit-scrollbar-button {
+        @apply hidden;
+    }
+
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner,
+    &::-webkit-scrollbar-thumb {
+        @apply bg-transparent;
+    }
+
+    @variant hover {
+        &::-webkit-scrollbar-thumb {
+            @apply bg-muted-foreground/60;
+        }
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        @apply bg-muted-foreground;
+    }
 }
