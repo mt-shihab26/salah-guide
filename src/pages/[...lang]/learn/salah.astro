@@ -6,7 +6,7 @@ import { howTo, langPaths } from "@/lib/seo";
 import { PageLayout } from "@/components/layouts/page-layout";
 import { LessonGroups } from "@/components/screens/salah/lesson-groups";
 import LearnTabs from "@/components/elements/learn-tabs.astro";
-import T from "@/components/elements/t.astro";
+import { T } from "@/components/elements/t";
 
 export const getStaticPaths = langPaths;
 
@@ -38,6 +38,7 @@ const ids = salahLessons.map((x) => x.id);
     <LessonGroups client:load lang={lang} />
     <p class="mt-5 px-1 text-sm text-muted-foreground">
         <T
+            lang={lang}
             t={t(
                 "Follows the commonly practised Sunni Hanafi method in Bangladesh. Some practices may vary between madhhabs.",
             )}

@@ -5,7 +5,7 @@ import { list } from "@/lib/ui";
 import { CheckIcon } from "@/components/icons/check-icon";
 import { FardBadge } from "@/components/elements/fard-badge";
 import { RefLinks } from "@/components/elements/ref-links";
-import T from "@/components/elements/t.astro";
+import { T } from "@/components/elements/t";
 
 const lang = langOf(Astro.url);
 const ready = [
@@ -48,7 +48,7 @@ const ready = [
         <li class="flex gap-3 px-4 py-3.5">
             <CheckIcon className="mt-1 flex-none text-primary" strokeWidth={2.5} />
             <div>
-                <T t={r.text} md /> <FardBadge lang={lang} />
+                <T lang={lang} t={r.text} md /> <FardBadge lang={lang} />
                 {r.link && (
                     <>
                         {" "}
@@ -56,14 +56,14 @@ const ready = [
                             href={withLang(lang, r.link.href)}
                             class="font-medium text-primary no-underline hover:underline"
                         >
-                            <T t={r.link.label} />
+                            <T lang={lang} t={r.link.label} />
                         </a>
                     </>
                 )}
                 <RefLinks lang={lang} refs={r.refs} />
                 {r.note && (
                     <p class="text-sm text-muted-foreground">
-                        <T t={r.note} />
+                        <T lang={lang} t={r.note} />
                     </p>
                 )}
             </div>

@@ -11,7 +11,7 @@ import { pwaInfo } from "virtual:pwa-info";
 import { ClientRouter } from "astro:transitions";
 import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import bengaliFont from "@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2?url";
-import T from "@/components/elements/t.astro";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     title: TL;
@@ -184,7 +184,7 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
             class="fixed -top-16 left-4 z-100 bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
             href="#main"
         >
-            <T t={t("Skip to content")} />
+            <T lang={lang} t={t("Skip to content")} />
         </a>
         <slot />
         <script>

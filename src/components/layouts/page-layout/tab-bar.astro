@@ -8,7 +8,7 @@ import { ClockIcon } from "@/components/icons/clock-icon";
 import { HomeIcon } from "@/components/icons/home-icon";
 import { KaabaIcon } from "@/components/icons/kaaba-icon";
 import { MoreIcon } from "@/components/icons/more-icon";
-import T from "@/components/elements/t.astro";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     tab: TTabId;
@@ -44,7 +44,7 @@ const icons: Record<TTabId, TIcon> = {
                         <span class="grid h-8 w-14 place-items-center transition-colors group-hover/tab:bg-accent group-aria-[current]/tab:bg-primary/12">
                             <TabIcon size={22} strokeWidth={1.9} />
                         </span>
-                        <T t={x.label} />
+                        <T lang={lang} t={x.label} />
                     </a>
                 </li>
             );

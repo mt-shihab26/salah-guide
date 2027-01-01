@@ -4,7 +4,7 @@ import { card } from "@/lib/ui";
 import { langOf, t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { RefLinks } from "@/components/elements/ref-links";
-import T from "@/components/elements/t.astro";
+import { T } from "@/components/elements/t";
 
 const lang = langOf(Astro.url);
 ---
@@ -12,6 +12,7 @@ const lang = langOf(Astro.url);
 <div class={cn(card, "grid max-w-3xl gap-3 px-4 py-4")}>
     <p>
         <T
+            lang={lang}
             md
             t={t(
                 "If you miss a wajib part of Salah by mistake — for example the First Sitting — perform Sajdah Sahw before you finish: in the final sitting, recite Tashahhud, then give one Salam to the right, make two Sujood (with **Subhana rabbiyal a'la** ×3 in each), sit again and recite Tashahhud, Durood Ibrahim and Dua Masura, then finish with Salam on both sides.",
@@ -20,6 +21,7 @@ const lang = langOf(Astro.url);
     </p>
     <p class="text-sm text-muted-foreground">
         <T
+            lang={lang}
             t={t(
                 "Some hadiths describe the two Sujood before the Salam. The Hanafi method is to make them after one Salam.",
             )}
@@ -28,6 +30,7 @@ const lang = langOf(Astro.url);
     <RefLinks lang={lang} refs={sahwRefs.missedWajib} />
     <p>
         <T
+            lang={lang}
             t={t(
                 "Sajdah Sahw does not make up for a missed Fard part, such as Ruku or Sujood. If you leave one out completely, pray the Salah again.",
             )}

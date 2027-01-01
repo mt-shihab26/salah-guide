@@ -1,6 +1,6 @@
 ---
 import { langOf, t, withLang } from "@/lib/i18n";
-import T from "@/components/elements/t.astro";
+import { T } from "@/components/elements/t";
 
 type TProps = {
     current: "salah" | "surahs";
@@ -23,7 +23,7 @@ const items = [
             aria-current={x.id === current ? "page" : undefined}
             class="grid min-h-10 place-items-center text-sm font-semibold text-muted-foreground no-underline aria-[current]:bg-card aria-[current]:text-foreground aria-[current]:shadow-sm"
         >
-            <T t={x.label} />
+            <T lang={lang} t={x.label} />
         </a>
     ))}
 </nav>

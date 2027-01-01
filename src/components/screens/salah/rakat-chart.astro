@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { FardBadge } from "@/components/elements/fard-badge";
 import { Peek } from "@/components/elements/peek";
 import { RefLinks } from "@/components/elements/ref-links";
-import T from "@/components/elements/t.astro";
+import { T } from "@/components/elements/t";
 
 const cell = "border-b px-3 py-3.5 text-left sm:px-4 align-top";
 
@@ -23,16 +23,16 @@ const lang = langOf(Astro.url);
         <thead class="bg-muted text-xs text-muted-foreground">
             <tr>
                 <th scope="col" class={cn(cell, "font-medium")}>
-                    <T t={t("Prayer")} />
+                    <T lang={lang} t={t("Prayer")} />
                 </th>
                 <th scope="col" class={cn(cell, "font-medium")}>
-                    <T t={t("Before")} />
+                    <T lang={lang} t={t("Before")} />
                 </th>
                 <th scope="col" class={cn(cell, "font-medium")}>
-                    <T t={t("Fard")} />
+                    <T lang={lang} t={t("Fard")} />
                 </th>
                 <th scope="col" class={cn(cell, "font-medium")}>
-                    <T t={t("After")} />
+                    <T lang={lang} t={t("After")} />
                 </th>
             </tr>
         </thead>
@@ -40,16 +40,16 @@ const lang = langOf(Astro.url);
             {rakatChart.map((r) => (
                 <tr class="hover:bg-muted/60">
                     <th scope="row" class={cn(cell, "font-semibold whitespace-nowrap")}>
-                        <T t={r.prayer} />
+                        <T lang={lang} t={r.prayer} />
                     </th>
                     <td class={cell}>
-                        <T t={r.before} />
+                        <T lang={lang} t={r.before} />
                     </td>
                     <td class={cn(cell, "font-semibold whitespace-nowrap text-primary")}>
                         <FardBadge lang={lang} label={tf("{n} Fard", { n: r.fard })} />
                     </td>
                     <td class={cell}>
-                        <T t={r.after} />
+                        <T lang={lang} t={r.after} />
                     </td>
                 </tr>
             ))}
@@ -58,6 +58,7 @@ const lang = langOf(Astro.url);
 </div>
 <p class="mt-2.5 text-sm text-muted-foreground">
     <T
+        lang={lang}
         t={t(
             "* Sunnah Ghair Mu'akkadah (recommended, not emphasised). Witr (3 rakat, Wajib) is prayed after Isha. On Friday, Jumu'ah replaces Dhuhr.",
         )}
@@ -69,7 +70,7 @@ const lang = langOf(Astro.url);
             {rakatChart.map((r) => (
                 <li>
                     <span class="text-sm font-semibold">
-                        <T t={r.prayer} />
+                        <T lang={lang} t={r.prayer} />
                     </span>
                     <RefLinks lang={lang} refs={r.refs} open />
                 </li>
@@ -77,6 +78,7 @@ const lang = langOf(Astro.url);
         </ul>
         <p class="text-sm text-muted-foreground">
             <T
+                lang={lang}
                 t={t(
                     "We found no hadith that gives a number of rakats for the Sunnah before Isha.",
                 )}

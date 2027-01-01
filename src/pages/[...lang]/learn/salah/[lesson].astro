@@ -11,7 +11,7 @@ import WomenPosture from "@/components/screens/salah/women-posture.astro";
 import Wudu from "@/components/screens/salah/wudu.astro";
 import { LessonBar } from "@/components/elements/lesson-bar";
 import { StepCard } from "@/components/elements/step-card";
-import T from "@/components/elements/t.astro";
+import { T } from "@/components/elements/t";
 
 export const getStaticPaths = () =>
     langPaths().flatMap(({ params }) =>
@@ -44,7 +44,7 @@ const description = {
     {group.id === "before" ? (
         <>
             <h1 class="mb-4 text-[1.65rem] leading-tight font-bold tracking-tight text-balance sm:text-3xl">
-                <T t={lesson.title} />
+                <T lang={lang} t={lesson.title} />
             </h1>
             {id === "ready" && <BeReady />}
             {id === "wudu" && <Wudu />}
