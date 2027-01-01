@@ -1,4 +1,5 @@
 import type { MouseEvent } from "react";
+import { navigate } from "astro:transitions/client";
 import { useEffect, useEffectEvent } from "react";
 import { lessonsNear } from "@/data/lessons";
 import { hasModifier, isTyping } from "@/lib/hotkeys";
@@ -30,7 +31,7 @@ export const LessonBar = island(({ id }: TProps) => {
 
     const go = (delta: 1 | -1) => {
         const to = delta === 1 ? next : prev;
-        if (to) location.replace(withLang(lang, to.href));
+        if (to) navigate(withLang(lang, to.href), { history: "replace" });
     };
 
     const swipe = useSwipe(go);

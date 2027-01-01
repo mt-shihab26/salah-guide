@@ -110,4 +110,5 @@ if (isBrowser) {
     apply();
     settingsStore.subscribe(apply);
     systemDark.addEventListener("change", apply);
+    document.addEventListener("astro:after-swap", apply);
 }

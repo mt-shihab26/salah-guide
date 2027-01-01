@@ -9,7 +9,7 @@ import { hasModifier, isTyping } from "@/lib/hotkeys";
 import { t, tf } from "@/lib/i18n";
 import { keepAwake } from "@/lib/overlay";
 import { actionBar, actionRow, btn, btnOutline, btnPrimary, iconBtn } from "@/lib/ui";
-import { getParam, pushParams, setParams } from "@/lib/url";
+import { getParam, IN_PAGE_BACK, pushParams, setParams } from "@/lib/url";
 import { usePick } from "@/lib/use-lang";
 import { useSwipe } from "@/lib/use-swipe";
 import { cn } from "@/lib/utils";
@@ -131,11 +131,11 @@ export const PrayAlong = island(() => {
         };
         restore();
         document.documentElement.removeAttribute("data-pray-open");
-        addEventListener("popstate", restore);
+        addEventListener(IN_PAGE_BACK, restore);
         const listener = (e: KeyboardEvent) => onKeyDown(e);
         document.addEventListener("keydown", listener);
         return () => {
-            removeEventListener("popstate", restore);
+            removeEventListener(IN_PAGE_BACK, restore);
             document.removeEventListener("keydown", listener);
         };
     }, []);

@@ -24,7 +24,7 @@ const ids = surahs.map((s) => s.id);
     tab="learn"
     heading={t("Learn")}
 >
-    <script is:inline define:vars={{ ids }}>
+    <script is:inline data-first-load define:vars={{ ids }}>
         (function () {
             const from =
                 location.hash.slice(1) || new URLSearchParams(location.search).get("zen") || "";

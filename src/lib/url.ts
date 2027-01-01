@@ -15,5 +15,14 @@ const hrefWith = (params: TParams) => {
 export const setParams = (params: TParams) =>
     history.replaceState(history.state, "", hrefWith(params));
 
-export const pushParams = (params: TParams) =>
-    history.pushState(history.state, "", hrefWith(params));
+export const IN_PAGE_BACK = "in-page-back";
+
+const pushInPage = (href: string) => {
+    const state = { ...history.state, inPage: true };
+    history.replaceState(state, "");
+    history.pushState(state, "", href);
+};
+
+export const pushSamePage = () => pushInPage(location.href);
+
+export const pushParams = (params: TParams) => pushInPage(hrefWith(params));

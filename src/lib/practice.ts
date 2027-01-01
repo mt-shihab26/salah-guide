@@ -14,4 +14,5 @@ if (isBrowser) {
         document.documentElement.toggleAttribute("data-practice", practiceStore.get());
     apply();
     practiceStore.subscribe(apply);
+    document.addEventListener("astro:after-swap", apply);
 }

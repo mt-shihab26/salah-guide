@@ -21,7 +21,7 @@ const name = t("Pray along");
     tab="pray"
     heading={name}
 >
-    <script is:inline>
+    <script is:inline data-first-load>
         if (new URLSearchParams(location.search).has("pray")) {
             document.documentElement.setAttribute("data-pray-open", "");
             document.body.dataset.bar = "focus";

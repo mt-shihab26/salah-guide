@@ -27,7 +27,7 @@ const ids = salahLessons.map((x) => x.id);
     image="salah"
     jsonLd={[howTo(Astro.site!, lang, title, description, steps)]}
 >
-    <script is:inline define:vars={{ ids }}>
+    <script is:inline data-first-load define:vars={{ ids }}>
         (function () {
             const id =
                 location.hash.slice(1) || new URLSearchParams(location.search).get("zen") || "";
