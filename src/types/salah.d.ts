@@ -12,16 +12,12 @@ export type TRecitation = {
     followerSkips?: boolean;
 };
 
-export type TGenderNote = { men: TL; women: TL };
+export type TGenderNote = {
+    men: TL;
+    women: TL;
+};
 
 export type TSectionId = "r1" | "r2" | "r34" | "final" | "after";
-
-export type TSection = {
-    id: TSectionId;
-    badge: string;
-    title: TL;
-    intro?: TL;
-};
 
 export type TBranch = {
     label: TL;
@@ -55,13 +51,6 @@ export type TStep = {
     posture?: TPosture;
 };
 
-export type TSurah = {
-    id: string;
-    number: number;
-    name: TL;
-    recitations: TRecitation[];
-};
-
 export type TRefSource =
     "quran" | "bukhari" | "muslim" | "abudawud" | "tirmidhi" | "nasai" | "ibnmajah";
 
@@ -76,10 +65,4 @@ export type TRef = {
 export type TRefNote = {
     text: TL;
     verified: boolean;
-};
-
-export type TStepRefs = {
-    refs: TRef[];
-    notes?: TRefNote[];
-    about?: TL;
 };

@@ -1,6 +1,14 @@
-import type { TSurah } from "@/types/salah";
+import type { TL } from "@/lib/i18n";
+import type { TRecitation } from "@/types/salah";
 import { t } from "@/lib/i18n";
 import { ikhlas, kawthar } from "@/data/recitations";
+
+type TSurah = {
+    id: string;
+    number: number;
+    name: TL;
+    recitations: TRecitation[];
+};
 
 export const surahs: TSurah[] = [
     {

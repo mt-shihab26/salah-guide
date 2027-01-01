@@ -1,8 +1,12 @@
-import type { TGender, TLayerKey, TTheme } from "@/types/settings";
 import type { TLang } from "@/lib/i18n";
-
 import { lang } from "@/lib/lang";
 import { createSavedStore, isBrowser } from "@/lib/store";
+
+type TLayerKey = "ar" | "bnPron" | "enPron" | "bnMean" | "enMean";
+
+type TTheme = "system" | "light" | "dark";
+
+type TGender = "both" | "men" | "women";
 
 export const LAYER_KEYS: TLayerKey[] = ["ar", "bnPron", "enPron", "bnMean", "enMean"];
 

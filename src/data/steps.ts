@@ -1,4 +1,5 @@
-import type { TSection, TStep } from "@/types/salah";
+import type { TL } from "@/lib/i18n";
+import type { TSectionId, TStep } from "@/types/salah";
 import {
     bismillah,
     fatiha,
@@ -12,6 +13,13 @@ import {
 } from "@/data/recitations";
 import { t } from "@/lib/i18n";
 import { postures } from "@/data/postures";
+
+type TSection = {
+    id: TSectionId;
+    badge: string;
+    title: TL;
+    intro?: TL;
+};
 
 export const sections: TSection[] = [
     { id: "r1", badge: "1", title: t("First Rakat") },
