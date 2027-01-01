@@ -66,7 +66,7 @@ export const SelectItem = ({ className, children, ...props }: TItemProps) => (
     <SelectPrimitive.Item
         data-slot="select-item"
         className={cn(
-            "relative flex min-h-11 w-full cursor-pointer items-center gap-2 py-1.5 pr-9 pl-3 text-sm font-medium outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:text-primary",
+            "relative flex min-h-11 w-full cursor-pointer items-center gap-2 py-1.5 pr-9 pl-3 text-sm font-medium outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[selected]:text-primary data-disabled:pointer-events-none data-disabled:opacity-50",
             className,
         )}
         {...props}
