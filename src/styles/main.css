@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "./colors.css";
+@import "./theme.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -88,8 +88,4 @@ body[data-bar="focus"] {
 
 body[data-overlay] {
     --bar-h: calc(4.5rem + env(safe-area-inset-bottom)) !important;
-}
-
-@utility range-square {
-    @apply appearance-none bg-transparent [&::-moz-range-progress]:h-1.5 [&::-moz-range-progress]:bg-primary [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-primary [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:bg-input [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-input [&::-webkit-slider-thumb]:-mt-1.75 [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-primary;
 }
