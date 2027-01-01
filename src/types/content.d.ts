@@ -1,5 +1,30 @@
 import type { TL } from "@/lib/i18n";
 
+export type TSectionId =
+    | "r1" //
+    | "r2"
+    | "r34"
+    | "final"
+    | "after";
+
+export type TPosture =
+    | "standing" //
+    | "standing-sides"
+    | "takbir"
+    | "ruku"
+    | "sujood"
+    | "sitting"
+    | "salam";
+
+export type TRefSource =
+    | "quran" //
+    | "bukhari"
+    | "muslim"
+    | "abudawud"
+    | "tirmidhi"
+    | "nasai"
+    | "ibnmajah";
+
 export type TRecitation = {
     lead?: TL;
     ar: string;
@@ -17,15 +42,10 @@ export type TGenderNote = {
     women: TL;
 };
 
-export type TSectionId = "r1" | "r2" | "r34" | "final" | "after";
-
 export type TBranch = {
     label: TL;
     href: string;
 };
-
-export type TPosture =
-    "standing" | "standing-sides" | "takbir" | "ruku" | "sujood" | "sitting" | "salam";
 
 export type TStep = {
     id: string;
@@ -50,9 +70,6 @@ export type TStep = {
     table?: boolean;
     posture?: TPosture;
 };
-
-export type TRefSource =
-    "quran" | "bukhari" | "muslim" | "abudawud" | "tirmidhi" | "nasai" | "ibnmajah";
 
 export type TRef = {
     source: TRefSource;
