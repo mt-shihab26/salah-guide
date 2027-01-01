@@ -61,35 +61,3 @@
 @view-transition {
     navigation: auto;
 }
-
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
-    animation-duration: 0.16s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(*),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-        animation: none;
-    }
-}
-
-body {
-    --bar-h: 0px;
-    -webkit-tap-highlight-color: transparent;
-}
-
-body[data-bar="tabs"] {
-    --bar-h: calc(4rem + env(safe-area-inset-bottom));
-}
-
-body[data-bar="actions"],
-body[data-bar="focus"] {
-    --bar-h: calc(4.5rem + env(safe-area-inset-bottom));
-}
-
-body[data-overlay] {
-    --bar-h: calc(4.5rem + env(safe-area-inset-bottom)) !important;
-}

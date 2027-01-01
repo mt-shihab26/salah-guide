@@ -6,6 +6,7 @@ import "@fontsource/amiri/400.css";
 import "@fontsource/amiri/700.css";
 import "@/styles/main.css";
 import { enPath, langOf, t, withLang } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import { pwaInfo } from "virtual:pwa-info";
 import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import bengaliFont from "@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2?url";
@@ -53,7 +54,12 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
     data-fixed-lang={notFound ? "" : undefined}
     data-theme="system"
     dir="ltr"
-    class="scrollbar-slim scroll-pt-20"
+    class={cn(
+        "scrollbar-slim scroll-pt-20",
+        "[&::view-transition-group(*)]:[animation-duration:0.16s] motion-reduce:[&::view-transition-group(*)]:animate-none",
+        "[&::view-transition-old(*)]:[animation-duration:0.16s] motion-reduce:[&::view-transition-old(*)]:animate-none",
+        "[&::view-transition-new(*)]:[animation-duration:0.16s] motion-reduce:[&::view-transition-new(*)]:animate-none",
+    )}
 >
     <head>
         <meta charset="utf-8" />
@@ -164,7 +170,13 @@ const ld = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
     </head>
     <body
         data-bar={bar}
-        class="bg-background pb-[calc(var(--bar-h)+var(--player-h,0px))] font-sans text-[calc(1rem*var(--tx-scale))] leading-relaxed text-foreground antialiased"
+        class={cn(
+            "bg-background pb-[calc(var(--bar-h)+var(--player-h,0px))] font-sans text-[calc(1rem*var(--tx-scale))] leading-relaxed text-foreground antialiased",
+            "[--bar-h:0px] [-webkit-tap-highlight-color:transparent]",
+            "data-[bar=tabs]:[--bar-h:calc(4rem+env(safe-area-inset-bottom))]",
+            "data-[bar=actions]:[--bar-h:calc(4.5rem+env(safe-area-inset-bottom))] data-[bar=focus]:[--bar-h:calc(4.5rem+env(safe-area-inset-bottom))]",
+            "data-overlay:[--bar-h:calc(4.5rem+env(safe-area-inset-bottom))]!",
+        )}
     >
         <a
             class="fixed -top-16 left-4 z-100 bg-primary px-4 py-2 font-semibold text-primary-foreground no-underline focus:top-4"
